@@ -1,0 +1,2832 @@
+[
+  {
+    "id": "L10-001",
+    "chapter": "lecture10",
+    "topic": "plot-basics",
+    "topicLabel": {
+      "en": "First plots & arguments",
+      "zh": "第一张图与绘图参数"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Making plt available",
+      "zh": "让 plt 可用"
+    },
+    "prompt": {
+      "en": "In a notebook, which line must run before `plt.plot([1, 2, 3], [4, 5, 6])` can work?",
+      "zh": "在 Notebook 中，要让 `plt.plot([1, 2, 3], [4, 5, 6])` 能运行，必须先运行哪一行？"
+    },
+    "explanation": {
+      "en": "The lecture imports the pyplot module under the alias plt. A bare name such as plt exists only after an import statement binds it in the namespace; the other lines either bind a different name or import a module that is not top-level.",
+      "zh": "讲义用 `import matplotlib.pyplot as plt` 把 pyplot 模块绑定到别名 plt。只有导入语句在命名空间里建立了 plt，后面的 `plt.plot` 才能运行；其余写法要么绑定的是别的名字，要么导入了不存在的顶层模块。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 2",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "import matplotlib.pyplot as plt",
+        "zh": "import matplotlib.pyplot as plt"
+      },
+      {
+        "en": "from matplotlib import pyplot",
+        "zh": "from matplotlib import pyplot"
+      },
+      {
+        "en": "import pyplot as plt",
+        "zh": "import pyplot as plt"
+      },
+      {
+        "en": "import matplotlib.pyplot as show",
+        "zh": "import matplotlib.pyplot as show"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "id": "L10-002",
+    "chapter": "lecture10",
+    "topic": "plot-basics",
+    "topicLabel": {
+      "en": "First plots & arguments",
+      "zh": "第一张图与绘图参数"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "The x and y lists",
+      "zh": "x 与 y 的长度"
+    },
+    "prompt": {
+      "en": "What happens when this line runs?\n```python\nplt.plot([1, 2, 3], [10, 20])\n```",
+      "zh": "运行下面这行会发生什么？\n```python\nplt.plot([1, 2, 3], [10, 20])\n```"
+    },
+    "explanation": {
+      "en": "Each plotted point needs one x value and one y value, so the two lists must be the same length. Matplotlib checks the dimensions and raises an error instead of inventing or dropping points, because either behaviour would hide a data mistake.",
+      "zh": "每个数据点都要一个 x 值和一个 y 值，因此两个列表长度必须相同。Matplotlib 会先检查维度，长度不一致就报错，而不是凭空补齐或丢掉点，否则数据错误会被悄悄掩盖。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 2",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "It draws two points and silently repeats the last y value.",
+        "zh": "会画两个点，并悄悄重复最后一个 y 值。"
+      },
+      {
+        "en": "It draws three points and uses x = 3 for the missing y.",
+        "zh": "会画三个点，缺失的 y 用 x = 3 代替。"
+      },
+      {
+        "en": "It returns an empty list of lines without raising an error.",
+        "zh": "不报错，返回一个空的线条列表。"
+      },
+      {
+        "en": "Matplotlib raises an error because the x and y lists have different lengths.",
+        "zh": "Matplotlib 会报错，因为 x 列表与 y 列表长度不同。"
+      }
+    ],
+    "answer": 3,
+    "verification": "assert len([1, 2, 3]) != len([10, 20])"
+  },
+  {
+    "id": "L10-003",
+    "chapter": "lecture10",
+    "topic": "plot-basics",
+    "topicLabel": {
+      "en": "First plots & arguments",
+      "zh": "第一张图与绘图参数"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "What show does",
+      "zh": "show 的作用"
+    },
+    "prompt": {
+      "en": "After building a figure with `plt.plot(...)`, what does `plt.show()` do?",
+      "zh": "用 `plt.plot(...)` 画好图后，`plt.show()` 的作用是什么？"
+    },
+    "explanation": {
+      "en": "plot creates a figure and its lines, while show displays the result so it becomes visible. Saving needs plt.savefig and importing happens with the import statement. Drawing and displaying are separate steps.",
+      "zh": "plot 创建图形与线条，show 才把结果显示出来。保存图片要用 plt.savefig，导入库要用 import 语句。绘图和显示是两件不同的事，不能混为一谈。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 2",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "It deletes the figure from memory.",
+        "zh": "它把图形从内存中删除。"
+      },
+      {
+        "en": "It imports matplotlib into the notebook.",
+        "zh": "它把 matplotlib 导入 Notebook。"
+      },
+      {
+        "en": "It displays the figure in the notebook or in a window.",
+        "zh": "它把图形显示在 Notebook 或窗口中。"
+      },
+      {
+        "en": "It saves the figure to the file plot.png.",
+        "zh": "它把图形保存到 plot.png 文件。"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "id": "L10-004",
+    "chapter": "lecture10",
+    "topic": "plot-basics",
+    "topicLabel": {
+      "en": "First plots & arguments",
+      "zh": "第一张图与绘图参数"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "How many x values",
+      "zh": "需要多少个 x 值"
+    },
+    "prompt": {
+      "en": "A line plot shows 25 apple prices for the years 2000 through 2024. If `years = range(2000, 2025)`, how many x values does `plt.plot(years, prices_apples)` provide?",
+      "zh": "折线图要展示 2000 到 2024 年共 25 个苹果价格。若 `years = range(2000, 2025)`，`plt.plot(years, prices_apples)` 中 x 值有多少个？"
+    },
+    "explanation": {
+      "en": "A range excludes its stop value, so 2000 through 2024 gives 2025 - 2000 = 25 years. The price list contains 25 entries, and equal lengths are required for the points to line up.",
+      "zh": "range 不包含终点，所以 2000 到 2024 一共 2025−2000=25 个年份。价格列表也正好有 25 项；只有两边数量相等，数据点才能一一对应。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 10",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "2000",
+        "zh": "2000"
+      },
+      {
+        "en": "25",
+        "zh": "25"
+      },
+      {
+        "en": "24",
+        "zh": "24"
+      },
+      {
+        "en": "26",
+        "zh": "26"
+      }
+    ],
+    "answer": 1,
+    "verification": "assert len(range(2000, 2025)) == 25 and 2025 - 2000 == 25"
+  },
+  {
+    "id": "L10-005",
+    "chapter": "lecture10",
+    "topic": "plot-basics",
+    "topicLabel": {
+      "en": "First plots & arguments",
+      "zh": "第一张图与绘图参数"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Plot three points",
+      "zh": "绘制三个点"
+    },
+    "prompt": {
+      "en": "Which call plots the points (1, 2), (2, 4) and (3, 8) as a line?",
+      "zh": "哪一行能把点 (1, 2)、(2, 4)、(3, 8) 画成折线？"
+    },
+    "explanation": {
+      "en": "The first list is x and the second is y, so the values at the same position form one point. Swapping them plots (2, 1) and similar wrong points, one list leaves y missing, and the third positional argument of plot is a format string, not more data.",
+      "zh": "第一个列表是 x，第二个是 y，两个列表同一下标的元素组成一个点。交换列表会画成 (2,1) 之类的错误点；只给一个列表则缺少 y；plot 的第三个位置参数是格式字符串，不是第三组数据。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 3",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "plt.plot([1, 2, 3], [2, 4, 8])",
+        "zh": "plt.plot([1, 2, 3], [2, 4, 8])"
+      },
+      {
+        "en": "plt.plot([2, 4, 8], [1, 2, 3])",
+        "zh": "plt.plot([2, 4, 8], [1, 2, 3])"
+      },
+      {
+        "en": "plt.plot([1, 2, 3, 2, 4, 8])",
+        "zh": "plt.plot([1, 2, 3, 2, 4, 8])"
+      },
+      {
+        "en": "plt.plot([1, 2], [2, 4], [3, 8])",
+        "zh": "plt.plot([1, 2], [2, 4], [3, 8])"
+      }
+    ],
+    "answer": 0,
+    "verification": "assert list(zip([1, 2, 3], [2, 4, 8])) == [(1, 2), (2, 4), (3, 8)]"
+  },
+  {
+    "id": "L10-006",
+    "chapter": "lecture10",
+    "topic": "plot-basics",
+    "topicLabel": {
+      "en": "First plots & arguments",
+      "zh": "第一张图与绘图参数"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "A missing import",
+      "zh": "忘记导入"
+    },
+    "prompt": {
+      "en": "In a fresh notebook kernel, only `plt.plot([1, 2], [3, 4])` is run, with no import line. What is the result?",
+      "zh": "刚启动的 Notebook 内核里只运行 `plt.plot([1, 2], [3, 4])`，没有写任何 import。结果是什么？"
+    },
+    "explanation": {
+      "en": "Python does not import a module merely because its name appears in the source. Without the import line the name plt was never created, so evaluating plt.plot raises NameError before any drawing can happen.",
+      "zh": "Python 不会因为代码里出现了某个名字就自动导入模块。没写 import 时，名字 plt 从未被创建，执行 plt.plot 会先报 NameError，图根本画不出来。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 2",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Matplotlib is imported automatically, so it draws the line.",
+        "zh": "matplotlib 会被自动导入，因此照常画线。"
+      },
+      {
+        "en": "A SyntaxError, because the lists are too short.",
+        "zh": "出现 SyntaxError，因为列表太短。"
+      },
+      {
+        "en": "It draws the line but prints a warning about the missing import.",
+        "zh": "能画出线，但会打印缺少 import 的警告。"
+      },
+      {
+        "en": "A NameError: the name plt is not defined.",
+        "zh": "出现 NameError：名字 plt 未定义。"
+      }
+    ],
+    "answer": 3,
+    "verification": "try:\n    exec(\"plt.plot([1, 2], [3, 4])\", {})\nexcept NameError:\n    pass\nelse:\n    raise AssertionError(\"expected NameError\")"
+  },
+  {
+    "id": "L10-007",
+    "chapter": "lecture10",
+    "topic": "format-strings",
+    "topicLabel": {
+      "en": "Format strings & styles",
+      "zh": "格式字符串与样式"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Red circles, no line",
+      "zh": "红色圆点无连线"
+    },
+    "prompt": {
+      "en": "What does the format string `or` draw?",
+      "zh": "格式字符串 `or` 画出的图形是什么样？"
+    },
+    "explanation": {
+      "en": "A format string packs marker, line style and colour. Here o selects circle markers and r selects red; because no line style is given, the result is markers only. The letter r never means orange.",
+      "zh": "格式字符串把标记、线型和颜色写在一起。这里的 o 表示圆形标记，r 表示红色；没有给出线型，所以只画红点不连线。字母 r 并不表示橙色。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 4",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "An 'o' marker connected by a red line.",
+        "zh": "字母 o 标记，并用红色线连接。"
+      },
+      {
+        "en": "A red dashed line with no markers.",
+        "zh": "红色虚线，没有标记。"
+      },
+      {
+        "en": "Red circle markers without a connecting line.",
+        "zh": "红色圆形标记，不带连接线。"
+      },
+      {
+        "en": "An orange solid line.",
+        "zh": "橙色的实线。"
+      }
+    ],
+    "answer": 2,
+    "verification": "assert \"o\" in \"or\" and \"r\" in \"or\""
+  },
+  {
+    "id": "L10-008",
+    "chapter": "lecture10",
+    "topic": "format-strings",
+    "topicLabel": {
+      "en": "Format strings & styles",
+      "zh": "格式字符串与样式"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Triangles with dots",
+      "zh": "三角形加点线"
+    },
+    "prompt": {
+      "en": "Which format string draws black triangle-up markers connected by a dotted line?",
+      "zh": "哪个格式字符串会画出由黑色上三角标记连接成的点线？"
+    },
+    "explanation": {
+      "en": "The format string combines marker, colour and line style: ^ is triangle_up, k is black and : is a dotted line. The lecture example '^k:' therefore draws black triangles joined by a dotted line, while '^:' would leave the colour at its default.",
+      "zh": "格式字符串把标记、颜色、线型组合在一起：^ 是上三角，k 是黑色，: 是点线。讲义中的 '^k:' 就表示黑色上三角用点线连接；若写成 '^:'，颜色会退回默认值。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 4",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "k--",
+        "zh": "k--"
+      },
+      {
+        "en": "^k:",
+        "zh": "^k:"
+      },
+      {
+        "en": "^:",
+        "zh": "^:"
+      },
+      {
+        "en": ":^g",
+        "zh": ":^g"
+      }
+    ],
+    "answer": 1,
+    "verification": "assert \"^\" in \"^k:\" and \"k\" in \"^k:\" and \":\" in \"^k:\""
+  },
+  {
+    "id": "L10-009",
+    "chapter": "lecture10",
+    "topic": "format-strings",
+    "topicLabel": {
+      "en": "Format strings & styles",
+      "zh": "格式字符串与样式"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Green solid line",
+      "zh": "绿色实线"
+    },
+    "prompt": {
+      "en": "What does the format string `-g` request?",
+      "zh": "格式字符串 `-g` 要求画出什么？"
+    },
+    "explanation": {
+      "en": "The hyphen selects the solid line style and g is the colour code for green, so '-g' is a green solid line, exactly the lecture example. No marker symbol appears in the format string, so no markers are drawn.",
+      "zh": "连字符 - 表示实线，g 是绿色的颜色代码，因此 '-g' 是绿色实线，也正是讲义给出的例子。格式里没有标记符号，所以不会画出方形标记。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 4",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "A green solid line.",
+        "zh": "绿色实线。"
+      },
+      {
+        "en": "A gray solid line.",
+        "zh": "灰色实线。"
+      },
+      {
+        "en": "A green dashed line.",
+        "zh": "绿色虚线。"
+      },
+      {
+        "en": "Green square markers without a line.",
+        "zh": "绿色方形标记，无连线。"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "id": "L10-010",
+    "chapter": "lecture10",
+    "topic": "format-strings",
+    "topicLabel": {
+      "en": "Format strings & styles",
+      "zh": "格式字符串与样式"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Readable keyword style",
+      "zh": "更易读的关键字写法"
+    },
+    "prompt": {
+      "en": "The format string `--or` means red circle markers on a dashed red line. Which keyword call expresses the same style?",
+      "zh": "格式字符串 `--or` 表示红色圆点配红色虚线。用关键字参数书写，哪一条表达同样的样式？"
+    },
+    "explanation": {
+      "en": "Each format-string character maps to one keyword: r to color, o to marker and -- to linestyle. Writing the three keywords makes that mapping explicit, and the usual mistake is putting the colour, marker and line-style values into each other's places.",
+      "zh": "格式字符串中的每个符号对应一个关键字：r 对应 color，o 对应 marker，-- 对应 linestyle。三个关键字把对应关系写得明明白白；常见错误是把颜色值、标记值和线型值互相放错位置。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "plt.plot(x, y, color=\"o\", marker=\"red\", linestyle=\"--\")",
+        "zh": "plt.plot(x, y, color=\"o\", marker=\"red\", linestyle=\"--\")"
+      },
+      {
+        "en": "plt.plot(x, y, color=\"--\", marker=\"o\", linestyle=\"red\")",
+        "zh": "plt.plot(x, y, color=\"--\", marker=\"o\", linestyle=\"red\")"
+      },
+      {
+        "en": "plt.plot(x, y, color=\"red\", marker=\"--\", linestyle=\"o\")",
+        "zh": "plt.plot(x, y, color=\"red\", marker=\"--\", linestyle=\"o\")"
+      },
+      {
+        "en": "plt.plot(x, y, color=\"red\", marker=\"o\", linestyle=\"--\")",
+        "zh": "plt.plot(x, y, color=\"red\", marker=\"o\", linestyle=\"--\")"
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "id": "L10-011",
+    "chapter": "lecture10",
+    "topic": "format-strings",
+    "topicLabel": {
+      "en": "Format strings & styles",
+      "zh": "格式字符串与样式"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "The code for black",
+      "zh": "黑色的代码"
+    },
+    "prompt": {
+      "en": "In Matplotlib format strings, which single letter selects black?",
+      "zh": "在 Matplotlib 的格式字符串中，哪个字母表示黑色？"
+    },
+    "explanation": {
+      "en": "b is already used for blue, so black uses k instead, while r, g, c, m, y and w keep their obvious colour names. Uppercase B is not a separate colour code, and d is not a colour either; mixing up b and k is a common beginner slip.",
+      "zh": "b 已经用于蓝色，所以黑色改用 k；r、g、c、m、y、w 则沿用直观的颜色名。大写 B 不是独立的颜色代码，d 也不是颜色；把 b 和 k 弄混是初学者常见的错误。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 5",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "d",
+        "zh": "d"
+      },
+      {
+        "en": "B",
+        "zh": "B"
+      },
+      {
+        "en": "k",
+        "zh": "k"
+      },
+      {
+        "en": "b",
+        "zh": "b"
+      }
+    ],
+    "answer": 2,
+    "verification": "assert \"k\" != \"b\""
+  },
+  {
+    "id": "L10-012",
+    "chapter": "lecture10",
+    "topic": "line-plots",
+    "topicLabel": {
+      "en": "Line plots & functions",
+      "zh": "折线图与函数曲线"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "How many values from linspace",
+      "zh": "linspace 取样个数"
+    },
+    "prompt": {
+      "en": "After `x = np.linspace(0, 2 * np.pi, 200)`, how many values does x contain?",
+      "zh": "执行 `x = np.linspace(0, 2 * np.pi, 200)` 后，x 里有多少个数值？"
+    },
+    "explanation": {
+      "en": "The third argument of linspace is the number of samples, so 200 means 200 values including both endpoints. The distance 2π is the range the values cover, not their count. The lecture uses this call to obtain closely spaced x values for sine and cosine.",
+      "zh": "linspace 的第三个参数是取样个数，200 表示共有 200 个值，并包含两个端点。2π 是取值范围，不是数值个数。讲义正是用它得到足够密集的 x 值来画正弦和余弦曲线。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 7",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "6.28",
+        "zh": "6.28"
+      },
+      {
+        "en": "200",
+        "zh": "200"
+      },
+      {
+        "en": "198",
+        "zh": "198"
+      },
+      {
+        "en": "199",
+        "zh": "199"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "id": "L10-013",
+    "chapter": "lecture10",
+    "topic": "line-plots",
+    "topicLabel": {
+      "en": "Line plots & functions",
+      "zh": "折线图与函数曲线"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "What grid adds",
+      "zh": "grid 的作用"
+    },
+    "prompt": {
+      "en": "Why does the lecture call `plt.grid()` in the fruit-price line plot?",
+      "zh": "讲义在水果价格折线图中调用 `plt.grid()`，目的是什么？"
+    },
+    "explanation": {
+      "en": "Grid lines are visual guides that connect plotted points to the axes, making intermediate values easier to estimate. They do not change the data. Saving a figure needs savefig, and labels are not removed by grid either.",
+      "zh": "网格线是从数据点连到坐标轴的视觉辅助，读图时更容易估出中间数值，它不会改动数据本身。保存图片要用 savefig；坐标轴标签也不是靠 grid 去掉的。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 9",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "It draws grid lines so values are easier to read off the figure.",
+        "zh": "它画出网格线，方便从图中读出数值。"
+      },
+      {
+        "en": "It plots a second data series.",
+        "zh": "它会再画一组数据。"
+      },
+      {
+        "en": "It removes the axis labels.",
+        "zh": "它会删除坐标轴标签。"
+      },
+      {
+        "en": "It saves the figure to a file.",
+        "zh": "它把图形保存到文件。"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "id": "L10-014",
+    "chapter": "lecture10",
+    "topic": "line-plots",
+    "topicLabel": {
+      "en": "Line plots & functions",
+      "zh": "折线图与函数曲线"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Why many points",
+      "zh": "为什么取很多点"
+    },
+    "prompt": {
+      "en": "For f(x) = sin(x), why does the lecture use 200 closely spaced x values instead of 5?",
+      "zh": "画 f(x) = sin(x) 时，讲义为什么用 200 个密集的 x 值，而不是 5 个？"
+    },
+    "explanation": {
+      "en": "A plot joins consecutive (x, y) points, so the result is only as smooth as the sampling. Few points turn a curved function into straight segments, while many close points approximate the curve well. The function itself does not change.",
+      "zh": "折线图把相邻的 (x, y) 点连接起来，所以图形的平滑程度取决于取样密度。点太少时曲线会变成一段段直线；取样足够密才能贴近真实曲线。函数本身的正确性不会因取样数改变。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 7",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "It makes the function mathematically more correct.",
+        "zh": "它能让函数本身在数学上更正确。"
+      },
+      {
+        "en": "Matplotlib cannot plot fewer than 100 points.",
+        "zh": "Matplotlib 无法绘制少于 100 个点。"
+      },
+      {
+        "en": "200 is the only allowed value of linspace.",
+        "zh": "200 是 linspace 唯一允许的取值。"
+      },
+      {
+        "en": "With many close points the curve looks smooth; with 5 points it becomes a coarse polygon.",
+        "zh": "点足够密时曲线显得平滑；只用 5 个点会画成粗糙的折线。"
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "id": "L10-015",
+    "chapter": "lecture10",
+    "topic": "line-plots",
+    "topicLabel": {
+      "en": "Line plots & functions",
+      "zh": "折线图与函数曲线"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "A horizontal helper line",
+      "zh": "水平参考线"
+    },
+    "prompt": {
+      "en": "In the sine and cosine figure, what does `plt.axhline(0, color=\"gray\", linewidth=0.8)` add?",
+      "zh": "在正弦、余弦图中，`plt.axhline(0, color=\"gray\", linewidth=0.8)` 添加了什么？"
+    },
+    "explanation": {
+      "en": "axhline draws a horizontal line spanning the whole axes; its first argument is the y position, so 0 marks the x-axis. axvline is the vertical counterpart, and label= is what creates a legend entry.",
+      "zh": "axhline 画一条横跨整个坐标区的水平线，第一个参数是 y 位置，所以 0 正好标出 x 轴。垂直方向要用 axvline；图例条目则来自 label= 参数。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "A second sine curve drawn in gray.",
+        "zh": "第二条画成灰色的正弦曲线。"
+      },
+      {
+        "en": "A legend entry for the sine curve.",
+        "zh": "正弦曲线的图例条目。"
+      },
+      {
+        "en": "A thin gray horizontal line across the axes at y = 0.",
+        "zh": "一条横跨坐标区、位于 y = 0 的细灰线。"
+      },
+      {
+        "en": "A vertical line at x = 0.",
+        "zh": "一条位于 x = 0 的竖线。"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "id": "L10-016",
+    "chapter": "lecture10",
+    "topic": "scatter-bar",
+    "topicLabel": {
+      "en": "Scatter & bar charts",
+      "zh": "散点图与柱状图"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Points only",
+      "zh": "只画点不连线"
+    },
+    "prompt": {
+      "en": "With default settings, how is `plt.scatter([1, 2, 3], [1, 4, 9])` different from `plt.plot([1, 2, 3], [1, 4, 9])`?",
+      "zh": "在默认设置下，`plt.scatter([1, 2, 3], [1, 4, 9])` 与 `plt.plot([1, 2, 3], [1, 4, 9])` 有什么区别？"
+    },
+    "explanation": {
+      "en": "Scatter is for individual observations, so it draws markers without lines and helps show whether two quantities are related. A line plot connects consecutive points, which suggests an order or a trend along the x-axis.",
+      "zh": "散点图面向一个个观测点，只画标记、不连线，便于观察两个量是否相关。折线图会把相邻点连起来，暗示数据沿 x 轴存在顺序或趋势，因此两者用途不同。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 12",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "There is no difference at all.",
+        "zh": "两者完全没有区别。"
+      },
+      {
+        "en": "scatter draws unconnected points; plot joins the points with a line.",
+        "zh": "scatter 只画彼此独立的点，plot 会用线把点连起来。"
+      },
+      {
+        "en": "scatter sorts the values first; plot keeps the original order.",
+        "zh": "scatter 会先排序，plot 保持原顺序。"
+      },
+      {
+        "en": "plot draws points only; scatter joins them with lines.",
+        "zh": "plot 只画点，scatter 才会连线。"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "id": "L10-017",
+    "chapter": "lecture10",
+    "topic": "scatter-bar",
+    "topicLabel": {
+      "en": "Scatter & bar charts",
+      "zh": "散点图与柱状图"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Names first",
+      "zh": "先传类别"
+    },
+    "prompt": {
+      "en": "In `plt.bar(names, scores)`, what does the first argument `names` provide?",
+      "zh": "在 `plt.bar(names, scores)` 中，第一个参数 `names` 提供什么？"
+    },
+    "explanation": {
+      "en": "A bar chart compares a value for each category: the labels become the tick labels on the x-axis and the second argument gives each bar's height. Bar-chart categories are not histogram bins, which are numeric intervals.",
+      "zh": "柱状图比较每个类别上的数值：类别名会成为 x 轴刻度标签，第二个参数才是每根柱子的高度。柱状图的类别不是直方图的“分箱”，后者是按数值区间划分的。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 14",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "The category labels shown along the x-axis, one per bar.",
+        "zh": "每根柱子对应的类别标签，显示在 x 轴上。"
+      },
+      {
+        "en": "The heights of the bars.",
+        "zh": "每根柱子的高度。"
+      },
+      {
+        "en": "The title of the figure.",
+        "zh": "图形的标题。"
+      },
+      {
+        "en": "The number of bins in a histogram.",
+        "zh": "直方图的分箱数量。"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "id": "L10-018",
+    "chapter": "lecture10",
+    "topic": "scatter-bar",
+    "topicLabel": {
+      "en": "Scatter & bar charts",
+      "zh": "散点图与柱状图"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Choosing bars",
+      "zh": "何时用柱状图"
+    },
+    "prompt": {
+      "en": "Which question is best answered with a bar chart rather than a line plot?",
+      "zh": "下列哪个问题最适合用柱状图而不是折线图来回答？"
+    },
+    "explanation": {
+      "en": "A bar chart compares values across separate categories, such as three people, with no ordering between them. Change over time suits a line plot, a distribution suits a histogram, and a relationship between two quantities suits a scatter plot.",
+      "zh": "柱状图比较彼此独立的类别数值，例如三名学生，类别之间没有时间先后。随时间变化适合折线图，数据分布适合直方图，两个量的关系适合散点图——选图要先看数据关系。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 13",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "How did one student's score change across ten tests?",
+        "zh": "一名学生在十次考试中的成绩如何变化？"
+      },
+      {
+        "en": "How are the 1000 exam scores distributed?",
+        "zh": "1000 个考试分数是怎样分布的？"
+      },
+      {
+        "en": "Is there a relationship between height and weight?",
+        "zh": "身高与体重之间有关系吗？"
+      },
+      {
+        "en": "Which of three named students scored highest on one test?",
+        "zh": "一场考试中，三名有名字的学生谁得分最高？"
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "id": "L10-019",
+    "chapter": "lecture10",
+    "topic": "scatter-bar",
+    "topicLabel": {
+      "en": "Scatter & bar charts",
+      "zh": "散点图与柱状图"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "What scatter reveals",
+      "zh": "散点图能看出什么"
+    },
+    "prompt": {
+      "en": "A scatter plot shows points rising from the lower left to the upper right. What pattern does that suggest?",
+      "zh": "散点图中的点从左下往右上排列，这暗示什么规律？"
+    },
+    "explanation": {
+      "en": "A rising cloud of points suggests a positive association: when one measured quantity increases, the other tends to increase too. That is not proof of cause and effect, and the points are not required to lie exactly on a line.",
+      "zh": "点云向右上倾斜说明两个测量量存在正相关：一个量变大时，另一个也倾向于变大。这不能证明因果关系，也不要求所有点精确落在同一条直线上；散点图本身也不需要先排序。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 11",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Every point lies exactly on the same straight line.",
+        "zh": "所有点都精确落在同一条直线上。"
+      },
+      {
+        "en": "The data must be sorted before plotting.",
+        "zh": "画图前必须先对数据排序。"
+      },
+      {
+        "en": "Larger x values tend to come with larger y values.",
+        "zh": "x 值较大的数据点，y 值也倾向于较大。"
+      },
+      {
+        "en": "The two quantities are completely unrelated.",
+        "zh": "这两个量完全无关。"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "id": "L10-020",
+    "chapter": "lecture10",
+    "topic": "box-hist",
+    "topicLabel": {
+      "en": "Box plots & histograms",
+      "zh": "箱线图与直方图"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "The line inside",
+      "zh": "箱中的线"
+    },
+    "prompt": {
+      "en": "In a box plot from `plt.boxplot([class_A, class_B, class_C])`, what does the line inside each box mark?",
+      "zh": "用 `plt.boxplot([class_A, class_B, class_C])` 画箱线图时，每个箱子内部的那条线代表什么？"
+    },
+    "explanation": {
+      "en": "The line inside the box is the median, the middle value of the sorted data. The box edges mark the lower and upper quartiles, and the whiskers extend towards the extremes. The mean is not drawn unless you ask for it.",
+      "zh": "箱子里的线是中位数，也就是排序后位于中间的值。箱子的上下边是下四分位数与上四分位数，须线伸向更极端的值。均值默认不会画出来，需要时才另外添加。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 16",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Only the first quartile.",
+        "zh": "仅仅是第一四分位数。"
+      },
+      {
+        "en": "The median of that class.",
+        "zh": "该班成绩的中位数。"
+      },
+      {
+        "en": "The maximum score of that class.",
+        "zh": "该班成绩的最大值。"
+      },
+      {
+        "en": "The mean and the mode together.",
+        "zh": "均值与众数。"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "id": "L10-021",
+    "chapter": "lecture10",
+    "topic": "box-hist",
+    "topicLabel": {
+      "en": "Box plots & histograms",
+      "zh": "箱线图与直方图"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Bins in a histogram",
+      "zh": "直方图的分箱"
+    },
+    "prompt": {
+      "en": "In `plt.hist(heights, bins=30, ...)`, what does `bins=30` control?",
+      "zh": "在 `plt.hist(heights, bins=30, ...)` 中，`bins=30` 控制什么？"
+    },
+    "explanation": {
+      "en": "A histogram groups data into intervals and counts how many values fall in each one. Asking for 30 bins splits the covered range into 30 intervals, so bar heights become counts per interval rather than one bar per original value.",
+      "zh": "直方图先把数据按区间分组，再统计每个区间里的个数。bins=30 表示把整个范围分成 30 个等宽区间，因此每根柱子的高度是落入该区间的数据个数，而不是每个原始值一根柱子。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 18",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "The number of equal-width intervals the data range is divided into.",
+        "zh": "把数据范围划分成多少个等宽区间。"
+      },
+      {
+        "en": "The number of heights in the data.",
+        "zh": "数据中身高值的个数。"
+      },
+      {
+        "en": "The number of colours used for the bars.",
+        "zh": "柱子使用多少种颜色。"
+      },
+      {
+        "en": "The thickness of the axes border.",
+        "zh": "坐标轴边框的粗细。"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "id": "L10-022",
+    "chapter": "lecture10",
+    "topic": "box-hist",
+    "topicLabel": {
+      "en": "Box plots & histograms",
+      "zh": "箱线图与直方图"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "What the box covers",
+      "zh": "箱子覆盖的范围"
+    },
+    "prompt": {
+      "en": "What percentage of sorted data values lies inside the box of a box plot, between the lower and upper quartiles?",
+      "zh": "箱线图的箱子内部（从下四分位数到上四分位数）包含多少比例的数据？"
+    },
+    "explanation": {
+      "en": "The box spans the lower quartile to the upper quartile, which contains the middle half of the sorted observations. The whiskers cover more of the data and outliers may lie beyond them; a box is not a confidence interval for the mean.",
+      "zh": "箱子的上下边分别是下四分位数和上四分位数，覆盖排序后数据的中间一半。须线覆盖更多数据，更远处的点可能被标为离群值。箱体并不是均值的置信区间。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 15",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "About 25%",
+        "zh": "约 25%"
+      },
+      {
+        "en": "About 75%",
+        "zh": "约 75%"
+      },
+      {
+        "en": "Exactly 100%",
+        "zh": "恰好 100%"
+      },
+      {
+        "en": "About 50%",
+        "zh": "约 50%"
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "id": "L10-023",
+    "chapter": "lecture10",
+    "topic": "box-hist",
+    "topicLabel": {
+      "en": "Box plots & histograms",
+      "zh": "箱线图与直方图"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "A point beyond the whisker",
+      "zh": "须线外的点"
+    },
+    "prompt": {
+      "en": "In the lecture, class B has one score of 25 while the others are at least 58. On the box plot this score appears as a separate point below the whisker. What is it called?",
+      "zh": "讲义中 B 班有一个 25 分，其余分数至少 58 分，箱线图上它成为须线下方一个独立的点。这个点称为什么？"
+    },
+    "explanation": {
+      "en": "Values beyond the whiskers, which reach 1.5 times the box height (the interquartile range), are drawn individually as outliers. The plot marks them so a surprisingly low or high observation stays visible instead of being silently dropped.",
+      "zh": "须线伸出的范围约为箱高的 1.5 倍（四分位距），超出这个范围的值会被单独画成离群点。这样异常低或异常高的观测会明显露出，而不是被悄悄丢掉，也不是画图错误。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 16",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "A drawing error that boxplot always removes.",
+        "zh": "箱线图总是会移除的绘图错误。"
+      },
+      {
+        "en": "The upper quartile.",
+        "zh": "上四分位数。"
+      },
+      {
+        "en": "An outlier: a value far from the rest of the distribution.",
+        "zh": "离群值：一个远离其余数据的值。"
+      },
+      {
+        "en": "The median of the class.",
+        "zh": "该班的中位数。"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "id": "L10-024",
+    "chapter": "lecture10",
+    "topic": "labels-legend",
+    "topicLabel": {
+      "en": "Labels, legend & output",
+      "zh": "标签、图例与输出"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Naming the x-axis",
+      "zh": "给 x 轴命名"
+    },
+    "prompt": {
+      "en": "Which call adds the text `Year` under the x-axis of the fruit-price plot?",
+      "zh": "哪一行调用会在水果价格图的 x 轴下方加上 `Year` 文字？"
+    },
+    "explanation": {
+      "en": "xlabel sets the text under the horizontal axis, ylabel would put it beside the vertical axis, and title writes above the figure. legend does not take an axis name this way; it builds entries from the label= arguments of the plotted lines.",
+      "zh": "xlabel 设置水平轴下方的文字；ylabel 设置纵轴旁边的文字；title 写在图的上方。这样给 legend 传字符串并不能命名坐标轴，图例条目来自画线时的 label= 参数。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 10",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "plt.legend(\"Year\")",
+        "zh": "plt.legend(\"Year\")"
+      },
+      {
+        "en": "plt.xlabel(\"Year\")",
+        "zh": "plt.xlabel(\"Year\")"
+      },
+      {
+        "en": "plt.ylabel(\"Year\")",
+        "zh": "plt.ylabel(\"Year\")"
+      },
+      {
+        "en": "plt.title(\"Year\")",
+        "zh": "plt.title(\"Year\")"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "id": "L10-025",
+    "chapter": "lecture10",
+    "topic": "labels-legend",
+    "topicLabel": {
+      "en": "Labels, legend & output",
+      "zh": "标签、图例与输出"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Where legend names come from",
+      "zh": "图例名的来源"
+    },
+    "prompt": {
+      "en": "The lecture plots two lines with `label=\"Apples\"` and `label=\"Oranges\"`, then calls `plt.legend()`. Where do the names Apples and Oranges in the legend come from?",
+      "zh": "讲义画两条线时分别写了 `label=\"Apples\"` 和 `label=\"Oranges\"`，然后调用 `plt.legend()`。图例中的 Apples 和 Oranges 来自哪里？"
+    },
+    "explanation": {
+      "en": "The label= argument attached to a line is the name that legend() displays for it. Calling legend() without labels means it has nothing meaningful to show. Titles and axis labels do not feed the legend, and automatic names would be poor descriptions.",
+      "zh": "每条线的 label= 参数就是 legend() 要显示的名字；画线时没给 label，legend() 就没有可用的有意义名称。标题和坐标轴标签不会进入图例，自动命名也不如真实名字清楚。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 9",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "From the label= keyword argument of each plot call.",
+        "zh": "来自每次调用 plot 时的 label= 关键字参数。"
+      },
+      {
+        "en": "From the plt.legend() call's positional string.",
+        "zh": "来自 plt.legend() 的位置参数字符串。"
+      },
+      {
+        "en": "From the figure's title.",
+        "zh": "来自图形的标题。"
+      },
+      {
+        "en": "Matplotlib names them automatically as line 1 and line 2.",
+        "zh": "Matplotlib 会自动把它们命名为第 1 条、第 2 条。"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "id": "L10-026",
+    "chapter": "lecture10",
+    "topic": "labels-legend",
+    "topicLabel": {
+      "en": "Labels, legend & output",
+      "zh": "标签、图例与输出"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "A heading above",
+      "zh": "图顶的标题"
+    },
+    "prompt": {
+      "en": "In the sine/cosine example, which call puts `Sine and cosine` above the plot?",
+      "zh": "在正弦、余弦示例中，哪一行调用把 `Sine and cosine` 放在图的上方？"
+    },
+    "explanation": {
+      "en": "title sets the label above the axes, while xlabel and ylabel label the axes themselves and legend shows line names. text needs x and y coordinates, so passing only the string is not the way to add a figure heading.",
+      "zh": "title 在坐标区上方写标题；xlabel、ylabel 是给坐标轴的说明，legend 显示线条名称。text 需要坐标参数，只传一个字符串并不能给整张图加标题。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "plt.xlabel(\"Sine and cosine\")",
+        "zh": "plt.xlabel(\"Sine and cosine\")"
+      },
+      {
+        "en": "plt.ylabel(\"Sine and cosine\")",
+        "zh": "plt.ylabel(\"Sine and cosine\")"
+      },
+      {
+        "en": "plt.text(\"Sine and cosine\")",
+        "zh": "plt.text(\"Sine and cosine\")"
+      },
+      {
+        "en": "plt.title(\"Sine and cosine\")",
+        "zh": "plt.title(\"Sine and cosine\")"
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "id": "L10-027",
+    "chapter": "lecture10",
+    "topic": "labels-legend",
+    "topicLabel": {
+      "en": "Labels, legend & output",
+      "zh": "标签、图例与输出"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Legend appears empty",
+      "zh": "图例是空的"
+    },
+    "prompt": {
+      "en": "A student runs `plt.plot(years, prices, \"--\")` and then `plt.legend()`, but the legend box is empty. What is the likely cause?",
+      "zh": "同学运行 `plt.plot(years, prices, \"--\")` 后调用 `plt.legend()`，结果图例框是空的。最可能的原因是什么？"
+    },
+    "explanation": {
+      "en": "legend() collects the labels that were attached to the plotted artists. Without label=, the line has no usable legend name and is left out of the legend. The order of the two calls is not the cause of an empty legend here.",
+      "zh": "legend() 收集的是画线时通过 label= 附带的名称。没有 label=，这条线就没有可用的图例名称，因而不会出现在图例里。这里图例为空的原因不是调用顺序。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 10",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "A dashed line style cannot appear in a legend.",
+        "zh": "虚线样式无法出现在图例中。"
+      },
+      {
+        "en": "xlabel and ylabel must be set first.",
+        "zh": "必须先设置 xlabel 和 ylabel。"
+      },
+      {
+        "en": "The plot call has no label= argument, so legend() has no name to show.",
+        "zh": "plot 调用没有 label= 参数，legend() 没有名称可显示。"
+      },
+      {
+        "en": "plt.legend() must be called before plt.plot().",
+        "zh": "plt.legend() 必须在 plt.plot() 之前调用。"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "id": "L10-028",
+    "chapter": "lecture10",
+    "topic": "labels-legend",
+    "topicLabel": {
+      "en": "Labels, legend & output",
+      "zh": "标签、图例与输出"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Saving instead of showing",
+      "zh": "保存而不是显示"
+    },
+    "prompt": {
+      "en": "Which call writes the current figure to a PNG file?",
+      "zh": "哪一行调用会把当前图形写入 PNG 文件？"
+    },
+    "explanation": {
+      "en": "savefig writes the current figure to a file whose format is taken from the extension, while show only displays it. figure() creates a new figure and does not take a filename this way. Saving before show is useful in scripts that run without a display.",
+      "zh": "savefig 把当前图形按文件扩展名保存成图片；show 只负责显示。figure() 用来创建新图形，并不是这样传文件名保存。在没有显示器的脚本里，先保存再显示很常见。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 2; Matplotlib docs: pyplot.savefig",
+      "url": "https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.savefig.html",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "plt.figure(\"plot.png\")",
+        "zh": "plt.figure(\"plot.png\")"
+      },
+      {
+        "en": "plt.savefig(\"plot.png\")",
+        "zh": "plt.savefig(\"plot.png\")"
+      },
+      {
+        "en": "plt.show(\"plot.png\")",
+        "zh": "plt.show(\"plot.png\")"
+      },
+      {
+        "en": "plt.export(\"plot.png\")",
+        "zh": "plt.export(\"plot.png\")"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "id": "L10-029",
+    "chapter": "lecture10",
+    "topic": "subplots-layout",
+    "topicLabel": {
+      "en": "Subplots, axes & layout",
+      "zh": "子图、坐标轴与布局"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Grid of subplots",
+      "zh": "子图网格"
+    },
+    "prompt": {
+      "en": "What does `fig, axes = plt.subplots(2, 3)` create?",
+      "zh": "`fig, axes = plt.subplots(2, 3)` 创建了什么？"
+    },
+    "explanation": {
+      "en": "subplots(nrows, ncols) returns a figure object and an array of axes arranged in a grid of 2 rows by 3 columns. That is six places to draw on inside one figure, not six figures.",
+      "zh": "subplots(nrows, ncols) 返回一个 figure 对象和一个按 2 行 3 列排成网格的 axes 数组。这是同一张图里有 6 个可绘图的坐标区，而不是 6 张独立的图。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 8; Matplotlib docs: pyplot.subplots",
+      "url": "https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplots.html",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "One figure containing 2 rows and 3 columns of axes, so 6 subplots.",
+        "zh": "一张包含 2 行 3 列坐标区的图形，共 6 个子图。"
+      },
+      {
+        "en": "2 separate figures, each containing 3 subplots.",
+        "zh": "2 张独立的图，每张含 3 个子图。"
+      },
+      {
+        "en": "A single axes that is 2 units wide and 3 units tall.",
+        "zh": "一个宽 2、高 3 的坐标区。"
+      },
+      {
+        "en": "6 separate figures with one axes each.",
+        "zh": "6 张独立的图，每张一个坐标区。"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "id": "L10-030",
+    "chapter": "lecture10",
+    "topic": "subplots-layout",
+    "topicLabel": {
+      "en": "Subplots, axes & layout",
+      "zh": "子图、坐标轴与布局"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Figure size in inches",
+      "zh": "图形尺寸单位"
+    },
+    "prompt": {
+      "en": "What does `plt.figure(figsize=(8, 4))` set?",
+      "zh": "`plt.figure(figsize=(8, 4))` 设置的是什么？"
+    },
+    "explanation": {
+      "en": "figsize is expressed in inches, not pixels; the pixel size follows from dpi times inches. An 8 by 4 inch figure at 100 dpi becomes 800 by 400 pixels when saved. Axis limits are set with xlim or ylim.",
+      "zh": "figsize 的单位是英寸而不是像素，实际像素数由 dpi 乘英寸得到。8×4 英寸的图在 100 dpi 下保存就是 800×400 像素。坐标轴范围要用 xlim、ylim 设置，与图形尺寸无关。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 3; Matplotlib docs: pyplot.figure",
+      "url": "https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.figure.html",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "The figure size in pixels: 8 by 4 pixels.",
+        "zh": "图形的像素尺寸：8×4 像素。"
+      },
+      {
+        "en": "The subplot grid: 8 rows and 4 columns.",
+        "zh": "子图网格：8 行 4 列。"
+      },
+      {
+        "en": "The axis limits: x from 8 to 4.",
+        "zh": "坐标轴范围：x 从 8 到 4。"
+      },
+      {
+        "en": "The figure size in inches: 8 inches wide and 4 inches tall.",
+        "zh": "图形的英寸尺寸：宽 8 英寸、高 4 英寸。"
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "id": "L10-031",
+    "chapter": "lecture10",
+    "topic": "subplots-layout",
+    "topicLabel": {
+      "en": "Subplots, axes & layout",
+      "zh": "子图、坐标轴与布局"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Ticks with labels",
+      "zh": "刻度与标签"
+    },
+    "prompt": {
+      "en": "What does `plt.xticks([1, 2, 3], [\"Class A\", \"Class B\", \"Class C\"])` do in the box-plot example?",
+      "zh": "箱线图例子里，`plt.xticks([1, 2, 3], [\"Class A\", \"Class B\", \"Class C\"])` 做了什么？"
+    },
+    "explanation": {
+      "en": "xticks takes positions and the text to show at those positions; boxplot places its boxes at 1, 2 and 3 by default, so the names line up with the boxes. It changes the axis annotation, not the underlying data or the box positions.",
+      "zh": "xticks 接收刻度位置和要显示的文字；boxplot 默认把箱子放在 1、2、3，所以这些名字正好对在箱子上。它只改坐标轴上的标注，不会改动数据，也不会移动箱子的位置。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 16; Matplotlib docs: pyplot.xticks",
+      "url": "https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.xticks.html",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "It sets the y-axis range from 1 to 3.",
+        "zh": "把 y 轴范围设置为 1 到 3。"
+      },
+      {
+        "en": "It renames the three data lists passed to boxplot.",
+        "zh": "给传给 boxplot 的三个数据列表改名。"
+      },
+      {
+        "en": "It puts the three class names at the x positions 1, 2 and 3.",
+        "zh": "把三个班名显示在 x 轴位置 1、2、3 上。"
+      },
+      {
+        "en": "It plots three vertical lines at x = 1, 2 and 3.",
+        "zh": "在 x = 1、2、3 处画三条竖线。"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "id": "L10-032",
+    "chapter": "lecture10",
+    "topic": "subplots-layout",
+    "topicLabel": {
+      "en": "Subplots, axes & layout",
+      "zh": "子图、坐标轴与布局"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Pixels when saving",
+      "zh": "保存时的像素数"
+    },
+    "prompt": {
+      "en": "A figure is created with `plt.figure(figsize=(10, 6))` and saved with `plt.savefig(\"plot.png\", dpi=300)`. What pixel size does the PNG get?",
+      "zh": "用 `plt.figure(figsize=(10, 6))` 创建图形，并以 `plt.savefig(\"plot.png\", dpi=300)` 保存，PNG 的像素尺寸是多少？"
+    },
+    "explanation": {
+      "en": "Pixels equal inches multiplied by dots per inch on each axis: 10 × 300 = 3000 wide and 6 × 300 = 1800 tall. dpi changes the resolution of the saved image, not the figure size in inches.",
+      "zh": "像素数等于每一边的英寸数乘以每英寸点数：10×300=3000 宽，6×300=1800 高。dpi 改变的是保存图像的分辨率，图形本身的英寸尺寸并没有变。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 3; Matplotlib docs: pyplot.savefig",
+      "url": "https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.savefig.html",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "30 × 18 pixels",
+        "zh": "30 × 18 像素"
+      },
+      {
+        "en": "3000 × 1800 pixels",
+        "zh": "3000 × 1800 像素"
+      },
+      {
+        "en": "10 × 6 pixels",
+        "zh": "10 × 6 像素"
+      },
+      {
+        "en": "300 × 6 pixels",
+        "zh": "300 × 6 像素"
+      }
+    ],
+    "answer": 1,
+    "verification": "assert 10 * 300 == 3000 and 6 * 300 == 1800"
+  },
+  {
+    "id": "L10-033",
+    "chapter": "lecture10",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Leibniz project & data prep",
+      "zh": "Leibniz 综合与数据准备"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Leibniz jumps around",
+      "zh": "Leibniz 的摆动"
+    },
+    "prompt": {
+      "en": "The Leibniz approximations begin 4.0, then 2.667, then 3.467, while pi is about 3.1416. Which description of the sequence is correct?",
+      "zh": "Leibniz 近似依次为 4.0、2.667、3.467，而 π 约为 3.1416。对序列的正确描述是哪个？"
+    },
+    "explanation": {
+      "en": "Adding the next term changes the partial sum by -4/3 and then +4/5, so the approximations overshoot, undershoot and so on around pi. The absolute distance to pi still shrinks, which is why the sequence converges even though it zigzags.",
+      "zh": "加上下一项时，部分和先减 4/3 再加 4/5，因此近似值在 π 周围一会偏大、一会偏小。虽然来回摆动，但与 π 的距离在缩小，所以序列仍然收敛，并不是单调变化。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 21",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "It alternates above and below pi while the error gets smaller.",
+        "zh": "它在 π 的上下交替摆动，同时误差逐渐变小。"
+      },
+      {
+        "en": "It increases steadily towards pi.",
+        "zh": "它单调递增地靠近 π。"
+      },
+      {
+        "en": "It decreases steadily towards pi.",
+        "zh": "它单调递减地靠近 π。"
+      },
+      {
+        "en": "It stays exactly at 4.0 forever.",
+        "zh": "它永远停在 4.0。"
+      }
+    ],
+    "answer": 0,
+    "verification": "import math\nvals = []\npartial = 0.0\nfor i in range(3):\n    partial += (-1) ** i / (2 * i + 1)\n    vals.append(4 * partial)\nassert abs(vals[0] - math.pi) > abs(vals[1] - math.pi) > abs(vals[2] - math.pi)\nassert vals[0] > math.pi and vals[1] < math.pi"
+  },
+  {
+    "id": "L10-034",
+    "chapter": "lecture10",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Leibniz project & data prep",
+      "zh": "Leibniz 综合与数据准备"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "What goes on x",
+      "zh": "x 轴放什么"
+    },
+    "prompt": {
+      "en": "The assignment asks to plot the Leibniz approximations for n = 0, 1, 2, ..., 50. What should the x-values of the line plot be?",
+      "zh": "作业要求把 n = 0, 1, 2, …, 50 的 Leibniz 近似画出来。折线图的 x 值应该是什么？"
+    },
+    "explanation": {
+      "en": "The horizontal axis should show n, the term index used for each approximation, so it runs from 0 to 50 and has 51 entries. Using the approximations on both axes would make the plot meaningless, and exact pi is a reference line, not an x value.",
+      "zh": "横轴应表示每个近似所用的项序号 n，因此从 0 到 50 共 51 个点。把近似值同时当作 x 和 y 就没有意义；精确的 π 是参考线，不是横轴取值。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 21",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "The 51 approximation values themselves.",
+        "zh": "51 个近似值本身。"
+      },
+      {
+        "en": "The indices 1 through 51.",
+        "zh": "下标 1 到 51。"
+      },
+      {
+        "en": "The constant math.pi repeated 51 times.",
+        "zh": "把 math.pi 重复 51 次。"
+      },
+      {
+        "en": "The integers 0 through 50, one for each approximation.",
+        "zh": "整数 0 到 50，每个近似值对应一个。"
+      }
+    ],
+    "answer": 3,
+    "verification": "assert len(range(51)) == 51 and list(range(51))[0] == 0"
+  },
+  {
+    "id": "L10-035",
+    "chapter": "lecture10",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Leibniz project & data prep",
+      "zh": "Leibniz 综合与数据准备"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Marking the true value",
+      "zh": "标出精确值"
+    },
+    "prompt": {
+      "en": "In the Leibniz plot, which call adds the exact value math.pi as a horizontal dashed reference line?",
+      "zh": "在 Leibniz 图中，哪一行调用把精确值 math.pi 加成水平虚线参考线？"
+    },
+    "explanation": {
+      "en": "A horizontal line at height y = pi is exactly what axhline draws; axvline would place a vertical line at x = pi, which is the wrong axis. xlabel only changes the axis text, so it cannot add the reference line.",
+      "zh": "在 y = π 高度画一条水平线正是 axhline 的作用；axvline 会在 x = π 处画竖线，轴选错了。xlabel 只改坐标轴文字，无法添加参考线。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 20",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "plt.xlabel(math.pi)",
+        "zh": "plt.xlabel(math.pi)"
+      },
+      {
+        "en": "plt.plot(math.pi, linestyle=\"--\")",
+        "zh": "plt.plot(math.pi, linestyle=\"--\")"
+      },
+      {
+        "en": "plt.axhline(math.pi, color=\"red\", linestyle=\"--\")",
+        "zh": "plt.axhline(math.pi, color=\"red\", linestyle=\"--\")"
+      },
+      {
+        "en": "plt.axvline(math.pi, color=\"red\", linestyle=\"--\")",
+        "zh": "plt.axvline(math.pi, color=\"red\", linestyle=\"--\")"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "id": "L10-036",
+    "chapter": "lecture10",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Leibniz project & data prep",
+      "zh": "Leibniz 综合与数据准备"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Smoothing a noisy line",
+      "zh": "平滑噪声曲线"
+    },
+    "prompt": {
+      "en": "A line plot of daily prices looks jagged. What does a moving average with window 5 do before plotting?",
+      "zh": "每日价格的折线图看起来很锯齿。画图前使用窗口为 5 的滑动平均做什么？"
+    },
+    "explanation": {
+      "en": "A moving average of window 5 averages each group of five consecutive observations and shifts the window forward by one, so short random jumps are damped while the overall trend stays. It shortens the series but does not remove or reorder points arbitrarily.",
+      "zh": "窗口为 5 的滑动平均对每组连续 5 个观测求平均，再整体向右移动一格，因此短期随机波动被削弱，整体趋势保留。结果序列会变短；它不会任意删除或重新排列原始数据点。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 10",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "It multiplies all prices by 5.",
+        "zh": "把所有价格乘以 5。"
+      },
+      {
+        "en": "It replaces each value by the average of it and its neighbours, producing a smoother line.",
+        "zh": "用每个值及其相邻值的平均替代原值，使曲线更平滑。"
+      },
+      {
+        "en": "It keeps only every fifth point and drops the others.",
+        "zh": "只保留每第 5 个点，其余丢弃。"
+      },
+      {
+        "en": "It sorts the prices and removes the five largest values.",
+        "zh": "把价格排序并删去最大的 5 个值。"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "id": "L10-037",
+    "chapter": "lecture10",
+    "topic": "plot-basics",
+    "topicLabel": {
+      "en": "First plots & arguments",
+      "zh": "第一张图与绘图参数"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Validate plot arguments",
+      "zh": "检查绘图参数"
+    },
+    "prompt": {
+      "en": "Before calling `plt.plot(x_values, y_values)` you want to catch data mistakes early. Write `plot_arguments(x_values, y_values)` that converts both inputs to lists and returns `(x, y)` when they have the same length and contain at least one point; otherwise raise `ValueError`. The returned lists must be new list objects.",
+      "zh": "在调用 `plt.plot(x_values, y_values)` 之前，希望先发现数据问题。编写 `plot_arguments(x_values, y_values)`：把两个输入都转成列表，若长度相同且至少有一个点，返回 `(x, y)`；否则抛出 `ValueError`。返回的应是新的列表对象。"
+    },
+    "explanation": {
+      "en": "Matplotlib would misalign the points if x and y had different sizes, so the helper validates first. Converting to list accepts ranges and tuples, and comparing lengths catches the common off-by-one error. Empty input has no point to draw, so it is rejected as well.",
+      "zh": "x 与 y 数量不一致会让数据点错位，所以先做检查。转成列表可以接受 range、元组等输入，比较长度能抓住常见的“差一个”错误。空输入没有任何点可画，也应当拒绝。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 2",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def plot_arguments(x_values, y_values):\n    # Write your code here\n    pass\n",
+    "solution": "def plot_arguments(x_values, y_values):\n    x = list(x_values)\n    y = list(y_values)\n    if not x or len(x) != len(y):\n        raise ValueError(\"x and y must be non-empty and of equal length\")\n    return x, y\n",
+    "tests": "def _raises_value_error(fn):\n    try:\n        fn()\n    except ValueError:\n        return True\n    return False\n\nassert plot_arguments([1, 2, 3], [4, 5, 6]) == ([1, 2, 3], [4, 5, 6])\nassert plot_arguments((0, 1), (10, 20)) == ([0, 1], [10, 20])\nassert _raises_value_error(lambda: plot_arguments([1, 2], [3]))\nassert _raises_value_error(lambda: plot_arguments([], []))\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Equal-length lists, a tuple input, a length mismatch and an empty pair.",
+      "zh": "等长列表、元组输入、长度不一致和空输入。"
+    }
+  },
+  {
+    "id": "L10-038",
+    "chapter": "lecture10",
+    "topic": "plot-basics",
+    "topicLabel": {
+      "en": "First plots & arguments",
+      "zh": "第一张图与绘图参数"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Sort points by x",
+      "zh": "按 x 排序数据点"
+    },
+    "prompt": {
+      "en": "A line plot joins points in the order of the lists, so x-values should grow. Write `sorted_xy(x_values, y_values)` that pairs the values by position, sorts the pairs by x ascending, and returns `(sorted_x, sorted_y)` as two lists. Keep the original order of points that share the same x. Raise `ValueError` if the two inputs differ in length; empty inputs return two empty lists.",
+      "zh": "折线图按列表顺序连接数据点，因此 x 值应按升序排列。编写 `sorted_xy(x_values, y_values)`：按下标配对两列数值，按 x 升序排序，返回 `(sorted_x, sorted_y)` 两个列表；x 相同的点保持原顺序。两列长度不同时抛出 `ValueError`；空输入返回两个空列表。"
+    },
+    "explanation": {
+      "en": "Sorting by x avoids the zigzag lines that unsorted data would draw. Pairing first keeps every y attached to its own x, which sorting the two lists separately would break. A stable sort preserves the input order of points with equal x values.",
+      "zh": "按 x 排序可以避免乱序数据画出折返的锯齿线。先配对才能保证每个 y 跟着自己的 x 走；分别排序两个列表会破坏这种对应关系。稳定排序能让 x 相同的点保持原顺序。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 10",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def sorted_xy(x_values, y_values):\n    # Write your code here\n    pass\n",
+    "solution": "def sorted_xy(x_values, y_values):\n    x = list(x_values)\n    y = list(y_values)\n    if len(x) != len(y):\n        raise ValueError(\"x_values and y_values must have the same length\")\n    pairs = sorted(zip(x, y), key=lambda p: p[0])\n    return [p[0] for p in pairs], [p[1] for p in pairs]\n",
+    "tests": "def _raises_value_error(fn):\n    try:\n        fn()\n    except ValueError:\n        return True\n    return False\n\nassert sorted_xy([3, 1, 2], [30, 10, 20]) == ([1, 2, 3], [10, 20, 30])\nassert sorted_xy([1, 1, 0], [\"a\", \"b\", \"c\"]) == ([0, 1, 1], [\"c\", \"a\", \"b\"])\nassert sorted_xy((), ()) == ([], [])\nassert _raises_value_error(lambda: sorted_xy([1, 2], [3]))\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Unsorted x values, tied x values, empty data and mismatched lengths.",
+      "zh": "乱序 x、x 相同的点、空数据和长度不一致。"
+    }
+  },
+  {
+    "id": "L10-039",
+    "chapter": "lecture10",
+    "topic": "format-strings",
+    "topicLabel": {
+      "en": "Format strings & styles",
+      "zh": "格式字符串与样式"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Style keyword arguments",
+      "zh": "样式关键字参数"
+    },
+    "prompt": {
+      "en": "The lecture shows that keyword arguments are easier to read than a format string. Write `plot_kwargs(color, marker, linestyle, linewidth)` that returns the dictionary to pass as `plt.plot(x, y, **kwargs)`. The dictionary must contain exactly the four keys `color`, `marker`, `linestyle` and `linewidth`, in that order, with the given values unchanged.",
+      "zh": "讲义指出关键字参数比格式字符串更易读。编写 `plot_kwargs(color, marker, linestyle, linewidth)`，返回可用于 `plt.plot(x, y, **kwargs)` 的字典。字典必须恰好包含 `color`、`marker`、`linestyle`、`linewidth` 四个键，顺序与参数一致，值原样保留。"
+    },
+    "explanation": {
+      "en": "A keyword dictionary lets a helper function pass a whole style to plot without building a format string. Returning exactly the four requested keys keeps the call predictable, and preserving the order makes the resulting call match the documented argument order.",
+      "zh": "用关键字字典可以把整套样式原样传给 plot，而不必拼格式字符串。只返回题目要求的四个键能让调用保持可预期；保持顺序则与文档中的参数顺序一致，便于阅读。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def plot_kwargs(color, marker, linestyle, linewidth):\n    # Write your code here\n    pass\n",
+    "solution": "def plot_kwargs(color, marker, linestyle, linewidth):\n    return {\n        \"color\": color,\n        \"marker\": marker,\n        \"linestyle\": linestyle,\n        \"linewidth\": linewidth,\n    }\n",
+    "tests": "assert plot_kwargs(\"red\", \"o\", \"--\", 2) == {\"color\": \"red\", \"marker\": \"o\", \"linestyle\": \"--\", \"linewidth\": 2}\nassert plot_kwargs(\"k\", \"^\", \":\", 0.5) == {\"color\": \"k\", \"marker\": \"^\", \"linestyle\": \":\", \"linewidth\": 0.5}\nassert list(plot_kwargs(\"blue\", None, \"-\", 1)) == [\"color\", \"marker\", \"linestyle\", \"linewidth\"]\nassert plot_kwargs(\"g\", \"s\", \"-\", 3)[\"marker\"] == \"s\"\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "A full style, a fractional linewidth, a None marker and the key order.",
+      "zh": "完整样式、小数线宽、None 标记以及键的顺序。"
+    }
+  },
+  {
+    "id": "L10-040",
+    "chapter": "lecture10",
+    "topic": "format-strings",
+    "topicLabel": {
+      "en": "Format strings & styles",
+      "zh": "格式字符串与样式"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Build a format string",
+      "zh": "拼出格式字符串"
+    },
+    "prompt": {
+      "en": "Write `format_style(color, marker, linestyle)` that returns a Matplotlib format string in the fixed order linestyle + marker + color. For example, red circle markers on a dashed line are requested as `format_style('r', 'o', '--')` and must return `'--or'`.",
+      "zh": "编写 `format_style(color, marker, linestyle)`，按“线型 + 标记 + 颜色”的固定顺序返回 Matplotlib 格式字符串。例如红色圆点配虚线，调用 `format_style('r', 'o', '--')` 应返回 `'--or'`。"
+    },
+    "explanation": {
+      "en": "Format strings mix marker, line style and colour, so a helper has to agree on one order. Here the order is fixed as linestyle + marker + color, which turns '--', 'o' and 'r' into '--or'. The expected output depends on that fixed order, so returning the pieces in another sequence fails the tests.",
+      "zh": "格式字符串把标记、线型和颜色写在一起，所以辅助函数必须约定一个顺序。这里固定为“线型+标记+颜色”，于是 '--'、'o'、'r' 拼成 '--or'。本练习的预期输出由这个固定顺序决定，换一种顺序就会失败。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 4",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def format_style(color, marker, linestyle):\n    # Write your code here\n    pass\n",
+    "solution": "def format_style(color, marker, linestyle):\n    return linestyle + marker + color\n",
+    "tests": "assert format_style(\"r\", \"o\", \"--\") == \"--or\"\nassert format_style(\"k\", \"^\", \":\") == \":^k\"\nassert format_style(\"b\", \"s\", \"-\") == \"-sb\"\nassert format_style(\"g\", \"x\", \"-.\") == \"-.xg\"\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Dashed, dotted, solid and dash-dot styles in the fixed component order.",
+      "zh": "虚线、点线、实线和点划线，均按固定分量顺序。"
+    }
+  },
+  {
+    "id": "L10-041",
+    "chapter": "lecture10",
+    "topic": "format-strings",
+    "topicLabel": {
+      "en": "Format strings & styles",
+      "zh": "格式字符串与样式"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Read a format string",
+      "zh": "解析格式字符串"
+    },
+    "prompt": {
+      "en": "A helper that receives a `plt.plot` format string may want its parts as keyword arguments instead. Write `split_style(style)` that parses a format string produced in the fixed order linestyle + marker + color and returns a dictionary with the keys `linestyle`, `marker` and `color`. The line style is everything except the last two characters, the marker is the second-to-last character, and the color is the last character. Allow the linestyles `-`, `--`, `:` and `-.`, the markers `o`, `^`, `s`, `x` and `.`, and the colors `b`, `g`, `r`, `c`, `m`, `y`, `k` and `w`; raise `ValueError` for a string that is too short or contains an unknown part.",
+      "zh": "接收 `plt.plot` 格式字符串的辅助函数，有时需要把各部分拆成关键字参数。编写 `split_style(style)`，解析按“线型+标记+颜色”固定顺序写成的格式字符串，返回含 `linestyle`、`marker`、`color` 三个键的字典。线型是去掉最后两个字符后的部分，标记是倒数第二个字符，颜色是最后一个字符。线型仅允许 `-`、`--`、`:` 和 `-.`，标记仅允许 `o`、`^`、`s`、`x` 和 `.`，颜色仅允许 `b`、`g`、`r`、`c`、`m`、`y`、`k` 和 `w`；字符串太短或含未知部分时抛出 `ValueError`。"
+    },
+    "explanation": {
+      "en": "Taking the last two characters is safe because markers and colours are always one character, while line styles such as -- and -. need two. Validating each part afterwards catches typos like 'zz'. A short line style still leaves three meaningful characters, for example ':or' is dotted, circle, red.",
+      "zh": "先取最后两个字符是安全的：标记和颜色都只占一个字符，而 --、-. 这类线型正好占两个。取出后再逐项验证，可以抓住 'zz' 这样的笔误。较短的线型也仍至少有 3 个字符，例如 ':or' 解析为点线、圆点、红色。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 5",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def split_style(style):\n    # Write your code here\n    pass\n",
+    "solution": "def split_style(style):\n    linestyles = (\"-\", \"--\", \":\", \"-.\")\n    markers = (\"o\", \"^\", \"s\", \"x\", \".\")\n    colors = (\"b\", \"g\", \"r\", \"c\", \"m\", \"y\", \"k\", \"w\")\n    if not isinstance(style, str) or len(style) < 3:\n        raise ValueError(\"style string is too short\")\n    linestyle = style[:-2]\n    marker = style[-2]\n    color = style[-1]\n    if linestyle not in linestyles or marker not in markers or color not in colors:\n        raise ValueError(\"unknown style component\")\n    return {\"linestyle\": linestyle, \"marker\": marker, \"color\": color}\n",
+    "tests": "def _raises_value_error(fn):\n    try:\n        fn()\n    except ValueError:\n        return True\n    return False\n\nassert split_style(\"--or\") == {\"linestyle\": \"--\", \"marker\": \"o\", \"color\": \"r\"}\nassert split_style(\":^k\") == {\"linestyle\": \":\", \"marker\": \"^\", \"color\": \"k\"}\nassert split_style(\"-.xw\") == {\"linestyle\": \"-.\", \"marker\": \"x\", \"color\": \"w\"}\nassert split_style(\"-sb\") == {\"linestyle\": \"-\", \"marker\": \"s\", \"color\": \"b\"}\nassert _raises_value_error(lambda: split_style(\"or\"))\nassert _raises_value_error(lambda: split_style(\"--oz\"))\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Two- and three-character styles plus invalid inputs.",
+      "zh": "两字符和三字符样式，以及非法输入。"
+    }
+  },
+  {
+    "id": "L10-042",
+    "chapter": "lecture10",
+    "topic": "line-plots",
+    "topicLabel": {
+      "en": "Line plots & functions",
+      "zh": "折线图与函数曲线"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Evenly spaced values",
+      "zh": "等距取值"
+    },
+    "prompt": {
+      "en": "To plot a curve you need evenly spaced x values. NumPy's linspace is not available offline, so write a pure-Python `linspace_values(start, stop, count)` that returns `count` evenly spaced floats from `start` to `stop`, including both endpoints. With `count == 1` return `[start]`. A count of zero or less raises `ValueError`.",
+      "zh": "画函数曲线需要等距的 x 值。离线环境没有 NumPy 的 linspace，请用纯 Python 编写 `linspace_values(start, stop, count)`：返回从 `start` 到 `stop` 的 `count` 个等距浮点数，包含两个端点。`count == 1` 时返回 `[start]`；count 小于等于 0 时抛出 `ValueError`。"
+    },
+    "explanation": {
+      "en": "When both endpoints are included, the interval is split into count - 1 gaps, so each step is (stop - start) / (count - 1). The single-sample case would divide by zero and is therefore handled separately. Evenly spaced values are the x input used to plot mathematical functions.",
+      "zh": "包含两个端点时，区间被分成 count−1 段，所以步长是 (stop−start)/(count−1)。count 为 1 时按公式会除以 0，因此要单独返回起点。等距取值正是绘制函数曲线时横轴所需的输入。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 7",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def linspace_values(start, stop, count):\n    # Write your code here\n    pass\n",
+    "solution": "def linspace_values(start, stop, count):\n    if count <= 0:\n        raise ValueError(\"count must be positive\")\n    if count == 1:\n        return [float(start)]\n    step = (stop - start) / (count - 1)\n    return [start + i * step for i in range(count)]\n",
+    "tests": "def _raises_value_error(fn):\n    try:\n        fn()\n    except ValueError:\n        return True\n    return False\n\nvalues = linspace_values(0, 1, 5)\nassert len(values) == 5\nassert abs(values[0] - 0.0) < 1e-12 and abs(values[-1] - 1.0) < 1e-12\nassert abs(values[2] - 0.5) < 1e-12\nassert linspace_values(2, 2, 3) == [2.0, 2.0, 2.0]\nassert linspace_values(5, 9, 1) == [5.0]\nassert _raises_value_error(lambda: linspace_values(0, 1, 0))\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Five samples, identical endpoints, a single sample and an invalid count.",
+      "zh": "五个取样、端点相同、单个取样和非法个数。"
+    }
+  },
+  {
+    "id": "L10-043",
+    "chapter": "lecture10",
+    "topic": "line-plots",
+    "topicLabel": {
+      "en": "Line plots & functions",
+      "zh": "折线图与函数曲线"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Sampled curve",
+      "zh": "函数取样"
+    },
+    "prompt": {
+      "en": "Compute points for plotting f(x) = sin(x). Write `function_curve(start, stop, count)` that returns `(x_values, y_values)`: `x_values` are `count` evenly spaced floats including both ends, and `y_values[i]` is the sine of `x_values[i]`. With `count == 1` return the single point at `start`. A count of zero or less raises `ValueError`.",
+      "zh": "为绘制 f(x) = sin(x) 计算数据点。编写 `function_curve(start, stop, count)`，返回 `(x_values, y_values)`：`x_values` 是包含两端的 `count` 个等距浮点数，`y_values[i]` 是 `x_values[i]` 的正弦值。`count == 1` 时返回 `start` 处的单个点。count 小于等于 0 时抛出 `ValueError`。"
+    },
+    "explanation": {
+      "en": "The curve needs matching x and y lists because plot pairs them by position. Compute each sine from the same x value that will be plotted, and use math.sin from the standard library since NumPy is unavailable offline. Many closely spaced x values are what make the plotted curve look smooth.",
+      "zh": "绘图时 x 与 y 按位置配对，所以两列必须一一对应。每个正弦值都要由对应位置的 x 算出；离线环境没有 NumPy，应使用标准库 math.sin。x 取得越密，画出的曲线才越平滑。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def function_curve(start, stop, count):\n    # Write your code here\n    pass\n",
+    "solution": "import math\n\n\ndef function_curve(start, stop, count):\n    if count <= 0:\n        raise ValueError(\"count must be positive\")\n    if count == 1:\n        x_values = [float(start)]\n    else:\n        step = (stop - start) / (count - 1)\n        x_values = [start + i * step for i in range(count)]\n    y_values = [math.sin(x) for x in x_values]\n    return x_values, y_values\n",
+    "tests": "import math\n\ndef _raises_value_error(fn):\n    try:\n        fn()\n    except ValueError:\n        return True\n    return False\n\nxs, ys = function_curve(0, math.pi, 3)\nassert len(xs) == 3 and len(ys) == 3\nassert abs(xs[0]) < 1e-12 and abs(xs[-1] - math.pi) < 1e-12\nassert abs(ys[0]) < 1e-12 and abs(ys[-1]) < 1e-12\nassert abs(ys[1] - 1.0) < 1e-12\nxs2, ys2 = function_curve(0, 0, 1)\nassert xs2 == [0.0] and ys2 == [0.0]\nassert _raises_value_error(lambda: function_curve(0, 1, -1))\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "A curve rising from 0 to a peak, the degenerate single point and an invalid count.",
+      "zh": "从 0 升到峰值的曲线、退化的单点以及非法个数。"
+    }
+  },
+  {
+    "id": "L10-044",
+    "chapter": "lecture10",
+    "topic": "line-plots",
+    "topicLabel": {
+      "en": "Line plots & functions",
+      "zh": "折线图与函数曲线"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Smooth a series",
+      "zh": "平滑序列"
+    },
+    "prompt": {
+      "en": "A line plot of noisy measurements can be smoothed with a moving average before plotting. Write `moving_average(values, window)` that returns the averages of every consecutive block of that many values, e.g. `[1, 2, 3, 4, 5]` with window 2 gives `[1.5, 2.5, 3.5, 4.5]`. Windows are never padded and must fit inside the data. A window that is not positive or is longer than the data raises `ValueError`.",
+      "zh": "有噪声的折线在画图前可以用滑动平均来平滑。编写 `moving_average(values, window)`，返回每个长度为 window 的连续数据块的平均值组成的列表。例如 `[1, 2, 3, 4, 5]` 取窗口 2 得到 `[1.5, 2.5, 3.5, 4.5]`。窗口不做补齐，必须完整落在数据内；window 不是正数或大于数据长度时抛出 `ValueError`。"
+    },
+    "explanation": {
+      "en": "The output has len(values) - window + 1 entries because only complete windows are averaged. Sliding the window by one reuses most of the values, which is why a moving average suppresses short-term noise while keeping the overall shape of a line plot. Padding or partial windows would invent data.",
+      "zh": "只有完整窗口才参与计算，因此输出长度是 len(values)−window+1。窗口每次右移一格，复用了大部分数据，所以滑动平均能在保留折线整体走势的同时削弱短期噪声。补齐或不完整窗口等于凭空造数据。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 10",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def moving_average(values, window):\n    # Write your code here\n    pass\n",
+    "solution": "def moving_average(values, window):\n    values = list(values)\n    if window <= 0 or window > len(values):\n        raise ValueError(\"window must fit inside the data\")\n    return [sum(values[i:i + window]) / window\n            for i in range(len(values) - window + 1)]\n",
+    "tests": "def _raises_value_error(fn):\n    try:\n        fn()\n    except ValueError:\n        return True\n    return False\n\nassert moving_average([1, 2, 3, 4, 5], 2) == [1.5, 2.5, 3.5, 4.5]\nassert moving_average([10, 20, 30], 3) == [20.0]\nassert moving_average([4], 1) == [4.0]\nassert moving_average([1, 2], 2) == [1.5]\nassert _raises_value_error(lambda: moving_average([1, 2, 3], 0))\nassert _raises_value_error(lambda: moving_average([1, 2, 3], 4))\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Window two, a full-length window, a single sample and invalid windows.",
+      "zh": "窗口为 2、与数据等长的窗口、单个样本以及非法窗口。"
+    }
+  },
+  {
+    "id": "L10-045",
+    "chapter": "lecture10",
+    "topic": "scatter-bar",
+    "topicLabel": {
+      "en": "Scatter & bar charts",
+      "zh": "散点图与柱状图"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Bars in value order",
+      "zh": "柱状图按值排序"
+    },
+    "prompt": {
+      "en": "For a bar chart you want the tallest bar first. Write `bar_pairs(categories, values)` that returns `(sorted_categories, sorted_values)` with the same pairs ordered by value from largest to smallest. Pairs with equal values keep their input order. Inputs of different lengths raise `ValueError`; empty inputs return two empty lists.",
+      "zh": "柱状图希望最高的柱子排在最前面。编写 `bar_pairs(categories, values)`，返回 `(sorted_categories, sorted_values)`：类别与数值成对按数值从大到小排序；数值相同的保持原顺序。两列长度不同时抛出 `ValueError`；空输入返回两个空列表。"
+    },
+    "explanation": {
+      "en": "Pairing each label with its value before sorting keeps every bar attached to its own category, while sorting only the value list would lose the correspondence. A stable sort is needed so equal heights do not jump around, and Matplotlib draws the bars in the returned order.",
+      "zh": "先配对再排序，才能保证每根柱子始终跟着自己的类别；只对数值列表排序会破坏对应关系。使用稳定排序，数值相同的柱子在排序后仍保持输入顺序。Matplotlib 会按返回的顺序依次画出这些柱子。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 14",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def bar_pairs(categories, values):\n    # Write your code here\n    pass\n",
+    "solution": "def bar_pairs(categories, values):\n    categories = list(categories)\n    values = list(values)\n    if len(categories) != len(values):\n        raise ValueError(\"categories and values must have the same length\")\n    pairs = sorted(zip(categories, values), key=lambda p: -p[1])\n    return [p[0] for p in pairs], [p[1] for p in pairs]\n",
+    "tests": "def _raises_value_error(fn):\n    try:\n        fn()\n    except ValueError:\n        return True\n    return False\n\nassert bar_pairs([\"A\", \"B\", \"C\"], [3, 10, 7]) == ([\"B\", \"C\", \"A\"], [10, 7, 3])\nassert bar_pairs([\"A\", \"B\", \"C\"], [5, 5, 1]) == ([\"A\", \"B\", \"C\"], [5, 5, 1])\nassert bar_pairs([], []) == ([], [])\nassert _raises_value_error(lambda: bar_pairs([\"A\", \"B\"], [1]))\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Descending values, equal values, empty input and mismatched lengths.",
+      "zh": "降序数值、相同数值、空输入和长度不一致。"
+    }
+  },
+  {
+    "id": "L10-046",
+    "chapter": "lecture10",
+    "topic": "scatter-bar",
+    "topicLabel": {
+      "en": "Scatter & bar charts",
+      "zh": "散点图与柱状图"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Marker sizes for scatter",
+      "zh": "散点标记大小"
+    },
+    "prompt": {
+      "en": "`plt.scatter` accepts an `s=` argument with one marker size per point. Write `scatter_sizes(values, scale)` that returns `value * scale` for every value, keeping the order, so the list can be passed to `plt.scatter(x, y, s=sizes)`. A negative scale or any negative value raises `ValueError`, because marker areas cannot be negative. Empty input returns an empty list.",
+      "zh": "`plt.scatter` 的 `s=` 参数可以为每个点指定标记大小。编写 `scatter_sizes(values, scale)`，按原顺序返回每个 value 与 scale 的乘积，用作 `plt.scatter(x, y, s=sizes)` 的输入。scale 为负或任一 value 为负时抛出 `ValueError`，因为标记面积不能为负；空输入返回空列表。"
+    },
+    "explanation": {
+      "en": "A size list must line up position by position with the x and y lists, so the order is preserved. Scaling all sizes keeps relative differences visible while fitting the requested marker range. Negative sizes have no geometric meaning and are rejected instead of being drawn strangely.",
+      "zh": "大小列表必须与 x、y 逐位置对应，因此要保留原顺序。统一乘一个比例可以在保持相对差异的同时把标记大小调到合适范围。负的面积没有几何意义，应当直接拒绝，而不是画成奇怪的图形。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 12",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def scatter_sizes(values, scale):\n    # Write your code here\n    pass\n",
+    "solution": "def scatter_sizes(values, scale):\n    values = list(values)\n    if scale < 0 or any(value < 0 for value in values):\n        raise ValueError(\"marker sizes must not be negative\")\n    return [value * scale for value in values]\n",
+    "tests": "def _raises_value_error(fn):\n    try:\n        fn()\n    except ValueError:\n        return True\n    return False\n\nassert scatter_sizes([1, 2, 3], 10) == [10, 20, 30]\nassert scatter_sizes([0.5, 1], 2) == [1.0, 2.0]\nassert scatter_sizes([], 5) == []\nassert _raises_value_error(lambda: scatter_sizes([1, -2], 3))\nassert _raises_value_error(lambda: scatter_sizes([1, 2], -3))\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Integer scaling, a fractional scale, empty input and negative sizes.",
+      "zh": "整数缩放、小数比例、空输入和负的大小。"
+    }
+  },
+  {
+    "id": "L10-047",
+    "chapter": "lecture10",
+    "topic": "scatter-bar",
+    "topicLabel": {
+      "en": "Scatter & bar charts",
+      "zh": "散点图与柱状图"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Share of each bar",
+      "zh": "每根柱子的占比"
+    },
+    "prompt": {
+      "en": "Write `bar_percentages(values)` that converts raw counts into percentages of their total, rounded to two decimals, for labelling a bar chart. Empty input returns `[]`. If the total is zero, return `0.0` for every value. Negative values raise `ValueError`.",
+      "zh": "编写 `bar_percentages(values)`，把原始数量换算成占总量的百分比并保留两位小数，用于标注柱状图。空输入返回 `[]`；总量为 0 时每个位置返回 `0.0`；出现负值时抛出 `ValueError`。"
+    },
+    "explanation": {
+      "en": "Each bar's percentage is value / total * 100, so the returned numbers describe the whole category set. Rounding happens after the division, not before, otherwise the shares would lose too much precision. A zero total is a special case because division by zero is undefined.",
+      "zh": "每根柱子的占比等于 value/total×100，返回的数值描述的是同一组类别在整体中的份额。必须在除法之后才四舍五入，否则会损失过多精度。总量为 0 时要单独处理，因为此时除以 0 没有定义。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 14",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def bar_percentages(values):\n    # Write your code here\n    pass\n",
+    "solution": "def bar_percentages(values):\n    values = list(values)\n    if any(value < 0 for value in values):\n        raise ValueError(\"values must not be negative\")\n    total = sum(values)\n    if total == 0:\n        return [0.0 for _ in values]\n    return [round(value / total * 100, 2) for value in values]\n",
+    "tests": "def _raises_value_error(fn):\n    try:\n        fn()\n    except ValueError:\n        return True\n    return False\n\nassert bar_percentages([1, 1, 2]) == [25.0, 25.0, 50.0]\nassert bar_percentages([1, 2]) == [33.33, 66.67]\nassert bar_percentages([]) == []\nassert bar_percentages([0, 0]) == [0.0, 0.0]\nassert _raises_value_error(lambda: bar_percentages([1, -1, 2]))\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Exact quarters, rounding at two decimals, a zero total and negative values.",
+      "zh": "精确的四分之一、两位小数舍入、总量为零以及负值。"
+    }
+  },
+  {
+    "id": "L10-048",
+    "chapter": "lecture10",
+    "topic": "box-hist",
+    "topicLabel": {
+      "en": "Box plots & histograms",
+      "zh": "箱线图与直方图"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Counts per bin",
+      "zh": "每个分箱的计数"
+    },
+    "prompt": {
+      "en": "Reproduce what a histogram shows. Write `histogram_counts(values, bin_count)` that splits the range from the minimum to the maximum into `bin_count` equal-width bins and returns the number of values in each bin, with the maximum value counted in the last bin. If all values are equal, count them all in the first bin. Empty input returns `bin_count` zeros; a non-positive bin count raises `ValueError`.",
+      "zh": "实现直方图所显示的统计。编写 `histogram_counts(values, bin_count)`：把从最小值到最大值的范围拆成 `bin_count` 个等宽分箱，返回每个分箱内的数值个数，最大值计入最后一个分箱。所有值都相同时全部计入第一个分箱。空输入返回 `bin_count` 个 0；bin_count 不是正数时抛出 `ValueError`。"
+    },
+    "explanation": {
+      "en": "A histogram is a count per interval, so the bin width is (max - min) / bin_count. The maximum belongs to the last bin because the final edge is inclusive; without that rule the maximum would fall outside every bin. All-equal data has no width at all, so putting it in the first bin keeps it visible.",
+      "zh": "直方图统计每个区间内的个数，因此箱宽为 (max−min)/bin_count。最大值必须算进最后一个分箱，否则它落在所有区间之外。所有值相等时区间宽度为 0，规定全部放进第一个箱子，才能仍然统计出数量。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 18",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def histogram_counts(values, bin_count):\n    # Write your code here\n    pass\n",
+    "solution": "def histogram_counts(values, bin_count):\n    values = list(values)\n    if bin_count <= 0:\n        raise ValueError(\"bin_count must be positive\")\n    if not values:\n        return [0] * bin_count\n    low = min(values)\n    high = max(values)\n    counts = [0] * bin_count\n    if low == high:\n        counts[0] = len(values)\n        return counts\n    width = (high - low) / bin_count\n    for value in values:\n        index = int((value - low) / width)\n        if index >= bin_count:\n            index = bin_count - 1\n        counts[index] += 1\n    return counts\n",
+    "tests": "def _raises_value_error(fn):\n    try:\n        fn()\n    except ValueError:\n        return True\n    return False\n\nassert histogram_counts([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 5) == [2, 2, 2, 2, 2]\nassert histogram_counts([0, 1, 2, 3, 4], 4) == [1, 1, 1, 2]\nassert histogram_counts([5, 5, 5], 3) == [3, 0, 0]\nassert histogram_counts([], 2) == [0, 0]\nassert _raises_value_error(lambda: histogram_counts([1, 2], 0))\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Ten values in five bins, the maximum edge, equal values and an empty list.",
+      "zh": "十个值分五箱、最大值边界、所有值相同以及空列表。"
+    }
+  },
+  {
+    "id": "L10-049",
+    "chapter": "lecture10",
+    "topic": "box-hist",
+    "topicLabel": {
+      "en": "Box plots & histograms",
+      "zh": "箱线图与直方图"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Five numbers for a box",
+      "zh": "箱线图的五个数"
+    },
+    "prompt": {
+      "en": "Write `five_number_summary(values)` returning `(minimum, q1, median, q3, maximum)` for a box plot. Sort the data first. The median is the middle value, or the average of the two middle values for an even count. For an odd count the lower and upper halves exclude the median; q1 and q3 are the medians of those halves. Empty input raises `ValueError`.",
+      "zh": "编写 `five_number_summary(values)`，返回箱线图所需的 `(最小值, Q1, 中位数, Q3, 最大值)`。先对数据排序。中位数是中间值；偶数个时取中间两个数的平均。奇数个时上下两半不包含中位数，再分别求两半的中位数得到 Q1 与 Q3。空输入抛出 `ValueError`。"
+    },
+    "explanation": {
+      "en": "A box plot is built from these five numbers: the box edges are the quartiles and the line inside is the median. Excluding the overall median from the halves when the count is odd is the classic hinge rule, which keeps q1 and q3 symmetric around the median. Sorting is required before indexing the middle elements.",
+      "zh": "箱线图就是用这五个数画出来的：箱子上下边是四分位数，中间的线是中位数。个数为奇数时把总体中位数排除在两半之外，是经典的铰链规则，可让 Q1、Q3 与中位数保持对称。索引中间元素前必须先排序。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 16",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def five_number_summary(values):\n    # Write your code here\n    pass\n",
+    "solution": "def _median(sorted_values):\n    n = len(sorted_values)\n    middle = n // 2\n    if n % 2 == 1:\n        return sorted_values[middle]\n    return (sorted_values[middle - 1] + sorted_values[middle]) / 2\n\n\ndef five_number_summary(values):\n    data = sorted(values)\n    if not data:\n        raise ValueError(\"values must not be empty\")\n    n = len(data)\n    median = _median(data)\n    half = n // 2\n    lower = data[:half]\n    upper = data[half + 1:] if n % 2 == 1 else data[half:]\n    if lower:\n        q1 = _median(lower)\n        q3 = _median(upper)\n    else:\n        q1 = q3 = median\n    return (data[0], q1, median, q3, data[-1])\n",
+    "tests": "def _raises_value_error(fn):\n    try:\n        fn()\n    except ValueError:\n        return True\n    return False\n\nassert five_number_summary([60, 65, 70, 75, 80, 85, 90]) == (60, 65, 75, 85, 90)\nassert five_number_summary([4, 1, 3, 2]) == (1, 1.5, 2.5, 3.5, 4)\nassert five_number_summary([1, 2, 3, 4, 5]) == (1, 1.5, 3, 4.5, 5)\nassert five_number_summary([7]) == (7, 7, 7, 7, 7)\nassert _raises_value_error(lambda: five_number_summary([]))\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Odd and even counts, a single value, unsorted input and an empty list.",
+      "zh": "奇数与偶数个数、单个值、乱序输入和空列表。"
+    }
+  },
+  {
+    "id": "L10-050",
+    "chapter": "lecture10",
+    "topic": "box-hist",
+    "topicLabel": {
+      "en": "Box plots & histograms",
+      "zh": "箱线图与直方图"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Whisker fences",
+      "zh": "须线的界限"
+    },
+    "prompt": {
+      "en": "A box plot marks a point as an outlier when it lies beyond the whiskers, which reach 1.5 times the interquartile range from the box. Write `outlier_bounds(values)` returning `(lower_fence, upper_fence)` using the same quartile rule as the box plot. Empty input raises `ValueError`.",
+      "zh": "箱线图把超出须线的点标为离群值，须线的范围是箱高（四分位距 IQR）的 1.5 倍。编写 `outlier_bounds(values)`，用与箱线图相同的四分位数规则返回 `(下界, 上界)`。空输入抛出 `ValueError`。"
+    },
+    "explanation": {
+      "en": "The fences are q1 - 1.5 * IQR and q3 + 1.5 * IQR, where IQR = q3 - q1. With the class B scores the lower fence is 28, so the score of 25 lies outside and is drawn as an outlier. The fences are not the minimum and maximum; points inside them can still be spread far apart.",
+      "zh": "下界是 Q1−1.5×IQR，上界是 Q3+1.5×IQR，其中 IQR=Q3−Q1。B 班成绩的下界为 28，所以 25 分落在外面，被画成离群点。界限并不是最小值与最大值；落在界限内的数据仍可能彼此相差很远。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 16",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def outlier_bounds(values):\n    # Write your code here\n    pass\n",
+    "solution": "def _median(sorted_values):\n    n = len(sorted_values)\n    middle = n // 2\n    if n % 2 == 1:\n        return sorted_values[middle]\n    return (sorted_values[middle - 1] + sorted_values[middle]) / 2\n\n\ndef _quartiles(sorted_values):\n    n = len(sorted_values)\n    median = _median(sorted_values)\n    half = n // 2\n    lower = sorted_values[:half]\n    upper = sorted_values[half + 1:] if n % 2 == 1 else sorted_values[half:]\n    if not lower:\n        return median, median\n    return _median(lower), _median(upper)\n\n\ndef outlier_bounds(values):\n    data = sorted(values)\n    if not data:\n        raise ValueError(\"values must not be empty\")\n    q1, q3 = _quartiles(data)\n    iqr = q3 - q1\n    return (q1 - 1.5 * iqr, q3 + 1.5 * iqr)\n",
+    "tests": "def _raises_value_error(fn):\n    try:\n        fn()\n    except ValueError:\n        return True\n    return False\n\nassert outlier_bounds([25, 58, 62, 68, 72, 78, 88]) == (28.0, 108.0)\nassert outlier_bounds([60, 65, 70, 75, 80, 85, 90]) == (35.0, 115.0)\nassert outlier_bounds([1, 2, 3, 4]) == (-1.5, 6.5)\nassert outlier_bounds([5]) == (5, 5)\nassert _raises_value_error(lambda: outlier_bounds([]))\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "The lecture class B outlier, a tight distribution, a single value and empty input.",
+      "zh": "讲义 B 班的离群值、较紧的分布、单个值和空输入。"
+    }
+  },
+  {
+    "id": "L10-051",
+    "chapter": "lecture10",
+    "topic": "labels-legend",
+    "topicLabel": {
+      "en": "Labels, legend & output",
+      "zh": "标签、图例与输出"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Label with a unit",
+      "zh": "带单位的标签"
+    },
+    "prompt": {
+      "en": "Write `axis_label(name, unit)` that returns the text to pass to `plt.xlabel` or `plt.ylabel`, for example `axis_label('Price', 'EUR')` returns `'Price (EUR)'`. When `unit` is an empty string or `None`, return `name` unchanged, without empty parentheses.",
+      "zh": "编写 `axis_label(name, unit)`，返回传给 `plt.xlabel` 或 `plt.ylabel` 的坐标轴标签，例如 `axis_label('Price', 'EUR')` 返回 `'Price (EUR)'`。当 `unit` 是空字符串或 `None` 时原样返回 `name`，不要出现空括号。"
+    },
+    "explanation": {
+      "en": "Axis labels should tell both the quantity and its unit, because a bare number axis is ambiguous. Formatting the unit once in a helper keeps every figure consistent and avoids the common mistake of leaving empty parentheses when the unit string is missing.",
+      "zh": "坐标轴标签应同时说明物理量和单位，否则数字的含义会含糊。把单位格式集中在一个辅助函数里，可以保证每张图写法一致，也能避免单位为空时留下空括号这个常见错误。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 10",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def axis_label(name, unit):\n    # Write your code here\n    pass\n",
+    "solution": "def axis_label(name, unit):\n    if unit is None or unit == \"\":\n        return name\n    return name + \" (\" + unit + \")\"\n",
+    "tests": "assert axis_label(\"Price\", \"EUR\") == \"Price (EUR)\"\nassert axis_label(\"Year\", \"\") == \"Year\"\nassert axis_label(\"Height\", None) == \"Height\"\nassert axis_label(\"Score\", \"points\") == \"Score (points)\"\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "A real unit, an empty unit, None and a multi-letter unit.",
+      "zh": "正常单位、空单位、None 以及多字母单位。"
+    }
+  },
+  {
+    "id": "L10-052",
+    "chapter": "lecture10",
+    "topic": "labels-legend",
+    "topicLabel": {
+      "en": "Labels, legend & output",
+      "zh": "标签、图例与输出"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Unique legend names",
+      "zh": "图例名称去重"
+    },
+    "prompt": {
+      "en": "Several series can share a name. Write `unique_legend_labels(names)` that returns new labels in which repeated names get a numbered suffix, starting from 2: `['Apples', 'Apples', 'Oranges', 'Apples']` becomes `['Apples', 'Apples (2)', 'Oranges', 'Apples (3)']`. Matching is case-sensitive and empty input returns `[]`.",
+      "zh": "多组数据可能重名。编写 `unique_legend_labels(names)`，返回给重复名称加编号后缀（从 2 开始）的新标签列表：`['Apples', 'Apples', 'Oranges', 'Apples']` 变成 `['Apples', 'Apples (2)', 'Oranges', 'Apples (3)']`。区分大小写，空输入返回 `[]`。"
+    },
+    "explanation": {
+      "en": "A legend with two identical entries is ambiguous, so duplicates are numbered in the order they appear. A dictionary counting previous occurrences gives each repeat its suffix while first occurrences stay clean. The counter is per name, not global, so Oranges keeps its plain label.",
+      "zh": "图例里出现两个同名条目会让人分不清，因此重复项要按出现顺序编号。用字典记录每个名字已经出现的次数，就能让首次出现保持原名、重复出现才加后缀。计数是按名字而不是全局的，所以 Oranges 仍使用原名。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 10",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def unique_legend_labels(names):\n    # Write your code here\n    pass\n",
+    "solution": "def unique_legend_labels(names):\n    seen = {}\n    labels = []\n    for name in names:\n        seen[name] = seen.get(name, 0) + 1\n        if seen[name] == 1:\n            labels.append(name)\n        else:\n            labels.append(name + \" (\" + str(seen[name]) + \")\")\n    return labels\n",
+    "tests": "assert unique_legend_labels([\"Apples\", \"Apples\", \"Oranges\", \"Apples\"]) == [\"Apples\", \"Apples (2)\", \"Oranges\", \"Apples (3)\"]\nassert unique_legend_labels([\"Tea\", \"Cake\"]) == [\"Tea\", \"Cake\"]\nassert unique_legend_labels([]) == []\nassert unique_legend_labels([\"A\", \"a\", \"A\"]) == [\"A\", \"a\", \"A (2)\"]\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "No duplicates, a repeated name, case differences and an empty list.",
+      "zh": "没有重复、重复名称、大小写不同和空列表。"
+    }
+  },
+  {
+    "id": "L10-053",
+    "chapter": "lecture10",
+    "topic": "labels-legend",
+    "topicLabel": {
+      "en": "Labels, legend & output",
+      "zh": "标签、图例与输出"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Text for an annotation",
+      "zh": "标注文字"
+    },
+    "prompt": {
+      "en": "A plot can be annotated with the value of a statistic. Write `annotation_text(label, value, unit, digits=1)` that returns text such as `annotation_text('Mean height', 175.34, 'cm')` == `'Mean height: 175.3 cm'`. Format the value with exactly `digits` decimals. When `unit` is empty or `None`, return `'Mean height: 175.3'` with no trailing space.",
+      "zh": "图上的统计量标注需要文字说明。编写 `annotation_text(label, value, unit, digits=1)`，生成注释文字。例如 `annotation_text('Mean height', 175.34, 'cm')` 返回 `'Mean height: 175.3 cm'`。数值保留 `digits` 位小数。`unit` 为空字符串或 `None` 时返回 `'Mean height: 175.3'`，末尾不要多出空格。"
+    },
+    "explanation": {
+      "en": "Annotation text combines a description, a formatted number and an optional unit. A format specifier such as f'{value:.{digits}f}' controls the decimal places, which keeps the labels on one figure consistent. Handling the missing unit first prevents a stray space after the number.",
+      "zh": "注释文字由说明、格式化后的数字和可选单位组成。用格式说明符按 digits 控制小数位，可以让同一张图上的标注保持一致。先处理缺少单位的情况，可以避免数字后面多出一个空格。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def annotation_text(label, value, unit, digits=1):\n    # Write your code here\n    pass\n",
+    "solution": "def annotation_text(label, value, unit, digits=1):\n    text = label + \": \" + format(value, \".\" + str(digits) + \"f\")\n    if unit is None or unit == \"\":\n        return text\n    return text + \" \" + unit\n",
+    "tests": "assert annotation_text(\"Mean height\", 175.34, \"cm\") == \"Mean height: 175.3 cm\"\nassert annotation_text(\"Mean\", 175.36, \"cm\", 2) == \"Mean: 175.36 cm\"\nassert annotation_text(\"Count\", 42, \"\", 0) == \"Count: 42\"\nassert annotation_text(\"Score\", 90.5, None) == \"Score: 90.5\"\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Default one decimal, two decimals, no unit and None.",
+      "zh": "默认一位小数、两位小数、无单位和 None。"
+    }
+  },
+  {
+    "id": "L10-054",
+    "chapter": "lecture10",
+    "topic": "subplots-layout",
+    "topicLabel": {
+      "en": "Subplots, axes & layout",
+      "zh": "子图、坐标轴与布局"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Pixels of a figure",
+      "zh": "图形像素尺寸"
+    },
+    "prompt": {
+      "en": "The saved size of a figure is its size in inches times its dpi. Write `figure_pixels(width_inches, height_inches, dpi)` returning the pixel size as a tuple of two integers, rounded to the nearest pixel. A non-positive dpi or size raises `ValueError`.",
+      "zh": "图形保存后的像素尺寸等于英寸尺寸乘以 dpi。编写 `figure_pixels(width_inches, height_inches, dpi)`，返回两个整数组成的像素尺寸元组，四舍五入到整数像素。dpi 或任一尺寸不是正数时抛出 `ValueError`。"
+    },
+    "explanation": {
+      "en": "Pixels per axis are independent: width times dpi and height times dpi. figsize is in inches, so the same figure saved at 300 dpi becomes three times as large as at 100 dpi. Rounding is needed because inches and dpi can produce fractional pixels.",
+      "zh": "两个方向分别独立计算：宽×dpi 和 高×dpi。figsize 的单位是英寸，因此同一张图用 300 dpi 保存会比 100 dpi 大三倍。英寸与 dpi 相乘可能出现小数像素，所以要四舍五入。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 3",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def figure_pixels(width_inches, height_inches, dpi):\n    # Write your code here\n    pass\n",
+    "solution": "def figure_pixels(width_inches, height_inches, dpi):\n    if width_inches <= 0 or height_inches <= 0 or dpi <= 0:\n        raise ValueError(\"sizes and dpi must be positive\")\n    width = int(round(width_inches * dpi))\n    height = int(round(height_inches * dpi))\n    return (width, height)\n",
+    "tests": "def _raises_value_error(fn):\n    try:\n        fn()\n    except ValueError:\n        return True\n    return False\n\nassert figure_pixels(10, 6, 100) == (1000, 600)\nassert figure_pixels(6.4, 4.8, 100) == (640, 480)\nassert figure_pixels(5, 5, 300) == (1500, 1500)\nassert figure_pixels(1.25, 2.5, 100) == (125, 250)\nassert _raises_value_error(lambda: figure_pixels(0, 6, 100))\nassert _raises_value_error(lambda: figure_pixels(10, 6, 0))\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Common inch sizes at 100 and 300 dpi plus invalid sizes and dpi.",
+      "zh": "常见英寸尺寸在 100 与 300 dpi 下的结果，以及非法尺寸和 dpi。"
+    }
+  },
+  {
+    "id": "L10-055",
+    "chapter": "lecture10",
+    "topic": "subplots-layout",
+    "topicLabel": {
+      "en": "Subplots, axes & layout",
+      "zh": "子图、坐标轴与布局"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Choose a subplot grid",
+      "zh": "选择子图网格"
+    },
+    "prompt": {
+      "en": "Write `subplot_grid(n)` returning `(rows, cols)` for `plt.subplots(rows, cols)` so that all n panels fit in a grid that is as square as possible. Use `cols = ceil(sqrt(n))` and then `rows = ceil(n / cols)`. A non-positive n raises `ValueError`.",
+      "zh": "编写 `subplot_grid(n)`，返回用于 `plt.subplots(rows, cols)` 的 `(rows, cols)`，使 n 个子图都能放下且网格尽量接近方形。规则：先取 `cols = ceil(sqrt(n))`，再取 `rows = ceil(n / cols)`。n 不是正数时抛出 `ValueError`。"
+    },
+    "explanation": {
+      "en": "Taking cols as the ceiling of the square root guarantees enough columns, and rows then covers the remaining panels without wasting whole rows. For n = 5 this gives 2 rows and 3 columns: one empty slot is cheaper than a 5-row single-column figure. Rounding up matters because a fraction of a row still needs a whole row.",
+      "zh": "cols 取根号向上取整可保证列数足够，rows 再覆盖剩余面板，避免多出整行空位。例如 n=5 得到 2 行 3 列：只空一格，比 5 行 1 列合理得多。必须向上取整，因为哪怕只多出半个面板也要占一整行。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def subplot_grid(n):\n    # Write your code here\n    pass\n",
+    "solution": "import math\n\n\ndef subplot_grid(n):\n    if n <= 0:\n        raise ValueError(\"n must be positive\")\n    cols = math.ceil(math.sqrt(n))\n    rows = math.ceil(n / cols)\n    return (rows, cols)\n",
+    "tests": "def _raises_value_error(fn):\n    try:\n        fn()\n    except ValueError:\n        return True\n    return False\n\nassert subplot_grid(1) == (1, 1)\nassert subplot_grid(2) == (1, 2)\nassert subplot_grid(4) == (2, 2)\nassert subplot_grid(5) == (2, 3)\nassert subplot_grid(7) == (3, 3)\nassert subplot_grid(12) == (3, 4)\nassert _raises_value_error(lambda: subplot_grid(0))\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "One panel, an almost square grid, a wide grid and an invalid count.",
+      "zh": "一个面板、接近方形的网格、较宽的网格和非法个数。"
+    }
+  },
+  {
+    "id": "L10-056",
+    "chapter": "lecture10",
+    "topic": "subplots-layout",
+    "topicLabel": {
+      "en": "Subplots, axes & layout",
+      "zh": "子图、坐标轴与布局"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Padded axis limits",
+      "zh": "坐标轴留白"
+    },
+    "prompt": {
+      "en": "Write `axis_limits(values, padding_ratio)` returning `(low, high)` for `plt.ylim`, with the data range expanded by `padding_ratio` of its span on both sides. If all values are equal, use a span of 1.0 before applying the ratio. A negative ratio or empty input raises `ValueError`.",
+      "zh": "编写 `axis_limits(values, padding_ratio)`，返回供 `plt.ylim` 使用的 `(low, high)`：在数据范围两侧各留出跨度乘以 `padding_ratio` 的余量。所有值相同时先按跨度 1.0 处理再乘比例。比例是负数或输入为空时抛出 `ValueError`。"
+    },
+    "explanation": {
+      "en": "Padding stops points from sitting exactly on the frame. The span is max - min, so each side gets span * ratio; when every value is identical the span is zero, so a fixed 1.0 is used to avoid a degenerate axis. Floats are returned so ylim can use them directly.",
+      "zh": "留白可以避免数据点正好压在边框上。跨度是 max−min，两侧各加 跨度×比例；当所有值都相同时跨度为 0，于是改用固定的 1.0，以免坐标轴退化成一条线。返回浮点数，便于直接传给 ylim。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def axis_limits(values, padding_ratio):\n    # Write your code here\n    pass\n",
+    "solution": "def axis_limits(values, padding_ratio):\n    values = list(values)\n    if not values:\n        raise ValueError(\"values must not be empty\")\n    if padding_ratio < 0:\n        raise ValueError(\"padding_ratio must not be negative\")\n    low = min(values)\n    high = max(values)\n    span = high - low\n    if span == 0:\n        span = 1.0\n    padding = span * padding_ratio\n    return (low - padding, high + padding)\n",
+    "tests": "def _raises_value_error(fn):\n    try:\n        fn()\n    except ValueError:\n        return True\n    return False\n\nlow, high = axis_limits([1, 2, 3], 0.1)\nassert abs(low - 0.8) < 1e-12 and abs(high - 3.2) < 1e-12\nassert axis_limits([5, 5, 5], 0.1) == (4.9, 5.1)\nassert axis_limits([0, 10], 0) == (0.0, 10.0)\nassert axis_limits([-2, 2], 0.5) == (-4.0, 4.0)\nassert _raises_value_error(lambda: axis_limits([], 0.1))\nassert _raises_value_error(lambda: axis_limits([1, 2], -0.1))\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "A normal span, all-equal values, zero padding and negative values.",
+      "zh": "普通跨度、所有值相同、零留白和负值。"
+    }
+  },
+  {
+    "id": "L10-057",
+    "chapter": "lecture10",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Leibniz project & data prep",
+      "zh": "Leibniz 综合与数据准备"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "First Leibniz approximations",
+      "zh": "Leibniz 近似值"
+    },
+    "prompt": {
+      "en": "The Leibniz approximations are plotted against the term index n. Write `leibniz_approximations(n)` returning a list with the approximations for i = 0 up to n - 1, so the list has n values and can become the y-values of the line plot. A non-positive n raises `ValueError`.",
+      "zh": "Leibniz 近似值要作为折线图的 y 值对项序号 n 画出来。编写 `leibniz_approximations(n)`，返回 i 从 0 到 n−1 的近似值列表，共 n 个数值。n 不是正数时抛出 `ValueError`。"
+    },
+    "explanation": {
+      "en": "The series adds one term per step: 4/1, then -4/3, then +4/5, and so on. Accumulating a running partial sum is more efficient than recomputing the whole sum for every i, and the resulting list can be plotted directly against the term index n.",
+      "zh": "级数每步加一项：先 4/1，再 −4/3，再 +4/5，依此类推。用一个不断累加的部分和比每个 i 都重新求和更高效，得到的列表可以直接作为纵坐标对项序号 n 画图。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 21",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def leibniz_approximations(n):\n    # Write your code here\n    pass\n",
+    "solution": "def leibniz_approximations(n):\n    if n <= 0:\n        raise ValueError(\"n must be positive\")\n    partial = 0.0\n    approximations = []\n    for i in range(n):\n        partial += (-1) ** i / (2 * i + 1)\n        approximations.append(4 * partial)\n    return approximations\n",
+    "tests": "def _raises_value_error(fn):\n    try:\n        fn()\n    except ValueError:\n        return True\n    return False\n\nassert leibniz_approximations(1) == [4.0]\nvalues = leibniz_approximations(3)\nassert len(values) == 3\nassert abs(values[1] - 8 / 3) < 1e-12\nassert abs(values[2] - 4 * (1 - 1 / 3 + 1 / 5)) < 1e-12\nassert _raises_value_error(lambda: leibniz_approximations(0))\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "The first approximation, the third value, the count and an invalid n.",
+      "zh": "第一项、第三个值、个数以及非法 n。"
+    }
+  },
+  {
+    "id": "L10-058",
+    "chapter": "lecture10",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Leibniz project & data prep",
+      "zh": "Leibniz 综合与数据准备"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Distance to pi",
+      "zh": "与 π 的距离"
+    },
+    "prompt": {
+      "en": "To compare the Leibniz curve with the exact reference line at pi, compute its distance from pi. Write `leibniz_errors(n)` returning a list with the absolute error of each of the first n Leibniz approximations compared with `math.pi`. A non-positive n raises `ValueError`.",
+      "zh": "要把 Leibniz 曲线与 π 处的精确参考线比较，需要先算出它与 π 的距离。编写 `leibniz_errors(n)`，返回前 n 个 Leibniz 近似值与 `math.pi` 的绝对误差组成的列表。n 不是正数时抛出 `ValueError`。"
+    },
+    "explanation": {
+      "en": "The error is abs(approximation - math.pi), which is what you compare against a dashed reference line at pi. The absolute value is needed because the sequence overshoots and undershoots in turn, so signed differences would alternate and hide the shrinking distance.",
+      "zh": "误差是 abs(近似值 − math.pi)，也正是与 π 处虚线参考线比较时要看的量。必须取绝对值，因为近似值一会偏大一会偏小，带符号的差会正负交替，看不出距离在缩小。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 21",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def leibniz_errors(n):\n    # Write your code here\n    pass\n",
+    "solution": "import math\n\n\ndef leibniz_errors(n):\n    if n <= 0:\n        raise ValueError(\"n must be positive\")\n    partial = 0.0\n    errors = []\n    for i in range(n):\n        partial += (-1) ** i / (2 * i + 1)\n        errors.append(abs(4 * partial - math.pi))\n    return errors\n",
+    "tests": "import math\n\ndef _raises_value_error(fn):\n    try:\n        fn()\n    except ValueError:\n        return True\n    return False\n\nerrors = leibniz_errors(3)\nassert len(errors) == 3\nassert abs(errors[0] - abs(4 - math.pi)) < 1e-12\nassert errors[0] > errors[1] > errors[2]\nassert leibniz_errors(1)[0] > 0.5\nassert _raises_value_error(lambda: leibniz_errors(0))\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "First few errors, a decreasing trend, one error and an invalid n.",
+      "zh": "前几项误差、递减趋势、单项误差以及非法 n。"
+    }
+  },
+  {
+    "id": "L10-059",
+    "chapter": "lecture10",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Leibniz project & data prep",
+      "zh": "Leibniz 综合与数据准备"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Reach a tolerance",
+      "zh": "达到容差"
+    },
+    "prompt": {
+      "en": "A plot often shows the first point that is close enough to the true value. Write `first_within_tolerance(n, tolerance)` returning the smallest index i in 0 .. n-1 whose Leibniz approximation is within `tolerance` of `math.pi`, or `None` when none of the first n terms is close enough. A non-positive n or a negative tolerance raises `ValueError`.",
+      "zh": "画图时常常关心第一个足够接近真实值的点。编写 `first_within_tolerance(n, tolerance)`，返回 0 到 n−1 中最小的下标 i，使对应的 Leibniz 近似值与 `math.pi` 的误差不超过 `tolerance`；若前 n 项都不够接近则返回 `None`。n 不是正数或 tolerance 为负数时抛出 `ValueError`。"
+    },
+    "explanation": {
+      "en": "The condition is abs(approximation - math.pi) <= tolerance, tested in increasing index order so the first hit is the smallest i. Returning None rather than a sentinel index makes 'not found' explicit and avoids confusing it with a real position. A tolerance cannot be negative because it is a distance.",
+      "zh": "判断条件是 abs(近似值 − math.pi) <= tolerance，按下标从小到大检查，第一次满足的就是最小的 i。找不到时返回 None 而不是 −1 之类的下标，避免和真实位置混淆。容差表示距离，不能为负。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 21",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def first_within_tolerance(n, tolerance):\n    # Write your code here\n    pass\n",
+    "solution": "import math\n\n\ndef first_within_tolerance(n, tolerance):\n    if n <= 0:\n        raise ValueError(\"n must be positive\")\n    if tolerance < 0:\n        raise ValueError(\"tolerance must not be negative\")\n    partial = 0.0\n    for i in range(n):\n        partial += (-1) ** i / (2 * i + 1)\n        if abs(4 * partial - math.pi) <= tolerance:\n            return i\n    return None\n",
+    "tests": "import math\n\ndef _raises_value_error(fn):\n    try:\n        fn()\n    except ValueError:\n        return True\n    return False\n\nassert first_within_tolerance(10, 0.5) == 1\nassert first_within_tolerance(1, 0.5) is None\nassert first_within_tolerance(1, 2.0) == 0\nassert first_within_tolerance(10, 0.0) is None\nassert _raises_value_error(lambda: first_within_tolerance(0, 0.5))\nassert _raises_value_error(lambda: first_within_tolerance(5, -0.1))\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "A hit at index 1, no hit within one term, an immediate hit and invalid inputs.",
+      "zh": "在下标 1 命中、一项内未命中、立即命中以及非法输入。"
+    }
+  },
+  {
+    "id": "L10-060",
+    "chapter": "lecture10",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Leibniz project & data prep",
+      "zh": "Leibniz 综合与数据准备"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Pairs for a line plot",
+      "zh": "画折线用的数据对"
+    },
+    "prompt": {
+      "en": "Write `leibniz_pairs(n, step)` returning a list of `(i, approximation)` tuples for the Leibniz approximations at indices i = 0, step, 2*step, ... below n, ready to be split into x and y for plotting. Both arguments must be positive integers, otherwise raise `ValueError`.",
+      "zh": "编写 `leibniz_pairs(n, step)`，返回由 `(i, 近似值)` 元组组成的列表，i 取 0、step、2*step……直到小于 n，用于拆成画图所需的 x 与 y。两个参数都必须是正整数，否则抛出 `ValueError`。"
+    },
+    "explanation": {
+      "en": "Each tuple keeps the term index with its approximation so the data cannot get out of step when it is later split into x and y. Sampling every step-th index keeps a long series readable without recomputing values from scratch, because the running partial sum is still accumulated in one pass.",
+      "zh": "每个元组把项序号和近似值绑在一起，之后拆成 x、y 时就不会错位。每隔 step 取一个点，可以让很长的序列更易读；由于仍然在一次遍历中累加部分和，也不需要从头重复计算。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 10 · 10_Matplotlib_filled.ipynb · cell 20",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def leibniz_pairs(n, step):\n    # Write your code here\n    pass\n",
+    "solution": "def leibniz_pairs(n, step):\n    if not isinstance(n, int) or not isinstance(step, int) or n <= 0 or step <= 0:\n        raise ValueError(\"n and step must be positive integers\")\n    partial = 0.0\n    pairs = []\n    for i in range(n):\n        partial += (-1) ** i / (2 * i + 1)\n        if i % step == 0:\n            pairs.append((i, 4 * partial))\n    return pairs\n",
+    "tests": "def _raises_value_error(fn):\n    try:\n        fn()\n    except ValueError:\n        return True\n    return False\n\npairs = leibniz_pairs(5, 2)\nassert len(pairs) == 3\nassert [i for i, _ in pairs] == [0, 2, 4]\nassert abs(pairs[0][1] - 4.0) < 1e-12\nassert abs(pairs[1][1] - 4 * (1 - 1 / 3 + 1 / 5)) < 1e-12\nassert [i for i, _ in leibniz_pairs(3, 1)] == [0, 1, 2]\nassert leibniz_pairs(1, 1) == [(0, 4.0)]\nassert _raises_value_error(lambda: leibniz_pairs(5, 0))\nassert _raises_value_error(lambda: leibniz_pairs(-1, 1))\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Every second index, every index, a single pair and invalid arguments.",
+      "zh": "每隔一个下标、每个下标、单个数据对以及非法参数。"
+    }
+  }
+]

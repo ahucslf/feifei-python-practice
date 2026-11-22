@@ -1,0 +1,2852 @@
+[
+  {
+    "id": "L6-001",
+    "chapter": "lecture6",
+    "topic": "class-definition",
+    "topicLabel": {
+      "en": "Class definitions & instances",
+      "zh": "类的定义与实例"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "An empty class is still usable",
+      "zh": "空类也能创建对象"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Circle:\n    pass\n\ncircle = Circle()\nprint(type(circle).__name__)\n```",
+      "zh": "下面代码输出什么？\n```python\nclass Circle:\n    pass\n\ncircle = Circle()\nprint(type(circle).__name__)\n```"
+    },
+    "explanation": {
+      "en": "`pass` only keeps the empty class body syntactically valid; the class still exists and can be instantiated. `type(circle).__name__` returns the class name `Circle`, which has nothing to do with the variable name `circle`. The parentheses in `Circle()` are the call that creates the object, so they are not part of the object name.",
+      "zh": "`pass` 只是让空的类体在语法上合法，类本身依然存在，并且可以创建对象。`type(circle).__name__` 返回的是类名 `Circle`，和变量名 `circle` 没有关系；`Circle()` 里的括号是创建对象的调用符号，也不是对象名字的一部分。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 4",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Circle",
+        "zh": "Circle"
+      },
+      {
+        "en": "circle",
+        "zh": "circle"
+      },
+      {
+        "en": "pass",
+        "zh": "pass"
+      },
+      {
+        "en": "Circle()",
+        "zh": "Circle()"
+      }
+    ],
+    "answer": 0,
+    "verification": "import contextlib, io\nsource = 'class Circle:\\n    pass\\n\\ncircle = Circle()\\nprint(type(circle).__name__)\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == 'Circle\\n'\n"
+  },
+  {
+    "id": "L6-002",
+    "chapter": "lecture6",
+    "topic": "class-definition",
+    "topicLabel": {
+      "en": "Class definitions & instances",
+      "zh": "类的定义与实例"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Creating the first object",
+      "zh": "创建第一个对象"
+    },
+    "prompt": {
+      "en": "Which statement correctly creates an object of the class `Car` and stores it in a variable called `bmw`?",
+      "zh": "哪条语句正确地创建了 `Car` 类的对象，并把它保存到变量 `bmw` 中？"
+    },
+    "explanation": {
+      "en": "Objects are created by calling the class name like a function, so the class name comes first and the result is stored in `bmw`. Python has no `new` keyword, and `bmw = Car` would only give the class object a second name instead of creating an instance. Writing `Car = bmw()` reverses the roles and calls a name that does not exist yet.",
+      "zh": "创建对象要把类名当作函数来调用，因此类名在前，结果赋给变量 `bmw`。Python 没有 `new` 关键字；若写成 `bmw = Car`，只是给类对象起了第二个名字，并没有创建实例。`Car = bmw()` 则把角色颠倒过来，会调用一个尚不存在的名字。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 3",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "bmw = Car",
+        "zh": "bmw = Car"
+      },
+      {
+        "en": "bmw = Car()",
+        "zh": "bmw = Car()"
+      },
+      {
+        "en": "Car = bmw()",
+        "zh": "Car = bmw()"
+      },
+      {
+        "en": "bmw = new Car()",
+        "zh": "bmw = new Car()"
+      }
+    ],
+    "answer": 1,
+    "verification": "class Car:\n    pass\nbmw = Car()\nassert isinstance(bmw, Car)\n"
+  },
+  {
+    "id": "L6-003",
+    "chapter": "lecture6",
+    "topic": "class-definition",
+    "topicLabel": {
+      "en": "Class definitions & instances",
+      "zh": "类的定义与实例"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Attribute or method call",
+      "zh": "读属性还是调用方法"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Book:\n    def __init__(self):\n        self.title = \"Python\"\n\n    def describe(self):\n        return \"Book: \" + self.title\n\nbook = Book()\nprint(book.title, book.describe())\n```",
+      "zh": "下面代码输出什么？\n```python\nclass Book:\n    def __init__(self):\n        self.title = \"Python\"\n\n    def describe(self):\n        return \"Book: \" + self.title\n\nbook = Book()\nprint(book.title, book.describe())\n```"
+    },
+    "explanation": {
+      "en": "`book.title` reads the attribute that the constructor stored, and `book.describe()` calls the method, which builds `Book: Python` from the same attribute. `print` receives two separate arguments, so a space appears between them. Nothing fails, because the constructor ran before the print statement.",
+      "zh": "`book.title` 读取构造函数保存的属性，`book.describe()` 调用方法，方法用同一个属性拼出 `Book: Python`。`print` 收到两个独立参数，所以中间会显示一个空格。这里不会报错，因为构造函数在打印语句之前已经执行。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 11",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Python Python",
+        "zh": "Python Python"
+      },
+      {
+        "en": "AttributeError: 'Book' object has no attribute 'title'",
+        "zh": "AttributeError: 'Book' object has no attribute 'title'"
+      },
+      {
+        "en": "Python Book: Python",
+        "zh": "Python Book: Python"
+      },
+      {
+        "en": "Book: Python Python",
+        "zh": "Book: Python Python"
+      }
+    ],
+    "answer": 2,
+    "verification": "import contextlib, io\nsource = 'class Book:\\n    def __init__(self):\\n        self.title = \"Python\"\\n\\n    def describe(self):\\n        return \"Book: \" + self.title\\n\\nbook = Book()\\nprint(book.title, book.describe())\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == 'Python Book: Python\\n'\n"
+  },
+  {
+    "id": "L6-004",
+    "chapter": "lecture6",
+    "topic": "class-definition",
+    "topicLabel": {
+      "en": "Class definitions & instances",
+      "zh": "类的定义与实例"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Two calls, two objects",
+      "zh": "两次调用两个对象"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Point:\n    pass\n\nfirst = Point()\nsecond = Point()\nprint(first is second, first is first)\n```",
+      "zh": "下面代码输出什么？\n```python\nclass Point:\n    pass\n\nfirst = Point()\nsecond = Point()\nprint(first is second, first is first)\n```"
+    },
+    "explanation": {
+      "en": "`Point()` is called twice and each call creates a new object, so the two variables point to different instances and `first is second` is False. A variable always refers to the same object as itself, so `first is first` is True. `is` compares object identity rather than the values of attributes.",
+      "zh": "`Point()` 被调用了两次，每次都会创建新对象，因此两个变量指向不同实例，`first is second` 为 False。同一个变量当然和自己指向同一个对象，所以 `first is first` 为 True。`is` 比较的是对象身份，而不是属性值。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 3",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "True False",
+        "zh": "True False"
+      },
+      {
+        "en": "False False",
+        "zh": "False False"
+      },
+      {
+        "en": "True True",
+        "zh": "True True"
+      },
+      {
+        "en": "False True",
+        "zh": "False True"
+      }
+    ],
+    "answer": 3,
+    "verification": "import contextlib, io\nsource = 'class Point:\\n    pass\\n\\nfirst = Point()\\nsecond = Point()\\nprint(first is second, first is first)\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == 'False True\\n'\n"
+  },
+  {
+    "id": "L6-005",
+    "chapter": "lecture6",
+    "topic": "class-definition",
+    "topicLabel": {
+      "en": "Class definitions & instances",
+      "zh": "类的定义与实例"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Template and instances",
+      "zh": "类和实例的关系"
+    },
+    "prompt": {
+      "en": "A `Car` class defines attributes `color` and `speed`. Two objects, `bmw` and `audi`, are created from it. Which statement best describes the relationship between the class and its instances?",
+      "zh": "`Car` 类定义了属性 `color` 和 `speed`，并由它创建了 `bmw` 与 `audi` 两个对象。关于类与实例的关系，哪种说法最准确？"
+    },
+    "explanation": {
+      "en": "A class describes which attributes and methods its objects have, while every object stores its own values, so `bmw.color` and `audi.color` can differ. The class is the template, not one of the instances, and Python requires the class to be defined before any object is created. That is why changing one object does not rewrite the class.",
+      "zh": "类说明它的对象具有哪些属性和方法，而每个对象保存自己的属性值，所以 `bmw.color` 与 `audi.color` 可以不同。类是模板，不是它的某个实例；Python 也要求先定义类再创建对象。因此修改一个对象并不会改写整个类的定义。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 2",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "The class defines the shared structure; each object keeps its own attribute values.",
+        "zh": "The class defines the shared structure; each object keeps its own attribute values."
+      },
+      {
+        "en": "The two objects always share one set of attribute values because they come from one class.",
+        "zh": "The two objects always share one set of attribute values because they come from one class."
+      },
+      {
+        "en": "The class is one of the objects, so changing bmw.color also changes Car.color.",
+        "zh": "The class is one of the objects, so changing bmw.color also changes Car.color."
+      },
+      {
+        "en": "An object must exist before its class can be defined.",
+        "zh": "An object must exist before its class can be defined."
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "id": "L6-006",
+    "chapter": "lecture6",
+    "topic": "constructor",
+    "topicLabel": {
+      "en": "Constructors & attributes",
+      "zh": "构造函数与属性"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "The constructor runs on creation",
+      "zh": "创建对象时构造函数自动运行"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Greeting:\n    def __init__(self):\n        print(\"created\")\n\nprint(\"before\")\nGreeting()\nprint(\"after\")\n```",
+      "zh": "下面代码输出什么？\n```python\nclass Greeting:\n    def __init__(self):\n        print(\"created\")\n\nprint(\"before\")\nGreeting()\nprint(\"after\")\n```"
+    },
+    "explanation": {
+      "en": "The constructor runs automatically at the moment `Greeting()` is executed; defining the class earlier does not run it. The surrounding print calls show `before` and `after`, and the print inside the constructor lands between them. Calling `Greeting()` again would create another object and print `created` once more.",
+      "zh": "执行 `Greeting()` 的那一刻，构造函数会自动运行；仅仅定义类并不会运行它。外层的打印语句先输出 `before`，构造函数里的打印夹在中间，最后输出 `after`。再次调用 `Greeting()` 会再创建一个对象，并再打印一次 `created`。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 5",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "before\nafter",
+        "zh": "before\nafter"
+      },
+      {
+        "en": "before\ncreated\nafter",
+        "zh": "before\ncreated\nafter"
+      },
+      {
+        "en": "created\nbefore\nafter",
+        "zh": "created\nbefore\nafter"
+      },
+      {
+        "en": "before\nafter\ncreated",
+        "zh": "before\nafter\ncreated"
+      }
+    ],
+    "answer": 1,
+    "verification": "import contextlib, io\nsource = 'class Greeting:\\n    def __init__(self):\\n        print(\"created\")\\n\\nprint(\"before\")\\nGreeting()\\nprint(\"after\")\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == 'before\\ncreated\\nafter\\n'\n"
+  },
+  {
+    "id": "L6-007",
+    "chapter": "lecture6",
+    "topic": "constructor",
+    "topicLabel": {
+      "en": "Constructors & attributes",
+      "zh": "构造函数与属性"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Self is filled in automatically",
+      "zh": "self由Python传入"
+    },
+    "prompt": {
+      "en": "A class `Circle` is defined with `def __init__(self, radius): ...`. Which call creates a circle whose radius is 3?",
+      "zh": "类 `Circle` 的定义中有 `def __init__(self, radius): ...`。哪次调用能创建半径为 3 的圆？"
+    },
+    "explanation": {
+      "en": "When you write `Circle(3)`, Python creates the object first and passes it automatically as `self`, so only the real argument appears in the call. Writing `Circle(self, 3)` treats the instance as an ordinary argument and supplies one value too many. You do not pass `self` yourself when constructing an object or calling a method.",
+      "zh": "写 `Circle(3)` 时，Python 会先创建对象并自动把它作为 `self` 传入，因此调用里只出现真正的参数。写成 `Circle(self, 3)` 会把实例当成普通参数，等于多传了一个值。无论构造对象还是调用方法，都不需要自己传入 `self`。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Circle(radius=3, self=None)",
+        "zh": "Circle(radius=3, self=None)"
+      },
+      {
+        "en": "Circle().__init__(3)",
+        "zh": "Circle().__init__(3)"
+      },
+      {
+        "en": "Circle(3)",
+        "zh": "Circle(3)"
+      },
+      {
+        "en": "Circle(self, 3)",
+        "zh": "Circle(self, 3)"
+      }
+    ],
+    "answer": 2,
+    "verification": "class Circle:\n    def __init__(self, radius):\n        self.radius = radius\ncircle = Circle(3)\nassert circle.radius == 3\n"
+  },
+  {
+    "id": "L6-008",
+    "chapter": "lecture6",
+    "topic": "constructor",
+    "topicLabel": {
+      "en": "Constructors & attributes",
+      "zh": "构造函数与属性"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "A constructor returns nothing",
+      "zh": "构造函数不能返回值"
+    },
+    "prompt": {
+      "en": "What happens when this code runs?\n```python\nclass Item:\n    def __init__(self):\n        return \"ready\"\n\nItem()\n```",
+      "zh": "下面代码运行时会怎样？\n```python\nclass Item:\n    def __init__(self):\n        return \"ready\"\n\nItem()\n```"
+    },
+    "explanation": {
+      "en": "`__init__` initialises an object that already exists and is required to return `None`; returning any other value raises `TypeError` at the moment of instantiation. The string `ready` is not printed and does not become an attribute automatically. The class definition itself is valid Python, so the problem only appears on the `Item()` call.",
+      "zh": "`__init__` 负责初始化一个已经存在的对象，必须返回 `None`；返回其他值会在实例化时触发 `TypeError`。字符串 `ready` 不会被打印，也不会自动变成属性。类定义本身是合法 Python，所以问题只在调用 `Item()` 时出现。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 5",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "An Item object is created and ready is printed.",
+        "zh": "An Item object is created and ready is printed."
+      },
+      {
+        "en": "A SyntaxError is raised while the class is being defined.",
+        "zh": "A SyntaxError is raised while the class is being defined."
+      },
+      {
+        "en": "The string becomes an attribute named ready.",
+        "zh": "The string becomes an attribute named ready."
+      },
+      {
+        "en": "A TypeError is raised because __init__ must return None.",
+        "zh": "A TypeError is raised because __init__ must return None."
+      }
+    ],
+    "answer": 3,
+    "verification": "source = 'class Item:\\n    def __init__(self):\\n        return \"ready\"\\n\\nItem()\\n'\ntry:\n    exec(source, {})\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"expected TypeError\")\n"
+  },
+  {
+    "id": "L6-009",
+    "chapter": "lecture6",
+    "topic": "constructor",
+    "topicLabel": {
+      "en": "Constructors & attributes",
+      "zh": "构造函数与属性"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Attributes from arguments",
+      "zh": "用参数设置属性"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Lamp:\n    def __init__(self, brightness):\n        self.brightness = brightness\n\nlamp = Lamp(70)\nprint(lamp.brightness)\n```",
+      "zh": "下面代码输出什么？\n```python\nclass Lamp:\n    def __init__(self, brightness):\n        self.brightness = brightness\n\nlamp = Lamp(70)\nprint(lamp.brightness)\n```"
+    },
+    "explanation": {
+      "en": "The constructor stores its argument in `self.brightness`, so this particular object keeps the value 70. Reading `lamp.brightness` after the call returns the stored value with no extra symbols. `brightness` alone is only the attribute name, and `Lamp` would refer to the class rather than to the object.",
+      "zh": "构造函数把参数保存到 `self.brightness`，因此这个对象记住了数值 70。调用后读取 `lamp.brightness`，得到的就是保存的值。单独的 `brightness` 只是属性名字，而 `Lamp` 指向类而不是对象。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "70",
+        "zh": "70"
+      },
+      {
+        "en": "brightness",
+        "zh": "brightness"
+      },
+      {
+        "en": "Lamp",
+        "zh": "Lamp"
+      },
+      {
+        "en": "AttributeError",
+        "zh": "AttributeError"
+      }
+    ],
+    "answer": 0,
+    "verification": "import contextlib, io\nsource = 'class Lamp:\\n    def __init__(self, brightness):\\n        self.brightness = brightness\\n\\nlamp = Lamp(70)\\nprint(lamp.brightness)\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == '70\\n'\n"
+  },
+  {
+    "id": "L6-010",
+    "chapter": "lecture6",
+    "topic": "constructor",
+    "topicLabel": {
+      "en": "Constructors & attributes",
+      "zh": "构造函数与属性"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Keyword arguments at creation",
+      "zh": "创建对象时的关键字参数"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Person:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\np = Person(age=30, name=\"Ada\")\nprint(p.name, p.age)\n```",
+      "zh": "下面代码输出什么？\n```python\nclass Person:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\np = Person(age=30, name=\"Ada\")\nprint(p.name, p.age)\n```"
+    },
+    "explanation": {
+      "en": "Keyword arguments are matched by parameter name, so their order in the call does not matter: `age=30` still goes to the `age` parameter and `name=\"Ada\"` goes to `name`. The constructor stores both values and the print shows them in the order of the print arguments. No error occurs because every required parameter receives a value.",
+      "zh": "关键字参数按参数名匹配，所以调用中的顺序无关紧要：`age=30` 依然交给 `age` 参数，`name=\"Ada\"` 交给 `name`。构造函数把两个值都保存下来，打印时按 print 参数本身的顺序显示。每个必需参数都拿到值，因此不会报错。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "TypeError: arguments are out of order",
+        "zh": "TypeError: arguments are out of order"
+      },
+      {
+        "en": "Ada 30",
+        "zh": "Ada 30"
+      },
+      {
+        "en": "30 Ada",
+        "zh": "30 Ada"
+      },
+      {
+        "en": "Ada Ada",
+        "zh": "Ada Ada"
+      }
+    ],
+    "answer": 1,
+    "verification": "import contextlib, io\nsource = 'class Person:\\n    def __init__(self, name, age):\\n        self.name = name\\n        self.age = age\\n\\np = Person(age=30, name=\"Ada\")\\nprint(p.name, p.age)\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == 'Ada 30\\n'\n"
+  },
+  {
+    "id": "L6-011",
+    "chapter": "lecture6",
+    "topic": "constructor",
+    "topicLabel": {
+      "en": "Constructors & attributes",
+      "zh": "构造函数与属性"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Updating an attribute",
+      "zh": "修改对象的属性"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Scoreboard:\n    def __init__(self, points):\n        self.points = points\n\nboard = Scoreboard(3)\nboard.points = board.points + 2\nprint(board.points)\n```",
+      "zh": "下面代码输出什么？\n```python\nclass Scoreboard:\n    def __init__(self, points):\n        self.points = points\n\nboard = Scoreboard(3)\nboard.points = board.points + 2\nprint(board.points)\n```"
+    },
+    "explanation": {
+      "en": "The constructor first saves 3 in `self.points`. The next line reads that attribute, adds 2, and assigns the result back to the same attribute, so the object state becomes 5. Objects are mutable: an attribute can be replaced after construction, and the new value is visible through the object variable.",
+      "zh": "构造函数先把 3 保存到 `self.points`。下一行读取这个属性、加上 2，再把结果赋回同一个属性，因此对象的状态变成 5。对象是可变的：属性可以在构造之后被替换，之后通过对象变量读到的就是新值。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "2",
+        "zh": "2"
+      },
+      {
+        "en": "points",
+        "zh": "points"
+      },
+      {
+        "en": "5",
+        "zh": "5"
+      },
+      {
+        "en": "3",
+        "zh": "3"
+      }
+    ],
+    "answer": 2,
+    "verification": "import contextlib, io\nsource = 'class Scoreboard:\\n    def __init__(self, points):\\n        self.points = points\\n\\nboard = Scoreboard(3)\\nboard.points = board.points + 2\\nprint(board.points)\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == '5\\n'\n"
+  },
+  {
+    "id": "L6-012",
+    "chapter": "lecture6",
+    "topic": "constructor",
+    "topicLabel": {
+      "en": "Constructors & attributes",
+      "zh": "构造函数与属性"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Separate attribute values",
+      "zh": "每个对象有自己的属性值"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Box:\n    def __init__(self, size):\n        self.size = size\n\nsmall = Box(1)\nlarge = Box(10)\nprint(small.size, large.size)\n```",
+      "zh": "下面代码输出什么？\n```python\nclass Box:\n    def __init__(self, size):\n        self.size = size\n\nsmall = Box(1)\nlarge = Box(10)\nprint(small.size, large.size)\n```"
+    },
+    "explanation": {
+      "en": "Each call to `Box(...)` runs the constructor for a new object, so `small` and `large` keep independent `size` values. Printing the two attributes shows `1 10` in the same order as the print arguments. The class code is shared, but the attribute values belong to the individual objects.",
+      "zh": "每次调用 `Box(...)` 都会为一个新对象运行构造函数，因此 `small` 和 `large` 各自保存独立的 `size`。打印两个属性会按 print 参数顺序得到 `1 10`。类中的代码是共享的，但属性值属于各自的对象。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "10 1",
+        "zh": "10 1"
+      },
+      {
+        "en": "10 10",
+        "zh": "10 10"
+      },
+      {
+        "en": "1 1",
+        "zh": "1 1"
+      },
+      {
+        "en": "1 10",
+        "zh": "1 10"
+      }
+    ],
+    "answer": 3,
+    "verification": "import contextlib, io\nsource = 'class Box:\\n    def __init__(self, size):\\n        self.size = size\\n\\nsmall = Box(1)\\nlarge = Box(10)\\nprint(small.size, large.size)\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == '1 10\\n'\n"
+  },
+  {
+    "id": "L6-013",
+    "chapter": "lecture6",
+    "topic": "methods",
+    "topicLabel": {
+      "en": "Methods & self",
+      "zh": "方法与self"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Calling a method on an object",
+      "zh": "通过对象调用方法"
+    },
+    "prompt": {
+      "en": "Class `Dog` contains `def bark(self): return \"woof\"`. After `rex = Dog()`, which statement prints `woof`?",
+      "zh": "类 `Dog` 中有 `def bark(self): return \"woof\"`。执行 `rex = Dog()` 后，哪条语句会打印 `woof`？"
+    },
+    "explanation": {
+      "en": "A method is called through the object with a dot, and Python passes that object as `self` automatically, so `rex.bark()` needs no argument. Calling the bare name `bark(rex)` looks for an ordinary function that does not exist, while `Dog.bark()` is missing the instance. Inside the parentheses you should not add `self` yourself.",
+      "zh": "方法要通过对象加点号来调用，Python 会自动把这个对象作为 `self` 传入，所以 `rex.bark()` 不需要额外参数。直接写 `bark(rex)` 会去找一个并不存在的普通函数，而 `Dog.bark()` 又缺少实例。调用时括号里不应自己再加 `self`。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 7",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "print(rex.bark())",
+        "zh": "print(rex.bark())"
+      },
+      {
+        "en": "print(bark(rex))",
+        "zh": "print(bark(rex))"
+      },
+      {
+        "en": "print(Dog.bark())",
+        "zh": "print(Dog.bark())"
+      },
+      {
+        "en": "print(rex.bark(self))",
+        "zh": "print(rex.bark(self))"
+      }
+    ],
+    "answer": 0,
+    "verification": "class Dog:\n    def bark(self):\n        return \"woof\"\n\nrex = Dog()\nassert rex.bark() == \"woof\"\n"
+  },
+  {
+    "id": "L6-014",
+    "chapter": "lecture6",
+    "topic": "methods",
+    "topicLabel": {
+      "en": "Methods & self",
+      "zh": "方法与self"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Each object has its own state",
+      "zh": "每个对象有自己的状态"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Counter:\n    def __init__(self):\n        self.value = 0\n\n    def add(self):\n        self.value += 1\n\nfirst = Counter()\nsecond = Counter()\nfirst.add()\nfirst.add()\nsecond.add()\nprint(first.value, second.value)\n```",
+      "zh": "下面代码输出什么？\n```python\nclass Counter:\n    def __init__(self):\n        self.value = 0\n\n    def add(self):\n        self.value += 1\n\nfirst = Counter()\nsecond = Counter()\nfirst.add()\nfirst.add()\nsecond.add()\nprint(first.value, second.value)\n```"
+    },
+    "explanation": {
+      "en": "The constructor gives each new object its own `value`, and `add` changes only the object reached through `self`. `first` is incremented twice and `second` once, so the print shows `2 1`. If the counter were a class variable, all objects would share it, but here the attribute lives on each instance.",
+      "zh": "构造函数让每个新对象拥有自己的 `value`，`add` 只修改通过 `self` 找到的那个对象。`first` 自增两次、`second` 自增一次，因此输出 `2 1`。如果计数器是类变量，所有对象就会共享它；但这里属性保存在各自的实例上。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "2 2",
+        "zh": "2 2"
+      },
+      {
+        "en": "2 1",
+        "zh": "2 1"
+      },
+      {
+        "en": "1 2",
+        "zh": "1 2"
+      },
+      {
+        "en": "3 3",
+        "zh": "3 3"
+      }
+    ],
+    "answer": 1,
+    "verification": "import contextlib, io\nsource = 'class Counter:\\n    def __init__(self):\\n        self.value = 0\\n\\n    def add(self):\\n        self.value += 1\\n\\nfirst = Counter()\\nsecond = Counter()\\nfirst.add()\\nfirst.add()\\nsecond.add()\\nprint(first.value, second.value)\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == '2 1\\n'\n"
+  },
+  {
+    "id": "L6-015",
+    "chapter": "lecture6",
+    "topic": "methods",
+    "topicLabel": {
+      "en": "Methods & self",
+      "zh": "方法与self"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "A method reads two attributes",
+      "zh": "方法读取两个属性"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Rectangle:\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n\n    def area(self):\n        return self.width * self.height\n\n    def is_square(self):\n        return self.width == self.height\n\nr = Rectangle(4, 5)\nprint(r.area(), r.is_square())\n```",
+      "zh": "下面代码输出什么？\n```python\nclass Rectangle:\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n\n    def area(self):\n        return self.width * self.height\n\n    def is_square(self):\n        return self.width == self.height\n\nr = Rectangle(4, 5)\nprint(r.area(), r.is_square())\n```"
+    },
+    "explanation": {
+      "en": "`area` multiplies the two attributes of this rectangle, giving 20, and `is_square` compares them, giving False because 4 and 5 differ. Both methods read the object through `self`, so the same class works for every rectangle size. The width and height are not added together, and `is_square` returns a boolean rather than a number.",
+      "zh": "`area` 把该矩形的两个属性相乘得到 20，`is_square` 比较它们，因为 4 与 5 不同而得到 False。两个方法都通过 `self` 读取对象，所以同一个类对任意大小的矩形都适用。宽高不是相加的关系，而 `is_square` 返回的是布尔值而不是数字。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "9 False",
+        "zh": "9 False"
+      },
+      {
+        "en": "9 True",
+        "zh": "9 True"
+      },
+      {
+        "en": "20 False",
+        "zh": "20 False"
+      },
+      {
+        "en": "20 True",
+        "zh": "20 True"
+      }
+    ],
+    "answer": 2,
+    "verification": "import contextlib, io\nsource = 'class Rectangle:\\n    def __init__(self, width, height):\\n        self.width = width\\n        self.height = height\\n\\n    def area(self):\\n        return self.width * self.height\\n\\n    def is_square(self):\\n        return self.width == self.height\\n\\nr = Rectangle(4, 5)\\nprint(r.area(), r.is_square())\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == '20 False\\n'\n"
+  },
+  {
+    "id": "L6-016",
+    "chapter": "lecture6",
+    "topic": "methods",
+    "topicLabel": {
+      "en": "Methods & self",
+      "zh": "方法与self"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "What makes a method a method",
+      "zh": "方法的本质"
+    },
+    "prompt": {
+      "en": "Which description of a method in Python is correct?",
+      "zh": "下面关于 Python 中方法的说法，哪一条是正确的？"
+    },
+    "explanation": {
+      "en": "A method is an ordinary function that lives in a class body and lists `self` as its first parameter, so it can read and change the object it is called on. Methods may return values or return nothing at all, and the usual way to call one is through an object with a dot. Attributes store data; methods describe behaviour.",
+      "zh": "方法本质上是一个放在类体里的普通函数，第一个参数写 `self`，因此能读取和修改被调用的那个对象。方法可以返回值，也可以什么都不返回；平时通过对象加点号来调用它。属性用来保存数据，方法用来描述行为。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 7",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "It is a variable that belongs to one object and can only store numbers.",
+        "zh": "It is a variable that belongs to one object and can only store numbers."
+      },
+      {
+        "en": "It must not return a value, otherwise the object becomes invalid.",
+        "zh": "It must not return a value, otherwise the object becomes invalid."
+      },
+      {
+        "en": "It can only be called through the class name, never through an object.",
+        "zh": "It can only be called through the class name, never through an object."
+      },
+      {
+        "en": "It is a function defined inside a class and receives the instance through its first parameter.",
+        "zh": "It is a function defined inside a class and receives the instance through its first parameter."
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "id": "L6-017",
+    "chapter": "lecture6",
+    "topic": "methods",
+    "topicLabel": {
+      "en": "Methods & self",
+      "zh": "方法与self"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "A method without self",
+      "zh": "定义方法时漏掉self"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Greeter:\n    def hello():\n        return \"hi\"\n\ng = Greeter()\nprint(g.hello())\n```",
+      "zh": "下面代码会怎样？\n```python\nclass Greeter:\n    def hello():\n        return \"hi\"\n\ng = Greeter()\nprint(g.hello())\n```"
+    },
+    "explanation": {
+      "en": "The definition forgot the `self` parameter, but calling `g.hello()` still passes the instance automatically. Python therefore receives one positional argument for a function that accepts none, which raises `TypeError`. The method is found on the object, so it is not an `AttributeError`; the call fails before the body can return `hi`.",
+      "zh": "定义方法时漏写了 `self`，但调用 `g.hello()` 时 Python 仍会自动传入实例。于是这个不接受参数的函数拿到了一个位置参数，从而抛出 `TypeError`。方法本身能在对象上找到，因此不是 `AttributeError`；调用在函数体返回 `hi` 之前就失败了。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 7",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "TypeError: hello() takes 0 positional arguments but 1 was given",
+        "zh": "TypeError: hello() takes 0 positional arguments but 1 was given"
+      },
+      {
+        "en": "hi",
+        "zh": "hi"
+      },
+      {
+        "en": "None",
+        "zh": "None"
+      },
+      {
+        "en": "AttributeError: 'Greeter' object has no attribute 'hello'",
+        "zh": "AttributeError: 'Greeter' object has no attribute 'hello'"
+      }
+    ],
+    "answer": 0,
+    "verification": "source = 'class Greeter:\\n    def hello():\\n        return \"hi\"\\n\\ng = Greeter()\\nprint(g.hello())\\n'\ntry:\n    exec(source, {})\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"expected TypeError\")\n"
+  },
+  {
+    "id": "L6-018",
+    "chapter": "lecture6",
+    "topic": "methods",
+    "topicLabel": {
+      "en": "Methods & self",
+      "zh": "方法与self"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "One method calls another",
+      "zh": "方法之间通过self互相调用"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Wallet:\n    def __init__(self, coins):\n        self.coins = coins\n\n    def add_coins(self, extra):\n        self.coins += extra\n\n    def double(self):\n        self.add_coins(self.coins)\n        return self.coins\n\nw = Wallet(4)\nprint(w.double())\n```",
+      "zh": "下面代码输出什么？\n```python\nclass Wallet:\n    def __init__(self, coins):\n        self.coins = coins\n\n    def add_coins(self, extra):\n        self.coins += extra\n\n    def double(self):\n        self.add_coins(self.coins)\n        return self.coins\n\nw = Wallet(4)\nprint(w.double())\n```"
+    },
+    "explanation": {
+      "en": "Inside `double`, `self.coins` is still 4 when the argument is evaluated, so `add_coins(4)` turns the attribute into 8; then `double` returns that new value. The method reaches the other method through `self`, which is exactly how methods cooperate inside a class. Calling `double` a second time would add the current 8 again and produce 16.",
+      "zh": "在 `double` 中，计算参数时 `self.coins` 仍是 4，所以 `add_coins(4)` 把属性变成 8，随后 `double` 返回这个新值。方法通过 `self` 找到另一个方法，这正是类内部方法协作的方式。如果第二次调用 `double`，会把当前的 8 再加一次，得到 16。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 12",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "16",
+        "zh": "16"
+      },
+      {
+        "en": "8",
+        "zh": "8"
+      },
+      {
+        "en": "4",
+        "zh": "4"
+      },
+      {
+        "en": "12",
+        "zh": "12"
+      }
+    ],
+    "answer": 1,
+    "verification": "import contextlib, io\nsource = 'class Wallet:\\n    def __init__(self, coins):\\n        self.coins = coins\\n\\n    def add_coins(self, extra):\\n        self.coins += extra\\n\\n    def double(self):\\n        self.add_coins(self.coins)\\n        return self.coins\\n\\nw = Wallet(4)\\nprint(w.double())\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == '8\\n'\n"
+  },
+  {
+    "id": "L6-019",
+    "chapter": "lecture6",
+    "topic": "privacy",
+    "topicLabel": {
+      "en": "Private attributes & getters/setters",
+      "zh": "私有属性与getter/setter"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "One underscore is a convention",
+      "zh": "一个下划线是约定"
+    },
+    "prompt": {
+      "en": "By convention, what does one leading underscore in an attribute name such as `_speed` communicate to other programmers?",
+      "zh": "按约定，像 `_speed` 这样以单个下划线开头的属性名，向其他程序员传达了什么信息？"
+    },
+    "explanation": {
+      "en": "A single leading underscore marks a name as internal, meaning other code should not rely on it, but Python itself does not enforce this and still allows access. Only two leading underscores trigger name mangling, and even that is not a real security boundary. Other languages use visibility keywords, while Python relies on conventions.",
+      "zh": "单个前导下划线表示这个名字仅供内部使用，别的代码最好不要依赖它；但 Python 并不强制执行，从外部仍然可以访问。只有两个前导下划线才会触发名称改写，而且那也不是真正的安全边界。其他语言用可见性关键字，Python 更多依赖命名约定。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 18",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "It turns the attribute into a class variable shared by all objects.",
+        "zh": "It turns the attribute into a class variable shared by all objects."
+      },
+      {
+        "en": "It makes the attribute read-only after the constructor finishes.",
+        "zh": "It makes the attribute read-only after the constructor finishes."
+      },
+      {
+        "en": "It is intended for internal use, and Python does not block access from outside.",
+        "zh": "It is intended for internal use, and Python does not block access from outside."
+      },
+      {
+        "en": "Python raises AttributeError for every outside access.",
+        "zh": "Python raises AttributeError for every outside access."
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "id": "L6-020",
+    "chapter": "lecture6",
+    "topic": "privacy",
+    "topicLabel": {
+      "en": "Private attributes & getters/setters",
+      "zh": "私有属性与getter/setter"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Two underscores outside the class",
+      "zh": "双下划线属性从外部访问"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Circle:\n    def __init__(self, r):\n        self.__radius = r\n\nc = Circle(2)\nprint(c.__radius)\n```",
+      "zh": "下面代码会怎样？\n```python\nclass Circle:\n    def __init__(self, r):\n        self.__radius = r\n\nc = Circle(2)\nprint(c.__radius)\n```"
+    },
+    "explanation": {
+      "en": "Inside the class, `self.__radius` is rewritten by name mangling to `_Circle__radius`, so the real attribute does not have the plain name `__radius`. The print call is outside the class, so it looks for the literal name `__radius`, does not find it, and raises `AttributeError`. A getter method inside the class is the intended way to read it.",
+      "zh": "在类内部，`self.__radius` 会被名称改写为 `_Circle__radius`，因此真实属性并不使用普通的 `__radius` 这个名字。print 语句位于类外，它会直接查找字面名字 `__radius`，找不到就抛出 `AttributeError`。想读取这个值，应该在类内部提供一个 getter 方法。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 18",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "It prints 2.",
+        "zh": "It prints 2."
+      },
+      {
+        "en": "It prints the text _Circle__radius.",
+        "zh": "It prints the text _Circle__radius."
+      },
+      {
+        "en": "It prints None.",
+        "zh": "It prints None."
+      },
+      {
+        "en": "AttributeError is raised because the attribute is stored under the mangled name _Circle__radius.",
+        "zh": "AttributeError is raised because the attribute is stored under the mangled name _Circle__radius."
+      }
+    ],
+    "answer": 3,
+    "verification": "source = 'class Circle:\\n    def __init__(self, r):\\n        self.__radius = r\\n\\nc = Circle(2)\\nprint(c.__radius)\\n'\ntry:\n    exec(source, {})\nexcept AttributeError:\n    pass\nelse:\n    raise AssertionError(\"expected AttributeError\")\n"
+  },
+  {
+    "id": "L6-021",
+    "chapter": "lecture6",
+    "topic": "privacy",
+    "topicLabel": {
+      "en": "Private attributes & getters/setters",
+      "zh": "私有属性与getter/setter"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Reading through a getter",
+      "zh": "通过getter读取私有属性"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Circle:\n    def __init__(self, r):\n        self.__radius = r\n\n    def get_radius(self):\n        return self.__radius\n\nc = Circle(5)\nprint(c.get_radius())\n```",
+      "zh": "下面代码输出什么？\n```python\nclass Circle:\n    def __init__(self, r):\n        self.__radius = r\n\n    def get_radius(self):\n        return self.__radius\n\nc = Circle(5)\nprint(c.get_radius())\n```"
+    },
+    "explanation": {
+      "en": "`get_radius` is defined inside the class, so the name mangling inside it matches the mangled attribute stored by the constructor and the lookup succeeds. It returns the value 5, which is then printed. Calling the getter is the controlled alternative to reaching for the private attribute from outside.",
+      "zh": "`get_radius` 定义在类内部，其中的名称改写与构造函数保存的属性名一致，因此能成功读取并返回 5。随后 print 打印这个返回值。调用 getter 是从类外部访问私有属性时受控制的做法。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 21",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "5",
+        "zh": "5"
+      },
+      {
+        "en": "__radius",
+        "zh": "__radius"
+      },
+      {
+        "en": "None",
+        "zh": "None"
+      },
+      {
+        "en": "AttributeError",
+        "zh": "AttributeError"
+      }
+    ],
+    "answer": 0,
+    "verification": "import contextlib, io\nsource = 'class Circle:\\n    def __init__(self, r):\\n        self.__radius = r\\n\\n    def get_radius(self):\\n        return self.__radius\\n\\nc = Circle(5)\\nprint(c.get_radius())\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == '5\\n'\n"
+  },
+  {
+    "id": "L6-022",
+    "chapter": "lecture6",
+    "topic": "privacy",
+    "topicLabel": {
+      "en": "Private attributes & getters/setters",
+      "zh": "私有属性与getter/setter"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Changing state through a setter",
+      "zh": "通过setter修改私有属性"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Circle:\n    def __init__(self, r):\n        self.__radius = r\n\n    def set_radius(self, r):\n        self.__radius = r\n\n    def get_radius(self):\n        return self.__radius\n\nc = Circle(2)\nc.set_radius(7)\nprint(c.get_radius())\n```",
+      "zh": "下面代码输出什么？\n```python\nclass Circle:\n    def __init__(self, r):\n        self.__radius = r\n\n    def set_radius(self, r):\n        self.__radius = r\n\n    def get_radius(self):\n        return self.__radius\n\nc = Circle(2)\nc.set_radius(7)\nprint(c.get_radius())\n```"
+    },
+    "explanation": {
+      "en": "The constructor stores 2, then `set_radius` replaces the private attribute with 7 from inside the class. The following `get_radius` reads the same mangled attribute and returns the current value 7. The setter is what allows outside code to change the value without touching the private name directly.",
+      "zh": "构造函数先保存 2，随后 `set_radius` 在类内部把私有属性替换成 7。接着 `get_radius` 读取同一个被改写的属性，返回当前值 7。setter 让外部代码无需直接接触私有名字，也能以受控方式修改数值。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 21",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "AttributeError",
+        "zh": "AttributeError"
+      },
+      {
+        "en": "7",
+        "zh": "7"
+      },
+      {
+        "en": "2",
+        "zh": "2"
+      },
+      {
+        "en": "None",
+        "zh": "None"
+      }
+    ],
+    "answer": 1,
+    "verification": "import contextlib, io\nsource = 'class Circle:\\n    def __init__(self, r):\\n        self.__radius = r\\n\\n    def set_radius(self, r):\\n        self.__radius = r\\n\\n    def get_radius(self):\\n        return self.__radius\\n\\nc = Circle(2)\\nc.set_radius(7)\\nprint(c.get_radius())\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == '7\\n'\n"
+  },
+  {
+    "id": "L6-023",
+    "chapter": "lecture6",
+    "topic": "privacy",
+    "topicLabel": {
+      "en": "Private attributes & getters/setters",
+      "zh": "私有属性与getter/setter"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Private attributes inside the class",
+      "zh": "类内部使用私有属性"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Account:\n    def __init__(self):\n        self.__balance = 10\n\n    def add(self, amount):\n        self.__balance = self.__balance + amount\n        return self.__balance\n\na = Account()\nprint(a.add(5))\n```",
+      "zh": "下面代码输出什么？\n```python\nclass Account:\n    def __init__(self):\n        self.__balance = 10\n\n    def add(self, amount):\n        self.__balance = self.__balance + amount\n        return self.__balance\n\na = Account()\nprint(a.add(5))\n```"
+    },
+    "explanation": {
+      "en": "Both the constructor and `add` are inside the class, so every `self.__balance` is mangled to the same internal name and the updates work normally. The balance 10 plus the amount 5 becomes 15, which `add` returns. The private name only blocks direct access from outside code; inside the class it behaves like an ordinary attribute.",
+      "zh": "构造函数和 `add` 都在类内部，所有 `self.__balance` 都会被改写成同一个内部名字，因此更新完全正常。余额 10 加上金额 5 得到 15，并由 `add` 返回。私有名字只阻止类外代码直接访问；在类内部它和普通属性一样使用。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 18",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "5",
+        "zh": "5"
+      },
+      {
+        "en": "AttributeError",
+        "zh": "AttributeError"
+      },
+      {
+        "en": "15",
+        "zh": "15"
+      },
+      {
+        "en": "10",
+        "zh": "10"
+      }
+    ],
+    "answer": 2,
+    "verification": "import contextlib, io\nsource = 'class Account:\\n    def __init__(self):\\n        self.__balance = 10\\n\\n    def add(self, amount):\\n        self.__balance = self.__balance + amount\\n        return self.__balance\\n\\na = Account()\\nprint(a.add(5))\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == '15\\n'\n"
+  },
+  {
+    "id": "L6-024",
+    "chapter": "lecture6",
+    "topic": "class-variables",
+    "topicLabel": {
+      "en": "Class variables & static methods",
+      "zh": "类变量与静态方法"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Read a class variable",
+      "zh": "读取类变量"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Circle:\n    number_circles = 0\n\nprint(Circle.number_circles)\n```",
+      "zh": "下面代码输出什么？\n```python\nclass Circle:\n    number_circles = 0\n\nprint(Circle.number_circles)\n```"
+    },
+    "explanation": {
+      "en": "A class variable is defined directly in the class body, outside every method, so it belongs to the class from the moment the class is created. `Circle.number_circles` reads it through the class name and returns 0. No object needs to exist, and the attribute name is not printed with quotes.",
+      "zh": "类变量定义在类体中、任何方法之外，因此从类创建起来那一刻就属于类。`Circle.number_circles` 通过类名读取它，返回 0。此时不需要创建任何对象，打印出来的也不是带引号的属性名。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 22",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "AttributeError",
+        "zh": "AttributeError"
+      },
+      {
+        "en": "number_circles",
+        "zh": "number_circles"
+      },
+      {
+        "en": "None",
+        "zh": "None"
+      },
+      {
+        "en": "0",
+        "zh": "0"
+      }
+    ],
+    "answer": 3,
+    "verification": "import contextlib, io\nsource = 'class Circle:\\n    number_circles = 0\\n\\nprint(Circle.number_circles)\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == '0\\n'\n"
+  },
+  {
+    "id": "L6-025",
+    "chapter": "lecture6",
+    "topic": "class-variables",
+    "topicLabel": {
+      "en": "Class variables & static methods",
+      "zh": "类变量与静态方法"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Counting created objects",
+      "zh": "统计创建的对象数量"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Ticket:\n    count = 0\n\n    def __init__(self):\n        Ticket.count = Ticket.count + 1\n\nfirst = Ticket()\nsecond = Ticket()\nprint(Ticket.count)\n```",
+      "zh": "下面代码输出什么？\n```python\nclass Ticket:\n    count = 0\n\n    def __init__(self):\n        Ticket.count = Ticket.count + 1\n\nfirst = Ticket()\nsecond = Ticket()\nprint(Ticket.count)\n```"
+    },
+    "explanation": {
+      "en": "The constructor updates `Ticket.count` through the class name, so both objects increase the one shared class variable. After two creations it has moved from 0 to 1 to 2. Using `self.count` instead would create an instance attribute and leave the class variable at 0.",
+      "zh": "构造函数通过类名更新 `Ticket.count`，因此两个对象都在增加同一个共享的类变量。创建两次后，它从 0 变成 1 再变成 2。如果改用 `self.count`，就会创建实例属性，类变量仍然停留在 0。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 23",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "2",
+        "zh": "2"
+      },
+      {
+        "en": "1",
+        "zh": "1"
+      },
+      {
+        "en": "0",
+        "zh": "0"
+      },
+      {
+        "en": "AttributeError",
+        "zh": "AttributeError"
+      }
+    ],
+    "answer": 0,
+    "verification": "import contextlib, io\nsource = 'class Ticket:\\n    count = 0\\n\\n    def __init__(self):\\n        Ticket.count = Ticket.count + 1\\n\\nfirst = Ticket()\\nsecond = Ticket()\\nprint(Ticket.count)\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == '2\\n'\n"
+  },
+  {
+    "id": "L6-026",
+    "chapter": "lecture6",
+    "topic": "class-variables",
+    "topicLabel": {
+      "en": "Class variables & static methods",
+      "zh": "类变量与静态方法"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "The static method decorator",
+      "zh": "静态方法的装饰器"
+    },
+    "prompt": {
+      "en": "Which decorator is used in the lecture to define a method that does not refer to a specific instance and has no `self` parameter?",
+      "zh": "按讲义，哪种装饰器用于定义不指向具体实例、也没有 `self` 参数的方法？"
+    },
+    "explanation": {
+      "en": "A static method is introduced with `@staticmethod` on the line directly above the `def`, written without parentheses. The method then has no `self` parameter and is normally called through the class name, such as `Circle.get_number_circles()`. The decorator tells Python not to pass an instance implicitly.",
+      "zh": "静态方法在 `def` 的上一行用 `@staticmethod` 引入，注意不写括号。这样方法就没有 `self` 参数，通常通过类名调用，例如 `Circle.get_number_circles()`。这个装饰器告诉 Python 不要隐式传入实例。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 22",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "@instance",
+        "zh": "@instance"
+      },
+      {
+        "en": "@staticmethod",
+        "zh": "@staticmethod"
+      },
+      {
+        "en": "@staticmethod()",
+        "zh": "@staticmethod()"
+      },
+      {
+        "en": "@property",
+        "zh": "@property"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "id": "L6-027",
+    "chapter": "lecture6",
+    "topic": "class-variables",
+    "topicLabel": {
+      "en": "Class variables & static methods",
+      "zh": "类变量与静态方法"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Calling a static method",
+      "zh": "调用静态方法"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Converter:\n    @staticmethod\n    def double(x):\n        return x * 2\n\nprint(Converter.double(6))\n```",
+      "zh": "下面代码输出什么？\n```python\nclass Converter:\n    @staticmethod\n    def double(x):\n        return x * 2\n\nprint(Converter.double(6))\n```"
+    },
+    "explanation": {
+      "en": "The static method receives only its explicit argument 6 and returns 12, so no instance is needed. It is called through the class name with the same dot syntax used for calling methods on objects. If it had been written as a normal method with `self`, calling it through the class without an instance would fail.",
+      "zh": "静态方法只接收显式参数 6 并返回 12，因此不需要创建实例。它通过类名加点号调用，语法和通过对象调用方法一样。如果当初写成带 `self` 的普通方法，再通过类名调用而不给实例就会失败。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 22",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "TypeError",
+        "zh": "TypeError"
+      },
+      {
+        "en": "Converter.double",
+        "zh": "Converter.double"
+      },
+      {
+        "en": "12",
+        "zh": "12"
+      },
+      {
+        "en": "6",
+        "zh": "6"
+      }
+    ],
+    "answer": 2,
+    "verification": "import contextlib, io\nsource = 'class Converter:\\n    @staticmethod\\n    def double(x):\\n        return x * 2\\n\\nprint(Converter.double(6))\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == '12\\n'\n"
+  },
+  {
+    "id": "L6-028",
+    "chapter": "lecture6",
+    "topic": "class-variables",
+    "topicLabel": {
+      "en": "Class variables & static methods",
+      "zh": "类变量与静态方法"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Assignment through self",
+      "zh": "通过self赋值时读到什么"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Counter:\n    total = 0\n\n    def __init__(self):\n        self.total = self.total + 1\n\na = Counter()\nb = Counter()\nprint(Counter.total, a.total, b.total)\n```",
+      "zh": "下面代码输出什么？\n```python\nclass Counter:\n    total = 0\n\n    def __init__(self):\n        self.total = self.total + 1\n\na = Counter()\nb = Counter()\nprint(Counter.total, a.total, b.total)\n```"
+    },
+    "explanation": {
+      "en": "Reading `self.total` finds the class variable 0, but assigning to `self.total` creates a new instance attribute; the class variable is never updated, so `Counter.total` stays 0. Each object gets its own `total` equal to 1. To count instances, the constructor must assign through the class name, `Counter.total = Counter.total + 1`.",
+      "zh": "读取 `self.total` 时会找到类变量 0，但给 `self.total` 赋值会新建一个实例属性；类变量本身没有被更新，所以 `Counter.total` 仍是 0。每个对象各自得到值为 1 的 `total`。要统计实例数量，构造函数必须通过类名赋值：`Counter.total = Counter.total + 1`。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 23",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "2 2 2",
+        "zh": "2 2 2"
+      },
+      {
+        "en": "0 0 0",
+        "zh": "0 0 0"
+      },
+      {
+        "en": "2 1 1",
+        "zh": "2 1 1"
+      },
+      {
+        "en": "0 1 1",
+        "zh": "0 1 1"
+      }
+    ],
+    "answer": 3,
+    "verification": "import contextlib, io\nsource = 'class Counter:\\n    total = 0\\n\\n    def __init__(self):\\n        self.total = self.total + 1\\n\\na = Counter()\\nb = Counter()\\nprint(Counter.total, a.total, b.total)\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == '0 1 1\\n'\n"
+  },
+  {
+    "id": "L6-029",
+    "chapter": "lecture6",
+    "topic": "composition",
+    "topicLabel": {
+      "en": "Objects as attributes",
+      "zh": "对象作为属性"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Reaching an object inside an object",
+      "zh": "访问对象里保存的对象"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Engine:\n    def __init__(self, power):\n        self.power = power\n\nclass Car:\n    def __init__(self, engine):\n        self.engine = engine\n\nmotor = Engine(120)\ncar = Car(motor)\nprint(car.engine.power)\n```",
+      "zh": "下面代码输出什么？\n```python\nclass Engine:\n    def __init__(self, power):\n        self.power = power\n\nclass Car:\n    def __init__(self, engine):\n        self.engine = engine\n\nmotor = Engine(120)\ncar = Car(motor)\nprint(car.engine.power)\n```"
+    },
+    "explanation": {
+      "en": "The car stores the engine object it receives, so `car.engine` gives back that object and `.power` then reads its attribute, producing 120. An object can hold another object as an attribute just as easily as it holds a number. The chain of dots follows the references from the car to its engine and then to the power value.",
+      "zh": "汽车对象保存了传入的发动机对象，因此 `car.engine` 会取回这个对象，再用 `.power` 读取它的属性，得到 120。一个对象可以像保存数字一样保存另一个对象作为属性。连续的属性访问沿着引用从汽车走到发动机，再走到功率值。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 25",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "120",
+        "zh": "120"
+      },
+      {
+        "en": "engine",
+        "zh": "engine"
+      },
+      {
+        "en": "Car",
+        "zh": "Car"
+      },
+      {
+        "en": "AttributeError",
+        "zh": "AttributeError"
+      }
+    ],
+    "answer": 0,
+    "verification": "import contextlib, io\nsource = 'class Engine:\\n    def __init__(self, power):\\n        self.power = power\\n\\nclass Car:\\n    def __init__(self, engine):\\n        self.engine = engine\\n\\nmotor = Engine(120)\\ncar = Car(motor)\\nprint(car.engine.power)\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == '120\\n'\n"
+  },
+  {
+    "id": "L6-030",
+    "chapter": "lecture6",
+    "topic": "composition",
+    "topicLabel": {
+      "en": "Objects as attributes",
+      "zh": "对象作为属性"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Delegating to a composed object",
+      "zh": "把操作委托给内部对象"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Wheel:\n    def __init__(self, size):\n        self.size = size\n\n    def grow(self, amount):\n        self.size += amount\n\nclass Bike:\n    def __init__(self, wheel):\n        self.wheel = wheel\n\n    def upgrade(self):\n        self.wheel.grow(2)\n\nbike = Bike(Wheel(10))\nbike.upgrade()\nprint(bike.wheel.size)\n```",
+      "zh": "下面代码输出什么？\n```python\nclass Wheel:\n    def __init__(self, size):\n        self.size = size\n\n    def grow(self, amount):\n        self.size += amount\n\nclass Bike:\n    def __init__(self, wheel):\n        self.wheel = wheel\n\n    def upgrade(self):\n        self.wheel.grow(2)\n\nbike = Bike(Wheel(10))\nbike.upgrade()\nprint(bike.wheel.size)\n```"
+    },
+    "explanation": {
+      "en": "`upgrade` asks the stored wheel to grow by 2, and the wheel changes its own `size` from 10 to 12. The bike still holds the same wheel object, so reading `bike.wheel.size` shows the updated value. This delegation keeps the wheel in charge of wheel data instead of the bike editing it directly.",
+      "zh": "`upgrade` 请求保存的车轮增长 2，车轮自己把 `size` 从 10 改成 12。自行车仍然持有同一个车轮对象，因此读取 `bike.wheel.size` 会看到更新后的值。这种委托让车轮管理自己的数据，而不是由自行车直接修改。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 25",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "AttributeError",
+        "zh": "AttributeError"
+      },
+      {
+        "en": "12",
+        "zh": "12"
+      },
+      {
+        "en": "10",
+        "zh": "10"
+      },
+      {
+        "en": "2",
+        "zh": "2"
+      }
+    ],
+    "answer": 1,
+    "verification": "import contextlib, io\nsource = 'class Wheel:\\n    def __init__(self, size):\\n        self.size = size\\n\\n    def grow(self, amount):\\n        self.size += amount\\n\\nclass Bike:\\n    def __init__(self, wheel):\\n        self.wheel = wheel\\n\\n    def upgrade(self):\\n        self.wheel.grow(2)\\n\\nbike = Bike(Wheel(10))\\nbike.upgrade()\\nprint(bike.wheel.size)\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == '12\\n'\n"
+  },
+  {
+    "id": "L6-031",
+    "chapter": "lecture6",
+    "topic": "composition",
+    "topicLabel": {
+      "en": "Objects as attributes",
+      "zh": "对象作为属性"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Moving through the center object",
+      "zh": "通过中心对象移动圆"
+    },
+    "prompt": {
+      "en": "A `Circle` constructor stores a `CenterPoint` object in `self._center`. Which method implementation correctly moves the circle by asking its center point to move?",
+      "zh": "`Circle` 的构造函数把 `CenterPoint` 对象保存到 `self._center`。哪种方法实现能正确请求中心点移动，从而移动整个圆？"
+    },
+    "explanation": {
+      "en": "The circle owns a center object, so moving the circle means calling the move method on that stored object through `self._center`. Writing `self.move_center(value)` would call a method on the circle itself, and `self._center = value` would replace the object instead of moving it. The composition example in the lecture uses exactly this delegation.",
+      "zh": "圆拥有一个中心对象，所以移动圆就是通过 `self._center` 调用那个已保存对象上的移动方法。写成 `self.move_center(value)` 会调用圆自己的方法，而 `self._center = value` 是把对象整个替换掉，并不是移动。讲义中的组合示例正是使用这种委托方式。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 25",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "move_center(self._center, value)",
+        "zh": "move_center(self._center, value)"
+      },
+      {
+        "en": "self._center = value",
+        "zh": "self._center = value"
+      },
+      {
+        "en": "self._center.move_center(value)",
+        "zh": "self._center.move_center(value)"
+      },
+      {
+        "en": "self.move_center(value)",
+        "zh": "self.move_center(value)"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "id": "L6-032",
+    "chapter": "lecture6",
+    "topic": "copying",
+    "topicLabel": {
+      "en": "Copying & object references",
+      "zh": "对象复制与引用"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Two names, one object",
+      "zh": "两个名字一个对象"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Circle:\n    def __init__(self, r):\n        self.radius = r\n\na = Circle(2)\nb = a\nb.radius = 100\nprint(a.radius)\n```",
+      "zh": "下面代码输出什么？\n```python\nclass Circle:\n    def __init__(self, r):\n        self.radius = r\n\na = Circle(2)\nb = a\nb.radius = 100\nprint(a.radius)\n```"
+    },
+    "explanation": {
+      "en": "`b = a` does not copy the object; it only adds a second name for the same object. Changing `b.radius` therefore changes the single object that both variables reference, so reading `a.radius` shows 100. Creating an independent copy needs a method or another construct that builds a new object, as in the next examples.",
+      "zh": "`b = a` 并不复制对象，只是给同一个对象再起一个名字。因此修改 `b.radius` 改的是两个变量共同指向的那唯一一个对象，读取 `a.radius` 得到 100。要得到独立副本，需要真正创建一个新对象的方法，后面的例子会展示这一点。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 26",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "2",
+        "zh": "2"
+      },
+      {
+        "en": "None",
+        "zh": "None"
+      },
+      {
+        "en": "AttributeError",
+        "zh": "AttributeError"
+      },
+      {
+        "en": "100",
+        "zh": "100"
+      }
+    ],
+    "answer": 3,
+    "verification": "import contextlib, io\nsource = 'class Circle:\\n    def __init__(self, r):\\n        self.radius = r\\n\\na = Circle(2)\\nb = a\\nb.radius = 100\\nprint(a.radius)\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == '100\\n'\n"
+  },
+  {
+    "id": "L6-033",
+    "chapter": "lecture6",
+    "topic": "copying",
+    "topicLabel": {
+      "en": "Copying & object references",
+      "zh": "对象复制与引用"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "An independent copy",
+      "zh": "真正独立的副本"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Circle:\n    def __init__(self, r):\n        self.__radius = r\n\n    def copy(self):\n        return Circle(self.__radius)\n\n    def set_radius(self, r):\n        self.__radius = r\n\n    def get_radius(self):\n        return self.__radius\n\na = Circle(2)\nb = a.copy()\nb.set_radius(100)\nprint(a.get_radius())\n```",
+      "zh": "下面代码输出什么？\n```python\nclass Circle:\n    def __init__(self, r):\n        self.__radius = r\n\n    def copy(self):\n        return Circle(self.__radius)\n\n    def set_radius(self, r):\n        self.__radius = r\n\n    def get_radius(self):\n        return self.__radius\n\na = Circle(2)\nb = a.copy()\nb.set_radius(100)\nprint(a.get_radius())\n```"
+    },
+    "explanation": {
+      "en": "`copy` constructs a new `Circle` with the current radius, so `a` and `b` are different objects with their own private attributes. Setting the radius of `b` to 100 therefore has no effect on `a`, whose radius stays 2. This is the pattern the lecture uses to get an independent object instead of a second reference.",
+      "zh": "`copy` 用当前的半径构造一个新的 `Circle`，因此 `a` 与 `b` 是各自拥有私有属性的不同对象。把 `b` 的半径设置为 100 不会影响 `a`，`a` 的半径仍是 2。这正是讲义中用来获得独立对象、而不是再加一个引用的写法。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 28",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "2",
+        "zh": "2"
+      },
+      {
+        "en": "100",
+        "zh": "100"
+      },
+      {
+        "en": "AttributeError",
+        "zh": "AttributeError"
+      },
+      {
+        "en": "None",
+        "zh": "None"
+      }
+    ],
+    "answer": 0,
+    "verification": "import contextlib, io\nsource = 'class Circle:\\n    def __init__(self, r):\\n        self.__radius = r\\n\\n    def copy(self):\\n        return Circle(self.__radius)\\n\\n    def set_radius(self, r):\\n        self.__radius = r\\n\\n    def get_radius(self):\\n        return self.__radius\\n\\na = Circle(2)\\nb = a.copy()\\nb.set_radius(100)\\nprint(a.get_radius())\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == '2\\n'\n"
+  },
+  {
+    "id": "L6-034",
+    "chapter": "lecture6",
+    "topic": "copying",
+    "topicLabel": {
+      "en": "Copying & object references",
+      "zh": "对象复制与引用"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Alias and copy together",
+      "zh": "别名与副本同时出现"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Box:\n    def __init__(self, size):\n        self.size = size\n\n    def copy(self):\n        return Box(self.size)\n\nfirst = Box(5)\nsecond = first\nthird = first.copy()\nsecond.size = 9\nprint(first.size, third.size)\n```",
+      "zh": "下面代码输出什么？\n```python\nclass Box:\n    def __init__(self, size):\n        self.size = size\n\n    def copy(self):\n        return Box(self.size)\n\nfirst = Box(5)\nsecond = first\nthird = first.copy()\nsecond.size = 9\nprint(first.size, third.size)\n```"
+    },
+    "explanation": {
+      "en": "`second = first` creates an alias, so changing `second.size` also changes `first.size` to 9. `third` came from `copy()`, which built a separate object with the old size 5, so the alias change does not reach it. Reading the two values afterwards gives `9 5`: one shared object and one independent copy.",
+      "zh": "`second = first` 只是别名，所以修改 `second.size` 也会把 `first.size` 变成 9。`third` 来自 `copy()`，是一个带有旧值 5 的独立对象，别名的修改不会影响它。最后读取两个值得到 `9 5`：一个共享对象和一个独立副本。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 28",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "5 9",
+        "zh": "5 9"
+      },
+      {
+        "en": "9 5",
+        "zh": "9 5"
+      },
+      {
+        "en": "5 5",
+        "zh": "5 5"
+      },
+      {
+        "en": "9 9",
+        "zh": "9 9"
+      }
+    ],
+    "answer": 1,
+    "verification": "import contextlib, io\nsource = 'class Box:\\n    def __init__(self, size):\\n        self.size = size\\n\\n    def copy(self):\\n        return Box(self.size)\\n\\nfirst = Box(5)\\nsecond = first\\nthird = first.copy()\\nsecond.size = 9\\nprint(first.size, third.size)\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == '9 5\\n'\n"
+  },
+  {
+    "id": "L6-035",
+    "chapter": "lecture6",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated practice",
+      "zh": "综合应用"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Attribute or method in pandas",
+      "zh": "pandas中的属性与方法"
+    },
+    "prompt": {
+      "en": "In the lecture, a `DataFrame` is created with `stations = pd.DataFrame({...})`. Which line of that example correctly pairs an attribute with a method?",
+      "zh": "讲义中用 `stations = pd.DataFrame({...})` 创建了 `DataFrame`。下面哪一行正确区分了属性和方法？"
+    },
+    "explanation": {
+      "en": "Calling `pd.DataFrame(...)` invokes the constructor and returns an object. `stations.shape` has no parentheses, so it reads an attribute of that object, while `stations.sort_values(\"bikes\")` has parentheses and calls a method, which returns a new `DataFrame`. The pandas example shows that library objects follow the same rules as the classes defined in the lecture.",
+      "zh": "调用 `pd.DataFrame(...)` 会执行构造函数并返回一个对象。`stations.shape` 没有括号，读取的是对象的属性；`stations.sort_values(\"bikes\")` 带括号，调用的是方法，并返回新的 `DataFrame`。pandas 的例子说明，库里的对象和讲义中自己定义的类遵循相同规则。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 16",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Both lines call static methods of the class `Series`.",
+        "zh": "Both lines call static methods of the class `Series`."
+      },
+      {
+        "en": "Both lines create new classes named `shape` and `sort_values`.",
+        "zh": "Both lines create new classes named `shape` and `sort_values`."
+      },
+      {
+        "en": "`stations.shape` reads an attribute; `stations.sort_values(\"bikes\")` calls a method.",
+        "zh": "`stations.shape` reads an attribute; `stations.sort_values(\"bikes\")` calls a method."
+      },
+      {
+        "en": "`stations.shape` calls a method; `stations.sort_values(\"bikes\")` reads an attribute.",
+        "zh": "`stations.shape` calls a method; `stations.sort_values(\"bikes\")` reads an attribute."
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "id": "L6-036",
+    "chapter": "lecture6",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated practice",
+      "zh": "综合应用"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Class variable plus a copy",
+      "zh": "类变量与复制一起出现"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Circle:\n    number_circles = 0\n\n    def __init__(self, r):\n        self.__radius = r\n        Circle.number_circles += 1\n\n    def get_radius(self):\n        return self.__radius\n\n    def copy(self):\n        return Circle(self.__radius)\n\nfirst = Circle(3)\nsecond = first.copy()\nprint(Circle.number_circles, first.get_radius())\n```",
+      "zh": "下面代码输出什么？\n```python\nclass Circle:\n    number_circles = 0\n\n    def __init__(self, r):\n        self.__radius = r\n        Circle.number_circles += 1\n\n    def get_radius(self):\n        return self.__radius\n\n    def copy(self):\n        return Circle(self.__radius)\n\nfirst = Circle(3)\nsecond = first.copy()\nprint(Circle.number_circles, first.get_radius())\n```"
+    },
+    "explanation": {
+      "en": "`copy` calls the constructor with the current radius, so creating the copy also increments the class variable, giving 2 after one direct creation and one copy. The copy has its own radius equal to 3, and the original is unchanged, so `first.get_radius()` returns 3. Copying an object in this way still counts as creating a new instance.",
+      "zh": "`copy` 用当前半径调用构造函数，因此创建副本同样会增加类变量；一次直接创建加一次复制之后得到 2。副本拥有自己的半径 3，而原对象未被修改，所以 `first.get_radius()` 返回 3。用这种方式复制对象，依然算创建了一个新实例。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 23",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "1 3",
+        "zh": "1 3"
+      },
+      {
+        "en": "2 6",
+        "zh": "2 6"
+      },
+      {
+        "en": "1 6",
+        "zh": "1 6"
+      },
+      {
+        "en": "2 3",
+        "zh": "2 3"
+      }
+    ],
+    "answer": 3,
+    "verification": "import contextlib, io\nsource = 'class Circle:\\n    number_circles = 0\\n\\n    def __init__(self, r):\\n        self.__radius = r\\n        Circle.number_circles += 1\\n\\n    def get_radius(self):\\n        return self.__radius\\n\\n    def copy(self):\\n        return Circle(self.__radius)\\n\\nfirst = Circle(3)\\nsecond = first.copy()\\nprint(Circle.number_circles, first.get_radius())\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == '2 3\\n'\n"
+  },
+  {
+    "id": "L6-037",
+    "chapter": "lecture6",
+    "topic": "class-definition",
+    "topicLabel": {
+      "en": "Class definitions & instances",
+      "zh": "类的定义与实例"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "A usable empty class",
+      "zh": "可实例化的空类"
+    },
+    "prompt": {
+      "en": "Define a class `Marker` with no attributes and no methods, using only `pass` in its body. Then complete `make_marker()` so that it returns a new `Marker` object. Do not print anything.",
+      "zh": "定义一个没有任何属性和方法的类 `Marker`，类体只写 `pass`。补全 `make_marker()`，使它返回一个新的 `Marker` 对象。不要打印任何内容。"
+    },
+    "explanation": {
+      "en": "`pass` keeps the empty class body valid, and calling the class name with parentheses creates a new instance. `make_marker` simply returns that object, so the tests can check both its class and the fact that two calls give different instances. Reading the function as a small factory makes the intent of the exercise clear.",
+      "zh": "`pass` 让空的类体保持语法合法，而给类名加上括号调用就会创建一个新实例。`make_marker` 直接把这个对象返回，因此测试既能检查它的类，也能确认两次调用得到不同实例。把函数理解成一个小的“工厂”，这道题的意图就很清楚。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 4",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Marker:\n    # Write your code here\n    pass\n\n\ndef make_marker():\n    # Write your code here\n    pass\n",
+    "solution": "class Marker:\n    pass\n\n\ndef make_marker():\n    return Marker()\n",
+    "tests": "marker = make_marker()\nassert isinstance(marker, Marker)\nassert type(marker).__name__ == \"Marker\"\nassert make_marker() is not marker\nassert isinstance(Marker(), Marker)\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks the class of the returned object, two distinct instances and direct construction with Marker().",
+      "zh": "检查返回对象的类、两次调用得到不同实例，以及直接用 Marker() 构造。"
+    }
+  },
+  {
+    "id": "L6-038",
+    "chapter": "lecture6",
+    "topic": "constructor",
+    "topicLabel": {
+      "en": "Constructors & attributes",
+      "zh": "构造函数与属性"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Store two constructor arguments",
+      "zh": "保存构造函数的两个参数"
+    },
+    "prompt": {
+      "en": "Define a class `Book` whose constructor receives `title` and `pages` and stores them as attributes with the same names. No methods are required; do not print anything.",
+      "zh": "定义一个类 `Book`，构造函数接收 `title` 和 `pages`，并把它们保存为同名属性。不需要方法，也不要打印任何内容。"
+    },
+    "explanation": {
+      "en": "The constructor receives the two arguments and stores them on `self`, so every `Book` object carries its own title and page count. Nothing needs to be printed because the tests read the attributes directly. Remember that `self.title` creates an attribute of that object, while a plain local name would disappear when the constructor ends.",
+      "zh": "构造函数接收两个参数并保存到 `self` 上，因此每个 `Book` 对象都带有自己的书名和页数。不需要打印，因为测试会直接读取属性。注意 `self.title` 会为该对象创建属性，而普通局部变量在构造函数结束后就消失了。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Book:\n    def __init__(self, title, pages):\n        # Write your code here\n        pass\n",
+    "solution": "class Book:\n    def __init__(self, title, pages):\n        self.title = title\n        self.pages = pages\n",
+    "tests": "book = Book(\"Python Basics\", 320)\nassert book.title == \"Python Basics\"\nassert book.pages == 320\nother = Book(\"Data\", 1)\nassert (other.title, other.pages) == (\"Data\", 1)\nassert Book(title=\"Refactor\", pages=42).title == \"Refactor\"\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks both attributes, a second book and construction with keyword arguments.",
+      "zh": "检查两个属性、另一本书以及用关键字参数构造对象。"
+    }
+  },
+  {
+    "id": "L6-039",
+    "chapter": "lecture6",
+    "topic": "constructor",
+    "topicLabel": {
+      "en": "Constructors & attributes",
+      "zh": "构造函数与属性"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "A default label in the constructor",
+      "zh": "构造函数中的默认标签"
+    },
+    "prompt": {
+      "en": "Define a class `Circle` whose constructor receives `radius` and an optional `label` with default value `\"circle\"`. Store both as attributes of the same name. No methods are required.",
+      "zh": "定义一个类 `Circle`，构造函数接收 `radius` 和带默认值 `\"circle\"` 的可选参数 `label`，并把两者保存为同名属性。不需要方法。"
+    },
+    "explanation": {
+      "en": "A default parameter value is used only when the caller omits that argument, so `Circle(2)` stores the label `\"circle\"` while `Circle(5, \"target\")` overrides it. Storing both values on `self` keeps them with the object. Defaults make constructors convenient without making all circles share one label.",
+      "zh": "只有在调用者省略该参数时才会使用默认值，所以 `Circle(2)` 保存标签 `\"circle\"`，而 `Circle(5, \"target\")` 会覆盖它。把两个值都保存到 `self` 上，它们就随着对象一起存在。默认值让构造函数更好用，但不会让所有圆共享同一个标签。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Circle:\n    def __init__(self, radius, label=\"circle\"):\n        # Write your code here\n        pass\n",
+    "solution": "class Circle:\n    def __init__(self, radius, label=\"circle\"):\n        self.radius = radius\n        self.label = label\n",
+    "tests": "plain = Circle(2)\nassert plain.radius == 2 and plain.label == \"circle\"\ntarget = Circle(5, \"target\")\nassert target.label == \"target\"\nunit = Circle(radius=1, label=\"unit\")\nassert unit.radius == 1 and unit.label == \"unit\"\nassert Circle(3, \"dot\").label == \"dot\"\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks the default label, an explicit label and construction with keyword arguments.",
+      "zh": "检查默认标签、显式标签以及用关键字参数构造对象。"
+    }
+  },
+  {
+    "id": "L6-040",
+    "chapter": "lecture6",
+    "topic": "constructor",
+    "topicLabel": {
+      "en": "Constructors & attributes",
+      "zh": "构造函数与属性"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "An optional list without sharing",
+      "zh": "不共享的可选列表"
+    },
+    "prompt": {
+      "en": "Define a class `Student` whose constructor receives `name` and an optional `scores` list with default `None`. Store `name` and store a list copy of the scores: use an empty list when `scores` is None. Two students created without scores must never share the same list.",
+      "zh": "定义一个类 `Student`，构造函数接收 `name` 和默认值为 `None` 的可选列表 `scores`。保存 `name`，并保存 `scores` 的列表副本：`scores` 为 None 时保存空列表。两个用默认值创建的学生不能共享同一个列表。"
+    },
+    "explanation": {
+      "en": "Using `scores=None` avoids the classic mutable default trap: the empty list is created inside the constructor, so each student receives a separate list. `list(scores)` also copies values passed by the caller, which prevents later changes to the caller list from leaking into the object. Without the copy, two instances could end up sharing or aliasing the same list.",
+      "zh": "用 `scores=None` 可以避开经典的可变默认值陷阱：空列表在构造函数内部创建，所以每个学生都拿到自己的列表。`list(scores)` 还会复制调用者传入的内容，避免之后对原列表的修改泄漏进对象。如果不做复制，两个实例就可能共享或别名同一个列表。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 5",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Student:\n    def __init__(self, name, scores=None):\n        # Write your code here\n        pass\n",
+    "solution": "class Student:\n    def __init__(self, name, scores=None):\n        self.name = name\n        if scores is None:\n            self.scores = []\n        else:\n            self.scores = list(scores)\n",
+    "tests": "anna = Student(\"Ann\")\nbob = Student(\"Bob\")\nanna.scores.append(90)\nassert bob.scores == []\ngiven = [70, 80]\ncara = Student(\"Cara\", given)\ncara.scores.append(95)\nassert given == [70, 80]\nassert cara.scores == [70, 80, 95]\nassert Student(\"Dan\", ()).scores == []\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks the empty-list default, independence of two students, copying the caller's list and an empty tuple input.",
+      "zh": "检查空列表默认值、两个学生互相独立、复制调用者的列表，以及传入空元组的情况。"
+    }
+  },
+  {
+    "id": "L6-041",
+    "chapter": "lecture6",
+    "topic": "methods",
+    "topicLabel": {
+      "en": "Methods & self",
+      "zh": "方法与self"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "An area method",
+      "zh": "计算面积的方法"
+    },
+    "prompt": {
+      "en": "Define a class `Circle` whose constructor receives `radius`. Add a method `get_area()` that returns `math.pi * radius ** 2`. Import `math` and use `math.pi`; do not round the result.",
+      "zh": "定义一个类 `Circle`，构造函数接收 `radius`。添加方法 `get_area()`，返回 `math.pi * radius ** 2`。导入 `math` 并使用 `math.pi`，不要对结果取整。"
+    },
+    "explanation": {
+      "en": "The constructor stores the radius, and `get_area` reads it through `self` and returns the computed value. Because the method returns the result, the caller can compare or reuse it, and nothing is printed. A radius of 0 is the natural boundary: the area is then 0 as well.",
+      "zh": "构造函数保存半径，`get_area` 通过 `self` 读取它并返回计算结果。方法用 return 把结果交给调用者，方便比较或继续使用，而且不会打印任何内容。半径为 0 是很自然的边界：此时面积也是 0。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "import math\n\n\nclass Circle:\n    def __init__(self, radius):\n        # Write your code here\n        pass\n\n    def get_area(self):\n        # Write your code here\n        pass\n",
+    "solution": "import math\n\n\nclass Circle:\n    def __init__(self, radius):\n        self.radius = radius\n\n    def get_area(self):\n        return math.pi * self.radius ** 2\n",
+    "tests": "import math\nassert abs(Circle(2).get_area() - 4 * math.pi) < 1e-9\nassert Circle(0).get_area() == 0\nassert Circle(3).radius == 3\nassert abs(Circle(1.5).get_area() - 2.25 * math.pi) < 1e-9\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks the area for radius 2, the zero-radius boundary, a decimal radius and the stored attribute.",
+      "zh": "检查半径 2 的面积、半径为 0 的边界、小数半径以及保存的属性。"
+    }
+  },
+  {
+    "id": "L6-042",
+    "chapter": "lecture6",
+    "topic": "methods",
+    "topicLabel": {
+      "en": "Methods & self",
+      "zh": "方法与self"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Changing state with methods",
+      "zh": "用方法修改对象状态"
+    },
+    "prompt": {
+      "en": "Define a class `Counter`. The constructor sets the value to 0. Add methods `increment()` (adds 1 and returns nothing), `reset()` (sets the value back to 0) and `get_value()` returning the current value.",
+      "zh": "定义一个类 `Counter`，构造函数把值设为 0。添加方法 `increment()`（加 1，不返回值）、`reset()`（把值重新设为 0）和返回当前值的 `get_value()`。"
+    },
+    "explanation": {
+      "en": "`increment` changes the attribute through `self`, and the change survives after the method returns because it is stored on the object. `get_value` reads the current attribute, and `reset` assigns 0 back to it. Each `Counter()` call creates a fresh object with its own value, so separate counters do not interfere.",
+      "zh": "`increment` 通过 `self` 修改属性，修改在方法返回后依然保留，因为数据保存在对象上。`get_value` 读取当前属性，`reset` 把 0 重新赋给它。每次 `Counter()` 都会创建拥有自己数值的新对象，所以不同计数器互不干扰。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 12",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Counter:\n    def __init__(self):\n        # Write your code here\n        pass\n\n    def increment(self):\n        # Write your code here\n        pass\n\n    def reset(self):\n        # Write your code here\n        pass\n\n    def get_value(self):\n        # Write your code here\n        pass\n",
+    "solution": "class Counter:\n    def __init__(self):\n        self.value = 0\n\n    def increment(self):\n        self.value += 1\n\n    def reset(self):\n        self.value = 0\n\n    def get_value(self):\n        return self.value\n",
+    "tests": "counter = Counter()\nassert counter.get_value() == 0\ncounter.increment()\ncounter.increment()\nassert counter.get_value() == 2\ncounter.reset()\nassert counter.get_value() == 0\ncounter.increment()\nother = Counter()\nassert other.get_value() == 0\nassert counter.get_value() == 1\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks the initial value, repeated increments, reset and a second independent counter.",
+      "zh": "检查初始值、连续自增、重置以及另一个独立计数器。"
+    }
+  },
+  {
+    "id": "L6-043",
+    "chapter": "lecture6",
+    "topic": "methods",
+    "topicLabel": {
+      "en": "Methods & self",
+      "zh": "方法与self"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "A play limit method",
+      "zh": "带播放上限的方法"
+    },
+    "prompt": {
+      "en": "Define a class `Track` whose constructor receives `title` and `max_plays`, and starts `plays` at 0. Method `play()` increases `plays` by 1 and returns True while `plays` is below `max_plays`; when the limit is already reached it returns False and changes nothing. Method `get_plays()` returns the current count.",
+      "zh": "定义一个类 `Track`，构造函数接收 `title` 和 `max_plays`，并让 `plays` 从 0 开始。方法 `play()` 在 `plays` 小于 `max_plays` 时把它加 1 并返回 True；已经达到上限时返回 False 且不做修改。方法 `get_plays()` 返回当前播放次数。"
+    },
+    "explanation": {
+      "en": "`play` checks the limit before changing the state and returns a boolean so the caller can tell whether the play happened. Once `plays` reaches `max_plays`, further calls return False and leave the count alone. A track with `max_plays` equal to 0 is the boundary case: it can never play and `get_plays` stays 0.",
+      "zh": "`play` 先检查上限再修改状态，并返回布尔值让调用者知道这次播放是否成功。当 `plays` 达到 `max_plays` 后，后续调用返回 False 且计数不变。`max_plays` 为 0 是边界情况：它一次也不能播放，`get_plays` 始终为 0。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 7",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Track:\n    def __init__(self, title, max_plays):\n        # Write your code here\n        pass\n\n    def play(self):\n        # Write your code here\n        pass\n\n    def get_plays(self):\n        # Write your code here\n        pass\n",
+    "solution": "class Track:\n    def __init__(self, title, max_plays):\n        self.title = title\n        self.max_plays = max_plays\n        self.plays = 0\n\n    def play(self):\n        if self.plays < self.max_plays:\n            self.plays += 1\n            return True\n        return False\n\n    def get_plays(self):\n        return self.plays\n",
+    "tests": "track = Track(\"Intro\", 2)\nassert track.get_plays() == 0\nassert track.play() is True\nassert track.play() is True\nassert track.play() is False\nassert track.get_plays() == 2\nsilent = Track(\"Silence\", 0)\nassert silent.play() is False\nassert silent.get_plays() == 0\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks the first plays, the limit boundary and a track whose max_plays is 0.",
+      "zh": "检查前几次播放、达到上限的边界，以及 max_plays 为 0 的音轨。"
+    }
+  },
+  {
+    "id": "L6-044",
+    "chapter": "lecture6",
+    "topic": "privacy",
+    "topicLabel": {
+      "en": "Private attributes & getters/setters",
+      "zh": "私有属性与getter/setter"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "A room with getters",
+      "zh": "带getter的房间"
+    },
+    "prompt": {
+      "en": "Define a class `Room` whose constructor receives `width` and `length` and stores them in private attributes named `__width` and `__length`. Add the getter methods `get_width()` and `get_length()`, plus `get_area()` returning width times length.",
+      "zh": "定义一个类 `Room`，构造函数接收 `width` 和 `length`，并把它们保存到私有属性 `__width` 和 `__length` 中。添加 getter 方法 `get_width()` 和 `get_length()`，以及返回宽乘长的 `get_area()`。"
+    },
+    "explanation": {
+      "en": "The constructor stores both numbers in private attributes beginning with two underscores, and the getters read them from inside the class where the mangled names match. `get_area` multiplies the two stored lengths and returns the result. Keeping the attributes private tells later code to use methods instead of raw attribute access.",
+      "zh": "构造函数把两个数值保存到以双下划线开头的私有属性中，getter 在类内部读取它们，此时名称改写后的名字是一致的。`get_area` 把保存的两个长度相乘并返回结果。把属性设为私有，是在提示后续代码应通过方法访问，而不是直接读写属性。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 18",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Room:\n    def __init__(self, width, length):\n        # Write your code here\n        pass\n\n    def get_width(self):\n        # Write your code here\n        pass\n\n    def get_length(self):\n        # Write your code here\n        pass\n\n    def get_area(self):\n        # Write your code here\n        pass\n",
+    "solution": "class Room:\n    def __init__(self, width, length):\n        self.__width = width\n        self.__length = length\n\n    def get_width(self):\n        return self.__width\n\n    def get_length(self):\n        return self.__length\n\n    def get_area(self):\n        return self.__width * self.__length\n",
+    "tests": "room = Room(3, 4)\nassert room.get_width() == 3\nassert room.get_length() == 4\nassert room.get_area() == 12\nassert Room(2.5, 2).get_area() == 5\nassert Room(0, 7).get_area() == 0\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks both getters, the area, a decimal size and the zero-width boundary.",
+      "zh": "检查两个 getter、面积、小数边长以及宽度为 0 的边界。"
+    }
+  },
+  {
+    "id": "L6-045",
+    "chapter": "lecture6",
+    "topic": "privacy",
+    "topicLabel": {
+      "en": "Private attributes & getters/setters",
+      "zh": "私有属性与getter/setter"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "A guarded bank balance",
+      "zh": "受保护的银行余额"
+    },
+    "prompt": {
+      "en": "Define a class `BankAccount` whose constructor receives `starting` and stores it in the private attribute `__balance`. Add `get_balance()`, `deposit(amount)` which adds the amount and returns the new balance, and `withdraw(amount)` which subtracts and returns True when the amount is at most the balance, otherwise leaves the balance unchanged and returns False.",
+      "zh": "定义一个类 `BankAccount`，构造函数接收 `starting` 并保存到私有属性 `__balance`。添加 `get_balance()`；`deposit(amount)` 存入金额并返回新余额；`withdraw(amount)` 在金额不超过余额时扣除并返回 True，否则保持余额不变并返回 False。"
+    },
+    "explanation": {
+      "en": "Deposits and withdrawals go through methods, so the balance can only change in controlled ways. `withdraw` compares the amount with the current balance first: an amount that is too large leaves the balance untouched and returns False, while an equal amount empties the account and returns True. `get_balance` exposes the value without exposing the private attribute itself.",
+      "zh": "存款和取款都通过方法完成，因此余额只能以受控方式变化。`withdraw` 先把金额与当前余额比较：金额过大时不改动余额并返回 False，正好相等时清空账户并返回 True。`get_balance` 只公开数值，而不直接暴露私有属性。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 20",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class BankAccount:\n    def __init__(self, starting):\n        # Write your code here\n        pass\n\n    def get_balance(self):\n        # Write your code here\n        pass\n\n    def deposit(self, amount):\n        # Write your code here\n        pass\n\n    def withdraw(self, amount):\n        # Write your code here\n        pass\n",
+    "solution": "class BankAccount:\n    def __init__(self, starting):\n        self.__balance = starting\n\n    def get_balance(self):\n        return self.__balance\n\n    def deposit(self, amount):\n        self.__balance = self.__balance + amount\n        return self.__balance\n\n    def withdraw(self, amount):\n        if amount <= self.__balance:\n            self.__balance = self.__balance - amount\n            return True\n        return False\n",
+    "tests": "account = BankAccount(100)\nassert account.get_balance() == 100\nassert account.deposit(25) == 125\nassert account.withdraw(125) is True\nassert account.get_balance() == 0\nassert account.withdraw(1) is False\nassert account.get_balance() == 0\nempty = BankAccount(0)\nassert empty.withdraw(0) is True\nassert BankAccount(40).deposit(0) == 40\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks a deposit, a withdrawal of the whole balance, a refused overdraw and the zero-amount boundaries.",
+      "zh": "检查存款、取出全部余额、超额取款被拒绝，以及金额为 0 的边界。"
+    }
+  },
+  {
+    "id": "L6-046",
+    "chapter": "lecture6",
+    "topic": "privacy",
+    "topicLabel": {
+      "en": "Private attributes & getters/setters",
+      "zh": "私有属性与getter/setter"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "A validated square setter",
+      "zh": "带校验的setter"
+    },
+    "prompt": {
+      "en": "Define a class `Square` whose constructor receives `side_length` and stores it in the private attribute `__side_length`. Add `get_side_length()`, `get_area()`, and `set_side_length(new_length)` which only accepts a strictly positive length; zero or negative values must leave the current length unchanged.",
+      "zh": "定义一个类 `Square`，构造函数接收 `side_length` 并保存到私有属性 `__side_length`。添加 `get_side_length()`、`get_area()`，以及 `set_side_length(new_length)`：只接受严格大于 0 的长度，0 或负数必须保持当前长度不变。"
+    },
+    "explanation": {
+      "en": "`set_side_length` validates before assigning, so zero and negative lengths are rejected and the previous value stays in place. The getter and `get_area` always read the validated value. This is the benefit of hiding the attribute: invalid states cannot slip in through direct assignment from outside the class.",
+      "zh": "`set_side_length` 先校验再赋值，因此 0 和负数会被拒绝，原来的长度保持不变。getter 与 `get_area` 读取的始终是通过校验的值。这正是隐藏属性的好处：非法状态无法通过类外的直接赋值混进来。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 31",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Square:\n    def __init__(self, side_length):\n        # Write your code here\n        pass\n\n    def get_side_length(self):\n        # Write your code here\n        pass\n\n    def set_side_length(self, new_length):\n        # Write your code here\n        pass\n\n    def get_area(self):\n        # Write your code here\n        pass\n",
+    "solution": "class Square:\n    def __init__(self, side_length):\n        self.__side_length = side_length\n\n    def get_side_length(self):\n        return self.__side_length\n\n    def set_side_length(self, new_length):\n        if new_length > 0:\n            self.__side_length = new_length\n\n    def get_area(self):\n        return self.__side_length ** 2\n",
+    "tests": "square = Square(3)\nassert square.get_side_length() == 3\nassert square.get_area() == 9\nsquare.set_side_length(5)\nassert square.get_side_length() == 5\nsquare.set_side_length(0)\nassert square.get_side_length() == 5\nsquare.set_side_length(-2)\nassert square.get_area() == 25\nassert Square(0.5).get_area() == 0.25\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks valid updates, the zero and negative boundaries and a decimal side length.",
+      "zh": "检查合法更新、0 与负数边界以及小数边长。"
+    }
+  },
+  {
+    "id": "L6-047",
+    "chapter": "lecture6",
+    "topic": "class-variables",
+    "topicLabel": {
+      "en": "Class variables & static methods",
+      "zh": "类变量与静态方法"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Counting tickets",
+      "zh": "统计票据数量"
+    },
+    "prompt": {
+      "en": "Define a class `Ticket` with the class variable `number_tickets = 0`. Its constructor takes no arguments and increases that class variable by one through the class name. Add the static method `total_created()` returning the class variable.",
+      "zh": "定义一个类 `Ticket`，带类变量 `number_tickets = 0`。构造函数不接受参数，并通过类名把这个类变量加一。添加静态方法 `total_created()`，返回该类变量。"
+    },
+    "explanation": {
+      "en": "The class variable belongs to the class, so the constructor must update `Ticket.number_tickets` rather than an instance attribute. The static method returns the current value of that class variable and can be called through the class name without creating an object. Creating a third ticket would make the counter report 3.",
+      "zh": "类变量属于类，所以构造函数必须更新 `Ticket.number_tickets`，而不是创建实例属性。静态方法返回这个类变量的当前值，可以不用创建对象而直接通过类名调用。如果再创建第三张票据，计数器会报告 3。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 23",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Ticket:\n    number_tickets = 0\n\n    def __init__(self):\n        # Write your code here\n        pass\n\n    @staticmethod\n    def total_created():\n        # Write your code here\n        pass\n",
+    "solution": "class Ticket:\n    number_tickets = 0\n\n    def __init__(self):\n        Ticket.number_tickets = Ticket.number_tickets + 1\n\n    @staticmethod\n    def total_created():\n        return Ticket.number_tickets\n",
+    "tests": "assert Ticket.total_created() == 0\nfirst = Ticket()\nassert Ticket.number_tickets == 1\nTicket()\nassert Ticket.total_created() == 2\nassert Ticket.number_tickets == 2\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks the initial count, the counter after construction and the static method result.",
+      "zh": "检查初始计数、创建对象后的计数器以及静态方法的返回值。"
+    }
+  },
+  {
+    "id": "L6-048",
+    "chapter": "lecture6",
+    "topic": "class-variables",
+    "topicLabel": {
+      "en": "Class variables & static methods",
+      "zh": "类变量与静态方法"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "A temperature static method",
+      "zh": "温度换算静态方法"
+    },
+    "prompt": {
+      "en": "Define a class `Temperature` with a single static method `celsius_to_fahrenheit(c)` that returns `c * 9 / 5 + 32`. It does not need `self` or any instance.",
+      "zh": "定义一个类 `Temperature`，其中只有一个静态方法 `celsius_to_fahrenheit(c)`，返回 `c * 9 / 5 + 32`。它不需要 `self`，也不需要创建实例。"
+    },
+    "explanation": {
+      "en": "A static method does not receive `self` because it does not depend on one particular object, and it is called as `Temperature.celsius_to_fahrenheit(...)`. The formula uses `9 / 5` so the division stays float-based. The method returns a value instead of printing, which makes it easy to test.",
+      "zh": "静态方法不依赖某一个具体对象，因此不接收 `self`，调用形式是 `Temperature.celsius_to_fahrenheit(...)`。公式中的 `9 / 5` 让除法按照浮点数进行。方法返回数值而不是打印，方便测试。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 22",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Temperature:\n    @staticmethod\n    def celsius_to_fahrenheit(c):\n        # Write your code here\n        pass\n",
+    "solution": "class Temperature:\n    @staticmethod\n    def celsius_to_fahrenheit(c):\n        return c * 9 / 5 + 32\n",
+    "tests": "assert Temperature.celsius_to_fahrenheit(0) == 32\nassert Temperature.celsius_to_fahrenheit(100) == 212\nassert Temperature.celsius_to_fahrenheit(-40) == -40\nassert Temperature.celsius_to_fahrenheit(10) == 50\nassert abs(Temperature.celsius_to_fahrenheit(37) - 98.6) < 1e-9\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks two familiar conversions, the -40 boundary and a decimal result.",
+      "zh": "检查两个常见换算、-40 边界以及小数结果。"
+    }
+  },
+  {
+    "id": "L6-049",
+    "chapter": "lecture6",
+    "topic": "class-variables",
+    "topicLabel": {
+      "en": "Class variables & static methods",
+      "zh": "类变量与静态方法"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "A shared id sequence",
+      "zh": "共享的编号序列"
+    },
+    "prompt": {
+      "en": "Define a class `IdGenerator` with the class variable `next_id = 1`. Its constructor stores `self.id = IdGenerator.next_id` and then increases `IdGenerator.next_id` by one. Add the static method `peek()` returning the id that the next constructor call will use.",
+      "zh": "定义一个类 `IdGenerator`，带类变量 `next_id = 1`。构造函数先保存 `self.id = IdGenerator.next_id`，再把 `IdGenerator.next_id` 加一。添加静态方法 `peek()`，返回下一次构造函数将使用的编号。"
+    },
+    "explanation": {
+      "en": "Each constructor takes the current `next_id` for the object and then increases the class-level counter, so ids come out as 1, 2, 3, ... without duplicates. `peek` is static because it reports the class counter and needs no instance. Keeping the counter on the class means all generators share one sequence.",
+      "zh": "每次构造都先取当前的 `next_id` 给对象，再让类级计数器加一，因此编号依次是 1、2、3……不会重复。`peek` 只是报告类计数器，不需要实例，所以声明为静态方法。把计数器放在类上，意味着所有生成器共享同一个序列。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 23",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class IdGenerator:\n    next_id = 1\n\n    def __init__(self):\n        # Write your code here\n        pass\n\n    @staticmethod\n    def peek():\n        # Write your code here\n        pass\n",
+    "solution": "class IdGenerator:\n    next_id = 1\n\n    def __init__(self):\n        self.id = IdGenerator.next_id\n        IdGenerator.next_id += 1\n\n    @staticmethod\n    def peek():\n        return IdGenerator.next_id\n",
+    "tests": "assert IdGenerator.peek() == 1\nfirst = IdGenerator()\nsecond = IdGenerator()\nassert first.id == 1\nassert second.id == 2\nassert IdGenerator.next_id == 3\nassert IdGenerator.peek() == 3\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks the starting id, two generated ids and the class counter afterwards.",
+      "zh": "检查起始编号、先后生成的两个编号以及之后的类计数器。"
+    }
+  },
+  {
+    "id": "L6-050",
+    "chapter": "lecture6",
+    "topic": "composition",
+    "topicLabel": {
+      "en": "Objects as attributes",
+      "zh": "对象作为属性"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "A rectangle around a point",
+      "zh": "以点为角点的矩形"
+    },
+    "prompt": {
+      "en": "The `Point` class is provided in the setup code. Define a class `Rectangle` whose constructor receives `top_left`, `width` and `height`, storing them as attributes of the same names (`top_left` is a `Point`). Add `get_area()` and `get_top_left()`, which returns the coordinates as a tuple `(x, y)`.",
+      "zh": "setup 中已提供 `Point` 类。定义一个类 `Rectangle`，构造函数接收 `top_left`、`width` 和 `height`，并把它们保存为同名属性（`top_left` 是 `Point` 对象）。添加 `get_area()`，以及返回坐标元组 `(x, y)` 的 `get_top_left()`。"
+    },
+    "explanation": {
+      "en": "A `Rectangle` receives a `Point` object and keeps it as an attribute, so the rectangle and its corner stay connected while remaining separate objects. `get_top_left` reads the point's x and y and returns a new tuple instead of the point itself. `get_area` uses only the two numbers, showing that plain values and objects mix in one class.",
+      "zh": "`Rectangle` 接收一个 `Point` 对象并把它保存为属性，矩形与角点因此保持关联，但仍是各自独立的对象。`get_top_left` 读取该点的 x 与 y，返回新的元组而不是点对象本身。`get_area` 只用两个数字计算面积，说明普通数值和对象可以在同一个类里混合使用。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 25",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Rectangle:\n    def __init__(self, top_left, width, height):\n        # Write your code here\n        pass\n\n    def get_area(self):\n        # Write your code here\n        pass\n\n    def get_top_left(self):\n        # Write your code here\n        pass\n",
+    "solution": "class Rectangle:\n    def __init__(self, top_left, width, height):\n        self.top_left = top_left\n        self.width = width\n        self.height = height\n\n    def get_area(self):\n        return self.width * self.height\n\n    def get_top_left(self):\n        return (self.top_left.x, self.top_left.y)\n",
+    "tests": "corner = Point(1, 2)\nrect = Rectangle(corner, 3, 4)\nassert rect.get_area() == 12\nassert rect.get_top_left() == (1, 2)\nassert rect.top_left is corner\nassert Rectangle(Point(0, 0), 0, 5).get_area() == 0\n",
+    "setup": "class Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n",
+    "packages": [],
+    "testHint": {
+      "en": "Checks the area, the stored corner point, object identity of top_left and a zero-width rectangle.",
+      "zh": "检查面积、保存的角点、top_left 的对象身份，以及宽度为 0 的矩形。"
+    }
+  },
+  {
+    "id": "L6-051",
+    "chapter": "lecture6",
+    "topic": "composition",
+    "topicLabel": {
+      "en": "Objects as attributes",
+      "zh": "对象作为属性"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "A car that delegates to its engine",
+      "zh": "把启动委托给发动机的汽车"
+    },
+    "prompt": {
+      "en": "The `Engine` class is provided in the setup code. Define a class `Car` whose constructor receives `engine` and stores it as `self.engine`. Add `start()`, which calls the engine's own `start()`, and `is_running()`, which returns the engine's `running` value.",
+      "zh": "setup 中已提供 `Engine` 类。定义一个类 `Car`，构造函数接收 `engine` 并保存到 `self.engine`。添加 `start()`，调用发动机自己的 `start()`；再添加 `is_running()`，返回发动机的 `running` 值。"
+    },
+    "explanation": {
+      "en": "The car stores the engine it receives and `start` delegates to `self.engine.start()`, so the engine owns its own running state. `is_running` asks the engine for that state instead of duplicating it in the car. Delegation like this keeps each class responsible for its own data.",
+      "zh": "汽车保存接收到的发动机对象，`start` 委托给 `self.engine.start()`，让发动机自己管理运行状态。`is_running` 直接询问发动机的状态，而不是在汽车里再存一份。这种委托让每个类只负责自己的数据。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 25",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Car:\n    def __init__(self, engine):\n        # Write your code here\n        pass\n\n    def start(self):\n        # Write your code here\n        pass\n\n    def is_running(self):\n        # Write your code here\n        pass\n",
+    "solution": "class Car:\n    def __init__(self, engine):\n        self.engine = engine\n\n    def start(self):\n        self.engine.start()\n\n    def is_running(self):\n        return self.engine.running\n",
+    "tests": "car = Car(Engine(100))\nassert car.engine.power == 100\nassert car.is_running() is False\ncar.start()\nassert car.is_running() is True\nother = Car(Engine(50))\nassert other.engine.power == 50\nassert other.is_running() is False\n",
+    "setup": "class Engine:\n    def __init__(self, power):\n        self.power = power\n        self.running = False\n\n    def start(self):\n        self.running = True\n",
+    "packages": [],
+    "testHint": {
+      "en": "Checks the stored engine, the initial state, starting and a second independent car.",
+      "zh": "检查保存的 engine、初始状态、启动，以及另一辆独立的汽车。"
+    }
+  },
+  {
+    "id": "L6-052",
+    "chapter": "lecture6",
+    "topic": "composition",
+    "topicLabel": {
+      "en": "Objects as attributes",
+      "zh": "对象作为属性"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "A circle with a private center",
+      "zh": "带私有中心的圆"
+    },
+    "prompt": {
+      "en": "The `Point` class is provided in the setup code. Define a class `Circle` whose constructor receives `radius` and `center`, storing the radius in the private attribute `__radius` and the point in `__center`. Add `get_radius()`, `get_center()` returning `(x, y)`, and `move(dx, dy)` which asks the stored point to move.",
+      "zh": "setup 中已提供 `Point` 类。定义一个类 `Circle`，构造函数接收 `radius` 和 `center`，把半径保存到私有属性 `__radius`，把点保存到 `__center`。添加 `get_radius()`、返回 `(x, y)` 的 `get_center()`，以及请求内部点移动的 `move(dx, dy)`。"
+    },
+    "explanation": {
+      "en": "The circle stores both values privately and moves its center by calling the point's own `move` method, so the center keeps control of its coordinates. `get_center` returns a new tuple rather than the internal point, which keeps the private attribute protected. Because the circle keeps a reference to the point passed to it, moving the circle also changes that point's coordinates.",
+      "zh": "圆把两个值都私有保存，并通过调用点自己的 `move` 方法来移动中心，因此坐标仍由点对象管理。`get_center` 返回新的元组而不是内部点对象，从而保护了私有属性。由于圆保存的是传入点对象的引用，移动圆时那个点的坐标也会一起改变。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 25",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Circle:\n    def __init__(self, radius, center):\n        # Write your code here\n        pass\n\n    def get_radius(self):\n        # Write your code here\n        pass\n\n    def get_center(self):\n        # Write your code here\n        pass\n\n    def move(self, dx, dy):\n        # Write your code here\n        pass\n",
+    "solution": "class Circle:\n    def __init__(self, radius, center):\n        self.__radius = radius\n        self.__center = center\n\n    def get_radius(self):\n        return self.__radius\n\n    def get_center(self):\n        return (self.__center.x, self.__center.y)\n\n    def move(self, dx, dy):\n        self.__center.move(dx, dy)\n",
+    "tests": "point = Point(1, 2)\ncircle = Circle(4, point)\nassert circle.get_radius() == 4\nassert circle.get_center() == (1, 2)\ncircle.move(2, 3)\nassert circle.get_center() == (3, 5)\nassert point.x == 3 and point.y == 5\nassert Circle(1, Point(0, 0)).get_center() == (0, 0)\n",
+    "setup": "class Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def move(self, dx, dy):\n        self.x = self.x + dx\n        self.y = self.y + dy\n",
+    "packages": [],
+    "testHint": {
+      "en": "Checks the radius, the center tuple, delegation after moving and the shared point object.",
+      "zh": "检查半径、中心元组、移动后的委托效果，以及共享的点对象。"
+    }
+  },
+  {
+    "id": "L6-053",
+    "chapter": "lecture6",
+    "topic": "copying",
+    "topicLabel": {
+      "en": "Copying & object references",
+      "zh": "对象复制与引用"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "A copy of a song",
+      "zh": "歌曲的副本"
+    },
+    "prompt": {
+      "en": "Define a class `Song` whose constructor receives `title` and `seconds`, stored as attributes of the same names. Add a method `copy()` that returns a new `Song` object with the same title and seconds; the copy must be an independent object.",
+      "zh": "定义一个类 `Song`，构造函数接收 `title` 和 `seconds`，保存为同名属性。添加方法 `copy()`，返回一个具有相同 title 和 seconds 的新 `Song` 对象；副本必须是独立对象。"
+    },
+    "explanation": {
+      "en": "The `copy` method builds a new `Song` from the current title and seconds instead of returning `self`. The copy starts with equal values but has its own attributes, so changing the original afterwards leaves the copy untouched. This is different from `clone = original`, which would only create a second name for the same object.",
+      "zh": "`copy` 用当前的书名和秒数构造一个新的 `Song`，而不是返回 `self`。副本的初始值与原来相同，但拥有自己的属性，因此之后修改原对象不会影响副本。这与 `clone = original` 不同：那种写法只是给同一个对象再起一个名字。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 29",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Song:\n    def __init__(self, title, seconds):\n        # Write your code here\n        pass\n\n    def copy(self):\n        # Write your code here\n        pass\n",
+    "solution": "class Song:\n    def __init__(self, title, seconds):\n        self.title = title\n        self.seconds = seconds\n\n    def copy(self):\n        return Song(self.title, self.seconds)\n",
+    "tests": "original = Song(\"Intro\", 30)\nclone = original.copy()\nassert clone is not original\nassert clone.title == \"Intro\"\nassert clone.seconds == 30\noriginal.title = \"Outro\"\nassert clone.title == \"Intro\"\nassert isinstance(clone, Song)\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks independence, equal values, mutation of the original and the class of the copy.",
+      "zh": "检查对象独立性、相同的属性值、修改原对象以及副本的类。"
+    }
+  },
+  {
+    "id": "L6-054",
+    "chapter": "lecture6",
+    "topic": "copying",
+    "topicLabel": {
+      "en": "Copying & object references",
+      "zh": "对象复制与引用"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "A point with copy and move",
+      "zh": "可复制可移动的点"
+    },
+    "prompt": {
+      "en": "Define a class `Point` whose constructor receives `x` and `y`, stored as attributes. Add `move(dx, dy)` which adds the offsets to the coordinates, and `copy()` which returns a new `Point` with the same coordinates.",
+      "zh": "定义一个类 `Point`，构造函数接收 `x` 和 `y` 并保存为属性。添加 `move(dx, dy)`，把偏移量加到坐标上；再添加 `copy()`，返回具有相同坐标的新 `Point`。"
+    },
+    "explanation": {
+      "en": "`copy` reads the current coordinates and passes them to a new `Point`, so the copy is independent from the original. `move` changes the object's own attributes through `self`, and because each copy has its own attributes, the other point does not move. This pattern is the usual way to give a class a copy method.",
+      "zh": "`copy` 读取当前坐标并传给一个新的 `Point`，因此副本与原对象相互独立。`move` 通过 `self` 修改对象自己的属性；由于每个副本都有自己的属性，另一个点不会跟着移动。这个写法就是给类添加复制方法时最常用的模式。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 28",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Point:\n    def __init__(self, x, y):\n        # Write your code here\n        pass\n\n    def move(self, dx, dy):\n        # Write your code here\n        pass\n\n    def copy(self):\n        # Write your code here\n        pass\n",
+    "solution": "class Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def move(self, dx, dy):\n        self.x = self.x + dx\n        self.y = self.y + dy\n\n    def copy(self):\n        return Point(self.x, self.y)\n",
+    "tests": "a = Point(1, 2)\nb = a.copy()\nassert b is not a\nassert (b.x, b.y) == (1, 2)\nb.move(10, 10)\nassert (a.x, a.y) == (1, 2)\nassert (b.x, b.y) == (11, 12)\na.move(-1, 0)\nassert (a.x, a.y) == (0, 2)\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks object identity, equal coordinates, and that moving one point leaves the other unchanged.",
+      "zh": "检查对象身份、坐标相同，以及移动一个点不影响另一个点。"
+    }
+  },
+  {
+    "id": "L6-055",
+    "chapter": "lecture6",
+    "topic": "copying",
+    "topicLabel": {
+      "en": "Copying & object references",
+      "zh": "对象复制与引用"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Copying an inventory list",
+      "zh": "复制库存列表"
+    },
+    "prompt": {
+      "en": "Define a class `Inventory` whose constructor accepts `items` with default `None`. Store a new list in `self.items`: empty when `items` is None, otherwise a list with the same elements. Add `add(item)` appending one item, and `copy()` returning a new `Inventory` built from a copy of the current list.",
+      "zh": "定义一个类 `Inventory`，构造函数接收默认值为 `None` 的 `items`。在 `self.items` 中保存一个新列表：`items` 为 None 时是空列表，否则是元素相同的列表。添加追加单个商品的 `add(item)`，以及用当前列表副本构造新 `Inventory` 的 `copy()`。"
+    },
+    "explanation": {
+      "en": "The constructor always builds a new list, and `copy()` goes through the constructor again, so the clone has a list of its own. Adding an item to one inventory therefore never changes the other. Copying the caller list in the constructor is the other half of the boundary: later changes to the input do not affect the stored data.",
+      "zh": "构造函数总会创建新列表，而 `copy()` 又通过构造函数生成克隆，所以副本拥有自己的列表。向一个库存添加商品不会影响另一个。在构造函数里复制调用者的列表是边界的另一半：之后修改输入不会影响已保存的数据。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 29",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Inventory:\n    def __init__(self, items=None):\n        # Write your code here\n        pass\n\n    def add(self, item):\n        # Write your code here\n        pass\n\n    def copy(self):\n        # Write your code here\n        pass\n",
+    "solution": "class Inventory:\n    def __init__(self, items=None):\n        if items is None:\n            self.items = []\n        else:\n            self.items = list(items)\n\n    def add(self, item):\n        self.items.append(item)\n\n    def copy(self):\n        return Inventory(self.items)\n",
+    "tests": "original = Inventory([\"pen\"])\nclone = original.copy()\nassert clone is not original\nclone.add(\"book\")\nassert original.items == [\"pen\"]\nassert clone.items == [\"pen\", \"book\"]\nempty = Inventory()\nassert empty.items == []\ngiven = [\"ruler\"]\nfilled = Inventory(given)\ngiven.append(\"eraser\")\nassert filled.items == [\"ruler\"]\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks list independence after adding, the empty default and copying the caller's list.",
+      "zh": "检查添加后列表互相独立、空默认值，以及复制调用者传入的列表。"
+    }
+  },
+  {
+    "id": "L6-056",
+    "chapter": "lecture6",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated practice",
+      "zh": "综合应用"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "A complete circle",
+      "zh": "完整的圆类"
+    },
+    "prompt": {
+      "en": "Define a class `Circle` with a private radius `__radius` and constructor `(radius)`. Add `get_radius()`, `set_radius(r)`, `get_area()` returning `math.pi * r ** 2`, and `get_circumference()` returning `2 * math.pi * r`. Import `math` and use `math.pi`; do not round the results.",
+      "zh": "定义一个类 `Circle`，带私有半径 `__radius` 和构造函数 `(radius)`。添加 `get_radius()`、`set_radius(r)`、返回 `math.pi * r ** 2` 的 `get_area()`，以及返回 `2 * math.pi * r` 的 `get_circumference()`。导入 `math` 并使用 `math.pi`，不要对结果取整。"
+    },
+    "explanation": {
+      "en": "Both getters read the private radius, and the two calculations use `math.pi`, so results stay precise until they are compared with a tolerance. The setter replaces the radius, and later calls immediately use the new value. A radius of 0 is the natural boundary, giving area and circumference 0.",
+      "zh": "两个读取半径的方法都访问私有半径，两个计算都使用 `math.pi`，因此结果在按容差比较之前保持精确。setter 替换半径后，之后调用会立刻使用新值。半径为 0 是自然的边界，此时面积和周长都是 0。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 21",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "import math\n\n\nclass Circle:\n    def __init__(self, radius):\n        # Write your code here\n        pass\n\n    def get_radius(self):\n        # Write your code here\n        pass\n\n    def set_radius(self, r):\n        # Write your code here\n        pass\n\n    def get_area(self):\n        # Write your code here\n        pass\n\n    def get_circumference(self):\n        # Write your code here\n        pass\n",
+    "solution": "import math\n\n\nclass Circle:\n    def __init__(self, radius):\n        self.__radius = radius\n\n    def get_radius(self):\n        return self.__radius\n\n    def set_radius(self, r):\n        self.__radius = r\n\n    def get_area(self):\n        return math.pi * self.__radius ** 2\n\n    def get_circumference(self):\n        return 2 * math.pi * self.__radius\n",
+    "tests": "import math\ncircle = Circle(2)\nassert circle.get_radius() == 2\nassert abs(circle.get_area() - 4 * math.pi) < 1e-9\nassert abs(circle.get_circumference() - 4 * math.pi) < 1e-9\ncircle.set_radius(1)\nassert abs(circle.get_area() - math.pi) < 1e-9\nzero = Circle(0)\nassert zero.get_area() == 0\nassert zero.get_circumference() == 0\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks the getter, area and circumference for radius 2, the setter and the zero-radius boundary.",
+      "zh": "检查半径 2 时的 getter、面积与周长，setter，以及半径为 0 的边界。"
+    }
+  },
+  {
+    "id": "L6-057",
+    "chapter": "lecture6",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated practice",
+      "zh": "综合应用"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "A bank account with a counter",
+      "zh": "带计数的银行账户"
+    },
+    "prompt": {
+      "en": "Define a class `BankAccount` with the class variable `number_accounts = 0` and a private `__balance`. The constructor receives `starting`, stores the balance and increases the class counter. Add `get_balance()`, `deposit(amount)` returning the new balance, `withdraw(amount)` returning True and subtracting only when the amount is at most the balance (otherwise False and no change), and the static method `total_accounts()` returning the counter.",
+      "zh": "定义一个类 `BankAccount`，带类变量 `number_accounts = 0` 和私有属性 `__balance`。构造函数接收 `starting`，保存余额并让类计数器加一。添加 `get_balance()`；`deposit(amount)` 返回新余额；`withdraw(amount)` 仅在金额不超过余额时扣除并返回 True，否则返回 False 且不修改；以及返回类计数器的静态方法 `total_accounts()`。"
+    },
+    "explanation": {
+      "en": "This class combines privacy, a class variable and a static method. The balance is private and changes only through deposit and withdraw, while every construction increments the shared account counter. The static method exposes the counter, so the tests can verify that no extra accounts were created and that withdrawal rules still hold.",
+      "zh": "这个类把私有属性、类变量和静态方法组合在一起。余额是私有的，只能通过存款和取款改变；每次构造都会增加共享的账户计数器。静态方法公开这个计数器，因此测试既能确认没有多创建账户，也能验证取款规则仍然成立。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 23",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class BankAccount:\n    number_accounts = 0\n\n    def __init__(self, starting):\n        # Write your code here\n        pass\n\n    def get_balance(self):\n        # Write your code here\n        pass\n\n    def deposit(self, amount):\n        # Write your code here\n        pass\n\n    def withdraw(self, amount):\n        # Write your code here\n        pass\n\n    @staticmethod\n    def total_accounts():\n        # Write your code here\n        pass\n",
+    "solution": "class BankAccount:\n    number_accounts = 0\n\n    def __init__(self, starting):\n        self.__balance = starting\n        BankAccount.number_accounts = BankAccount.number_accounts + 1\n\n    def get_balance(self):\n        return self.__balance\n\n    def deposit(self, amount):\n        self.__balance = self.__balance + amount\n        return self.__balance\n\n    def withdraw(self, amount):\n        if amount <= self.__balance:\n            self.__balance = self.__balance - amount\n            return True\n        return False\n\n    @staticmethod\n    def total_accounts():\n        return BankAccount.number_accounts\n",
+    "tests": "assert BankAccount.total_accounts() == 0\nfirst = BankAccount(50)\nsecond = BankAccount(0)\nassert BankAccount.number_accounts == 2\nassert first.get_balance() == 50\nassert first.deposit(10) == 60\nassert second.withdraw(5) is False\nassert second.get_balance() == 0\nassert first.withdraw(60) is True\nassert BankAccount.total_accounts() == 2\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks the account counter, a deposit, a refused withdrawal and a withdrawal of the whole balance.",
+      "zh": "检查账户计数、存款、被拒绝的取款，以及取出全部余额。"
+    }
+  },
+  {
+    "id": "L6-058",
+    "chapter": "lecture6",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated practice",
+      "zh": "综合应用"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "A cart made of products",
+      "zh": "由商品组成的购物车"
+    },
+    "prompt": {
+      "en": "The `Product` class is provided in the setup code. Define a class `Cart` whose constructor takes no extra arguments and starts a private empty list `__items`. Add `add(product)` appending one product, `count()` returning the number of items, `total()` returning the sum of the prices (0 for an empty cart), and `copy()` returning a new Cart whose list is separate but which contains the same product objects.",
+      "zh": "setup 中已提供 `Product` 类。定义一个类 `Cart`，构造函数不接受额外参数，并初始化私有空列表 `__items`。添加追加商品的 `add(product)`、返回商品数量的 `count()`、返回价格总和（空购物车为 0）的 `total()`，以及 `copy()`：返回列表独立、但包含同一批商品对象的新 Cart。"
+    },
+    "explanation": {
+      "en": "The cart keeps its products in a private list and delegates the price arithmetic to `total`, which sums the `price` attributes of the stored product objects. `copy()` builds a fresh cart and adds the same product objects again, so the two lists are separate even though the products are shared. That is a shallow copy: adding a product to one cart cannot affect the other.",
+      "zh": "购物车把商品保存在私有列表中，价格计算交给 `total` 完成，它对保存的商品对象的 `price` 属性求和。`copy()` 新建一个购物车并再次加入同一批商品对象，因此两个列表相互独立，但商品对象是共享的。这就是浅复制：向一个购物车添加商品不会影响另一个。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 24",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Cart:\n    def __init__(self):\n        # Write your code here\n        pass\n\n    def add(self, product):\n        # Write your code here\n        pass\n\n    def count(self):\n        # Write your code here\n        pass\n\n    def total(self):\n        # Write your code here\n        pass\n\n    def copy(self):\n        # Write your code here\n        pass\n",
+    "solution": "class Cart:\n    def __init__(self):\n        self.__items = []\n\n    def add(self, product):\n        self.__items.append(product)\n\n    def count(self):\n        return len(self.__items)\n\n    def total(self):\n        return sum(product.price for product in self.__items)\n\n    def copy(self):\n        clone = Cart()\n        for product in self.__items:\n            clone.add(product)\n        return clone\n",
+    "tests": "tea = Product(\"tea\", 3.5)\ncake = Product(\"cake\", 4.0)\ncart = Cart()\nassert cart.count() == 0\nassert cart.total() == 0\ncart.add(tea)\ncart.add(cake)\nassert cart.count() == 2\nassert abs(cart.total() - 7.5) < 1e-9\nclone = cart.copy()\nclone.add(Product(\"juice\", 2.5))\nassert cart.count() == 2\nassert clone.count() == 3\nassert abs(clone.total() - 10.0) < 1e-9\n",
+    "setup": "class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n",
+    "packages": [],
+    "testHint": {
+      "en": "Checks the empty cart, the price total, and that adding to the copy leaves the original cart unchanged.",
+      "zh": "检查空购物车、价格合计，以及向副本添加商品不影响原购物车。"
+    }
+  },
+  {
+    "id": "L6-059",
+    "chapter": "lecture6",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated practice",
+      "zh": "综合应用"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Copying a line of points",
+      "zh": "复制由点组成的线段"
+    },
+    "prompt": {
+      "en": "The `Point` class is provided in the setup code. Define a class `Line` whose constructor receives `start` and `end`, storing them in the private attributes `__start` and `__end`. Add `get_ends()` returning `((start.x, start.y), (end.x, end.y))`, `move(dx, dy)` moving both points, and `copy()` returning a new Line that contains copies of both points, so moving the copy never changes the original line.",
+      "zh": "setup 中已提供 `Point` 类。定义一个类 `Line`，构造函数接收 `start` 和 `end`，分别保存到私有属性 `__start`、`__end`。添加返回 `((start.x, start.y), (end.x, end.y))` 的 `get_ends()`、移动两个端点的 `move(dx, dy)`，以及 `copy()`：返回包含两个点副本的新 Line，使得移动副本永远不会改变原线段。"
+    },
+    "explanation": {
+      "en": "`copy()` asks each point for its own copy, so the new line owns two independent points and moving it cannot change the original line. `move` delegates to both stored points instead of editing coordinates directly, and `get_ends` returns plain tuples. Copying the contained objects is what makes the line copy independent, not just wrapping the same points in another Line.",
+      "zh": "`copy()` 让每个点各自复制，因此新线段拥有两个独立的点，移动它不会改变原线段。`move` 把移动委托给两个保存的点，而不是直接修改坐标；`get_ends` 返回普通元组。正是复制了内部对象，线段副本才真正独立，而不只是把同一批点再包进一个 Line。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 28",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Line:\n    def __init__(self, start, end):\n        # Write your code here\n        pass\n\n    def get_ends(self):\n        # Write your code here\n        pass\n\n    def move(self, dx, dy):\n        # Write your code here\n        pass\n\n    def copy(self):\n        # Write your code here\n        pass\n",
+    "solution": "class Line:\n    def __init__(self, start, end):\n        self.__start = start\n        self.__end = end\n\n    def get_ends(self):\n        return ((self.__start.x, self.__start.y), (self.__end.x, self.__end.y))\n\n    def move(self, dx, dy):\n        self.__start.move(dx, dy)\n        self.__end.move(dx, dy)\n\n    def copy(self):\n        return Line(self.__start.copy(), self.__end.copy())\n",
+    "tests": "a = Line(Point(0, 0), Point(3, 4))\nb = a.copy()\nassert b is not a\nassert b.get_ends() == ((0, 0), (3, 4))\nb.move(10, 10)\nassert a.get_ends() == ((0, 0), (3, 4))\nassert b.get_ends() == ((10, 10), (13, 14))\na.move(1, 1)\nassert a.get_ends() == ((1, 1), (4, 5))\nassert b.get_ends() == ((10, 10), (13, 14))\n",
+    "setup": "class Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def move(self, dx, dy):\n        self.x = self.x + dx\n        self.y = self.y + dy\n\n    def copy(self):\n        return Point(self.x, self.y)\n",
+    "packages": [],
+    "testHint": {
+      "en": "Checks copying, moving the copy, moving the original and the returned coordinate tuples.",
+      "zh": "检查复制、移动副本、移动原对象，以及返回的坐标元组。"
+    }
+  },
+  {
+    "id": "L6-060",
+    "chapter": "lecture6",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated practice",
+      "zh": "综合应用"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "A shelf that counts itself",
+      "zh": "会计数的书架"
+    },
+    "prompt": {
+      "en": "The `Book` class is provided in the setup code. Define a class `Shelf` with the class variable `number_shelves = 0`. Every constructor call creates a private empty list `__books` and increases the class variable. Add `add(book)` appending one book, `total_pages()` returning the sum of pages (0 when empty), and `copy()` returning a new Shelf that contains the same books in a new list; creating that copy also counts as a new shelf.",
+      "zh": "setup 中已提供 `Book` 类。定义一个类 `Shelf`，带类变量 `number_shelves = 0`。每次调用构造函数都创建私有空列表 `__books` 并让类变量加一。添加追加书籍的 `add(book)`、返回页数总和（空时为 0）的 `total_pages()`，以及 `copy()`：返回在新列表中包含同一批书籍的新 Shelf；创建该副本同样算新建一个书架。"
+    },
+    "explanation": {
+      "en": "The shelf counts itself when constructed, so creating an independent copy increases the class counter as well. `total_pages` reads the `pages` attribute of each stored book, a small example of composition in action. Copying creates a new list and fills it with the same book objects, so adding a book to the clone does not change the original shelf.",
+      "zh": "书架在构造时给自己计数，因此创建独立副本也会增加类计数器。`total_pages` 读取每本书的 `pages` 属性，这是组合的一个小例子。复制会新建列表并装入同一批书对象，所以向副本添加书籍不会改变原书架。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 6 · 6_Classes_filled.ipynb · cell 29",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Shelf:\n    number_shelves = 0\n\n    def __init__(self):\n        # Write your code here\n        pass\n\n    def add(self, book):\n        # Write your code here\n        pass\n\n    def total_pages(self):\n        # Write your code here\n        pass\n\n    def copy(self):\n        # Write your code here\n        pass\n",
+    "solution": "class Shelf:\n    number_shelves = 0\n\n    def __init__(self):\n        self.__books = []\n        Shelf.number_shelves += 1\n\n    def add(self, book):\n        self.__books.append(book)\n\n    def total_pages(self):\n        return sum(book.pages for book in self.__books)\n\n    def copy(self):\n        clone = Shelf()\n        for book in self.__books:\n            clone.add(book)\n        return clone\n",
+    "tests": "assert Shelf.number_shelves == 0\nshelf = Shelf()\nassert Shelf.number_shelves == 1\nshelf.add(Book(\"A\", 100))\nshelf.add(Book(\"B\", 50))\nassert shelf.total_pages() == 150\nclone = shelf.copy()\nassert Shelf.number_shelves == 2\nassert clone.total_pages() == 150\nclone.add(Book(\"C\", 25))\nassert shelf.total_pages() == 150\nassert clone.total_pages() == 175\nassert Shelf.number_shelves == 2\n",
+    "setup": "class Book:\n    def __init__(self, title, pages):\n        self.title = title\n        self.pages = pages\n",
+    "packages": [],
+    "testHint": {
+      "en": "Checks the shelf counter, page totals, copying, and that only the copy receives the extra book.",
+      "zh": "检查书架计数、总页数、复制，以及只有副本会多出那本书。"
+    }
+  }
+]

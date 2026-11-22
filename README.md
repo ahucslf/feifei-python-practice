@@ -1,6 +1,6 @@
 # 跟着飞飞老师突击编程
 
-按5份章节讲义和2份Tutorial编写的420道Python双语练习：每章60题，36道选择题、24道编程题。
+按10份章节讲义和2份Tutorial编写的720道Python双语练习：每章60题，36道选择题、24道编程题；新增 Classes、Dunder Methods、Iterators、Class Inheritance、Matplotlib 五章。
 
 练习网站：https://feifei-python-practice.onrender.com/ （镜像：https://ahucslf.github.io/feifei-python-practice/）
 

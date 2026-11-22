@@ -87,24 +87,24 @@ html.cute-font button:not(.option):not(.chapter-button):not(.font-picker-button)
 @font-face{font-family:'FeifeiEn6';src:url('assets/fonts/en-gochi-hand.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap;unicode-range:U+20-7e, U+a3, U+a5, U+b0, U+b7, U+d7, U+3c0, U+2013-2014, U+2018-2019, U+201c-201d, U+2026, U+20ac}
 @font-face{font-family:'FeifeiEn7';src:url('assets/fonts/en-gloria-hallelujah.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap;unicode-range:U+20-7e, U+a3, U+a5, U+b0, U+b7, U+d7, U+3c0, U+2013-2014, U+2018-2019, U+201c-201d, U+2026, U+20ac}
 @font-face{font-family:'FeifeiEn8';src:url('assets/fonts/en-bubblegum-sans.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap;unicode-range:U+20-7e, U+a3, U+a5, U+b0, U+b7, U+d7, U+3c0, U+2013-2014, U+2018-2019, U+201c-201d, U+2026, U+20ac}
-:root{--cute-title-font:'FeifeiFont3';--cute-en-font:'FeifeiENNone'}
-html[data-font-id="zcool-kuaile"]{--cute-title-font:'FeifeiFont0'}
-html[data-font-id="zcool-qingke-huangyou"]{--cute-title-font:'FeifeiFont1'}
-html[data-font-id="wdxl-lubrifont"]{--cute-title-font:'FeifeiFont2'}
-html[data-font-id="chiron-goround"]{--cute-title-font:'FeifeiFont3'}
-html[data-font-id="lxgw-975-yuan"]{--cute-title-font:'FeifeiFont4'}
-html[data-font-id="chill-round-gothic"]{--cute-title-font:'FeifeiFont5'}
-html[data-font-id="lxgw-wenkai"]{--cute-title-font:'FeifeiFont6'}
-html[data-font-id="lxgw-wenkai-mono"]{--cute-title-font:'FeifeiFont7'}
-html[data-font-id="lxgw-marker-gothic"]{--cute-title-font:'FeifeiFont8'}
-html[data-font-id="smiley-sans"]{--cute-title-font:'FeifeiFont9'}
-html[data-font-id="ma-shan-zheng"]{--cute-title-font:'FeifeiFont10'}
-html[data-font-id="long-cang"]{--cute-title-font:'FeifeiFont11'}
-html[data-font-id="zhi-mang-xing"]{--cute-title-font:'FeifeiFont12'}
-html[data-font-id="liu-jian-mao-cao"]{--cute-title-font:'FeifeiFont13'}
-html[data-font-id="zcool-xiaowei"]{--cute-title-font:'FeifeiFont14'}
-html[data-font-id="chocolate-classical-sans"]{--cute-title-font:'FeifeiFont15'}
-html[data-font-id="cactus-classical-serif"]{--cute-title-font:'FeifeiFont16'}
+:root{--cute-title-font:'FeifeiFont3','FeifeiSupplement';--cute-en-font:'FeifeiENNone'}
+html[data-font-id="zcool-kuaile"]{--cute-title-font:'FeifeiFont0','FeifeiSupplement'}
+html[data-font-id="zcool-qingke-huangyou"]{--cute-title-font:'FeifeiFont1','FeifeiSupplement'}
+html[data-font-id="wdxl-lubrifont"]{--cute-title-font:'FeifeiFont2','FeifeiSupplement'}
+html[data-font-id="chiron-goround"]{--cute-title-font:'FeifeiFont3','FeifeiSupplement'}
+html[data-font-id="lxgw-975-yuan"]{--cute-title-font:'FeifeiFont4','FeifeiSupplement'}
+html[data-font-id="chill-round-gothic"]{--cute-title-font:'FeifeiFont5','FeifeiSupplement'}
+html[data-font-id="lxgw-wenkai"]{--cute-title-font:'FeifeiFont6','FeifeiSupplement'}
+html[data-font-id="lxgw-wenkai-mono"]{--cute-title-font:'FeifeiFont7','FeifeiSupplement'}
+html[data-font-id="lxgw-marker-gothic"]{--cute-title-font:'FeifeiFont8','FeifeiSupplement'}
+html[data-font-id="smiley-sans"]{--cute-title-font:'FeifeiFont9','FeifeiSupplement'}
+html[data-font-id="ma-shan-zheng"]{--cute-title-font:'FeifeiFont10','FeifeiSupplement'}
+html[data-font-id="long-cang"]{--cute-title-font:'FeifeiFont11','FeifeiSupplement'}
+html[data-font-id="zhi-mang-xing"]{--cute-title-font:'FeifeiFont12','FeifeiSupplement'}
+html[data-font-id="liu-jian-mao-cao"]{--cute-title-font:'FeifeiFont13','FeifeiSupplement'}
+html[data-font-id="zcool-xiaowei"]{--cute-title-font:'FeifeiFont14','FeifeiSupplement'}
+html[data-font-id="chocolate-classical-sans"]{--cute-title-font:'FeifeiFont15','FeifeiSupplement'}
+html[data-font-id="cactus-classical-serif"]{--cute-title-font:'FeifeiFont16','FeifeiSupplement'}
 html[data-font-id="default"]{--cute-title-font:'FeifeiCNNone'}
 html[data-en-font-id="baloo-2"]{--cute-en-font:'FeifeiEn0'}
 html[data-en-font-id="fredoka"]{--cute-en-font:'FeifeiEn1'}
@@ -116,6 +116,7 @@ html[data-en-font-id="gochi-hand"]{--cute-en-font:'FeifeiEn6'}
 html[data-en-font-id="gloria-hallelujah"]{--cute-en-font:'FeifeiEn7'}
 html[data-en-font-id="bubblegum-sans"]{--cute-en-font:'FeifeiEn8'}
 html[data-en-font-id="default"]{--cute-en-font:'FeifeiENNone'}
+@font-face{font-family:'FeifeiSupplement';src:url('assets/fonts/chiron-supplement.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
 .font-picker{position:relative;display:inline-flex}
 .font-picker-button{display:inline-flex;align-items:center;gap:5px;max-width:132px;font-size:11px;padding:5px 10px;border-radius:8px;background:#ecefe7;color:#819078;white-space:nowrap;letter-spacing:.2px}
 .font-picker-button .fp-icon{font-size:9px;color:#b8bb8a;line-height:1}

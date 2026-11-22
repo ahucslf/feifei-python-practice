@@ -1,0 +1,2854 @@
+[
+  {
+    "id": "L9-001",
+    "chapter": "lecture9",
+    "topic": "base-derived",
+    "topicLabel": {
+      "en": "Base and derived classes",
+      "zh": "基类与子类"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Subclass syntax",
+      "zh": "定义子类的语法"
+    },
+    "prompt": {
+      "en": "Which class definition makes `Car` inherit from an existing class `Vehicle`?",
+      "zh": "哪个类定义能让`Car`继承已有的`Vehicle`类？"
+    },
+    "explanation": {
+      "en": "The base class is written in parentheses directly after the new class name, so `class Car(Vehicle):` is correct. Python has no `extends` or `inherits` keyword, and those spellings are syntax errors. The parentheses here are not a function call; they declare which class is the parent.",
+      "zh": "基类写在新类名后面的圆括号里，所以`class Car(Vehicle):`是正确的。Python没有`extends`或`inherits`关键字，那几种写法都会造成语法错误。这里的圆括号不是函数调用，而是声明父类。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 2",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "class Car(Vehicle):",
+        "zh": "class Car(Vehicle):"
+      },
+      {
+        "en": "class Car inherits Vehicle:",
+        "zh": "class Car inherits Vehicle:"
+      },
+      {
+        "en": "class Car: extends Vehicle",
+        "zh": "class Car: extends Vehicle"
+      },
+      {
+        "en": "class Car -> Vehicle:",
+        "zh": "class Car -> Vehicle:"
+      }
+    ],
+    "answer": 0,
+    "verification": "class Vehicle:\n    pass\n\n\nclass Car(Vehicle):\n    pass\n\n\nassert Car.__bases__[0] is Vehicle\nassert Car.__mro__[1] is Vehicle\n"
+  },
+  {
+    "id": "L9-002",
+    "chapter": "lecture9",
+    "topic": "base-derived",
+    "topicLabel": {
+      "en": "Base and derived classes",
+      "zh": "基类与子类"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Parent and child roles",
+      "zh": "父类与子类的角色"
+    },
+    "prompt": {
+      "en": "In `class Motorcycle(Vehicle):`, which statement describes the two classes correctly?",
+      "zh": "在`class Motorcycle(Vehicle):`中，哪句话正确描述了两个类的关系？"
+    },
+    "explanation": {
+      "en": "The class inside the parentheses is the base class that supplies the shared attributes and methods. The new class is the derived or child class and receives that behaviour. Overriding a method does not create the inheritance relationship; it only changes one inherited method.",
+      "zh": "写在圆括号里的类是基类，负责提供共享的属性和方法；新类是派生类（子类），会得到这些行为。重写方法并不会创建继承关系，它只是改变其中一个继承来的方法。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 2",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`Motorcycle` is the base class and `Vehicle` is the derived class.",
+        "zh": "`Motorcycle`是基类，`Vehicle`是派生类。"
+      },
+      {
+        "en": "Both classes are base classes of each other.",
+        "zh": "两个类互为基类。"
+      },
+      {
+        "en": "The classes stay unrelated until `Motorcycle` overrides a method.",
+        "zh": "在`Motorcycle`重写某个方法之前，两个类互不相关。"
+      },
+      {
+        "en": "`Vehicle` is the base (parent) class and `Motorcycle` is the derived (child) class.",
+        "zh": "`Vehicle`是基类（父类），`Motorcycle`是派生类（子类）。"
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "id": "L9-003",
+    "chapter": "lecture9",
+    "topic": "base-derived",
+    "topicLabel": {
+      "en": "Base and derived classes",
+      "zh": "基类与子类"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "A subclass with pass",
+      "zh": "子类只写pass"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n\nclass Car(Vehicle):\n    pass\n\n\ncar = Car(\"01-GBB-1\", \"red\")\nprint(car._license_number, car.get_color())\n```",
+      "zh": "下面代码打印什么？\n```python\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n\nclass Car(Vehicle):\n    pass\n\n\ncar = Car(\"01-GBB-1\", \"red\")\nprint(car._license_number, car.get_color())\n```"
+    },
+    "explanation": {
+      "en": "Even though Car only contains pass, it inherits Vehicle.__init__ and Vehicle.get_color. The inherited constructor creates both attributes on the Car object, so the inherited getter can read the private colour. The child does not need to repeat inherited code.",
+      "zh": "`Car`虽然只写了`pass`，却继承了`Vehicle.__init__`和`Vehicle.get_color`。调用时先用继承来的构造器创建两个属性，再调用继承来的取值方法，所以能得到车牌和颜色。子类不必重复编写已经继承的代码。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 3",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "01-GBB-1 AttributeError",
+        "zh": "01-GBB-1 AttributeError"
+      },
+      {
+        "en": "Nothing, because Car has no constructor or methods of its own.",
+        "zh": "没有输出，因为Car没有自己的构造器和方法。"
+      },
+      {
+        "en": "01-GBB-1 red",
+        "zh": "01-GBB-1 red"
+      },
+      {
+        "en": "TypeError: Car() takes no arguments",
+        "zh": "TypeError: Car()不接受参数"
+      }
+    ],
+    "answer": 2,
+    "verification": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n\nclass Car(Vehicle):\n    pass\n\n\ncar = Car(\"01-GBB-1\", \"red\")\nassert car._license_number == \"01-GBB-1\"\nassert car.get_color() == \"red\"\n"
+  },
+  {
+    "id": "L9-004",
+    "chapter": "lecture9",
+    "topic": "base-derived",
+    "topicLabel": {
+      "en": "Base and derived classes",
+      "zh": "基类与子类"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Three levels of inheritance",
+      "zh": "三层继承"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Vehicle:\n    def describe(self):\n        return \"vehicle\"\n\n\nclass Car(Vehicle):\n    def describe(self):\n        return \"car\"\n\n\nclass SportsCar(Car):\n    pass\n\n\nprint(SportsCar().describe())\n```",
+      "zh": "下面代码打印什么？\n```python\nclass Vehicle:\n    def describe(self):\n        return \"vehicle\"\n\n\nclass Car(Vehicle):\n    def describe(self):\n        return \"car\"\n\n\nclass SportsCar(Car):\n    pass\n\n\nprint(SportsCar().describe())\n```"
+    },
+    "explanation": {
+      "en": "SportsCar defines no describe, so the lookup continues up to its base Car, which overrides Vehicle.describe. The nearest class in the chain that defines the method wins. While Car keeps its override, changing Vehicle.describe would not change this result.",
+      "zh": "`SportsCar`自己没有`describe`，于是沿继承链向上查找，首先找到`Car`里重写过的版本。链上离实例最近的、定义了该方法的类胜出。只要`Car`保留重写，修改`Vehicle`的版本也不会影响这里的结果。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 2",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "AttributeError, because SportsCar defines no describe method",
+        "zh": "AttributeError，因为SportsCar没有定义describe方法"
+      },
+      {
+        "en": "car",
+        "zh": "car"
+      },
+      {
+        "en": "vehicle",
+        "zh": "vehicle"
+      },
+      {
+        "en": "SportsCar",
+        "zh": "SportsCar"
+      }
+    ],
+    "answer": 1,
+    "verification": "class Vehicle:\n    def describe(self):\n        return \"vehicle\"\n\n\nclass Car(Vehicle):\n    def describe(self):\n        return \"car\"\n\n\nclass SportsCar(Car):\n    pass\n\n\nassert SportsCar().describe() == \"car\"\nassert Car().describe() == \"car\"\nassert Vehicle().describe() == \"vehicle\"\n"
+  },
+  {
+    "id": "L9-005",
+    "chapter": "lecture9",
+    "topic": "inheritance",
+    "topicLabel": {
+      "en": "Inherited attributes and methods",
+      "zh": "继承属性与方法"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Using an inherited getter",
+      "zh": "调用继承来的取值方法"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        Vehicle.__init__(self, license_number, color)\n        self.__number_doors = number_doors\n\n\nnew_car = Car(\"01-GBB-1\", \"red\", 5)\nprint(new_car.get_color())\n```",
+      "zh": "下面代码打印什么？\n```python\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        Vehicle.__init__(self, license_number, color)\n        self.__number_doors = number_doors\n\n\nnew_car = Car(\"01-GBB-1\", \"red\", 5)\nprint(new_car.get_color())\n```"
+    },
+    "explanation": {
+      "en": "Car does not define get_color, so the call uses the inherited Vehicle.get_color. That method reads the private colour created by the base constructor. Because Car called Vehicle.__init__, the attribute exists and the inherited getter returns red.",
+      "zh": "`Car`没有定义`get_color`，因此调用的是从`Vehicle`继承来的版本。它读取基类构造器创建的私有颜色属性。由于`Car`调用了`Vehicle.__init__`，该属性确实存在，所以返回red。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "red",
+        "zh": "red"
+      },
+      {
+        "en": "AttributeError, because Car does not define get_color",
+        "zh": "AttributeError，因为Car没有定义get_color"
+      },
+      {
+        "en": "None",
+        "zh": "None"
+      },
+      {
+        "en": "01-GBB-1",
+        "zh": "01-GBB-1"
+      }
+    ],
+    "answer": 0,
+    "verification": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        Vehicle.__init__(self, license_number, color)\n        self.__number_doors = number_doors\n\n\nnew_car = Car(\"01-GBB-1\", \"red\", 5)\nassert new_car.get_color() == \"red\"\n"
+  },
+  {
+    "id": "L9-006",
+    "chapter": "lecture9",
+    "topic": "inheritance",
+    "topicLabel": {
+      "en": "Inherited attributes and methods",
+      "zh": "继承属性与方法"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "The base knows no child methods",
+      "zh": "基类没有子类新增的方法"
+    },
+    "prompt": {
+      "en": "`Car` adds a method `print_car_information` that `Vehicle` does not define. Which call raises `AttributeError`?",
+      "zh": "`Car`新增了`print_car_information`方法，而`Vehicle`没有定义它。哪个调用会抛出`AttributeError`？"
+    },
+    "explanation": {
+      "en": "Inheritance only flows from the base class down to the child. A Vehicle object does not receive methods added inside Car, so asking a plain Vehicle for print_car_information fails. Car objects can call both inherited and newly added methods, which is why the other calls succeed.",
+      "zh": "继承只从基类流向子类。`Vehicle`对象不会获得在`Car`里新增的方法，所以让普通`Vehicle`调用`print_car_information`会失败。`Car`对象既能调用继承来的方法，也能调用新增方法，所以其余调用都正常。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 5",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`Car(\"01-GBB-1\", \"red\", 5).print_car_information()`",
+        "zh": "`Car(\"01-GBB-1\", \"red\", 5).print_car_information()`"
+      },
+      {
+        "en": "`Car(\"01-GBB-1\", \"red\", 5).get_color()`",
+        "zh": "`Car(\"01-GBB-1\", \"red\", 5).get_color()`"
+      },
+      {
+        "en": "`Car(\"01-GBB-1\", \"red\", 5)._license_number`",
+        "zh": "`Car(\"01-GBB-1\", \"red\", 5)._license_number`"
+      },
+      {
+        "en": "`Vehicle(\"99-XYZ-9\", \"green\").print_car_information()`",
+        "zh": "`Vehicle(\"99-XYZ-9\", \"green\").print_car_information()`"
+      }
+    ],
+    "answer": 3,
+    "verification": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        Vehicle.__init__(self, license_number, color)\n        self.__number_doors = number_doors\n\n    def print_car_information(self):\n        return \"car information\"\n\n\ntry:\n    Vehicle(\"99-XYZ-9\", \"green\").print_car_information()\nexcept AttributeError:\n    pass\nelse:\n    raise AssertionError(\"expected AttributeError\")\nassert Car(\"01-GBB-1\", \"red\", 5).print_car_information() == \"car information\"\n"
+  },
+  {
+    "id": "L9-007",
+    "chapter": "lecture9",
+    "topic": "inheritance",
+    "topicLabel": {
+      "en": "Inherited attributes and methods",
+      "zh": "继承属性与方法"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Reading inherited state",
+      "zh": "读取继承来的状态"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        Vehicle.__init__(self, license_number, color)\n        self.__number_doors = number_doors\n\n\ncar = Car(\"01-GBB-1\", \"red\", 5)\nprint(car.get_color(), car._license_number)\n```",
+      "zh": "下面代码打印什么？\n```python\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        Vehicle.__init__(self, license_number, color)\n        self.__number_doors = number_doors\n\n\ncar = Car(\"01-GBB-1\", \"red\", 5)\nprint(car.get_color(), car._license_number)\n```"
+    },
+    "explanation": {
+      "en": "get_color returns the private colour, and _license_number is the protected attribute created by Vehicle.__init__. Both exist because the child constructor explicitly called the base constructor with self. print evaluates the two expressions in the order written.",
+      "zh": "`get_color()`返回基类私有颜色，`_license_number`是基类构造器创建的保护属性。两者都存在，因为子类构造器显式地带着`self`调用了基类构造器。`print`按书写顺序计算并输出这两个表达式。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 5",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "red None",
+        "zh": "red None"
+      },
+      {
+        "en": "AttributeError, because _license_number is not inherited",
+        "zh": "AttributeError，因为_license_number不会被继承"
+      },
+      {
+        "en": "red 01-GBB-1",
+        "zh": "red 01-GBB-1"
+      },
+      {
+        "en": "01-GBB-1 red",
+        "zh": "01-GBB-1 red"
+      }
+    ],
+    "answer": 2,
+    "verification": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        Vehicle.__init__(self, license_number, color)\n        self.__number_doors = number_doors\n\n\ncar = Car(\"01-GBB-1\", \"red\", 5)\nassert car.get_color() == \"red\"\nassert car._license_number == \"01-GBB-1\"\n"
+  },
+  {
+    "id": "L9-008",
+    "chapter": "lecture9",
+    "topic": "inheritance",
+    "topicLabel": {
+      "en": "Inherited attributes and methods",
+      "zh": "继承属性与方法"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Printing through inherited methods",
+      "zh": "通过继承的方法打印"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n\nclass Motorcycle(Vehicle):\n    def __init__(self, license_number, color, motorcycle_type):\n        Vehicle.__init__(self, license_number, color)\n        self.__motorcycle_type = motorcycle_type\n\n    def print_motorcycle_information(self):\n        print(\"License number:\", self._license_number)\n        print(\"Color:\", self.get_color())\n        print(\"Type:\", self.__motorcycle_type)\n\n\nMotorcycle(\"33-DRR-7\", \"blue\", \"Cruiser\").print_motorcycle_information()\n```",
+      "zh": "下面代码打印什么？\n```python\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n\nclass Motorcycle(Vehicle):\n    def __init__(self, license_number, color, motorcycle_type):\n        Vehicle.__init__(self, license_number, color)\n        self.__motorcycle_type = motorcycle_type\n\n    def print_motorcycle_information(self):\n        print(\"License number:\", self._license_number)\n        print(\"Color:\", self.get_color())\n        print(\"Type:\", self.__motorcycle_type)\n\n\nMotorcycle(\"33-DRR-7\", \"blue\", \"Cruiser\").print_motorcycle_information()\n```"
+    },
+    "explanation": {
+      "en": "The child method prints the protected license attribute, then calls the inherited get_color for the colour, then prints its own private type. The order follows the three print statements. The inherited getter still reads the base private colour created by Vehicle.__init__.",
+      "zh": "子类方法先打印保护属性里的车牌号，再调用继承来的`get_color()`打印颜色，最后打印自己的私有类型。顺序由三条`print`语句决定。继承来的取值方法读取的仍是基类构造器创建的私有颜色。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 9",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "License number: 33-DRR-7\nType: Cruiser",
+        "zh": "License number: 33-DRR-7\nType: Cruiser"
+      },
+      {
+        "en": "License number: 33-DRR-7\nColor: blue\nType: Cruiser",
+        "zh": "License number: 33-DRR-7\nColor: blue\nType: Cruiser"
+      },
+      {
+        "en": "Type: Cruiser\nColor: blue\nLicense number: 33-DRR-7",
+        "zh": "Type: Cruiser\nColor: blue\nLicense number: 33-DRR-7"
+      },
+      {
+        "en": "Color: blue\nLicense number: 33-DRR-7\nType: Cruiser",
+        "zh": "Color: blue\nLicense number: 33-DRR-7\nType: Cruiser"
+      }
+    ],
+    "answer": 1,
+    "verification": "import io\nimport contextlib\n\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n\nclass Motorcycle(Vehicle):\n    def __init__(self, license_number, color, motorcycle_type):\n        Vehicle.__init__(self, license_number, color)\n        self.__motorcycle_type = motorcycle_type\n\n    def print_motorcycle_information(self):\n        print(\"License number:\", self._license_number)\n        print(\"Color:\", self.get_color())\n        print(\"Type:\", self.__motorcycle_type)\n\n\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    Motorcycle(\"33-DRR-7\", \"blue\", \"Cruiser\").print_motorcycle_information()\nassert buffer.getvalue() == \"License number: 33-DRR-7\\nColor: blue\\nType: Cruiser\\n\"\n"
+  },
+  {
+    "id": "L9-009",
+    "chapter": "lecture9",
+    "topic": "inheritance",
+    "topicLabel": {
+      "en": "Inherited attributes and methods",
+      "zh": "继承属性与方法"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Nearest override wins",
+      "zh": "最近的实现生效"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Vehicle:\n    def describe(self):\n        return \"vehicle\"\n\n\nclass Car(Vehicle):\n    def describe(self):\n        return \"car\"\n\n\nclass SportsCar(Car):\n    pass\n\n\nprint(SportsCar().describe(), Vehicle.describe(SportsCar()))\n```",
+      "zh": "下面代码打印什么？\n```python\nclass Vehicle:\n    def describe(self):\n        return \"vehicle\"\n\n\nclass Car(Vehicle):\n    def describe(self):\n        return \"car\"\n\n\nclass SportsCar(Car):\n    pass\n\n\nprint(SportsCar().describe(), Vehicle.describe(SportsCar()))\n```"
+    },
+    "explanation": {
+      "en": "The first call looks describe up on the SportsCar instance and finds the Car version. The second call deliberately accesses the unbound Vehicle.describe through the class name and passes the same object as self, so it runs the base version. Explicit base calls need self exactly like the constructor calls in the lecture.",
+      "zh": "第一次调用在`SportsCar`实例上查找`describe`，得到`Car`的版本。第二次调用刻意通过类名访问未绑定的`Vehicle.describe`，并把同一个对象作为`self`传入，因此执行基类版本。显式基类调用必须自己传`self`，这一点和讲义里的构造器调用一样。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 2",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "car vehicle",
+        "zh": "car vehicle"
+      },
+      {
+        "en": "car car",
+        "zh": "car car"
+      },
+      {
+        "en": "vehicle vehicle",
+        "zh": "vehicle vehicle"
+      },
+      {
+        "en": "AttributeError, because Vehicle is not a SportsCar",
+        "zh": "AttributeError，因为Vehicle不是SportsCar"
+      }
+    ],
+    "answer": 0,
+    "verification": "class Vehicle:\n    def describe(self):\n        return \"vehicle\"\n\n\nclass Car(Vehicle):\n    def describe(self):\n        return \"car\"\n\n\nclass SportsCar(Car):\n    pass\n\n\nassert (SportsCar().describe(), Vehicle.describe(SportsCar())) == (\"car\", \"vehicle\")\n"
+  },
+  {
+    "id": "L9-010",
+    "chapter": "lecture9",
+    "topic": "visibility",
+    "topicLabel": {
+      "en": "Protected and private members",
+      "zh": "保护与私有成员"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Protected is a convention",
+      "zh": "保护属性只是约定"
+    },
+    "prompt": {
+      "en": "`Vehicle.__init__` stores `self._license_number` with one leading underscore. Can a method defined in the child class `Car` read `self._license_number`?",
+      "zh": "`Vehicle.__init__`用单个前导下划线保存`self._license_number`。子类`Car`中定义的方法能读取`self._license_number`吗？"
+    },
+    "explanation": {
+      "en": "A single leading underscore is a convention that means \"internal, but subclasses may use it\". Python itself does not enforce it, so the child method reads the attribute normally. Real protection only comes from the double-underscore name mangling used for __color.",
+      "zh": "单个前导下划线是“内部使用，但子类可以用”的约定，Python本身并不强制拦截，所以子类方法能正常读取。真正的名称改写保护来自`__color`这种双下划线写法。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 4",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "No. Any leading underscore makes the attribute private and the lookup raises `AttributeError`.",
+        "zh": "不可以。带前导下划线就会变成私有属性，查找时会抛出`AttributeError`。"
+      },
+      {
+        "en": "Only after calling `super().__init__` twice.",
+        "zh": "只有调用两次`super().__init__`之后才可以。"
+      },
+      {
+        "en": "Only if `Car` first renames the attribute to `_Car__license_number`.",
+        "zh": "只有`Car`先把属性改名为`_Car__license_number`才可以。"
+      },
+      {
+        "en": "Yes. A single underscore marks a protected member only by convention; Python does not block access from a subclass.",
+        "zh": "可以。单个下划线只是用约定表示保护成员，Python不会阻止子类访问。"
+      }
+    ],
+    "answer": 3,
+    "verification": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.number_doors = number_doors\n\n    def car_license(self):\n        return self._license_number\n\n\nassert Car(\"01-GBB-1\", \"red\", 5).car_license() == \"01-GBB-1\"\n"
+  },
+  {
+    "id": "L9-011",
+    "chapter": "lecture9",
+    "topic": "visibility",
+    "topicLabel": {
+      "en": "Protected and private members",
+      "zh": "保护与私有成员"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Child cannot read base private",
+      "zh": "子类读不到基类私有属性"
+    },
+    "prompt": {
+      "en": "What happens when this code runs?\n```python\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        print(self.__color)\n        self.number_doors = number_doors\n\n\nCar(\"01-GBB-1\", \"red\", 5)\n```",
+      "zh": "下面代码运行时会怎样？\n```python\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        print(self.__color)\n        self.number_doors = number_doors\n\n\nCar(\"01-GBB-1\", \"red\", 5)\n```"
+    },
+    "explanation": {
+      "en": "The double underscore is name-mangled with the class where the code is written. Vehicle.__init__ created _Vehicle__color, while inside Car the same source spelling means _Car__color, which does not exist. The inherited getter still works because it was written in Vehicle and reads the Vehicle name.",
+      "zh": "双下划线会按“代码所在的类”改写名称。`Vehicle.__init__`创建的是`_Vehicle__color`，而在`Car`里写`self.__color`实际查找的是`_Car__color`，它不存在。继承来的`get_color()`仍然可用，因为它写在`Vehicle`里，读取的是基类那个名字。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 4",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`SyntaxError` when the class is defined.",
+        "zh": "定义类时出现`SyntaxError`。"
+      },
+      {
+        "en": "It prints None, because private attributes are always empty.",
+        "zh": "打印None，因为私有属性总是空的。"
+      },
+      {
+        "en": "`AttributeError`, because inside `Car` the name is mangled to `_Car__color`, which was never set.",
+        "zh": "`AttributeError`，因为`Car`里这个名字会被改写成`_Car__color`，而它从未被赋值。"
+      },
+      {
+        "en": "It prints red, because private attributes are inherited.",
+        "zh": "打印red，因为私有属性可以被继承。"
+      }
+    ],
+    "answer": 2,
+    "verification": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        print(self.__color)\n        self.number_doors = number_doors\n\n\ntry:\n    Car(\"01-GBB-1\", \"red\", 5)\nexcept AttributeError:\n    pass\nelse:\n    raise AssertionError(\"expected AttributeError\")\n\nclass SafeCar(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.number_doors = number_doors\n\n\nassert SafeCar(\"01-GBB-1\", \"red\", 5).get_color() == \"red\"\n"
+  },
+  {
+    "id": "L9-012",
+    "chapter": "lecture9",
+    "topic": "visibility",
+    "topicLabel": {
+      "en": "Protected and private members",
+      "zh": "保护与私有成员"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "What the double underscore becomes",
+      "zh": "双下划线变成什么名字"
+    },
+    "prompt": {
+      "en": "Inside class `Vehicle`, the statement `self.__color = color` creates which instance attribute?",
+      "zh": "在`Vehicle`类内部，语句`self.__color = color`会创建哪个实例属性？"
+    },
+    "explanation": {
+      "en": "Python rewrites a double-underscore attribute to _ClassName__attribute, so here it becomes _Vehicle__color. That is why code outside Vehicle can still reach it with the mangled name, while self.__color written in another class would use that other class prefix. A single underscore would not be rewritten.",
+      "zh": "Python会把双下划线属性改写成`_类名__属性`，所以这里是`_Vehicle__color`。因此类外仍能用改写后的名字访问它，而在别的类里写`self.__color`会使用那个类的前缀。单下划线不会这样改写。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 4",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`color`",
+        "zh": "`color`"
+      },
+      {
+        "en": "`_Vehicle__color`",
+        "zh": "`_Vehicle__color`"
+      },
+      {
+        "en": "`__color`",
+        "zh": "`__color`"
+      },
+      {
+        "en": "`_color`",
+        "zh": "`_color`"
+      }
+    ],
+    "answer": 1,
+    "verification": "class Vehicle:\n    def __init__(self, color):\n        self.__color = color\n\n\nvehicle = Vehicle(\"red\")\nassert vehicle._Vehicle__color == \"red\"\nassert not hasattr(vehicle, \"__color\")\n"
+  },
+  {
+    "id": "L9-013",
+    "chapter": "lecture9",
+    "topic": "visibility",
+    "topicLabel": {
+      "en": "Protected and private members",
+      "zh": "保护与私有成员"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Two private colours",
+      "zh": "两个私有颜色属性"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, spare_color):\n        super().__init__(license_number, color)\n        self.__color = spare_color\n\n\ncar = Car(\"01-GBB-1\", \"red\", \"yellow\")\nprint(car.get_color(), car._Car__color)\n```",
+      "zh": "下面代码打印什么？\n```python\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, spare_color):\n        super().__init__(license_number, color)\n        self.__color = spare_color\n\n\ncar = Car(\"01-GBB-1\", \"red\", \"yellow\")\nprint(car.get_color(), car._Car__color)\n```"
+    },
+    "explanation": {
+      "en": "get_color is defined in Vehicle, so its self.__color is rewritten to _Vehicle__color and returns red. The assignment inside Car is rewritten to _Car__color, an independent attribute that stores yellow. The two private attributes coexist; they are not one variable seen under two names.",
+      "zh": "`get_color()`定义在`Vehicle`里，其中的`self.__color`被改写成`_Vehicle__color`，返回red。`Car`里的赋值被改写成`_Car__color`，是另一个独立属性，保存yellow。两个私有属性同时存在，并不是同一个变量换了名字。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 4",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "red yellow",
+        "zh": "red yellow"
+      },
+      {
+        "en": "yellow yellow",
+        "zh": "yellow yellow"
+      },
+      {
+        "en": "red red",
+        "zh": "red red"
+      },
+      {
+        "en": "AttributeError, because a child class cannot store a private attribute",
+        "zh": "AttributeError，因为子类不能保存私有属性"
+      }
+    ],
+    "answer": 0,
+    "verification": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, spare_color):\n        super().__init__(license_number, color)\n        self.__color = spare_color\n\n\ncar = Car(\"01-GBB-1\", \"red\", \"yellow\")\nassert car.get_color() == \"red\"\nassert car._Car__color == \"yellow\"\n"
+  },
+  {
+    "id": "L9-014",
+    "chapter": "lecture9",
+    "topic": "constructor-super",
+    "topicLabel": {
+      "en": "Constructors and super()",
+      "zh": "构造器与super()"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Why call the base constructor",
+      "zh": "为什么要调用基类构造器"
+    },
+    "prompt": {
+      "en": "`Car` defines its own `__init__`. Why should it call `Vehicle.__init__` or `super().__init__`?",
+      "zh": "`Car`定义了自己的`__init__`。为什么它应该调用`Vehicle.__init__`或`super().__init__`？"
+    },
+    "explanation": {
+      "en": "Methods are inherited through the class relationship itself, but instance attributes exist only after code assigns them. Vehicle.__init__ is the code that creates the license number and colour, so the child must run it. Forgetting the call fails later at runtime, not when the class is defined.",
+      "zh": "方法通过类之间的继承关系本身就能使用，但实例属性要等代码执行赋值后才存在。车牌号和颜色正是由`Vehicle.__init__`创建的，所以子类必须运行它。漏掉这个调用不会在定义类时报错，而会在之后运行时失败。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 3",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Otherwise Python reports a `SyntaxError` when the class is defined.",
+        "zh": "否则定义类时Python会报`SyntaxError`。"
+      },
+      {
+        "en": "So `Car` inherits the base methods; without the call those methods do not exist.",
+        "zh": "为了让`Car`继承基类方法；不调用的话那些方法就不存在。"
+      },
+      {
+        "en": "Because the child constructor must return the parent object.",
+        "zh": "因为子类构造器必须返回父对象。"
+      },
+      {
+        "en": "So the base attributes such as the license number and colour are created on the object.",
+        "zh": "为了让车牌号、颜色等基类属性在对象上被创建。"
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "id": "L9-015",
+    "chapter": "lecture9",
+    "topic": "constructor-super",
+    "topicLabel": {
+      "en": "Constructors and super()",
+      "zh": "构造器与super()"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Correct explicit base call",
+      "zh": "正确的显式基类调用"
+    },
+    "prompt": {
+      "en": "Inside `Car.__init__(self, license_number, color, number_doors)`, which line correctly calls `Vehicle.__init__`?",
+      "zh": "在`Car.__init__(self, license_number, color, number_doors)`内部，哪一行正确调用`Vehicle.__init__`？"
+    },
+    "explanation": {
+      "en": "Calling the method through the class name gives an ordinary unbound function, so the instance must be supplied as the first argument. If self is omitted, license_number is treated as self and the colour argument is missing. super().__init__ is the shorter equivalent because super() already knows the instance.",
+      "zh": "通过类名访问方法得到的是未绑定的普通函数，必须把实例作为第一个参数传入。若漏掉`self`，车牌号会被当成`self`，颜色参数就缺失了。`super().__init__`是更短的等价写法，因为`super()`已经知道当前实例。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 5",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`self.Vehicle.__init__(license_number, color)`",
+        "zh": "`self.Vehicle.__init__(license_number, color)`"
+      },
+      {
+        "en": "`Vehicle.__init__(self)`",
+        "zh": "`Vehicle.__init__(self)`"
+      },
+      {
+        "en": "`Vehicle.__init__(self, license_number, color)`",
+        "zh": "`Vehicle.__init__(self, license_number, color)`"
+      },
+      {
+        "en": "`Vehicle.__init__(license_number, color)`",
+        "zh": "`Vehicle.__init__(license_number, color)`"
+      }
+    ],
+    "answer": 2,
+    "verification": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self._color = color\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        Vehicle.__init__(self, license_number, color)\n        self.number_doors = number_doors\n\n\ncar = Car(\"01-GBB-1\", \"red\", 5)\nassert car._license_number == \"01-GBB-1\"\nassert car._color == \"red\"\n"
+  },
+  {
+    "id": "L9-016",
+    "chapter": "lecture9",
+    "topic": "constructor-super",
+    "topicLabel": {
+      "en": "Constructors and super()",
+      "zh": "构造器与super()"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "super() does not take self",
+      "zh": "super()不接收self"
+    },
+    "prompt": {
+      "en": "Inside `Car.__init__`, which constructor call is correct?",
+      "zh": "在`Car.__init__`内部，哪个构造器调用是正确的？"
+    },
+    "explanation": {
+      "en": "super() returns a proxy already bound to the current instance, so its __init__ takes only the constructor arguments. Passing self again makes the call receive one argument too many and raises TypeError. The explicit Vehicle.__init__ style is different because it is unbound and therefore needs self.",
+      "zh": "`super()`返回已经绑定当前实例的代理，所以它的`__init__`只接收构造参数。再传`self`会多出一个参数并触发TypeError。显式的`Vehicle.__init__`写法不同，它是未绑定函数，因此必须传`self`。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 11",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`self.super().__init__(license_number, color)`",
+        "zh": "`self.super().__init__(license_number, color)`"
+      },
+      {
+        "en": "`super().__init__(license_number, color)`",
+        "zh": "`super().__init__(license_number, color)`"
+      },
+      {
+        "en": "`super().__init__(self, license_number, color)`",
+        "zh": "`super().__init__(self, license_number, color)`"
+      },
+      {
+        "en": "`super(self).__init__(license_number, color)`",
+        "zh": "`super(self).__init__(license_number, color)`"
+      }
+    ],
+    "answer": 1,
+    "verification": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self._color = color\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.number_doors = number_doors\n\n\ncar = Car(\"01-GBB-1\", \"red\", 5)\nassert car._license_number == \"01-GBB-1\"\nassert car._color == \"red\"\n\nclass Wrong(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(self, license_number, color)\n        self.number_doors = number_doors\n\n\ntry:\n    Wrong(\"01-GBB-1\", \"red\", 5)\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"expected TypeError\")\n"
+  },
+  {
+    "id": "L9-017",
+    "chapter": "lecture9",
+    "topic": "constructor-super",
+    "topicLabel": {
+      "en": "Constructors and super()",
+      "zh": "构造器与super()"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Forgetting the base constructor",
+      "zh": "漏掉基类构造器"
+    },
+    "prompt": {
+      "en": "What happens when this code runs?\n```python\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        self.number_doors = number_doors\n\n\ncar = Car(\"01-GBB-1\", \"red\", 5)\nprint(car.get_color())\n```",
+      "zh": "下面代码运行时会怎样？\n```python\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        self.number_doors = number_doors\n\n\ncar = Car(\"01-GBB-1\", \"red\", 5)\nprint(car.get_color())\n```"
+    },
+    "explanation": {
+      "en": "The object is created and Car.__init__ runs, but it never executes Vehicle.__init__. The inherited get_color was written in Vehicle and looks for _Vehicle__color, which was never set, so the lookup raises AttributeError. The base constructor is only used automatically when the child defines no __init__ at all.",
+      "zh": "对象能创建，`Car.__init__`也执行了，但它从未运行`Vehicle.__init__`。继承来的`get_color()`写在`Vehicle`里，会查找`_Vehicle__color`，该属性从未创建，于是抛出AttributeError。只有子类完全不定义`__init__`时，才会自动沿用基类构造器。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 3",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`AttributeError`, because `_Vehicle__color` was never created.",
+        "zh": "`AttributeError`，因为`_Vehicle__color`从未被创建。"
+      },
+      {
+        "en": "It prints red, because the base constructor runs automatically.",
+        "zh": "打印red，因为基类构造器会自动运行。"
+      },
+      {
+        "en": "It prints None, because the colour is simply missing.",
+        "zh": "打印None，因为颜色只是缺失了。"
+      },
+      {
+        "en": "`TypeError`, because Car forgot to call super().__init__.",
+        "zh": "`TypeError`，因为`Car`忘了调用`super().__init__`。"
+      }
+    ],
+    "answer": 0,
+    "verification": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        self.number_doors = number_doors\n\n\ncar = Car(\"01-GBB-1\", \"red\", 5)\ntry:\n    car.get_color()\nexcept AttributeError:\n    pass\nelse:\n    raise AssertionError(\"expected AttributeError\")\nassert car.number_doors == 5\n"
+  },
+  {
+    "id": "L9-018",
+    "chapter": "lecture9",
+    "topic": "constructor-super",
+    "topicLabel": {
+      "en": "Constructors and super()",
+      "zh": "构造器与super()"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "A three-level super chain",
+      "zh": "三层super调用链"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Vehicle:\n    def __init__(self, license_number):\n        self._license_number = license_number\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, number_doors):\n        super().__init__(license_number)\n        self._number_doors = number_doors\n\n\nclass ElectricCar(Car):\n    def __init__(self, license_number, number_doors, battery_kwh):\n        super().__init__(license_number, number_doors)\n        self._battery_kwh = battery_kwh\n\n\ne = ElectricCar(\"99-XYZ-9\", 4, 75)\nprint(e._license_number, e._number_doors, e._battery_kwh)\n```",
+      "zh": "下面代码打印什么？\n```python\nclass Vehicle:\n    def __init__(self, license_number):\n        self._license_number = license_number\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, number_doors):\n        super().__init__(license_number)\n        self._number_doors = number_doors\n\n\nclass ElectricCar(Car):\n    def __init__(self, license_number, number_doors, battery_kwh):\n        super().__init__(license_number, number_doors)\n        self._battery_kwh = battery_kwh\n\n\ne = ElectricCar(\"99-XYZ-9\", 4, 75)\nprint(e._license_number, e._number_doors, e._battery_kwh)\n```"
+    },
+    "explanation": {
+      "en": "Each constructor calls the next one up with super(), so the arguments travel Vehicle to Car to ElectricCar while every level adds its own attribute. The print order follows the attribute order written in the call. If one level skipped its super call, the missing attribute would raise AttributeError later.",
+      "zh": "每个构造器都用`super()`调用上一层的构造器，参数沿`Vehicle`→`Car`→`ElectricCar`传递，同时每一层添加自己的属性。打印顺序就是调用中写出的属性顺序。若某一层漏掉`super()`，缺失的属性会在之后引发AttributeError。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 3",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "99-XYZ-9 75 4",
+        "zh": "99-XYZ-9 75 4"
+      },
+      {
+        "en": "99-XYZ-9 4 None",
+        "zh": "99-XYZ-9 4 None"
+      },
+      {
+        "en": "AttributeError, because Vehicle has no number_doors",
+        "zh": "AttributeError，因为Vehicle没有number_doors"
+      },
+      {
+        "en": "99-XYZ-9 4 75",
+        "zh": "99-XYZ-9 4 75"
+      }
+    ],
+    "answer": 3,
+    "verification": "class Vehicle:\n    def __init__(self, license_number):\n        self._license_number = license_number\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, number_doors):\n        super().__init__(license_number)\n        self._number_doors = number_doors\n\n\nclass ElectricCar(Car):\n    def __init__(self, license_number, number_doors, battery_kwh):\n        super().__init__(license_number, number_doors)\n        self._battery_kwh = battery_kwh\n\n\ne = ElectricCar(\"99-XYZ-9\", 4, 75)\nassert (e._license_number, e._number_doors, e._battery_kwh) == (\"99-XYZ-9\", 4, 75)\n"
+  },
+  {
+    "id": "L9-019",
+    "chapter": "lecture9",
+    "topic": "override",
+    "topicLabel": {
+      "en": "Overriding methods",
+      "zh": "方法重写"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "What overriding does",
+      "zh": "重写的含义"
+    },
+    "prompt": {
+      "en": "`Vehicle.print_information` exists and `Car` defines a method with the same name. What does overriding mean for the call `Car(...).print_information()`?",
+      "zh": "`Vehicle.print_information`已经存在，`Car`又定义了同名方法。对调用`Car(...).print_information()`来说，重写意味着什么？"
+    },
+    "explanation": {
+      "en": "Overriding simply defines another method with the same name in the child class. Python looks the name up on the instance class and stops at the most specific definition, so the Vehicle version is replaced for Car instances but stays available to Vehicle objects. Calling super() is how the child extends instead of replaces.",
+      "zh": "重写只是在子类里再定义一个同名方法。Python在实例所属的类上查找方法名，停在最具体的定义处，因此对`Car`实例来说基类版本被替换，但`Vehicle`对象仍用自己的版本。想扩展而不是替换基类行为，就要显式用`super()`调用它。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 11",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`Vehicle.print_information` is deleted for all classes.",
+        "zh": "`Vehicle.print_information`对所有类都被删除。"
+      },
+      {
+        "en": "`Car` gets a second method under a mangled name, so the base version still runs.",
+        "zh": "`Car`得到一个改名后的第二个方法，所以基类版本仍然运行。"
+      },
+      {
+        "en": "The version in `Car` runs; the base version runs only if `Car` calls it with `super()`.",
+        "zh": "`Car`中的版本会运行；只有`Car`用`super()`调用时基类版本才运行。"
+      },
+      {
+        "en": "Both versions always run one after another automatically.",
+        "zh": "两个版本总是自动依次运行。"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "id": "L9-020",
+    "chapter": "lecture9",
+    "topic": "override",
+    "topicLabel": {
+      "en": "Overriding methods",
+      "zh": "方法重写"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "What super() calls",
+      "zh": "super()调用的是谁"
+    },
+    "prompt": {
+      "en": "Inside `Car.print_information`, what does `super().print_information()` do?",
+      "zh": "在`Car.print_information`内部，`super().print_information()`做什么？"
+    },
+    "explanation": {
+      "en": "super() looks up the next class in the inheritance chain but stays bound to the current instance. Calling print_information on it therefore executes the Vehicle version with self pointing at the Car object, so the base lines are printed once. Without super, the child override would replace those lines instead of extending them.",
+      "zh": "`super()`沿继承链查找下一层的实现，但仍然绑定当前实例。对它调用`print_information`会以同一个`Car`对象作为`self`执行`Vehicle`版本，于是基类那几行只打印一次。不用`super()`时，子类重写会替换而不是扩展基类输出。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 12",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "It returns without printing, because `super()` has no instance.",
+        "zh": "它什么都不打印就返回，因为`super()`没有实例。"
+      },
+      {
+        "en": "It calls the `Vehicle` version of the method for the same object.",
+        "zh": "它会为同一个对象调用`Vehicle`版本的方法。"
+      },
+      {
+        "en": "It calls `Car.print_information` again, creating an infinite loop.",
+        "zh": "它再次调用`Car.print_information`，造成无限循环。"
+      },
+      {
+        "en": "It creates a new `Vehicle` object, prints it and returns it.",
+        "zh": "它创建一个新的`Vehicle`对象、打印并返回它。"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "id": "L9-021",
+    "chapter": "lecture9",
+    "topic": "override",
+    "topicLabel": {
+      "en": "Overriding methods",
+      "zh": "方法重写"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Output order of an override",
+      "zh": "重写方法的输出顺序"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def print_information(self):\n        print(\"License number:\", self._license_number)\n        print(\"Color:\", self.__color)\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.__number_doors = number_doors\n\n    def print_information(self):\n        super().print_information()\n        print(\"Number of doors:\", self.__number_doors)\n\n\nCar(\"01-GBB-1\", \"red\", 5).print_information()\n```",
+      "zh": "下面代码打印什么？\n```python\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def print_information(self):\n        print(\"License number:\", self._license_number)\n        print(\"Color:\", self.__color)\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.__number_doors = number_doors\n\n    def print_information(self):\n        super().print_information()\n        print(\"Number of doors:\", self.__number_doors)\n\n\nCar(\"01-GBB-1\", \"red\", 5).print_information()\n```"
+    },
+    "explanation": {
+      "en": "Car.print_information first calls super().print_information(), which prints the license number and colour, and only then prints the door count. The order therefore starts with the two base lines and ends with the doors line. Removing the super call would leave only the doors line.",
+      "zh": "`Car.print_information`先调用`super().print_information()`，打印车牌号和颜色，然后才打印车门数。所以输出以基类两行开头，最后是车门行。若去掉`super()`调用，就只剩下车门这一行。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 12",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "License number: 01-GBB-1\nColor: red\nNumber of doors: 5",
+        "zh": "License number: 01-GBB-1\nColor: red\nNumber of doors: 5"
+      },
+      {
+        "en": "Number of doors: 5\nLicense number: 01-GBB-1\nColor: red",
+        "zh": "Number of doors: 5\nLicense number: 01-GBB-1\nColor: red"
+      },
+      {
+        "en": "License number: 01-GBB-1\nColor: red",
+        "zh": "License number: 01-GBB-1\nColor: red"
+      },
+      {
+        "en": "Number of doors: 5",
+        "zh": "Number of doors: 5"
+      }
+    ],
+    "answer": 0,
+    "verification": "import io\nimport contextlib\n\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def print_information(self):\n        print(\"License number:\", self._license_number)\n        print(\"Color:\", self.__color)\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.__number_doors = number_doors\n\n    def print_information(self):\n        super().print_information()\n        print(\"Number of doors:\", self.__number_doors)\n\n\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    Car(\"01-GBB-1\", \"red\", 5).print_information()\nassert buffer.getvalue() == \"License number: 01-GBB-1\\nColor: red\\nNumber of doors: 5\\n\"\n"
+  },
+  {
+    "id": "L9-022",
+    "chapter": "lecture9",
+    "topic": "override",
+    "topicLabel": {
+      "en": "Overriding methods",
+      "zh": "方法重写"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Override without super",
+      "zh": "重写但没有调用super"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def print_information(self):\n        print(\"License number:\", self._license_number)\n        print(\"Color:\", self.__color)\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.__number_doors = number_doors\n\n    def print_information(self):\n        print(\"Number of doors:\", self.__number_doors)\n\n\nCar(\"01-GBB-1\", \"red\", 5).print_information()\n```",
+      "zh": "下面代码打印什么？\n```python\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def print_information(self):\n        print(\"License number:\", self._license_number)\n        print(\"Color:\", self.__color)\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.__number_doors = number_doors\n\n    def print_information(self):\n        print(\"Number of doors:\", self.__number_doors)\n\n\nCar(\"01-GBB-1\", \"red\", 5).print_information()\n```"
+    },
+    "explanation": {
+      "en": "Defining print_information in Car overrides the inherited method completely. Because the child version never calls super(), the license and colour lines do not run at all. Overriding replaces behaviour; only an explicit super() call adds the base behaviour back.",
+      "zh": "在`Car`中定义`print_information`会完全覆盖继承来的方法。子类版本从未调用`super()`，所以车牌号和颜色两行根本不会执行。重写是替换行为；只有显式调用`super()`才能把基类行为加回来。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 12",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "License number: 01-GBB-1\nColor: red\nNumber of doors: 5",
+        "zh": "License number: 01-GBB-1\nColor: red\nNumber of doors: 5"
+      },
+      {
+        "en": "License number: 01-GBB-1\nColor: red",
+        "zh": "License number: 01-GBB-1\nColor: red"
+      },
+      {
+        "en": "Nothing, because the override is invalid without super()",
+        "zh": "没有输出，因为没有调用super()的重写是无效的"
+      },
+      {
+        "en": "Number of doors: 5",
+        "zh": "Number of doors: 5"
+      }
+    ],
+    "answer": 3,
+    "verification": "import io\nimport contextlib\n\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def print_information(self):\n        print(\"License number:\", self._license_number)\n        print(\"Color:\", self.__color)\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.__number_doors = number_doors\n\n    def print_information(self):\n        print(\"Number of doors:\", self.__number_doors)\n\n\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    Car(\"01-GBB-1\", \"red\", 5).print_information()\nassert buffer.getvalue() == \"Number of doors: 5\\n\"\n"
+  },
+  {
+    "id": "L9-023",
+    "chapter": "lecture9",
+    "topic": "override",
+    "topicLabel": {
+      "en": "Overriding methods",
+      "zh": "方法重写"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "The self-call trap",
+      "zh": "self调用陷阱"
+    },
+    "prompt": {
+      "en": "What happens when this code runs?\n```python\nclass Vehicle:\n    def print_information(self):\n        print(\"Vehicle information\")\n\n\nclass Car(Vehicle):\n    def print_information(self):\n        self.print_information()\n        print(\"Number of doors:\", 5)\n\n\nCar().print_information()\n```",
+      "zh": "下面代码运行时会怎样？\n```python\nclass Vehicle:\n    def print_information(self):\n        print(\"Vehicle information\")\n\n\nclass Car(Vehicle):\n    def print_information(self):\n        self.print_information()\n        print(\"Number of doors:\", 5)\n\n\nCar().print_information()\n```"
+    },
+    "explanation": {
+      "en": "Inside the override, self.print_information() looks the name up on the object and finds the Car version again, so the method calls itself until Python raises RecursionError. To reuse the base implementation the body must call super().print_information(), which skips the child override. The same rule applies to constructors.",
+      "zh": "重写方法里的`self.print_information()`会在对象上重新查找方法名，又找到`Car`的版本，于是不断自我调用，直到Python抛出RecursionError。要复用基类实现，方法体必须写`super().print_information()`，它会跳过子类重写。构造器也遵循同样的规则。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 11",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "It prints only the doors line.",
+        "zh": "只打印车门那行。"
+      },
+      {
+        "en": "It prints the vehicle line once and stops.",
+        "zh": "只打印一次vehicle那行就停止。"
+      },
+      {
+        "en": "`RecursionError`: the method keeps calling itself.",
+        "zh": "`RecursionError`：方法不断调用自己。"
+      },
+      {
+        "en": "It prints the vehicle line and then the doors line.",
+        "zh": "先打印vehicle那行，再打印车门那行。"
+      }
+    ],
+    "answer": 2,
+    "verification": "class Vehicle:\n    def print_information(self):\n        return \"vehicle\"\n\n\nclass Car(Vehicle):\n    def print_information(self):\n        return self.print_information()\n\n\ntry:\n    Car().print_information()\nexcept RecursionError:\n    pass\nelse:\n    raise AssertionError(\"expected RecursionError\")\n"
+  },
+  {
+    "id": "L9-024",
+    "chapter": "lecture9",
+    "topic": "polymorphism",
+    "topicLabel": {
+      "en": "Polymorphism",
+      "zh": "多态"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Many forms of one call",
+      "zh": "同一种调用的多种形态"
+    },
+    "prompt": {
+      "en": "In the vehicle example, `Vehicle`, `Car` and `Motorcycle` each define `print_information`. What is polymorphism?",
+      "zh": "在车辆示例中，`Vehicle`、`Car`和`Motorcycle`各自定义了`print_information`。什么是多态？"
+    },
+    "explanation": {
+      "en": "Polymorphism means many forms: one call syntax adapts to the actual object. The loop only asks for print_information, while the object supplies the Car, Motorcycle or Vehicle version. This is why the caller code needs no chain of checks for the concrete type.",
+      "zh": "多态就是“多种形态”：同一种调用写法能适配实际对象。循环只要求`print_information`，具体执行`Car`、`Motorcycle`还是`Vehicle`的版本由对象自己决定。因此调用方不需要按具体类型写一串判断。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 13",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Every subclass must override every method of its base class.",
+        "zh": "每个子类必须重写基类的所有方法。"
+      },
+      {
+        "en": "The same call `vehicle.print_information()` works for different vehicle types, and each object runs the version of its own class.",
+        "zh": "同一种调用`vehicle.print_information()`能用于不同类型，每个对象运行自己类的版本。"
+      },
+      {
+        "en": "One class may inherit from several base classes at the same time.",
+        "zh": "一个类可以同时继承多个基类。"
+      },
+      {
+        "en": "A method with the same name can have different parameter lists inside one class.",
+        "zh": "同一个类里同名方法可以有不同参数列表。"
+      }
+    ],
+    "answer": 1,
+    "verification": "class Vehicle:\n    def label(self):\n        return \"vehicle\"\n\n\nclass Car(Vehicle):\n    def label(self):\n        return \"car\"\n\n\nclass Motorcycle(Vehicle):\n    def label(self):\n        return \"motorcycle\"\n\n\nvehicles = [Car(), Motorcycle(), Vehicle()]\nassert [vehicle.label() for vehicle in vehicles] == [\"car\", \"motorcycle\", \"vehicle\"]\n"
+  },
+  {
+    "id": "L9-025",
+    "chapter": "lecture9",
+    "topic": "polymorphism",
+    "topicLabel": {
+      "en": "Polymorphism",
+      "zh": "多态"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "The mixed-type loop",
+      "zh": "混合类型循环"
+    },
+    "prompt": {
+      "en": "A list contains a `Car`, a `Motorcycle` and a `Vehicle`, and all three define `print_information`. The loop calls it on every object. Which version runs for each object?",
+      "zh": "列表里有一个`Car`、一个`Motorcycle`和一个`Vehicle`，三者都定义了`print_information`。循环对每个对象调用它。每个对象运行哪个版本？"
+    },
+    "explanation": {
+      "en": "The loop calls the method on every element, and method lookup starts from each object actual class. The list does not decide which version to run; the type of the current object does. Three different classes therefore produce three different versions in list order.",
+      "zh": "循环对每个元素调用方法，而方法查找从各对象的真实类开始。列表本身不决定用哪个版本，决定它的是当前对象的类型。所以三个不同的类会按列表顺序执行三个不同版本。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 14",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Each object runs the version defined by its own class.",
+        "zh": "每个对象运行自己类中定义的版本。"
+      },
+      {
+        "en": "All objects run the `Vehicle` version, because the list is named vehicles.",
+        "zh": "所有对象都运行`Vehicle`版本，因为列表叫vehicles。"
+      },
+      {
+        "en": "All objects run the `Car` version, because `Car` appears first.",
+        "zh": "所有对象都运行`Car`版本，因为`Car`排在最前。"
+      },
+      {
+        "en": "The loop raises `TypeError` when the types are mixed.",
+        "zh": "类型混合时循环会抛出`TypeError`。"
+      }
+    ],
+    "answer": 0,
+    "verification": "class Vehicle:\n    def label(self):\n        return \"vehicle\"\n\n\nclass Car(Vehicle):\n    def label(self):\n        return \"car\"\n\n\nclass Motorcycle(Vehicle):\n    def label(self):\n        return \"motorcycle\"\n\n\nvehicles = [Car(), Motorcycle(), Vehicle()]\nassert [vehicle.label() for vehicle in vehicles] == [\"car\", \"motorcycle\", \"vehicle\"]\n"
+  },
+  {
+    "id": "L9-026",
+    "chapter": "lecture9",
+    "topic": "polymorphism",
+    "topicLabel": {
+      "en": "Polymorphism",
+      "zh": "多态"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "A function without type checks",
+      "zh": "不写类型判断的函数"
+    },
+    "prompt": {
+      "en": "A function `show(vehicle)` only contains the line `vehicle.print_information()`. It is called with a Car, a Motorcycle and a Vehicle. Why does it work without `isinstance` checks?",
+      "zh": "函数`show(vehicle)`只包含一行`vehicle.print_information()`，却被分别传入`Car`、`Motorcycle`和`Vehicle`。为什么不用`isinstance`判断也能工作？"
+    },
+    "explanation": {
+      "en": "The function depends only on the object having a method with that name, not on a concrete class. At call time the object carries its class, and attribute lookup chooses that class version. This lets one function handle existing and future subclasses without editing its body.",
+      "zh": "函数只依赖“对象有这个方法名”，不依赖具体类。调用时对象带着自己的类，属性查找会选择该类的版本。因此同一个函数不必修改就能处理已有以及以后新增的子类。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 14",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Because Python tries every version until one fits.",
+        "zh": "因为Python会逐个尝试所有版本直到有一个合适。"
+      },
+      {
+        "en": "Because `show` always uses the `Vehicle` version.",
+        "zh": "因为`show`总是使用`Vehicle`版本。"
+      },
+      {
+        "en": "Because all classes share one global print_information function.",
+        "zh": "因为所有类共享同一个全局print_information函数。"
+      },
+      {
+        "en": "Because the call site only names the method; each object chooses its own version at runtime.",
+        "zh": "因为调用处只写了方法名，具体运行哪个版本由对象在运行时决定。"
+      }
+    ],
+    "answer": 3,
+    "verification": "class Vehicle:\n    def label(self):\n        return \"vehicle\"\n\n\nclass Car(Vehicle):\n    def label(self):\n        return \"car\"\n\n\ndef show(vehicle):\n    return vehicle.label()\n\n\nassert show(Car()) == \"car\"\nassert show(Vehicle()) == \"vehicle\"\nassert show(Car()) == \"car\"\n"
+  },
+  {
+    "id": "L9-027",
+    "chapter": "lecture9",
+    "topic": "polymorphism",
+    "topicLabel": {
+      "en": "Polymorphism",
+      "zh": "多态"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Extending a loop",
+      "zh": "扩展已有的循环"
+    },
+    "prompt": {
+      "en": "The loop from the lecture calls `print_information` on every vehicle. A new class `Truck` overrides that method. What must change in the loop so trucks use their own version?",
+      "zh": "讲义中的循环会对每个车辆调用`print_information`。新类`Truck`重写了该方法。为了让卡车使用自己的版本，循环需要改什么？"
+    },
+    "explanation": {
+      "en": "A polymorphic loop never inspects the concrete class; it just calls print_information on each object. Appending a Truck whose class overrides the method is enough for the truck version to run. Type branches or explicit Truck calls would defeat the purpose and force edits whenever a class is added.",
+      "zh": "多态循环不检查具体类，只对每个对象调用`print_information`。把重写过该方法的`Truck`追加进列表，卡车版本就会自动运行。写`isinstance`分支或显式调用`Truck.print_information`反而会破坏多态，每加一个类都得改循环。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 14",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "The loop must call `Truck.print_information(truck)` explicitly.",
+        "zh": "循环必须显式调用`Truck.print_information(truck)`。"
+      },
+      {
+        "en": "`Vehicle.print_information` must be deleted first.",
+        "zh": "必须先删除`Vehicle.print_information`。"
+      },
+      {
+        "en": "Nothing; append the truck and the loop automatically calls the overriding version.",
+        "zh": "什么都不用改；把卡车加进列表，循环就会自动调用重写版本。"
+      },
+      {
+        "en": "The loop must add an `isinstance(truck, Truck)` branch.",
+        "zh": "循环必须加一个`isinstance(truck, Truck)`分支。"
+      }
+    ],
+    "answer": 2,
+    "verification": "class Vehicle:\n    def label(self):\n        return \"vehicle\"\n\n\nclass Car(Vehicle):\n    def label(self):\n        return \"car\"\n\n\nclass Truck(Vehicle):\n    def label(self):\n        return \"truck\"\n\n\nvehicles = [Vehicle(), Car()]\nvehicles.append(Truck())\nassert [vehicle.label() for vehicle in vehicles] == [\"vehicle\", \"car\", \"truck\"]\n"
+  },
+  {
+    "id": "L9-028",
+    "chapter": "lecture9",
+    "topic": "isinstance",
+    "topicLabel": {
+      "en": "isinstance and issubclass",
+      "zh": "isinstance与issubclass"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "A subclass instance is also a base instance",
+      "zh": "子类实例也是基类实例"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Vehicle:\n    pass\n\n\nclass Car(Vehicle):\n    pass\n\n\ncar = Car()\nprint(isinstance(car, Vehicle))\n```",
+      "zh": "下面代码打印什么？\n```python\nclass Vehicle:\n    pass\n\n\nclass Car(Vehicle):\n    pass\n\n\ncar = Car()\nprint(isinstance(car, Vehicle))\n```"
+    },
+    "explanation": {
+      "en": "isinstance(obj, Cls) asks whether obj is an instance of Cls or of any class derived from Cls. Car inherits from Vehicle, so a Car object counts as a Vehicle. This is the same downward direction as inherited methods: a child object can be used where the base type is expected.",
+      "zh": "`isinstance(obj, Cls)`判断对象是`Cls`本身还是其派生类的实例。`Car`继承`Vehicle`，所以`Car`对象也算`Vehicle`。这和继承方法的方向一致：子类对象可以放在需要基类类型的位置。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 2",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Only if `Car` overrides a method of `Vehicle`",
+        "zh": "只有`Car`重写`Vehicle`的方法时才为True"
+      },
+      {
+        "en": "True",
+        "zh": "True"
+      },
+      {
+        "en": "False",
+        "zh": "False"
+      },
+      {
+        "en": "TypeError",
+        "zh": "TypeError"
+      }
+    ],
+    "answer": 1,
+    "verification": "class Vehicle:\n    pass\n\n\nclass Car(Vehicle):\n    pass\n\n\nassert isinstance(Car(), Vehicle) is True\nassert isinstance(Vehicle(), Car) is False\n"
+  },
+  {
+    "id": "L9-029",
+    "chapter": "lecture9",
+    "topic": "isinstance",
+    "topicLabel": {
+      "en": "isinstance and issubclass",
+      "zh": "isinstance与issubclass"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "A base instance is not a child instance",
+      "zh": "基类实例不是子类实例"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Vehicle:\n    pass\n\n\nclass Car(Vehicle):\n    pass\n\n\nvehicle = Vehicle()\nprint(isinstance(vehicle, Car))\n```",
+      "zh": "下面代码打印什么？\n```python\nclass Vehicle:\n    pass\n\n\nclass Car(Vehicle):\n    pass\n\n\nvehicle = Vehicle()\nprint(isinstance(vehicle, Car))\n```"
+    },
+    "explanation": {
+      "en": "The object was built from Vehicle, not Car, so it does not have the more specific subclass identity and isinstance returns False. Inheritance is one-way: every car is a vehicle, but not every vehicle is a car. The same direction appears when the base class cannot use a child-only method.",
+      "zh": "对象由`Vehicle`创建，不是由`Car`创建，因此不具备更具体子类的身份，结果是False。继承是单向的：所有汽车都是车辆，但并非所有车辆都是汽车。同样的方向也体现在基类实例不能使用子类独有的方法上。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 2",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "False",
+        "zh": "False"
+      },
+      {
+        "en": "True",
+        "zh": "True"
+      },
+      {
+        "en": "TypeError",
+        "zh": "TypeError"
+      },
+      {
+        "en": "It depends on whether `Car` defines its own `__init__`",
+        "zh": "取决于`Car`是否定义自己的`__init__`"
+      }
+    ],
+    "answer": 0,
+    "verification": "class Vehicle:\n    pass\n\n\nclass Car(Vehicle):\n    pass\n\n\nassert isinstance(Vehicle(), Car) is False\nassert isinstance(Car(), Vehicle) is True\n"
+  },
+  {
+    "id": "L9-030",
+    "chapter": "lecture9",
+    "topic": "isinstance",
+    "topicLabel": {
+      "en": "isinstance and issubclass",
+      "zh": "isinstance与issubclass"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "issubclass both ways",
+      "zh": "issubclass双向判断"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Vehicle:\n    pass\n\n\nclass Car(Vehicle):\n    pass\n\n\nprint(issubclass(Car, Vehicle), issubclass(Vehicle, Car))\n```",
+      "zh": "下面代码打印什么？\n```python\nclass Vehicle:\n    pass\n\n\nclass Car(Vehicle):\n    pass\n\n\nprint(issubclass(Car, Vehicle), issubclass(Vehicle, Car))\n```"
+    },
+    "explanation": {
+      "en": "issubclass compares classes, not objects: issubclass(Car, Vehicle) asks whether Car is derived from Vehicle and is True, while the reversed call is False. Contrast this with isinstance, which receives an instance and therefore also accepts instances of derived classes.",
+      "zh": "`issubclass`比较的是类而非对象：`issubclass(Car, Vehicle)`问`Car`是否派生自`Vehicle`，结果为True，而反过来是False。要与`isinstance`区分开，后者接收实例，因此派生类对象也会返回True。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 2",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "False True",
+        "zh": "False True"
+      },
+      {
+        "en": "True True",
+        "zh": "True True"
+      },
+      {
+        "en": "False False",
+        "zh": "False False"
+      },
+      {
+        "en": "True False",
+        "zh": "True False"
+      }
+    ],
+    "answer": 3,
+    "verification": "class Vehicle:\n    pass\n\n\nclass Car(Vehicle):\n    pass\n\n\nassert issubclass(Car, Vehicle) is True\nassert issubclass(Vehicle, Car) is False\n"
+  },
+  {
+    "id": "L9-031",
+    "chapter": "lecture9",
+    "topic": "isinstance",
+    "topicLabel": {
+      "en": "isinstance and issubclass",
+      "zh": "isinstance与issubclass"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "The whole inheritance chain counts",
+      "zh": "整条继承链都算数"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Vehicle:\n    pass\n\n\nclass Car(Vehicle):\n    pass\n\n\nclass SportsCar(Car):\n    pass\n\n\nsports = SportsCar()\nprint(isinstance(sports, Car), isinstance(sports, Vehicle), issubclass(SportsCar, Vehicle))\n```",
+      "zh": "下面代码打印什么？\n```python\nclass Vehicle:\n    pass\n\n\nclass Car(Vehicle):\n    pass\n\n\nclass SportsCar(Car):\n    pass\n\n\nsports = SportsCar()\nprint(isinstance(sports, Car), isinstance(sports, Vehicle), issubclass(SportsCar, Vehicle))\n```"
+    },
+    "explanation": {
+      "en": "isinstance checks the entire inheritance chain, not only the direct base. A SportsCar is therefore both a Car and a Vehicle, and issubclass is transitive for the same reason. Writing type(sports) is Car would be False, which is why isinstance is the safer test in polymorphic code.",
+      "zh": "`isinstance`检查整条继承链，而不只看直接基类。因此`SportsCar`既是`Car`也是`Vehicle`；`issubclass`同理具有传递性。若写成`type(sports) is Car`，这里会得到False，这正是多态代码应使用`isinstance`的原因。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 2",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "False True True",
+        "zh": "False True True"
+      },
+      {
+        "en": "True False True",
+        "zh": "True False True"
+      },
+      {
+        "en": "True True True",
+        "zh": "True True True"
+      },
+      {
+        "en": "True True False",
+        "zh": "True True False"
+      }
+    ],
+    "answer": 2,
+    "verification": "class Vehicle:\n    pass\n\n\nclass Car(Vehicle):\n    pass\n\n\nclass SportsCar(Car):\n    pass\n\n\nsports = SportsCar()\nassert isinstance(sports, Car) is True\nassert isinstance(sports, Vehicle) is True\nassert issubclass(SportsCar, Vehicle) is True\nassert (type(sports) is Car) is False\n"
+  },
+  {
+    "id": "L9-032",
+    "chapter": "lecture9",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Truck integration",
+      "zh": "Truck综合"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "A correct Truck constructor",
+      "zh": "正确的Truck构造器"
+    },
+    "prompt": {
+      "en": "Following the Truck assignment, which constructor body correctly initialises both the inherited Vehicle attributes and the private `__max_load`?",
+      "zh": "按照Truck作业，哪个构造器函数体既正确初始化继承来的Vehicle属性，又保存私有`__max_load`？"
+    },
+    "explanation": {
+      "en": "The super() call must not receive self, because super() already supplies the current instance; passing self again gives one argument too many. The explicit style would need Vehicle.__init__(self, ...) instead. In both correct styles the base attributes are created before max_load is stored.",
+      "zh": "`super()`已经提供当前实例，所以调用时不能再传`self`；多传一个会变成参数过多。若改用显式类名，则必须写`Vehicle.__init__(self, ...)`。两种正确写法都会在保存`max_load`之前先创建基类属性。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 17",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Only `self.__max_load = max_load`",
+        "zh": "只写`self.__max_load = max_load`"
+      },
+      {
+        "en": "`super().__init__(license_number, color)` then `self.__max_load = max_load`",
+        "zh": "先`super().__init__(license_number, color)`，再`self.__max_load = max_load`"
+      },
+      {
+        "en": "`super().__init__(self, license_number, color)` then `self.__max_load = max_load`",
+        "zh": "先`super().__init__(self, license_number, color)`，再`self.__max_load = max_load`"
+      },
+      {
+        "en": "`Vehicle.__init__(license_number, color)` then `self.__max_load = max_load`",
+        "zh": "先`Vehicle.__init__(license_number, color)`，再`self.__max_load = max_load`"
+      }
+    ],
+    "answer": 1,
+    "verification": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n\nclass Truck(Vehicle):\n    def __init__(self, license_number, color, max_load):\n        super().__init__(license_number, color)\n        self.__max_load = max_load\n\n    def can_carry(self, weight):\n        return weight <= self.__max_load\n\n\ntruck = Truck(\"BX-123-Z\", \"white\", 18)\nassert truck._license_number == \"BX-123-Z\"\nassert truck.get_color() == \"white\"\nassert truck.can_carry(18) is True\n"
+  },
+  {
+    "id": "L9-033",
+    "chapter": "lecture9",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Truck integration",
+      "zh": "Truck综合"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Loading limits",
+      "zh": "载重上限"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n\nclass Truck(Vehicle):\n    def __init__(self, license_number, color, max_load):\n        super().__init__(license_number, color)\n        self.__max_load = max_load\n\n    def can_carry(self, weight):\n        return weight <= self.__max_load\n\n\ntruck = Truck(\"BX-123-Z\", \"white\", 18)\nprint(truck.can_carry(20), truck.can_carry(18), truck.can_carry(10))\n```",
+      "zh": "下面代码打印什么？\n```python\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n\nclass Truck(Vehicle):\n    def __init__(self, license_number, color, max_load):\n        super().__init__(license_number, color)\n        self.__max_load = max_load\n\n    def can_carry(self, weight):\n        return weight <= self.__max_load\n\n\ntruck = Truck(\"BX-123-Z\", \"white\", 18)\nprint(truck.can_carry(20), truck.can_carry(18), truck.can_carry(10))\n```"
+    },
+    "explanation": {
+      "en": "can_carry returns weight <= max_load, so 20 tons is refused while the boundary value 18 tons and a smaller load are accepted. The comparison includes equality, which is why exactly max_load gives True. This boundary is the typical place where an off-by-one error hides.",
+      "zh": "`can_carry`返回`weight <= max_load`，所以20吨被拒绝，而边界值18吨和更小的载重被接受。比较包含等号，恰好等于最大载重时结果为True。这个边界正是最容易出现差一错误的地方。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 17",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "False True True",
+        "zh": "False True True"
+      },
+      {
+        "en": "True True False",
+        "zh": "True True False"
+      },
+      {
+        "en": "False False True",
+        "zh": "False False True"
+      },
+      {
+        "en": "True True True",
+        "zh": "True True True"
+      }
+    ],
+    "answer": 0,
+    "verification": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n\nclass Truck(Vehicle):\n    def __init__(self, license_number, color, max_load):\n        super().__init__(license_number, color)\n        self.__max_load = max_load\n\n    def can_carry(self, weight):\n        return weight <= self.__max_load\n\n\ntruck = Truck(\"BX-123-Z\", \"white\", 18)\nassert (truck.can_carry(20), truck.can_carry(18), truck.can_carry(10)) == (False, True, True)\n"
+  },
+  {
+    "id": "L9-034",
+    "chapter": "lecture9",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Truck integration",
+      "zh": "Truck综合"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Truck information order",
+      "zh": "Truck信息的输出顺序"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def print_information(self):\n        print(\"License number:\", self._license_number)\n        print(\"Color:\", self.__color)\n\n\nclass Truck(Vehicle):\n    def __init__(self, license_number, color, max_load):\n        super().__init__(license_number, color)\n        self.__max_load = max_load\n\n    def print_information(self):\n        super().print_information()\n        print(\"Maximum load:\", self.__max_load, \"t\")\n\n\nTruck(\"BX-123-Z\", \"white\", 18).print_information()\n```",
+      "zh": "下面代码打印什么？\n```python\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def print_information(self):\n        print(\"License number:\", self._license_number)\n        print(\"Color:\", self.__color)\n\n\nclass Truck(Vehicle):\n    def __init__(self, license_number, color, max_load):\n        super().__init__(license_number, color)\n        self.__max_load = max_load\n\n    def print_information(self):\n        super().print_information()\n        print(\"Maximum load:\", self.__max_load, \"t\")\n\n\nTruck(\"BX-123-Z\", \"white\", 18).print_information()\n```"
+    },
+    "explanation": {
+      "en": "Truck overrides print_information and starts with super().print_information(), which prints the two Vehicle lines. Then it prints its own maximum-load line. The output order therefore follows the code: license number, colour, maximum load.",
+      "zh": "`Truck`重写`print_information`，先调用`super().print_information()`打印`Vehicle`的两行，再打印自己的最大载重行。因此输出顺序与代码一致：车牌号、颜色、最大载重。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 17",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Maximum load: 18 t\nLicense number: BX-123-Z\nColor: white",
+        "zh": "Maximum load: 18 t\nLicense number: BX-123-Z\nColor: white"
+      },
+      {
+        "en": "License number: BX-123-Z\nColor: white",
+        "zh": "License number: BX-123-Z\nColor: white"
+      },
+      {
+        "en": "License number: BX-123-Z\nMaximum load: 18 t",
+        "zh": "License number: BX-123-Z\nMaximum load: 18 t"
+      },
+      {
+        "en": "License number: BX-123-Z\nColor: white\nMaximum load: 18 t",
+        "zh": "License number: BX-123-Z\nColor: white\nMaximum load: 18 t"
+      }
+    ],
+    "answer": 3,
+    "verification": "import io\nimport contextlib\n\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def print_information(self):\n        print(\"License number:\", self._license_number)\n        print(\"Color:\", self.__color)\n\n\nclass Truck(Vehicle):\n    def __init__(self, license_number, color, max_load):\n        super().__init__(license_number, color)\n        self.__max_load = max_load\n\n    def print_information(self):\n        super().print_information()\n        print(\"Maximum load:\", self.__max_load, \"t\")\n\n\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    Truck(\"BX-123-Z\", \"white\", 18).print_information()\nassert buffer.getvalue() == \"License number: BX-123-Z\\nColor: white\\nMaximum load: 18 t\\n\"\n"
+  },
+  {
+    "id": "L9-035",
+    "chapter": "lecture9",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Truck integration",
+      "zh": "Truck综合"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "How many lines in the mixed fleet",
+      "zh": "混合车队的打印行数"
+    },
+    "prompt": {
+      "en": "A plain `Vehicle` prints two lines from `print_information`. `Truck` overrides that method, calls `super()` and then prints one maximum-load line. How many lines are printed for `[Vehicle(\"99-XYZ-9\", \"green\"), Truck(\"BX-123-Z\", \"white\", 18)]`?",
+      "zh": "普通`Vehicle`的`print_information`打印两行。`Truck`重写该方法，先调用`super()`再打印一行最大载重。对`[Vehicle(\"99-XYZ-9\", \"green\"), Truck(\"BX-123-Z\", \"white\", 18)]`执行循环时一共打印几行？"
+    },
+    "explanation": {
+      "en": "The plain Vehicle prints its two lines. The Truck override first runs super(), which prints the same two base lines, and then adds one maximum-load line, so the truck contributes three lines. Two plus three makes five lines for the mixed list.",
+      "zh": "普通`Vehicle`打印两行；`Truck`重写方法先用`super()`打印同样两行，再补一行最大载重，所以卡车贡献三行。两三相加，混合列表共打印五行。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 17",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "3",
+        "zh": "3"
+      },
+      {
+        "en": "6",
+        "zh": "6"
+      },
+      {
+        "en": "5",
+        "zh": "5"
+      },
+      {
+        "en": "4",
+        "zh": "4"
+      }
+    ],
+    "answer": 2,
+    "verification": "import io\nimport contextlib\n\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def print_information(self):\n        print(\"License number:\", self._license_number)\n        print(\"Color:\", self.__color)\n\n\nclass Truck(Vehicle):\n    def __init__(self, license_number, color, max_load):\n        super().__init__(license_number, color)\n        self.__max_load = max_load\n\n    def print_information(self):\n        super().print_information()\n        print(\"Maximum load:\", self.__max_load, \"t\")\n\n\nvehicles = [Vehicle(\"99-XYZ-9\", \"green\"), Truck(\"BX-123-Z\", \"white\", 18)]\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    for vehicle in vehicles:\n        vehicle.print_information()\nassert len(buffer.getvalue().splitlines()) == 5\n"
+  },
+  {
+    "id": "L9-036",
+    "chapter": "lecture9",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Truck integration",
+      "zh": "Truck综合"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Private load outside Truck",
+      "zh": "类外访问私有载重"
+    },
+    "prompt": {
+      "en": "What happens when this code runs?\n```python\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n\nclass Truck(Vehicle):\n    def __init__(self, license_number, color, max_load):\n        super().__init__(license_number, color)\n        self.__max_load = max_load\n\n    def can_carry(self, weight):\n        return weight <= self.__max_load\n\n\ntruck = Truck(\"BX-123-Z\", \"white\", 18)\nprint(truck.__max_load)\n```",
+      "zh": "下面代码运行时会怎样？\n```python\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n\nclass Truck(Vehicle):\n    def __init__(self, license_number, color, max_load):\n        super().__init__(license_number, color)\n        self.__max_load = max_load\n\n    def can_carry(self, weight):\n        return weight <= self.__max_load\n\n\ntruck = Truck(\"BX-123-Z\", \"white\", 18)\nprint(truck.__max_load)\n```"
+    },
+    "explanation": {
+      "en": "Inside Truck the assignment self.__max_load is rewritten to _Truck__max_load, so the attribute really exists under that mangled name. Outside the class, truck.__max_load looks for the literal name __max_load and raises AttributeError. The public method can_carry reads it safely because it is defined inside Truck.",
+      "zh": "在`Truck`内部，`self.__max_load`会被改写成`_Truck__max_load`，属性确实以这个名字存在。类外写`truck.__max_load`查找的是字面名`__max_load`，因此抛出AttributeError。公开方法`can_carry`定义在`Truck`内，所以能安全读取。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 17",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`TypeError`, because private attributes need a getter.",
+        "zh": "`TypeError`，因为私有属性需要getter方法。"
+      },
+      {
+        "en": "`AttributeError`: the real attribute name is `_Truck__max_load`.",
+        "zh": "`AttributeError`：真实属性名是`_Truck__max_load`。"
+      },
+      {
+        "en": "It prints 18, because max_load is always public.",
+        "zh": "打印18，因为max_load总是公开的。"
+      },
+      {
+        "en": "It prints None, because private attributes are hidden.",
+        "zh": "打印None，因为私有属性被隐藏了。"
+      }
+    ],
+    "answer": 1,
+    "verification": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n\nclass Truck(Vehicle):\n    def __init__(self, license_number, color, max_load):\n        super().__init__(license_number, color)\n        self.__max_load = max_load\n\n    def can_carry(self, weight):\n        return weight <= self.__max_load\n\n\ntruck = Truck(\"BX-123-Z\", \"white\", 18)\ntry:\n    truck.__max_load\nexcept AttributeError:\n    pass\nelse:\n    raise AssertionError(\"expected AttributeError\")\nassert truck._Truck__max_load == 18\nassert truck.can_carry(20) is False\n"
+  },
+  {
+    "id": "L9-037",
+    "chapter": "lecture9",
+    "topic": "base-derived",
+    "topicLabel": {
+      "en": "Base and derived classes",
+      "zh": "基类与子类"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "A Boat that adds nothing",
+      "zh": "不添加成员的Boat"
+    },
+    "prompt": {
+      "en": "The setup code defines `Vehicle`. Write `class Boat(Vehicle)` that adds no new members, then complete `make_boat(license_number, color)` so it returns a `Boat` built with the inherited constructor. `Boat` must not define its own `__init__`.",
+      "zh": "setup中已定义`Vehicle`。编写不添加任何新成员的`class Boat(Vehicle)`，再补全`make_boat(license_number, color)`，用继承来的构造器返回一个`Boat`。`Boat`不要自己定义`__init__`。"
+    },
+    "explanation": {
+      "en": "Because Boat defines no __init__, it automatically uses the constructor of Vehicle. The factory function therefore passes the two Vehicle arguments straight through. The inherited get_color method and the protected license attribute both work without any extra code in Boat.",
+      "zh": "因为`Boat`没有定义`__init__`，它会自动沿用`Vehicle`的构造器。工厂函数只需把两个`Vehicle`参数原样传进去。继承来的`get_color()`和保护属性`_license_number`都不需要额外代码就能使用。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 3",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Boat(Vehicle):\n    pass\n\n\ndef make_boat(license_number, color):\n    # Write your code here\n    pass\n",
+    "solution": "class Boat(Vehicle):\n    pass\n\n\ndef make_boat(license_number, color):\n    return Boat(license_number, color)\n",
+    "tests": "boat = make_boat(\"B-101\", \"white\")\nassert isinstance(boat, Boat)\nassert isinstance(boat, Vehicle)\nassert boat.get_color() == \"white\"\nassert boat._license_number == \"B-101\"\nassert make_boat(\"B-102\", \"blue\").get_color() == \"blue\"\n",
+    "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n",
+    "packages": [],
+    "testHint": {
+      "en": "Checks the created type, the inherited constructor arguments, the inherited getter, and a second boat with a different colour.",
+      "zh": "检查创建出的类型、继承来的构造参数、继承来的取值方法，以及第二辆不同颜色的船。"
+    }
+  },
+  {
+    "id": "L9-038",
+    "chapter": "lecture9",
+    "topic": "base-derived",
+    "topicLabel": {
+      "en": "Base and derived classes",
+      "zh": "基类与子类"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "A Plane with one new method",
+      "zh": "只加一个新方法的Plane"
+    },
+    "prompt": {
+      "en": "The setup code defines `Vehicle`. Write `class Plane(Vehicle)` that adds a method `announce()` returning the string `\"flying\"`, and do not write an `__init__` for Plane; it should reuse the constructor of Vehicle. Then complete `make_plane(license_number, color)` returning a Plane.",
+      "zh": "setup中已定义`Vehicle`。编写`class Plane(Vehicle)`，新增方法`announce()`返回字符串`\"flying\"`，并且不要为`Plane`写`__init__`，它应沿用`Vehicle`的构造器。再补全`make_plane(license_number, color)`返回一个`Plane`。"
+    },
+    "explanation": {
+      "en": "Plane inherits the Vehicle constructor, so no __init__ is needed to store the license number and colour. The new method belongs only to Plane, which is why a plain Vehicle does not have announce. This tests both directions: inherited names are available, added names are not.",
+      "zh": "`Plane`继承`Vehicle`的构造器，所以不必写`__init__`就能保存车牌号和颜色。新方法只属于`Plane`，因此普通`Vehicle`没有`announce`。这同时检验两个方向：继承来的名字可用，新增的名字不会反向出现。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 2",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Plane(Vehicle):\n    def announce(self):\n        # Write your code here\n        pass\n\n\ndef make_plane(license_number, color):\n    # Write your code here\n    pass\n",
+    "solution": "class Plane(Vehicle):\n    def announce(self):\n        return \"flying\"\n\n\ndef make_plane(license_number, color):\n    return Plane(license_number, color)\n",
+    "tests": "plane = make_plane(\"P-7\", \"white\")\nassert plane.announce() == \"flying\"\nassert plane.get_color() == \"white\"\nassert plane._license_number == \"P-7\"\nassert not hasattr(Vehicle(\"V-1\", \"green\"), \"announce\")\n",
+    "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n",
+    "packages": [],
+    "testHint": {
+      "en": "Checks the new method, the inherited constructor and getter, and that the base class does not gain the new method.",
+      "zh": "检查新方法、继承的构造器和取值方法，并确认基类没有获得这个新方法。"
+    }
+  },
+  {
+    "id": "L9-039",
+    "chapter": "lecture9",
+    "topic": "base-derived",
+    "topicLabel": {
+      "en": "Base and derived classes",
+      "zh": "基类与子类"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "A chain of two constructors",
+      "zh": "两级构造器链"
+    },
+    "prompt": {
+      "en": "Using `Vehicle` from setup, define `class Car(Vehicle)` that stores a public `number_doors` and calls the base constructor, then define `class SportsCar(Car)` that stores a public `top_speed` and calls the Car constructor. Complete `make_sports_car(license_number, color, number_doors, top_speed)` returning a SportsCar.",
+      "zh": "使用setup中的`Vehicle`，定义`class Car(Vehicle)`保存公开属性`number_doors`并调用基类构造器，再定义`class SportsCar(Car)`保存公开属性`top_speed`并调用`Car`的构造器。补全`make_sports_car(license_number, color, number_doors, top_speed)`返回一个SportsCar。"
+    },
+    "explanation": {
+      "en": "Each constructor must run the constructor one level up, because every level creates its own attributes. SportsCar calls Car, and Car calls Vehicle, so the finished object carries the license number, colour, doors and top speed. Skipping the Car call would leave number_doors missing even though Vehicle was initialised.",
+      "zh": "每一层构造器都要运行上一层的构造器，因为每一层都会创建自己的属性。`SportsCar`调用`Car`，`Car`再调用`Vehicle`，所以最终对象同时拥有车牌号、颜色、车门数和最高速度。若跳过`Car`的调用，即使`Vehicle`被初始化，`number_doors`仍会缺失。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 2",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        # Write your code here\n        pass\n\n\nclass SportsCar(Car):\n    def __init__(self, license_number, color, number_doors, top_speed):\n        # Write your code here\n        pass\n\n\ndef make_sports_car(license_number, color, number_doors, top_speed):\n    # Write your code here\n    pass\n",
+    "solution": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        Vehicle.__init__(self, license_number, color)\n        self.number_doors = number_doors\n\n\nclass SportsCar(Car):\n    def __init__(self, license_number, color, number_doors, top_speed):\n        Car.__init__(self, license_number, color, number_doors)\n        self.top_speed = top_speed\n\n\ndef make_sports_car(license_number, color, number_doors, top_speed):\n    return SportsCar(license_number, color, number_doors, top_speed)\n",
+    "tests": "sports = make_sports_car(\"S-9\", \"red\", 2, 320)\nassert isinstance(sports, SportsCar)\nassert isinstance(sports, Car)\nassert isinstance(sports, Vehicle)\nassert sports.get_color() == \"red\"\nassert sports._license_number == \"S-9\"\nassert sports.number_doors == 2\nassert sports.top_speed == 320\n",
+    "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n",
+    "packages": [],
+    "testHint": {
+      "en": "Checks all attributes from both levels, the inherited getter and protected attribute, and isinstance for the whole chain.",
+      "zh": "检查两层的全部属性、继承的取值方法和保护属性，以及整条继承链上的isinstance。"
+    }
+  },
+  {
+    "id": "L9-040",
+    "chapter": "lecture9",
+    "topic": "inheritance",
+    "topicLabel": {
+      "en": "Inherited attributes and methods",
+      "zh": "继承属性与方法"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Explicit base call and summary",
+      "zh": "显式基类调用与摘要"
+    },
+    "prompt": {
+      "en": "Complete `class Car(Vehicle)` so that its constructor takes `license_number`, `color` and `number_doors`, calls `Vehicle.__init__` explicitly with `self`, and stores Number of doors as a public `number_doors` attribute. Add `summary()` returning the tuple `(license_number, color, number_doors)` using the protected `_license_number` and the inherited `get_color()`.",
+      "zh": "补全`class Car(Vehicle)`：构造器接收`license_number`、`color`和`number_doors`，用`self`显式调用`Vehicle.__init__`，并把车门数保存为公开属性`number_doors`。新增`summary()`，用保护属性`_license_number`和继承来的`get_color()`返回元组`(license_number, color, number_doors)`。"
+    },
+    "explanation": {
+      "en": "The explicit call Vehicle.__init__(self, license_number, color) creates the inherited attributes on this object. The child then adds number_doors. summary combines the protected attribute, the inherited getter and the child attribute. Forgetting self in the base call would make the arguments bind incorrectly.",
+      "zh": "显式调用`Vehicle.__init__(self, license_number, color)`会在当前对象上创建继承来的属性，之后子类再保存`number_doors`。`summary`把保护属性、继承来的取值方法和子类属性组合起来。若显式调用漏掉`self`，参数绑定就会错位。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 5",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        # Write your code here\n        pass\n\n    def summary(self):\n        # Write your code here\n        pass\n",
+    "solution": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        Vehicle.__init__(self, license_number, color)\n        self.number_doors = number_doors\n\n    def summary(self):\n        return (self._license_number, self.get_color(), self.number_doors)\n",
+    "tests": "car = Car(\"01-GBB-1\", \"red\", 5)\nassert car.summary() == (\"01-GBB-1\", \"red\", 5)\nassert car.get_color() == \"red\"\nassert car._license_number == \"01-GBB-1\"\nassert Car(\"AB-2\", \"blue\", 3).summary() == (\"AB-2\", \"blue\", 3)\n",
+    "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n",
+    "packages": [],
+    "testHint": {
+      "en": "Checks the summary tuple for two different cars plus direct access to the inherited getter and protected attribute.",
+      "zh": "用两辆不同的车检查摘要元组，并直接检查继承的取值方法和保护属性。"
+    }
+  },
+  {
+    "id": "L9-041",
+    "chapter": "lecture9",
+    "topic": "inheritance",
+    "topicLabel": {
+      "en": "Inherited attributes and methods",
+      "zh": "继承属性与方法"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Motorcycle with a private type",
+      "zh": "Motorcycle私有类型"
+    },
+    "prompt": {
+      "en": "Complete `class Motorcycle(Vehicle)` with constructor `(license_number, color, motorcycle_type)` that calls the base constructor and stores the type in a private `__motorcycle_type` attribute. Add `type_summary()` returning the tuple `(color, type)` using the inherited `get_color()` and the private attribute. Then complete `make_motorcycle(...)` returning a Motorcycle.",
+      "zh": "补全`class Motorcycle(Vehicle)`：构造器接收`(license_number, color, motorcycle_type)`，调用基类构造器，并把类型保存到私有属性`__motorcycle_type`。新增`type_summary()`，用继承来的`get_color()`和私有属性返回元组`(color, type)`。再补全`make_motorcycle(...)`返回一个`Motorcycle`。"
+    },
+    "explanation": {
+      "en": "The child constructor first runs the base constructor, which creates the license number and colour, and then stores its own private type. The inherited getter reads the base private colour, while type_summary also reads the child private attribute from inside Motorcycle. The base class never gains the child-only method.",
+      "zh": "子类构造器先运行基类构造器，创建车牌号和颜色，再保存自己的私有类型。继承来的取值方法读取基类私有颜色，而`type_summary`在`Motorcycle`内部读取子类私有属性。基类永远不会获得只有子类才有的方法。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 9",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Motorcycle(Vehicle):\n    def __init__(self, license_number, color, motorcycle_type):\n        # Write your code here\n        pass\n\n    def type_summary(self):\n        # Write your code here\n        pass\n\n\ndef make_motorcycle(license_number, color, motorcycle_type):\n    # Write your code here\n    pass\n",
+    "solution": "class Motorcycle(Vehicle):\n    def __init__(self, license_number, color, motorcycle_type):\n        Vehicle.__init__(self, license_number, color)\n        self.__motorcycle_type = motorcycle_type\n\n    def type_summary(self):\n        return (self.get_color(), self.__motorcycle_type)\n\n\ndef make_motorcycle(license_number, color, motorcycle_type):\n    return Motorcycle(license_number, color, motorcycle_type)\n",
+    "tests": "motorcycle = make_motorcycle(\"33-DRR-7\", \"blue\", \"Cruiser\")\nassert motorcycle.type_summary() == (\"blue\", \"Cruiser\")\nassert motorcycle._license_number == \"33-DRR-7\"\nassert isinstance(motorcycle, Motorcycle)\nassert isinstance(motorcycle, Vehicle)\nassert not hasattr(Vehicle(\"99-XYZ-9\", \"green\"), \"type_summary\")\n",
+    "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n",
+    "packages": [],
+    "testHint": {
+      "en": "Checks the private type through the method, the inherited state, the isinstance chain and the one-way inheritance boundary.",
+      "zh": "通过方法检查私有类型、继承来的状态、isinstance继承链，以及继承的单向边界。"
+    }
+  },
+  {
+    "id": "L9-042",
+    "chapter": "lecture9",
+    "topic": "inheritance",
+    "topicLabel": {
+      "en": "Inherited attributes and methods",
+      "zh": "继承属性与方法"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Inheritance across three levels",
+      "zh": "三层继承"
+    },
+    "prompt": {
+      "en": "Using `Vehicle` from setup, define `class Car(Vehicle)` storing a public `number_doors`, then `class SportsCar(Car)` storing a public `top_speed`; both constructors must call the constructor one level up. Complete `performance(sports_car)` returning `(number_doors, top_speed)` and `license_and_color(sports_car)` returning `(license_number, color)` from the state inherited from Vehicle.",
+      "zh": "使用setup中的`Vehicle`，定义保存公开属性`number_doors`的`class Car(Vehicle)`，再定义保存公开属性`top_speed`的`class SportsCar(Car)`；两个构造器都要调用上一层的构造器。补全`performance(sports_car)`返回`(number_doors, top_speed)`，以及`license_and_color(sports_car)`从继承自`Vehicle`的状态返回`(license_number, color)`。"
+    },
+    "explanation": {
+      "en": "The constructor chain establishes state at every level: Vehicle sets license and colour, Car adds doors and SportsCar adds speed. Because all those attributes live on the same object, the two helper functions can read both inherited and added state. A break in the chain would leave one level missing.",
+      "zh": "构造器链在每一层建立状态：`Vehicle`设置车牌和颜色，`Car`添加车门，`SportsCar`添加速度。这些属性都在同一个对象上，所以两个辅助函数既能读到继承来的状态，也能读到新增状态。链上任何一环断开，都会缺少某一层的属性。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 12",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        # Write your code here\n        pass\n\n\nclass SportsCar(Car):\n    def __init__(self, license_number, color, number_doors, top_speed):\n        # Write your code here\n        pass\n\n\ndef performance(sports_car):\n    # Write your code here\n    pass\n\n\ndef license_and_color(sports_car):\n    # Write your code here\n    pass\n",
+    "solution": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.number_doors = number_doors\n\n\nclass SportsCar(Car):\n    def __init__(self, license_number, color, number_doors, top_speed):\n        super().__init__(license_number, color, number_doors)\n        self.top_speed = top_speed\n\n\ndef performance(sports_car):\n    return (sports_car.number_doors, sports_car.top_speed)\n\n\ndef license_and_color(sports_car):\n    return (sports_car._license_number, sports_car.get_color())\n",
+    "tests": "sports = SportsCar(\"S-9\", \"red\", 2, 320)\nassert license_and_color(sports) == (\"S-9\", \"red\")\nassert performance(sports) == (2, 320)\nassert isinstance(sports, Car) and isinstance(sports, Vehicle)\ncar = Car(\"C-3\", \"blue\", 4)\nassert car.number_doors == 4\nassert car.get_color() == \"blue\"\n",
+    "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def print_information(self):\n        print(\"License number:\", self._license_number)\n        print(\"Color:\", self.__color)\n",
+    "packages": [],
+    "testHint": {
+      "en": "Checks both helper results, the isinstance chain and a second Car object to show state is per instance.",
+      "zh": "检查两个辅助函数的结果、isinstance继承链，以及第二个Car对象以说明状态属于各个实例。"
+    }
+  },
+  {
+    "id": "L9-043",
+    "chapter": "lecture9",
+    "topic": "visibility",
+    "topicLabel": {
+      "en": "Protected and private members",
+      "zh": "保护与私有成员"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Protected and inherited access",
+      "zh": "保护属性与继承访问"
+    },
+    "prompt": {
+      "en": "Complete `class Car(Vehicle)` with constructor `(license_number, color, number_doors)` calling the base constructor, and add `license_plate()` returning the protected `_license_number` and `colour()` returning the colour through the inherited public method. Do not read `__color` directly from Car.",
+      "zh": "补全`class Car(Vehicle)`：构造器接收`(license_number, color, number_doors)`并调用基类构造器；新增`license_plate()`返回保护属性`_license_number`，以及`colour()`通过继承来的公开方法返回颜色。不要在`Car`里直接读取`__color`。"
+    },
+    "explanation": {
+      "en": "The single underscore on _license_number marks it as protected by convention, so the child method may read it. The double-underscore colour can only be read through the inherited get_color, which was defined in Vehicle. Trying to use self.__color inside Car would look for _Car__color and fail.",
+      "zh": "`_license_number`上的单个下划线用约定表示保护成员，所以子类方法可以读取。双下划线的颜色属性只能通过定义在`Vehicle`里的继承方法`get_color()`读取。若在`Car`里写`self.__color`，查找的是`_Car__color`，会失败。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 4",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        # Write your code here\n        pass\n\n    def license_plate(self):\n        # Write your code here\n        pass\n\n    def colour(self):\n        # Write your code here\n        pass\n",
+    "solution": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.number_doors = number_doors\n\n    def license_plate(self):\n        return self._license_number\n\n    def colour(self):\n        return self.get_color()\n",
+    "tests": "car = Car(\"01-GBB-1\", \"red\", 5)\nassert car.license_plate() == \"01-GBB-1\"\nassert car.colour() == \"red\"\nassert car.get_color() == \"red\"\nassert Car(\"AB-2\", \"white\", 3).colour() == \"white\"\n",
+    "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n",
+    "packages": [],
+    "testHint": {
+      "en": "Checks protected access, reading the colour through the inherited method, and a second car with different values.",
+      "zh": "检查保护属性访问、通过继承方法读取颜色，以及第二辆不同数据的车。"
+    }
+  },
+  {
+    "id": "L9-044",
+    "chapter": "lecture9",
+    "topic": "visibility",
+    "topicLabel": {
+      "en": "Protected and private members",
+      "zh": "保护与私有成员"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "An inherited mutator",
+      "zh": "继承来的修改方法"
+    },
+    "prompt": {
+      "en": "Complete `class Car(Vehicle)` with constructor `(license_number, color, number_doors)` storing a public `number_doors`. Add `relicense(new_number)` that calls the inherited `change_license_number` and returns the updated license number taken from the protected `_license_number`.",
+      "zh": "补全`class Car(Vehicle)`：构造器接收`(license_number, color, number_doors)`并保存公开属性`number_doors`。新增`relicense(new_number)`，调用继承来的`change_license_number`，并从保护属性`_license_number`返回更新后的车牌号。"
+    },
+    "explanation": {
+      "en": "change_license_number is inherited from Vehicle and updates the protected attribute on the same object. The child method simply calls it and reads the new value, so the inherited mutator works without being redefined. The colour comes from the base private attribute and stays unchanged.",
+      "zh": "`change_license_number`继承自`Vehicle`，会更新同一个对象上的保护属性。子类方法只需调用它并读取新值，因此继承来的修改方法无需重写就能工作。颜色来自基类私有属性，保持不变。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 4",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        # Write your code here\n        pass\n\n    def relicense(self, new_number):\n        # Write your code here\n        pass\n",
+    "solution": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.number_doors = number_doors\n\n    def relicense(self, new_number):\n        self.change_license_number(new_number)\n        return self._license_number\n",
+    "tests": "car = Car(\"01-GBB-1\", \"red\", 5)\nassert car.relicense(\"NEW-42\") == \"NEW-42\"\nassert car._license_number == \"NEW-42\"\nassert car.get_color() == \"red\"\nassert Car(\"A-1\", \"blue\", 2).relicense(\"B-9\") == \"B-9\"\n",
+    "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n",
+    "packages": [],
+    "testHint": {
+      "en": "Checks the returned new license, the stored protected value, that the colour is untouched, and a second car.",
+      "zh": "检查返回的新车牌号、保存的保护属性、颜色未被改动，以及第二辆车。"
+    }
+  },
+  {
+    "id": "L9-045",
+    "chapter": "lecture9",
+    "topic": "visibility",
+    "topicLabel": {
+      "en": "Protected and private members",
+      "zh": "保护与私有成员"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "A private door count",
+      "zh": "私有车门数"
+    },
+    "prompt": {
+      "en": "Complete `class Car(Vehicle)` whose constructor takes `(license_number, color, number_doors)`, calls the base constructor with `super()`, and stores the door count in a private attribute `__number_doors`. Add `doors()` returning that private value and `base_colour()` returning the colour through the inherited `get_color()`. The two private names must not clash.",
+      "zh": "补全`class Car(Vehicle)`：构造器接收`(license_number, color, number_doors)`，用`super()`调用基类构造器，并把车门数保存到私有属性`__number_doors`。新增`doors()`返回这个私有值，以及`base_colour()`通过继承来的`get_color()`返回颜色。两个私有名字不能冲突。"
+    },
+    "explanation": {
+      "en": "Inside Car, self.__number_doors becomes _Car__number_doors, while the base private colour lives in _Vehicle__color. The mangling uses the class where the code is written, so the two private states never collide. The child reads its own attribute directly and the base colour through the inherited getter.",
+      "zh": "在`Car`内部，`self.__number_doors`变成`_Car__number_doors`，而基类私有颜色保存在`_Vehicle__color`。名称改写按代码所在类进行，所以两份私有状态不会冲突。子类直接读取自己的私有属性，并通过继承来的取值方法读取基类颜色。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 4",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        # Write your code here\n        pass\n\n    def doors(self):\n        # Write your code here\n        pass\n\n    def base_colour(self):\n        # Write your code here\n        pass\n",
+    "solution": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.__number_doors = number_doors\n\n    def doors(self):\n        return self.__number_doors\n\n    def base_colour(self):\n        return self.get_color()\n",
+    "tests": "car = Car(\"01-GBB-1\", \"red\", 5)\nassert car.doors() == 5\nassert car.base_colour() == \"red\"\nassert car._license_number == \"01-GBB-1\"\nassert Car(\"AB-2\", \"blue\", 3).doors() == 3\nassert Car(\"Z-9\", \"black\", 0).doors() == 0\nassert not hasattr(car, \"__number_doors\")\n",
+    "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n",
+    "packages": [],
+    "testHint": {
+      "en": "Checks the private door count, the inherited colour getter, a second car, and that the literal private name is not visible outside.",
+      "zh": "检查私有车门数、继承的颜色取值方法、第二辆车，并确认私有字面名在类外不可见。"
+    }
+  },
+  {
+    "id": "L9-046",
+    "chapter": "lecture9",
+    "topic": "constructor-super",
+    "topicLabel": {
+      "en": "Constructors and super()",
+      "zh": "构造器与super()"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "super() in the child constructor",
+      "zh": "子类构造器中的super()"
+    },
+    "prompt": {
+      "en": "Complete `class Car(Vehicle)` with constructor `(license_number, color, number_doors)` that calls the base constructor with `super()` and stores a public `number_doors`. Add `full_label()` returning a string like `\"AB-1 (red)\"`, using the protected license number and the inherited `get_color()`; do not repeat the base data as constructor parameters.",
+      "zh": "补全`class Car(Vehicle)`：构造器接收`(license_number, color, number_doors)`，用`super()`调用基类构造器，并保存公开属性`number_doors`。新增`full_label()`返回形如`\"AB-1 (red)\"`的字符串，使用保护车牌号和继承来的`get_color()`；不要在子类里重复保存基类数据。"
+    },
+    "explanation": {
+      "en": "super().__init__ is bound to the current instance, so self is not passed and the two base values are forwarded directly. Only the new door count is stored by the child. full_label then combines inherited state with a child method, which keeps the base data in one place.",
+      "zh": "`super().__init__`已经绑定当前实例，所以不传`self`，直接把两个基类数据转发上去。子类只保存新增的车门数。`full_label`把继承来的状态和子类方法组合起来，让基类数据只保存一份。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 11",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        # Write your code here\n        pass\n\n    def full_label(self):\n        # Write your code here\n        pass\n",
+    "solution": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.number_doors = number_doors\n\n    def full_label(self):\n        return self._license_number + \" (\" + self.get_color() + \")\"\n",
+    "tests": "car = Car(\"AB-1\", \"red\", 5)\nassert car.full_label() == \"AB-1 (red)\"\nassert car.get_color() == \"red\"\nassert Car(\"C-2\", \"blue\", 2).full_label() == \"C-2 (blue)\"\nassert car.number_doors == 5\n",
+    "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n",
+    "packages": [],
+    "testHint": {
+      "en": "Checks the label built from inherited state, a second car, and that the child-specific attribute is stored once.",
+      "zh": "检查由继承状态拼出的标签、第二辆车，以及子类自有属性只保存一次。"
+    }
+  },
+  {
+    "id": "L9-047",
+    "chapter": "lecture9",
+    "topic": "constructor-super",
+    "topicLabel": {
+      "en": "Constructors and super()",
+      "zh": "构造器与super()"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Inherited constructor only",
+      "zh": "只使用继承的构造器"
+    },
+    "prompt": {
+      "en": "The setup code defines `Vehicle`. Write `class Bicycle(Vehicle)` that defines no `__init__` at all, and complete `make_bicycle(license_number, color)` returning a Bicycle. The object must still receive both constructor arguments and work with the inherited methods.",
+      "zh": "setup中已定义`Vehicle`。编写完全不定义`__init__`的`class Bicycle(Vehicle)`，补全`make_bicycle(license_number, color)`返回一个`Bicycle`。对象仍要接收两个构造参数，并能使用继承来的方法。"
+    },
+    "explanation": {
+      "en": "When the child defines no __init__, Python falls back to the constructor of the base class. Bicycle therefore accepts license_number and color exactly like Vehicle, and both objects carry independent state. Writing an empty __init__ would break this and lose the base attributes.",
+      "zh": "当子类没有定义`__init__`时，Python会回退到基类的构造器。因此`Bicycle`和`Vehicle`一样接收`license_number`和`color`，两个对象各自保存独立状态。若写一个空的`__init__`，反而会破坏这一点并丢失基类属性。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 3",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Bicycle(Vehicle):\n    pass\n\n\ndef make_bicycle(license_number, color):\n    # Write your code here\n    pass\n",
+    "solution": "class Bicycle(Vehicle):\n    pass\n\n\ndef make_bicycle(license_number, color):\n    return Bicycle(license_number, color)\n",
+    "tests": "bicycle = make_bicycle(\"F-12\", \"black\")\nassert isinstance(bicycle, Bicycle)\nassert isinstance(bicycle, Vehicle)\nassert bicycle.get_color() == \"black\"\nassert bicycle._license_number == \"F-12\"\nsecond = make_bicycle(\"F-13\", \"blue\")\nassert second.get_color() == \"blue\" and bicycle._license_number == \"F-12\"\n",
+    "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n",
+    "packages": [],
+    "testHint": {
+      "en": "Checks the inherited constructor through the factory, both inherited members, independence of two instances and the isinstance chain.",
+      "zh": "通过工厂检查继承的构造器、两个继承成员、两个实例的独立性以及isinstance继承链。"
+    }
+  },
+  {
+    "id": "L9-048",
+    "chapter": "lecture9",
+    "topic": "constructor-super",
+    "topicLabel": {
+      "en": "Constructors and super()",
+      "zh": "构造器与super()"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "A three-level super chain",
+      "zh": "三层super调用链"
+    },
+    "prompt": {
+      "en": "Build a three-level chain from `Vehicle`: `class Car(Vehicle)` adds a public `number_doors`; `class ElectricCar(Car)` adds a public `battery_kwh`. Each subclass must call the constructor one level up with `super()` so that attributes from all levels exist. Complete `build_electric_car(license_number, color, number_doors, battery_kwh)` returning an ElectricCar.",
+      "zh": "从`Vehicle`出发构建三层继承链：`class Car(Vehicle)`新增公开属性`number_doors`；`class ElectricCar(Car)`新增公开属性`battery_kwh`。每个子类都要用`super()`调用上一层构造器，使所有层的属性都存在。补全`build_electric_car(license_number, color, number_doors, battery_kwh)`返回一个ElectricCar。"
+    },
+    "explanation": {
+      "en": "Each super() call moves exactly one level up, so ElectricCar initialises Car, which initialises Vehicle. Every level adds its own attribute, and the finished object holds all four values. The last check with two cars also shows that the state belongs to individual instances.",
+      "zh": "每次`super()`调用正好向上一层，所以`ElectricCar`初始化`Car`，`Car`再初始化`Vehicle`。每一层添加自己的属性，最终对象拥有全部四个值。最后用两辆车对比还说明状态属于各个实例。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 3",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        # Write your code here\n        pass\n\n\nclass ElectricCar(Car):\n    def __init__(self, license_number, color, number_doors, battery_kwh):\n        # Write your code here\n        pass\n\n\ndef build_electric_car(license_number, color, number_doors, battery_kwh):\n    # Write your code here\n    pass\n",
+    "solution": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.number_doors = number_doors\n\n\nclass ElectricCar(Car):\n    def __init__(self, license_number, color, number_doors, battery_kwh):\n        super().__init__(license_number, color, number_doors)\n        self.battery_kwh = battery_kwh\n\n\ndef build_electric_car(license_number, color, number_doors, battery_kwh):\n    return ElectricCar(license_number, color, number_doors, battery_kwh)\n",
+    "tests": "electric = build_electric_car(\"99-XYZ-9\", \"green\", 4, 75)\nassert isinstance(electric, ElectricCar)\nassert isinstance(electric, Car) and isinstance(electric, Vehicle)\nassert electric._license_number == \"99-XYZ-9\"\nassert electric.get_color() == \"green\"\nassert electric.number_doors == 4\nassert electric.battery_kwh == 75\nsecond = build_electric_car(\"E-1\", \"white\", 2, 60)\nassert second.battery_kwh == 60 and electric.number_doors == 4\n",
+    "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n",
+    "packages": [],
+    "testHint": {
+      "en": "Checks attributes from all three levels, both isinstance relationships, and two independent electric cars.",
+      "zh": "检查三层的属性、两个isinstance关系，以及两辆互相独立的电动车。"
+    }
+  },
+  {
+    "id": "L9-049",
+    "chapter": "lecture9",
+    "topic": "override",
+    "topicLabel": {
+      "en": "Overriding methods",
+      "zh": "方法重写"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Overriding the base print",
+      "zh": "重写基类的打印方法"
+    },
+    "prompt": {
+      "en": "Complete `class Car(Vehicle)` so that its constructor stores a public `number_doors`, and its `print_information` first runs the base version with `super().print_information()` and then prints `\"Number of doors:\"` followed by `number_doors`. Do not repeat the license and colour printing.",
+      "zh": "补全`class Car(Vehicle)`：构造器保存公开属性`number_doors`；`print_information`先用`super().print_information()`运行基类版本，再打印`\"Number of doors:\"`和`number_doors`。不要重复车牌号和颜色的打印。"
+    },
+    "explanation": {
+      "en": "The overriding method runs super().print_information() first, which reuses the two base print statements for the same object, and only then adds the child line. This keeps the base output in one place. The captured output checks the exact order of the three lines.",
+      "zh": "重写方法先运行`super().print_information()`，它为同一个对象复用基类的两条打印语句，然后才添加子类那一行。这样基类输出只维护一份。测试捕获输出，检查三行的确切顺序。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 12",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        # Write your code here\n        pass\n\n    def print_information(self):\n        # Write your code here\n        pass\n",
+    "solution": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.number_doors = number_doors\n\n    def print_information(self):\n        super().print_information()\n        print(\"Number of doors:\", self.number_doors)\n",
+    "tests": "import io\nimport contextlib\n\ncar = Car(\"01-GBB-1\", \"red\", 5)\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    car.print_information()\nassert buffer.getvalue() == \"License number: 01-GBB-1\\nColor: red\\nNumber of doors: 5\\n\"\n\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    Car(\"AB-2\", \"blue\", 3).print_information()\nassert buffer.getvalue() == \"License number: AB-2\\nColor: blue\\nNumber of doors: 3\\n\"\n\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    Car(\"Z-0\", \"black\", 1).print_information()\nassert buffer.getvalue() == \"License number: Z-0\\nColor: black\\nNumber of doors: 1\\n\"\nassert car.get_color() == \"red\"\n",
+    "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def print_information(self):\n        print(\"License number:\", self._license_number)\n        print(\"Color:\", self.__color)\n",
+    "packages": [],
+    "testHint": {
+      "en": "Checks the exact captured output for two different cars and the inherited colour value.",
+      "zh": "用两辆不同的车检查捕获到的确切输出，并检查继承来的颜色。"
+    }
+  },
+  {
+    "id": "L9-050",
+    "chapter": "lecture9",
+    "topic": "override",
+    "topicLabel": {
+      "en": "Overriding methods",
+      "zh": "方法重写"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Extending a returned label",
+      "zh": "扩展返回的标签"
+    },
+    "prompt": {
+      "en": "The setup class `Vehicle` has `label()` returning `\"vehicle \"` plus the license number. Complete `class Car(Vehicle)` with constructor `(license_number, color, number_doors)` calling the base constructor, and override `label()` so it returns `super().label()` plus `\" (5 doors)\"` style text, for example `\"vehicle AB-1 (5 doors)\"`.",
+      "zh": "setup中的`Vehicle`有`label()`，返回`\"vehicle \"`加车牌号。补全`class Car(Vehicle)`：构造器接收`(license_number, color, number_doors)`并调用基类构造器；重写`label()`，返回`super().label()`加形如`\" (5 doors)\"`的文字，例如`\"vehicle AB-1 (5 doors)\"`。"
+    },
+    "explanation": {
+      "en": "super().label() runs the base implementation for the same object, so the prefix is produced once and does not have to be copied. The child then appends its own door text and returns the combined string. The last check shows the base class is unaffected by the override.",
+      "zh": "`super().label()`为同一个对象运行基类实现，所以前缀只生成一次，不必复制。子类再追加自己的车门文字并返回拼接结果。最后一项检查说明基类本身不受重写影响。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 12",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        # Write your code here\n        pass\n\n    def label(self):\n        # Write your code here\n        pass\n",
+    "solution": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.number_doors = number_doors\n\n    def label(self):\n        return super().label() + \" (\" + str(self.number_doors) + \" doors)\"\n",
+    "tests": "assert Car(\"AB-1\", \"red\", 5).label() == \"vehicle AB-1 (5 doors)\"\nassert Car(\"C-2\", \"blue\", 1).label() == \"vehicle C-2 (1 doors)\"\nassert Car(\"D-3\", \"white\", 2).get_color() == \"white\"\nassert Vehicle(\"V-1\", \"green\").label() == \"vehicle V-1\"\n",
+    "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def label(self):\n        return \"vehicle \" + self._license_number\n",
+    "packages": [],
+    "testHint": {
+      "en": "Checks two overriding labels including the one-door case, the inherited getter and the unchanged base label.",
+      "zh": "检查两个重写标签（含单门情况）、继承的取值方法，以及未被改动的基类标签。"
+    }
+  },
+  {
+    "id": "L9-051",
+    "chapter": "lecture9",
+    "topic": "override",
+    "topicLabel": {
+      "en": "Overriding methods",
+      "zh": "方法重写"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "A chain of overriding prints",
+      "zh": "链式重写打印"
+    },
+    "prompt": {
+      "en": "Starting from `Vehicle` (which prints the license number and colour), define `class Car(Vehicle)` whose `print_information` runs the base version and then prints `\"Number of doors:\"` and `number_doors`. Then define `class ElectricCar(Car)` whose `print_information` runs the Car version with `super()` and then prints `\"Battery:\"`, `battery_kwh` and `\"kWh\"`. Each constructor stores only its own attribute and calls the parent constructor.",
+      "zh": "从`Vehicle`出发（它打印车牌号和颜色），定义`class Car(Vehicle)`：`print_information`先运行基类版本，再打印`\"Number of doors:\"`和`number_doors`。再定义`class ElectricCar(Car)`：`print_information`用`super()`运行`Car`的版本，再打印`\"Battery:\"`、`battery_kwh`和`\"kWh\"`。每个构造器只保存自己的属性并调用父类构造器。"
+    },
+    "explanation": {
+      "en": "Each overriding print_information calls super() before adding its own line, so the child output grows level by level: license, colour, doors, battery. If ElectricCar skipped its super call it would lose the whole Car section, and if Car skipped its call it would lose the Vehicle section. The tests check the exact four-line order.",
+      "zh": "每一层重写的`print_information`都先调用`super()`再添加自己的一行，所以输出逐层增长：车牌、颜色、车门、电池。若`ElectricCar`跳过`super()`，整个`Car`部分都会消失；若`Car`跳过，`Vehicle`部分会消失。测试检查四行的确切顺序。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 12",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        # Write your code here\n        pass\n\n    def print_information(self):\n        # Write your code here\n        pass\n\n\nclass ElectricCar(Car):\n    def __init__(self, license_number, color, number_doors, battery_kwh):\n        # Write your code here\n        pass\n\n    def print_information(self):\n        # Write your code here\n        pass\n",
+    "solution": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.number_doors = number_doors\n\n    def print_information(self):\n        super().print_information()\n        print(\"Number of doors:\", self.number_doors)\n\n\nclass ElectricCar(Car):\n    def __init__(self, license_number, color, number_doors, battery_kwh):\n        super().__init__(license_number, color, number_doors)\n        self.battery_kwh = battery_kwh\n\n    def print_information(self):\n        super().print_information()\n        print(\"Battery:\", self.battery_kwh, \"kWh\")\n",
+    "tests": "import io\nimport contextlib\n\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    ElectricCar(\"E-1\", \"white\", 4, 75).print_information()\nassert buffer.getvalue() == \"License number: E-1\\nColor: white\\nNumber of doors: 4\\nBattery: 75 kWh\\n\"\n\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    ElectricCar(\"E-2\", \"black\", 2, 60).print_information()\nassert buffer.getvalue() == \"License number: E-2\\nColor: black\\nNumber of doors: 2\\nBattery: 60 kWh\\n\"\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    ElectricCar(\"E-0\", \"green\", 1, 0).print_information()\nassert buffer.getvalue() == \"License number: E-0\\nColor: green\\nNumber of doors: 1\\nBattery: 0 kWh\\n\"\n\nassert ElectricCar(\"E-3\", \"grey\", 4, 90).battery_kwh == 90\n",
+    "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def print_information(self):\n        print(\"License number:\", self._license_number)\n        print(\"Color:\", self.__color)\n",
+    "packages": [],
+    "testHint": {
+      "en": "Checks the exact four-line output for two cars and a third car value as a boundary-free example.",
+      "zh": "用两辆车检查确切的四行输出，再用第三辆车检查取值。"
+    }
+  },
+  {
+    "id": "L9-052",
+    "chapter": "lecture9",
+    "topic": "polymorphism",
+    "topicLabel": {
+      "en": "Polymorphism",
+      "zh": "多态"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Labels for a mixed list",
+      "zh": "混合列表的标签"
+    },
+    "prompt": {
+      "en": "The setup class `Vehicle` has `label()` returning `\"vehicle\"`. Define `class Car(Vehicle)` whose `label()` returns `\"car\"` and `class Motorcycle(Vehicle)` whose `label()` returns `\"motorcycle\"`. Then complete `labels(vehicles)` returning a list with the result of `label()` for every vehicle, in the same order.",
+      "zh": "setup中的`Vehicle`有返回`\"vehicle\"`的`label()`。定义`label()`返回`\"car\"`的`class Car(Vehicle)`，以及`label()`返回`\"motorcycle\"`的`class Motorcycle(Vehicle)`。补全`labels(vehicles)`，按原顺序返回每个车辆`label()`结果的列表。"
+    },
+    "explanation": {
+      "en": "The helper asks every object for label() without checking its exact class. Method lookup starts from each object own class, so the three versions are selected automatically and the result keeps the input order. The empty list is the boundary case: the comprehension simply produces an empty list.",
+      "zh": "辅助函数对每个对象调用`label()`，不检查具体类。方法查找从各对象自己的类开始，因此三个版本会被自动选中，结果保持输入顺序。空列表是边界情况：列表推导自然得到空列表。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 13",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Car(Vehicle):\n    def label(self):\n        # Write your code here\n        pass\n\n\nclass Motorcycle(Vehicle):\n    def label(self):\n        # Write your code here\n        pass\n\n\ndef labels(vehicles):\n    # Write your code here\n    pass\n",
+    "solution": "class Car(Vehicle):\n    def label(self):\n        return \"car\"\n\n\nclass Motorcycle(Vehicle):\n    def label(self):\n        return \"motorcycle\"\n\n\ndef labels(vehicles):\n    return [vehicle.label() for vehicle in vehicles]\n",
+    "tests": "assert labels([Vehicle(), Car(), Motorcycle()]) == [\"vehicle\", \"car\", \"motorcycle\"]\nassert labels([]) == []\nassert labels([Car(), Car()]) == [\"car\", \"car\"]\nassert labels([Motorcycle()]) == [\"motorcycle\"]\n",
+    "setup": "class Vehicle:\n    def label(self):\n        return \"vehicle\"\n",
+    "packages": [],
+    "testHint": {
+      "en": "Checks mixed order, the empty-list boundary, repeated classes and a single-item list.",
+      "zh": "检查混合顺序、空列表边界、重复同类以及单元素列表。"
+    }
+  },
+  {
+    "id": "L9-053",
+    "chapter": "lecture9",
+    "topic": "polymorphism",
+    "topicLabel": {
+      "en": "Polymorphism",
+      "zh": "多态"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Printing a fleet in a loop",
+      "zh": "循环打印车队"
+    },
+    "prompt": {
+      "en": "The setup code defines `Vehicle` and a `Car` that overrides `print_information` by calling `super()` and then printing the door count. Define `class Motorcycle(Vehicle)` with constructor `(license_number, color, motorcycle_type)` and an overriding `print_information` that calls `super()` and then prints `\"Type:\"` and the private type. Complete `print_fleet(vehicles)` so it calls `print_information()` for each vehicle in order.",
+      "zh": "setup中已定义`Vehicle`，以及重写了`print_information`的`Car`：先调用`super()`再打印车门数。定义`class Motorcycle(Vehicle)`，构造器接收`(license_number, color, motorcycle_type)`，并重写`print_information`：先调用`super()`再打印`\"Type:\"`和私有类型。补全`print_fleet(vehicles)`，按顺序对每个车辆调用`print_information()`。"
+    },
+    "explanation": {
+      "en": "print_fleet only contains one call, yet the mixed fleet produces three different blocks because each object dispatches print_information to its own class. Car and Motorcycle both start their override with super(), so the base two lines appear before their extra line. The loop order decides the block order, and an empty fleet prints nothing.",
+      "zh": "`print_fleet`只包含一次调用，但混合车队会产出三段不同内容，因为每个对象都把`print_information`分派到自己类。`Car`和`Motorcycle`的重写都以`super()`开头，所以基类两行出现在各自的额外行之前。列表顺序决定块的顺序，空车队则不打印任何内容。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 14",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Motorcycle(Vehicle):\n    def __init__(self, license_number, color, motorcycle_type):\n        # Write your code here\n        pass\n\n    def print_information(self):\n        # Write your code here\n        pass\n\n\ndef print_fleet(vehicles):\n    # Write your code here\n    pass\n",
+    "solution": "class Motorcycle(Vehicle):\n    def __init__(self, license_number, color, motorcycle_type):\n        super().__init__(license_number, color)\n        self.__motorcycle_type = motorcycle_type\n\n    def print_information(self):\n        super().print_information()\n        print(\"Type:\", self.__motorcycle_type)\n\n\ndef print_fleet(vehicles):\n    for vehicle in vehicles:\n        vehicle.print_information()\n",
+    "tests": "import io\nimport contextlib\n\nfleet = [Car(\"C-1\", \"red\", 5), Motorcycle(\"M-2\", \"blue\", \"Cruiser\"), Vehicle(\"V-3\", \"green\")]\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    print_fleet(fleet)\nexpected = (\"License number: C-1\\nColor: red\\nNumber of doors: 5\\n\"\n            \"License number: M-2\\nColor: blue\\nType: Cruiser\\n\"\n            \"License number: V-3\\nColor: green\\n\")\nassert buffer.getvalue() == expected\nassert len(buffer.getvalue().splitlines()) == 8\n\nempty = io.StringIO()\nwith contextlib.redirect_stdout(empty):\n    print_fleet([])\nassert empty.getvalue() == \"\"\n",
+    "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def print_information(self):\n        print(\"License number:\", self._license_number)\n        print(\"Color:\", self.__color)\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.number_doors = number_doors\n\n    def print_information(self):\n        super().print_information()\n        print(\"Number of doors:\", self.number_doors)\n",
+    "packages": [],
+    "testHint": {
+      "en": "Checks the exact eight-line mixed output, the empty-fleet boundary, and the polymorphism of the single call.",
+      "zh": "检查混合车队的八行确切输出、空车队边界，以及单次调用体现的多态。"
+    }
+  },
+  {
+    "id": "L9-054",
+    "chapter": "lecture9",
+    "topic": "polymorphism",
+    "topicLabel": {
+      "en": "Polymorphism",
+      "zh": "多态"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Extending without editing the helper",
+      "zh": "不修改辅助函数直接扩展"
+    },
+    "prompt": {
+      "en": "The setup code defines `Vehicle`, `Car` and the function `describe_all(vehicles)`, which returns the `describe()` text of every vehicle. Define `class Truck(Vehicle)` with constructor `(license_number, color, max_load)` and an overriding `describe()` that returns `super().describe()` plus `\", truck with max load \"` and the load plus `\" t\"`. Then complete `add_truck_and_describe(vehicles, license_number, color, max_load)` so it appends a Truck and returns `describe_all(vehicles)` without changing that function.",
+      "zh": "setup中已定义`Vehicle`、`Car`以及返回每个车辆`describe()`文本的`describe_all(vehicles)`。定义`class Truck(Vehicle)`，构造器接收`(license_number, color, max_load)`，重写`describe()`返回`super().describe()`加`\", truck with max load \"`、载重和`\" t\"`。再补全`add_truck_and_describe(vehicles, license_number, color, max_load)`：追加一辆Truck并返回`describe_all(vehicles)`，不要修改该函数。"
+    },
+    "explanation": {
+      "en": "describe_all already calls describe() by name, so adding a new subclass is enough for its version to be used; the helper stays untouched. Truck.describe starts with super().describe() to reuse the base prefix and appends the truck details. The two fleets show the same helper handling different mixes of subclasses.",
+      "zh": "`describe_all`本来就按名字调用`describe()`，所以只要新增子类，它的版本就会自动被使用，辅助函数无需改动。`Truck.describe`先用`super().describe()`复用基类前缀，再追加卡车信息。两个车队展示了同一个辅助函数处理不同的子类组合。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 13",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Truck(Vehicle):\n    def __init__(self, license_number, color, max_load):\n        # Write your code here\n        pass\n\n    def describe(self):\n        # Write your code here\n        pass\n\n\ndef add_truck_and_describe(vehicles, license_number, color, max_load):\n    # Write your code here\n    pass\n",
+    "solution": "class Truck(Vehicle):\n    def __init__(self, license_number, color, max_load):\n        super().__init__(license_number, color)\n        self.__max_load = max_load\n\n    def describe(self):\n        return super().describe() + \", truck with max load \" + str(self.__max_load) + \" t\"\n\n\ndef add_truck_and_describe(vehicles, license_number, color, max_load):\n    vehicles.append(Truck(license_number, color, max_load))\n    return describe_all(vehicles)\n",
+    "tests": "fleet = [Vehicle(\"V-1\", \"green\")]\nresult = add_truck_and_describe(fleet, \"BX-123-Z\", \"white\", 18)\nassert result == [\"vehicle V-1\", \"vehicle BX-123-Z, truck with max load 18 t\"]\nassert len(fleet) == 2 and isinstance(fleet[-1], Truck)\n\nfleet2 = [Car(\"C-1\", \"red\", 4)]\nresult2 = add_truck_and_describe(fleet2, \"T-2\", \"blue\", 7)\nassert result2 == [\"vehicle C-1, car with 4 doors\", \"vehicle T-2, truck with max load 7 t\"]\n",
+    "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def describe(self):\n        return \"vehicle \" + self._license_number\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.number_doors = number_doors\n\n    def describe(self):\n        return super().describe() + \", car with \" + str(self.number_doors) + \" doors\"\n\n\ndef describe_all(vehicles):\n    return [vehicle.describe() for vehicle in vehicles]\n",
+    "packages": [],
+    "testHint": {
+      "en": "Checks the unchanged helper with two different fleets, the appended Truck type and the inherited prefix.",
+      "zh": "用两个不同车队检查未修改的辅助函数、追加的Truck类型以及继承来的前缀。"
+    }
+  },
+  {
+    "id": "L9-055",
+    "chapter": "lecture9",
+    "topic": "isinstance",
+    "topicLabel": {
+      "en": "isinstance and issubclass",
+      "zh": "isinstance与issubclass"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Detecting a Vehicle",
+      "zh": "判断是否为Vehicle"
+    },
+    "prompt": {
+      "en": "The setup code defines `Vehicle` and its subclass `Car`. Complete `is_vehicle(obj)` returning `True` when obj is a Vehicle instance, including instances of subclasses, and `False` for anything else.",
+      "zh": "setup中已定义`Vehicle`及其子类`Car`。补全`is_vehicle(obj)`：当obj是Vehicle实例（包括子类实例）时返回`True`，其他情况返回`False`。"
+    },
+    "explanation": {
+      "en": "isinstance(obj, Vehicle) returns True for a direct Vehicle instance and also for Car objects, because Car inherits from Vehicle. Values of unrelated types such as a string or None fail the check instead of raising an error. That is exactly the behaviour a polymorphic helper needs.",
+      "zh": "`isinstance(obj, Vehicle)`对直接的`Vehicle`实例返回True，对`Car`对象也返回True，因为`Car`继承自`Vehicle`。字符串或`None`这类无关类型会让检查返回False，而不会报错。这正是多态辅助函数需要的行为。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 2",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def is_vehicle(obj):\n    # Write your code here\n    pass\n",
+    "solution": "def is_vehicle(obj):\n    return isinstance(obj, Vehicle)\n",
+    "tests": "assert is_vehicle(Vehicle(\"V-1\", \"green\")) is True\nassert is_vehicle(Car(\"C-1\", \"red\", 5)) is True\nassert is_vehicle(\"vehicle\") is False\nassert is_vehicle(None) is False\n",
+    "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.number_doors = number_doors\n",
+    "packages": [],
+    "testHint": {
+      "en": "Checks a base instance, a subclass instance and two unrelated values.",
+      "zh": "检查一个基类实例、一个子类实例和两个无关值。"
+    }
+  },
+  {
+    "id": "L9-056",
+    "chapter": "lecture9",
+    "topic": "isinstance",
+    "topicLabel": {
+      "en": "isinstance and issubclass",
+      "zh": "isinstance与issubclass"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Classifying by the nearest type",
+      "zh": "按最近的类型分类"
+    },
+    "prompt": {
+      "en": "The setup code defines `Vehicle`, `Car(Vehicle)` and `SportsCar(Car)`. Complete `classify(obj)` returning `\"sports car\"` for a SportsCar instance, `\"car\"` for a Car that is not a SportsCar, `\"vehicle\"` for a Vehicle that is neither, and `\"other\"` for anything else. Check the most specific class first.",
+      "zh": "setup中已定义`Vehicle`、`Car(Vehicle)`和`SportsCar(Car)`。补全`classify(obj)`：SportsCar实例返回`\"sports car\"`；不是SportsCar的Car返回`\"car\"`；两者都不是的Vehicle返回`\"vehicle\"`；其他返回`\"other\"`。先检查最具体的类。"
+    },
+    "explanation": {
+      "en": "A SportsCar instance also passes isinstance(obj, Car), so the most specific test must come first; otherwise it would be reported as an ordinary car. After the Car branch, a plain Vehicle is recognised by the base check, and unrelated values fall through to other. The order of the checks is the core of this task.",
+      "zh": "`SportsCar`实例同样能通过`isinstance(obj, Car)`，所以最具体的检查必须放在最前；否则它会被误报成普通汽车。`Car`分支之后，普通`Vehicle`由基类检查识别，无关值最后落到`other`。检查顺序正是本题的核心。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 2",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def classify(obj):\n    # Write your code here\n    pass\n",
+    "solution": "def classify(obj):\n    if isinstance(obj, SportsCar):\n        return \"sports car\"\n    if isinstance(obj, Car):\n        return \"car\"\n    if isinstance(obj, Vehicle):\n        return \"vehicle\"\n    return \"other\"\n",
+    "tests": "assert classify(SportsCar(\"S-1\", \"red\", 2, 320)) == \"sports car\"\nassert classify(Car(\"C-1\", \"red\", 5)) == \"car\"\nassert classify(Vehicle(\"V-1\", \"green\")) == \"vehicle\"\nassert classify(42) == \"other\"\n",
+    "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.number_doors = number_doors\n\n\nclass SportsCar(Car):\n    def __init__(self, license_number, color, number_doors, top_speed):\n        super().__init__(license_number, color, number_doors)\n        self.top_speed = top_speed\n",
+    "packages": [],
+    "testHint": {
+      "en": "Checks all three levels of the hierarchy plus an unrelated value, which forces specific-first ordering.",
+      "zh": "检查继承三层中的每一层外加一个无关值，从而迫使采用“具体优先”的顺序。"
+    }
+  },
+  {
+    "id": "L9-057",
+    "chapter": "lecture9",
+    "topic": "isinstance",
+    "topicLabel": {
+      "en": "isinstance and issubclass",
+      "zh": "isinstance与issubclass"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Flags for the whole chain",
+      "zh": "整条继承链的标志"
+    },
+    "prompt": {
+      "en": "The setup code defines `Vehicle`, `Car(Vehicle)` and `SportsCar(Car)`. Complete `family_flags(obj)` returning the tuple `(isinstance(obj, Vehicle), isinstance(obj, Car), isinstance(obj, SportsCar))`, and `class_relation(child, base)` returning the result of `issubclass(child, base)`. Use the built-in functions rather than comparing `type(obj)` with a class.",
+      "zh": "setup中已定义`Vehicle`、`Car(Vehicle)`和`SportsCar(Car)`。补全`family_flags(obj)`返回元组`(isinstance(obj, Vehicle), isinstance(obj, Car), isinstance(obj, SportsCar))`，以及`class_relation(child, base)`返回`issubclass(child, base)`的结果。使用内置函数，不要用`type(obj)`与类比较。"
+    },
+    "explanation": {
+      "en": "isinstance follows the whole inheritance chain, so a SportsCar object is a Vehicle, a Car and a SportsCar, while a plain Vehicle only matches the last two flags as False. issubclass makes the same comparison for classes: it is transitive downwards, so SportsCar counts as a Vehicle, but the reverse is False.",
+      "zh": "`isinstance`沿整条继承链判断，所以`SportsCar`对象同时是`Vehicle`、`Car`和`SportsCar`，而普通`Vehicle`的后两个标志为False。`issubclass`对类做同样的比较：向下具有传递性，所以`SportsCar`算`Vehicle`，反过来则为False。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 2",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def family_flags(obj):\n    # Write your code here\n    pass\n\n\ndef class_relation(child, base):\n    # Write your code here\n    pass\n",
+    "solution": "def family_flags(obj):\n    return (isinstance(obj, Vehicle), isinstance(obj, Car), isinstance(obj, SportsCar))\n\n\ndef class_relation(child, base):\n    return issubclass(child, base)\n",
+    "tests": "sports = SportsCar()\nassert family_flags(sports) == (True, True, True)\nassert family_flags(Car()) == (True, True, False)\nassert family_flags(Vehicle()) == (True, False, False)\nassert class_relation(SportsCar, Vehicle) is True\nassert class_relation(Vehicle, SportsCar) is False\nassert class_relation(SportsCar, Car) is True\n",
+    "setup": "class Vehicle:\n    pass\n\n\nclass Car(Vehicle):\n    pass\n\n\nclass SportsCar(Car):\n    pass\n",
+    "packages": [],
+    "testHint": {
+      "en": "Checks the indirect inheritance chain with isinstance and issubclass, including the reversed direction.",
+      "zh": "用isinstance和issubclass检查间接继承链，包含反方向的判断。"
+    }
+  },
+  {
+    "id": "L9-058",
+    "chapter": "lecture9",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Truck integration",
+      "zh": "Truck综合"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "The Truck core",
+      "zh": "Truck核心"
+    },
+    "prompt": {
+      "en": "Write the assignment class `Truck(Vehicle)` from the lecture: constructor `(license_number, color, max_load)` must call the base constructor with `super()` and store a private `__max_load`; method `can_carry(weight)` returns `True` when weight is at most the maximum load. Complete `make_truck(license_number, color, max_load)` returning a Truck.",
+      "zh": "编写讲义里的作业类`Truck(Vehicle)`：构造器接收`(license_number, color, max_load)`，用`super()`调用基类构造器，并保存私有属性`__max_load`；方法`can_carry(weight)`在载重不超过最大载重时返回`True`。补全`make_truck(license_number, color, max_load)`返回一个Truck。"
+    },
+    "explanation": {
+      "en": "The super() call creates the inherited license number and colour, and the child stores the private load. can_carry compares weight with max_load using <=, so exactly the maximum load is allowed while one ton more is not. The zero test confirms that a weight of zero is always accepted.",
+      "zh": "`super()`调用创建继承来的车牌号和颜色，子类保存私有载重。`can_carry`用`<=`比较载重与最大载重，所以恰好等于上限可以通过，多一吨则不行。载重为0的测试确认零载重总能通过。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 17",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Truck(Vehicle):\n    def __init__(self, license_number, color, max_load):\n        # Write your code here\n        pass\n\n    def can_carry(self, weight):\n        # Write your code here\n        pass\n\n\ndef make_truck(license_number, color, max_load):\n    # Write your code here\n    pass\n",
+    "solution": "class Truck(Vehicle):\n    def __init__(self, license_number, color, max_load):\n        super().__init__(license_number, color)\n        self.__max_load = max_load\n\n    def can_carry(self, weight):\n        return weight <= self.__max_load\n\n\ndef make_truck(license_number, color, max_load):\n    return Truck(license_number, color, max_load)\n",
+    "tests": "truck = make_truck(\"BX-123-Z\", \"white\", 18)\nassert truck.get_color() == \"white\"\nassert truck._license_number == \"BX-123-Z\"\nassert truck.can_carry(20) is False\nassert truck.can_carry(18) is True\nassert truck.can_carry(0) is True\n",
+    "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def print_information(self):\n        print(\"License number:\", self._license_number)\n        print(\"Color:\", self.__color)\n",
+    "packages": [],
+    "testHint": {
+      "en": "Checks inherited state, the boundary at exactly max_load, one ton above it, and the zero-load case.",
+      "zh": "检查继承状态、恰好等于上限的边界、多一吨的情况，以及零载重。"
+    }
+  },
+  {
+    "id": "L9-059",
+    "chapter": "lecture9",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Truck integration",
+      "zh": "Truck综合"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Truck information output",
+      "zh": "Truck信息输出"
+    },
+    "prompt": {
+      "en": "Complete `class Truck(Vehicle)` from the assignment: constructor `(license_number, color, max_load)` uses `super()` and stores a private `__max_load`. Override `print_information` so it first runs the base version with `super().print_information()` and then prints the line `Maximum load: 18 t` (a space before the unit) using `print(\"Maximum load:\", self.__max_load, \"t\")`.",
+      "zh": "补全讲义作业中的`class Truck(Vehicle)`：构造器接收`(license_number, color, max_load)`，用`super()`并保存私有属性`__max_load`。重写`print_information`，先用`super().print_information()`运行基类版本，再打印形如`Maximum load: 18 t`的一行（单位前有空格），使用`print(\"Maximum load:\", self.__max_load, \"t\")`。"
+    },
+    "explanation": {
+      "en": "The override reuses the base printing through super() and then adds exactly one line for the load. print inserts a space between its arguments, so the label, the number and the unit appear as Maximum load: 18 t. The exact captured strings show that the base two lines come first and the truck line last.",
+      "zh": "重写方法通过`super()`复用基类打印，然后只添加一行载重信息。`print`会在参数之间插入空格，所以标签、数字和单位显示为`Maximum load: 18 t`。精确捕获的字符串说明基类两行在前、卡车行在后。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 17",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Truck(Vehicle):\n    def __init__(self, license_number, color, max_load):\n        # Write your code here\n        pass\n\n    def print_information(self):\n        # Write your code here\n        pass\n",
+    "solution": "class Truck(Vehicle):\n    def __init__(self, license_number, color, max_load):\n        super().__init__(license_number, color)\n        self.__max_load = max_load\n\n    def print_information(self):\n        super().print_information()\n        print(\"Maximum load:\", self.__max_load, \"t\")\n",
+    "tests": "import io\nimport contextlib\n\ntruck = Truck(\"BX-123-Z\", \"white\", 18)\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    truck.print_information()\nassert buffer.getvalue() == \"License number: BX-123-Z\\nColor: white\\nMaximum load: 18 t\\n\"\n\nsecond = io.StringIO()\nwith contextlib.redirect_stdout(second):\n    Truck(\"T-2\", \"blue\", 7).print_information()\nassert second.getvalue() == \"License number: T-2\\nColor: blue\\nMaximum load: 7 t\\n\"\n\nzero = io.StringIO()\nwith contextlib.redirect_stdout(zero):\n    Truck(\"T-0\", \"black\", 0).print_information()\nassert zero.getvalue() == \"License number: T-0\\nColor: black\\nMaximum load: 0 t\\n\"\nassert len(buffer.getvalue().splitlines()) == 3\n",
+    "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def print_information(self):\n        print(\"License number:\", self._license_number)\n        print(\"Color:\", self.__color)\n",
+    "packages": [],
+    "testHint": {
+      "en": "Checks the exact three-line output for two trucks and the line count, including formatting spaces.",
+      "zh": "用两辆卡车检查确切的三行输出和行数，包括格式中的空格。"
+    }
+  },
+  {
+    "id": "L9-060",
+    "chapter": "lecture9",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Truck integration",
+      "zh": "Truck综合"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "A full fleet report",
+      "zh": "完整车队报告"
+    },
+    "prompt": {
+      "en": "The setup code defines `Vehicle` and a `Car` that overrides `print_information` via `super()`. Define `class Truck(Vehicle)` with constructor `(license_number, color, max_load)`, a private `__max_load`, `can_carry(weight)` and an overriding `print_information` that uses `super()` and then prints `\"Maximum load:\"`, the load and `\"t\"`. Complete `print_fleet(vehicles)` so it prints every vehicle in list order.",
+      "zh": "setup中已定义`Vehicle`以及通过`super()`重写`print_information`的`Car`。定义`class Truck(Vehicle)`：构造器接收`(license_number, color, max_load)`，保存私有`__max_load`，提供`can_carry(weight)`，并重写`print_information`：先调用`super()`，再打印`\"Maximum load:\"`、载重和`\"t\"`。补全`print_fleet(vehicles)`，按列表顺序打印每个车辆。"
+    },
+    "explanation": {
+      "en": "print_fleet needs no type branches: each object dispatches print_information to its own class, and Car and Truck both extend the base output through super(). The report therefore contains two, three and three lines for the three vehicles. can_carry keeps the exact-load boundary inclusive, and an empty fleet prints nothing.",
+      "zh": "`print_fleet`不需要类型分支：每个对象把`print_information`分派给自己类，`Car`和`Truck`都通过`super()`扩展基类输出。因此报告里三辆车分别贡献两行、三行、三行。`can_carry`对恰好等于上限返回True，而空车队不打印任何内容。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 9 · 9_Class_Inheritance_filled.ipynb · cell 17",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Truck(Vehicle):\n    def __init__(self, license_number, color, max_load):\n        # Write your code here\n        pass\n\n    def can_carry(self, weight):\n        # Write your code here\n        pass\n\n    def print_information(self):\n        # Write your code here\n        pass\n\n\ndef print_fleet(vehicles):\n    # Write your code here\n    pass\n",
+    "solution": "class Truck(Vehicle):\n    def __init__(self, license_number, color, max_load):\n        super().__init__(license_number, color)\n        self.__max_load = max_load\n\n    def can_carry(self, weight):\n        return weight <= self.__max_load\n\n    def print_information(self):\n        super().print_information()\n        print(\"Maximum load:\", self.__max_load, \"t\")\n\n\ndef print_fleet(vehicles):\n    for vehicle in vehicles:\n        vehicle.print_information()\n",
+    "tests": "import io\nimport contextlib\n\ntruck = Truck(\"BX-123-Z\", \"white\", 18)\nfleet = [Vehicle(\"V-1\", \"green\"), Car(\"C-1\", \"red\", 5), truck]\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    print_fleet(fleet)\nexpected = (\"License number: V-1\\nColor: green\\n\"\n            \"License number: C-1\\nColor: red\\nNumber of doors: 5\\n\"\n            \"License number: BX-123-Z\\nColor: white\\nMaximum load: 18 t\\n\")\nassert buffer.getvalue() == expected\nassert len(buffer.getvalue().splitlines()) == 8\nassert truck.can_carry(18) is True and truck.can_carry(19) is False\n\nempty = io.StringIO()\nwith contextlib.redirect_stdout(empty):\n    print_fleet([])\nassert empty.getvalue() == \"\"\n",
+    "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def print_information(self):\n        print(\"License number:\", self._license_number)\n        print(\"Color:\", self.__color)\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.number_doors = number_doors\n\n    def print_information(self):\n        super().print_information()\n        print(\"Number of doors:\", self.number_doors)\n",
+    "packages": [],
+    "testHint": {
+      "en": "Checks the exact mixed-fleet output, the empty-fleet boundary and the inclusive max-load boundary.",
+      "zh": "检查混合车队的确切输出、空车队边界，以及包含等号的最大载重边界。"
+    }
+  }
+]

@@ -1,0 +1,2853 @@
+[
+  {
+    "id": "L8-001",
+    "chapter": "lecture8",
+    "topic": "iterables",
+    "topicLabel": {
+      "en": "Iterables & the iteration protocol",
+      "zh": "可迭代对象与迭代协议"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Looping needs an iterable",
+      "zh": "循环需要可迭代对象"
+    },
+    "prompt": {
+      "en": "Which value below cannot be used directly in a `for` loop, because `for item in value:` raises `TypeError`?",
+      "zh": "下列哪个值不能直接用于`for`循环，执行`for item in value:`时会抛出`TypeError`？"
+    },
+    "explanation": {
+      "en": "Lists, strings and tuples are iterable: they can produce an iterator, so a for loop accepts them. A plain integer is a single value with no sequence behind it, so iter(42) raises TypeError because an int object is not iterable.",
+      "zh": "列表、字符串和元组都是可迭代对象，能提供迭代器，因此`for`循环接受它们。单个整数背后没有可逐个取出的元素序列，所以`iter(42)`会抛出`TypeError`，提示整数对象不可迭代。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 11",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "The integer `42`",
+        "zh": "整数`42`"
+      },
+      {
+        "en": "The list `[1, 2, 3]`",
+        "zh": "列表`[1, 2, 3]`"
+      },
+      {
+        "en": "The string `\"abc\"`",
+        "zh": "字符串`\"abc\"`"
+      },
+      {
+        "en": "The tuple `(1, 2)`",
+        "zh": "元组`(1, 2)`"
+      }
+    ],
+    "answer": 0,
+    "verification": "try:\n    iter(42)\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"an int must not be iterable\")\nassert list([1, 2, 3]) == [1, 2, 3]\nassert list(\"abc\") == [\"a\", \"b\", \"c\"]\nassert list((1, 2)) == [1, 2]"
+  },
+  {
+    "id": "L8-002",
+    "chapter": "lecture8",
+    "topic": "iterables",
+    "topicLabel": {
+      "en": "Iterables & the iteration protocol",
+      "zh": "可迭代对象与迭代协议"
+    },
+    "difficulty": 3,
+    "type": "mcq",
+    "title": {
+      "en": "Iterable versus iterator",
+      "zh": "可迭代对象与迭代器"
+    },
+    "prompt": {
+      "en": "Which statement correctly describes the difference between an iterable such as a list and an iterator obtained from it?",
+      "zh": "关于列表这类可迭代对象与由它得到的迭代器，哪种说法正确描述了二者的区别？"
+    },
+    "explanation": {
+      "en": "A list is iterable but is not its own iterator: iter(nums) returns a separate iterator object that stores the current position. That iterator returns itself from iter(), moves forward on every next(), and stays exhausted once it finishes. This is why calling iter() again cannot restart a consumed iterator.",
+      "zh": "列表是可迭代对象，却不是自己的迭代器：`iter(nums)`会返回另一个保存当前位置的迭代器对象。这个迭代器`iter()`返回自身，每次`next()`单向前移，耗尽后就保持耗尽状态。因此再次调用`iter()`并不能让已消耗的迭代器从头开始。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 13",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "They are the same, because every object used in a `for` loop is an iterator.",
+        "zh": "二者相同，因为`for`循环里用到的每个对象都是迭代器。"
+      },
+      {
+        "en": "An iterator can restart from the beginning by calling `iter()` on itself again.",
+        "zh": "迭代器再次对自身调用`iter()`就能从头重新开始。"
+      },
+      {
+        "en": "Only lists are iterable; strings and ranges are iterators instead.",
+        "zh": "只有列表可迭代；字符串和range反而是迭代器。"
+      },
+      {
+        "en": "The iterable can produce a fresh iterator with `iter()`; the iterator itself only moves forward with `next()`.",
+        "zh": "可迭代对象能用`iter()`产生新的迭代器；迭代器本身只会随`next()`单向前进。"
+      }
+    ],
+    "answer": 3,
+    "verification": "nums = [1, 2, 3]\nit = iter(nums)\nassert it is not nums\nassert iter(it) is it\nassert next(it) == 1\nassert next(it) == 2"
+  },
+  {
+    "id": "L8-003",
+    "chapter": "lecture8",
+    "topic": "iterables",
+    "topicLabel": {
+      "en": "Iterables & the iteration protocol",
+      "zh": "可迭代对象与迭代协议"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Iterating over a string",
+      "zh": "遍历字符串"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nword = \"hi\"\nfor ch in word:\n    print(ch)\n```",
+      "zh": "下面代码输出什么？\n```python\nword = \"hi\"\nfor ch in word:\n    print(ch)\n```"
+    },
+    "explanation": {
+      "en": "A string is iterable, so the loop asks for one character at a time. The body runs print(ch) once per character, and print adds a newline each time, so the two characters appear on separate lines. The loop never prints the whole word at once.",
+      "zh": "字符串是可迭代对象，循环会一次取出一个字符。每次迭代执行`print(ch)`，而print自带换行，所以两个字符分两行显示，而不是一次性打印整个单词。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 4",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "('h', 'i')",
+        "zh": "('h', 'i')"
+      },
+      {
+        "en": "h i",
+        "zh": "h i"
+      },
+      {
+        "en": "h\ni",
+        "zh": "h\ni"
+      },
+      {
+        "en": "hi",
+        "zh": "hi"
+      }
+    ],
+    "answer": 2,
+    "verification": "import io, contextlib\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    word = \"hi\"\n    for ch in word:\n        print(ch)\nassert buffer.getvalue() == \"h\\ni\\n\""
+  },
+  {
+    "id": "L8-004",
+    "chapter": "lecture8",
+    "topic": "iterables",
+    "topicLabel": {
+      "en": "Iterables & the iteration protocol",
+      "zh": "可迭代对象与迭代协议"
+    },
+    "difficulty": 3,
+    "type": "mcq",
+    "title": {
+      "en": "iter does not reset",
+      "zh": "iter不会重置"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nnumbers = [10, 20, 30]\nit = iter(numbers)\nprint(next(iter(it)))\nprint(next(it))\n```",
+      "zh": "下面代码输出什么？\n```python\nnumbers = [10, 20, 30]\nit = iter(numbers)\nprint(next(iter(it)))\nprint(next(it))\n```"
+    },
+    "explanation": {
+      "en": "When iter(it) sees that it is already an iterator, it returns the same object instead of starting over. The first next() therefore returns 10, and the second call continues to 20. Wrapping an iterator in iter() again does not rewind it.",
+      "zh": "`iter(it)`发现it已经是迭代器，就直接返回同一个对象，并不会重新开始。因此第一次`next()`得到10，第二次继续前进得到20。把迭代器再包一层`iter()`并不能让它回到开头。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 13",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "A `TypeError`, because `iter()` expects a list.",
+        "zh": "抛出`TypeError`，因为`iter()`只接受列表。"
+      },
+      {
+        "en": "10\n20",
+        "zh": "10\n20"
+      },
+      {
+        "en": "10\n10",
+        "zh": "10\n10"
+      },
+      {
+        "en": "20\n30",
+        "zh": "20\n30"
+      }
+    ],
+    "answer": 1,
+    "verification": "numbers = [10, 20, 30]\nit = iter(numbers)\nassert next(iter(it)) == 10\nassert next(it) == 20"
+  },
+  {
+    "id": "L8-005",
+    "chapter": "lecture8",
+    "topic": "iterables",
+    "topicLabel": {
+      "en": "Iterables & the iteration protocol",
+      "zh": "可迭代对象与迭代协议"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Iterating a dictionary",
+      "zh": "遍历字典"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nscores = {\"ann\": 3, \"bob\": 5}\nfor item in scores:\n    print(item)\n```",
+      "zh": "下面代码输出什么？\n```python\nscores = {\"ann\": 3, \"bob\": 5}\nfor item in scores:\n    print(item)\n```"
+    },
+    "explanation": {
+      "en": "Iterating a dictionary yields its keys in insertion order, not its values and not key/value pairs. Use scores.values() to get 3 and 5, or scores.items() to get pairs. The name of the loop variable does not change what the dictionary provides.",
+      "zh": "遍历字典时得到的是键，顺序为插入顺序，不是值，也不是键值对。想得到3和5应使用`scores.values()`，需要键值对应使用`scores.items()`。循环变量叫什么名字并不会改变字典提供的内容。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 11",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "ann\nbob",
+        "zh": "ann\nbob"
+      },
+      {
+        "en": "3\n5",
+        "zh": "3\n5"
+      },
+      {
+        "en": "('ann', 3)\n('bob', 5)",
+        "zh": "('ann', 3)\n('bob', 5)"
+      },
+      {
+        "en": "ann: 3\nbob: 5",
+        "zh": "ann: 3\nbob: 5"
+      }
+    ],
+    "answer": 0,
+    "verification": "scores = {\"ann\": 3, \"bob\": 5}\nassert list(scores) == [\"ann\", \"bob\"]\nassert list(scores.values()) == [3, 5]\nassert list(scores.items()) == [(\"ann\", 3), (\"bob\", 5)]"
+  },
+  {
+    "id": "L8-006",
+    "chapter": "lecture8",
+    "topic": "iterators",
+    "topicLabel": {
+      "en": "iter(), next() & StopIteration",
+      "zh": "iter()、next()与StopIteration"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "After the last value",
+      "zh": "取完最后一个值之后"
+    },
+    "prompt": {
+      "en": "What happens when this code runs?\n```python\nit = iter([7])\nprint(next(it))\nprint(next(it))\n```",
+      "zh": "下面代码运行时会发生什么？\n```python\nit = iter([7])\nprint(next(it))\nprint(next(it))\n```"
+    },
+    "explanation": {
+      "en": "The iterator holds a single value. The first next() returns 7; the second one finds the iterator exhausted and raises StopIteration. Nothing catches that exception here, so Python shows a traceback. A for loop would catch the same exception silently and just end.",
+      "zh": "这个迭代器只有一个值。第一次`next()`返回7；第二次发现已经耗尽，于是抛出`StopIteration`。这里没有代码捕获它，所以Python显示错误回溯。若换成`for`循环，`for`会捕获同样的异常并正常结束。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 15",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "It prints 7 and then 7 again.",
+        "zh": "先打印7，再打印一次7。"
+      },
+      {
+        "en": "It prints 7 and then `None`.",
+        "zh": "先打印7，再打印`None`。"
+      },
+      {
+        "en": "It prints 0 and then 7.",
+        "zh": "先打印0，再打印7。"
+      },
+      {
+        "en": "It prints 7, then an uncaught `StopIteration` traceback appears.",
+        "zh": "先打印7，随后出现未捕获的`StopIteration`错误回溯。"
+      }
+    ],
+    "answer": 3,
+    "verification": "it = iter([7])\nassert next(it) == 7\ntry:\n    next(it)\nexcept StopIteration:\n    pass\nelse:\n    raise AssertionError(\"expected StopIteration\")"
+  },
+  {
+    "id": "L8-007",
+    "chapter": "lecture8",
+    "topic": "iterators",
+    "topicLabel": {
+      "en": "iter(), next() & StopIteration",
+      "zh": "iter()、next()与StopIteration"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Iterators have no length",
+      "zh": "迭代器没有长度"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nnumbers = range(36)\nit = iter(numbers)\nprint(len(it))\n```",
+      "zh": "下面代码输出什么？\n```python\nnumbers = range(36)\nit = iter(numbers)\nprint(len(it))\n```"
+    },
+    "explanation": {
+      "en": "The range object knows its own length, but iter(range(36)) returns a separate range_iterator that only knows how to produce the next value. It does not support len(), so the call raises TypeError. Generators cannot be measured with len() for the same reason.",
+      "zh": "range对象知道自己的长度，但`iter(range(36))`返回的是另一个range_iterator，它只知道如何产生下一个值，并不支持`len()`，所以调用会抛出`TypeError`。生成器同样不能用`len()`测量，原因就在这里。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 16",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "0",
+        "zh": "0"
+      },
+      {
+        "en": "`None`",
+        "zh": "`None`"
+      },
+      {
+        "en": "A `TypeError`, because an iterator has no `__len__`.",
+        "zh": "抛出`TypeError`，因为迭代器没有`__len__`。"
+      },
+      {
+        "en": "36",
+        "zh": "36"
+      }
+    ],
+    "answer": 2,
+    "verification": "try:\n    len(iter(range(36)))\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"an iterator must not support len()\")\nassert len(range(36)) == 36"
+  },
+  {
+    "id": "L8-008",
+    "chapter": "lecture8",
+    "topic": "iterators",
+    "topicLabel": {
+      "en": "iter(), next() & StopIteration",
+      "zh": "iter()、next()与StopIteration"
+    },
+    "difficulty": 2,
+    "type": "mcq",
+    "title": {
+      "en": "What a for loop does",
+      "zh": "for循环内部做了什么"
+    },
+    "prompt": {
+      "en": "Which description matches how `for value in scores:` obtains its values?",
+      "zh": "`for value in scores:`在取值时，哪种描述符合它的内部过程？"
+    },
+    "explanation": {
+      "en": "The for statement asks the iterable for an iterator once, then repeatedly calls next() on that iterator. When next() raises StopIteration, the loop ends normally. This is why any class with __iter__ and __next__ can be used in a for loop.",
+      "zh": "`for`语句只在开始时向可迭代对象要一次迭代器，之后不断对这个迭代器调用`next()`。当`next()`抛出`StopIteration`时，循环正常结束。因此只要一个类实现了`__iter__`和`__next__`，它就能用于`for`循环。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 13",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "It calls `iter(scores)` before every single iteration.",
+        "zh": "每次迭代前都调用一次`iter(scores)`。"
+      },
+      {
+        "en": "It calls `iter(scores)` once, then calls `next()` repeatedly and stops when `StopIteration` is raised.",
+        "zh": "先调用一次`iter(scores)`，然后反复调用`next()`，遇到`StopIteration`时结束。"
+      },
+      {
+        "en": "It calls `len(scores)` and then reads values by integer index until the length is reached.",
+        "zh": "先调用`len(scores)`，再按整数下标逐个读取，直到长度用完。"
+      },
+      {
+        "en": "It calls `next(scores)` directly on the original object without creating an iterator.",
+        "zh": "不创建迭代器，直接对原对象调用`next(scores)`。"
+      }
+    ],
+    "answer": 1,
+    "verification": "class One:\n    def __init__(self):\n        self.used = False\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.used:\n            raise StopIteration\n        self.used = True\n        return 1\nassert list(One()) == [1]\nassert [value * 10 for value in One()] == [10]"
+  },
+  {
+    "id": "L8-009",
+    "chapter": "lecture8",
+    "topic": "iterators",
+    "topicLabel": {
+      "en": "iter(), next() & StopIteration",
+      "zh": "iter()、next()与StopIteration"
+    },
+    "difficulty": 2,
+    "type": "mcq",
+    "title": {
+      "en": "Generator is its own iterator",
+      "zh": "生成器本身就是迭代器"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\ndef one_two():\n    yield 1\n    yield 2\n\ng = one_two()\nprint(iter(g) is g)\n```",
+      "zh": "下面代码输出什么？\n```python\ndef one_two():\n    yield 1\n    yield 2\n\ng = one_two()\nprint(iter(g) is g)\n```"
+    },
+    "explanation": {
+      "en": "A generator is already an iterator, and an iterator returns itself from __iter__. So iter(g) gives back the same generator object rather than a copy. Because of that, calling iter(g) cannot re-read values that were already consumed.",
+      "zh": "生成器本身就是迭代器，而迭代器的`__iter__`返回自身。所以`iter(g)`得到的是同一个生成器对象，而不是副本。正因如此，对已经消耗过的生成器再调用`iter(g)`，并不能把值重新读一遍。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 13",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "True",
+        "zh": "True"
+      },
+      {
+        "en": "False",
+        "zh": "False"
+      },
+      {
+        "en": "A `TypeError`, because generators are not iterable.",
+        "zh": "抛出`TypeError`，因为生成器不可迭代。"
+      },
+      {
+        "en": "`StopIteration`",
+        "zh": "`StopIteration`"
+      }
+    ],
+    "answer": 0,
+    "verification": "def one_two():\n    yield 1\n    yield 2\ng = one_two()\nassert iter(g) is g\nassert next(g) == 1"
+  },
+  {
+    "id": "L8-010",
+    "chapter": "lecture8",
+    "topic": "iterators",
+    "topicLabel": {
+      "en": "iter(), next() & StopIteration",
+      "zh": "iter()、next()与StopIteration"
+    },
+    "difficulty": 2,
+    "type": "mcq",
+    "title": {
+      "en": "Continue where next stopped",
+      "zh": "从next停下的地方继续"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nnums = [1, 2, 3]\nit = iter(nums)\nprint(next(it))\nfor value in it:\n    print(value * 10)\n```",
+      "zh": "下面代码输出什么？\n```python\nnums = [1, 2, 3]\nit = iter(nums)\nprint(next(it))\nfor value in it:\n    print(value * 10)\n```"
+    },
+    "explanation": {
+      "en": "The first next() consumes 1 and leaves the iterator pointing at 2. The for loop then uses the same iterator object and continues from 2, printing 20 and 30. It does not start again from the beginning of the list, because iter() is not called on the list a second time.",
+      "zh": "第一次`next()`取走了1，迭代器停在2的位置。随后的`for`循环使用同一个迭代器对象，从2继续打印20和30，并不会从列表开头重新开始，因为列表并没有被第二次调用`iter()`。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 23",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "1\n10\n20\n30",
+        "zh": "1\n10\n20\n30"
+      },
+      {
+        "en": "10\n20\n30",
+        "zh": "10\n20\n30"
+      },
+      {
+        "en": "1\n2\n3",
+        "zh": "1\n2\n3"
+      },
+      {
+        "en": "1\n20\n30",
+        "zh": "1\n20\n30"
+      }
+    ],
+    "answer": 3,
+    "verification": "nums = [1, 2, 3]\nit = iter(nums)\nassert next(it) == 1\nassert list(it) == [2, 3]"
+  },
+  {
+    "id": "L8-011",
+    "chapter": "lecture8",
+    "topic": "iterators",
+    "topicLabel": {
+      "en": "iter(), next() & StopIteration",
+      "zh": "iter()、next()与StopIteration"
+    },
+    "difficulty": 3,
+    "type": "mcq",
+    "title": {
+      "en": "A consumed iterator stays empty",
+      "zh": "消耗过的迭代器不会复活"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nit = iter([1, 2, 3])\nprint(list(it))\nprint(list(it))\n```",
+      "zh": "下面代码输出什么？\n```python\nit = iter([1, 2, 3])\nprint(list(it))\nprint(list(it))\n```"
+    },
+    "explanation": {
+      "en": "list(it) pulls values from the iterator until it is exhausted, so the first line shows all three numbers. The iterator is now exhausted for good, and the second list(it) has nothing left, so it produces an empty list. list() does not reset or copy back the iterator.",
+      "zh": "`list(it)`会不断从迭代器取直到耗尽，所以第一行得到全部三个数。此时迭代器已经永久耗尽，第二次`list(it)`没有可取的值，只能得到空列表。`list()`不会重置迭代器，也不会把值放回去。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 15",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "[]\n[1, 2, 3]",
+        "zh": "[]\n[1, 2, 3]"
+      },
+      {
+        "en": "A `TypeError` on the second line.",
+        "zh": "第二行抛出`TypeError`。"
+      },
+      {
+        "en": "[1, 2, 3]\n[]",
+        "zh": "[1, 2, 3]\n[]"
+      },
+      {
+        "en": "[1, 2, 3]\n[1, 2, 3]",
+        "zh": "[1, 2, 3]\n[1, 2, 3]"
+      }
+    ],
+    "answer": 2,
+    "verification": "it = iter([1, 2, 3])\nassert list(it) == [1, 2, 3]\nassert list(it) == []"
+  },
+  {
+    "id": "L8-012",
+    "chapter": "lecture8",
+    "topic": "range",
+    "topicLabel": {
+      "en": "The range object",
+      "zh": "range对象"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Counting the values of a range",
+      "zh": "数一数range里有多少个值"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nprint(len(range(0, 43, 7)))\n```",
+      "zh": "下面代码输出什么？\n```python\nprint(len(range(0, 43, 7)))\n```"
+    },
+    "explanation": {
+      "en": "The range starts at 0 and adds 7 while the value stays below 43: 0, 7, 14, 21, 28, 35, 42. That is seven values, so len() is 7. The stop value 43 itself is never included, and the last value is 42.",
+      "zh": "这个range从0开始每次加7，并保持小于43：0、7、14、21、28、35、42，共7个值，因此`len()`为7。终点43本身不包含在内，最后一个值是42。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "42",
+        "zh": "42"
+      },
+      {
+        "en": "7",
+        "zh": "7"
+      },
+      {
+        "en": "6",
+        "zh": "6"
+      },
+      {
+        "en": "43",
+        "zh": "43"
+      }
+    ],
+    "answer": 1,
+    "verification": "assert len(range(0, 43, 7)) == 7\nassert list(range(0, 43, 7)) == [0, 7, 14, 21, 28, 35, 42]"
+  },
+  {
+    "id": "L8-013",
+    "chapter": "lecture8",
+    "topic": "range",
+    "topicLabel": {
+      "en": "The range object",
+      "zh": "range对象"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "What range creates",
+      "zh": "range创建的是什么"
+    },
+    "prompt": {
+      "en": "After `numbers = range(3)`, what does the name `numbers` refer to?",
+      "zh": "执行`numbers = range(3)`后，名字numbers指向什么？"
+    },
+    "explanation": {
+      "en": "range is a class, so range(3) builds an object rather than a list. It behaves list-like because it supports len(), indexing and membership, but it computes values lazily from start, stop and step. Write list(range(3)) when an actual list is required.",
+      "zh": "range是一个类，所以`range(3)`创建的是对象而不是列表。它表现得像列表，是因为支持`len()`、下标和成员判断，但它只根据start、stop、step按需计算数值。确实需要列表时，应写成`list(range(3))`。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 5",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "A range object that produces 0, 1 and 2 on demand",
+        "zh": "一个range对象，按需产生0、1和2"
+      },
+      {
+        "en": "A list `[0, 1, 2]`",
+        "zh": "列表`[0, 1, 2]`"
+      },
+      {
+        "en": "A tuple `(0, 1, 2)`",
+        "zh": "元组`(0, 1, 2)`"
+      },
+      {
+        "en": "Three separate integer variables",
+        "zh": "三个独立的整数变量"
+      }
+    ],
+    "answer": 0,
+    "verification": "numbers = range(3)\nassert type(numbers).__name__ == \"range\"\nassert list(numbers) == [0, 1, 2]\nassert numbers != [0, 1, 2]"
+  },
+  {
+    "id": "L8-014",
+    "chapter": "lecture8",
+    "topic": "range",
+    "topicLabel": {
+      "en": "The range object",
+      "zh": "range对象"
+    },
+    "difficulty": 2,
+    "type": "mcq",
+    "title": {
+      "en": "Printing a range object",
+      "zh": "直接打印range对象"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nprint(range(3))\n```",
+      "zh": "下面代码输出什么？\n```python\nprint(range(3))\n```"
+    },
+    "explanation": {
+      "en": "print() displays the string form of the object, and a range shows its start and stop parameters, so the output is range(0, 3). It does not expand the range into its values. To see 0, 1 and 2 you must print list(range(3)).",
+      "zh": "`print()`显示对象的字符串形式，range对象显示的是起止参数，所以输出`range(0, 3)`，并不会把值展开。要看到0、1、2，必须打印`list(range(3))`。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 7",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "[0, 1, 2]",
+        "zh": "[0, 1, 2]"
+      },
+      {
+        "en": "(0, 1, 2)",
+        "zh": "(0, 1, 2)"
+      },
+      {
+        "en": "0 1 2",
+        "zh": "0 1 2"
+      },
+      {
+        "en": "range(0, 3)",
+        "zh": "range(0, 3)"
+      }
+    ],
+    "answer": 3,
+    "verification": "assert str(range(3)) == \"range(0, 3)\"\nassert list(range(3)) == [0, 1, 2]"
+  },
+  {
+    "id": "L8-015",
+    "chapter": "lecture8",
+    "topic": "range",
+    "topicLabel": {
+      "en": "The range object",
+      "zh": "range对象"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Range indexing and membership",
+      "zh": "range的下标与成员判断"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nr = range(0, 43, 7)\nprint(r[2], 7 in r)\n```",
+      "zh": "下面代码输出什么？\n```python\nr = range(0, 43, 7)\nprint(r[2], 7 in r)\n```"
+    },
+    "explanation": {
+      "en": "The generated values are 0, 7, 14, 21, 28, 35 and 42, so index 2 gives 14. Membership is supported as well: 7 is one of those values, so 7 in r is True. These operations use __getitem__ and __contains__, just like the dunder methods from the lecture.",
+      "zh": "生成的值是0、7、14、21、28、35、42，因此下标2对应14。range同样支持成员判断：7是其中的值，所以`7 in r`为True。这两个操作分别用到`__getitem__`和`__contains__`，与讲义中的特殊方法一致。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 10",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "14 False",
+        "zh": "14 False"
+      },
+      {
+        "en": "A `TypeError`, because a range cannot be indexed.",
+        "zh": "抛出`TypeError`，因为range不能取下标。"
+      },
+      {
+        "en": "14 True",
+        "zh": "14 True"
+      },
+      {
+        "en": "21 True",
+        "zh": "21 True"
+      }
+    ],
+    "answer": 2,
+    "verification": "r = range(0, 43, 7)\nassert r[2] == 14\nassert 7 in r\nassert 6 not in r\nassert r.__getitem__(2) == 14"
+  },
+  {
+    "id": "L8-016",
+    "chapter": "lecture8",
+    "topic": "range",
+    "topicLabel": {
+      "en": "The range object",
+      "zh": "range对象"
+    },
+    "difficulty": 2,
+    "type": "mcq",
+    "title": {
+      "en": "Counting down with range",
+      "zh": "用range倒着数"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nprint(list(range(10, 0, -3)))\n```",
+      "zh": "下面代码输出什么？\n```python\nprint(list(range(10, 0, -3)))\n```"
+    },
+    "explanation": {
+      "en": "With a negative step the range counts down from 10 while staying greater than the stop 0: 10, 7, 4, 1. The next value would be -2, which is not greater than 0, so the range stops. The stop itself is excluded and the numbers decrease by 3.",
+      "zh": "步长为负时，range从10向下数，并且保持大于终点0：10、7、4、1。再下一个值是-2，已经不满足大于0，因此range停止。终点本身不包含，每个值比前一个少3。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "[]",
+        "zh": "[]"
+      },
+      {
+        "en": "[10, 7, 4, 1]",
+        "zh": "[10, 7, 4, 1]"
+      },
+      {
+        "en": "[10, 7, 4]",
+        "zh": "[10, 7, 4]"
+      },
+      {
+        "en": "[0, 3, 6, 9]",
+        "zh": "[0, 3, 6, 9]"
+      }
+    ],
+    "answer": 1,
+    "verification": "assert list(range(10, 0, -3)) == [10, 7, 4, 1]\nassert list(range(0, 5, -1)) == []\nassert list(range(3, 3)) == []"
+  },
+  {
+    "id": "L8-017",
+    "chapter": "lecture8",
+    "topic": "custom-iterator",
+    "topicLabel": {
+      "en": "Custom iterator classes",
+      "zh": "自定义迭代器类"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Two methods for an iterator",
+      "zh": "迭代器需要的两个方法"
+    },
+    "prompt": {
+      "en": "Which pair of methods does a class implement to act as an iterator, as shown in the lecture?",
+      "zh": "按讲义写法，一个类要实现哪些方法才能充当迭代器？"
+    },
+    "explanation": {
+      "en": "__iter__ returns an iterator, which for an iterator object is normally self. __next__ returns the next value or raises StopIteration when nothing is left. Together they satisfy the protocol used by next() and by for loops.",
+      "zh": "`__iter__`返回迭代器，对迭代器对象通常返回自身；`__next__`返回下一个值，没有值时抛出`StopIteration`。两者合起来才满足`next()`和`for`循环所依赖的迭代协议。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 17",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "`__iter__` and `__next__`",
+        "zh": "`__iter__`与`__next__`"
+      },
+      {
+        "en": "`__init__` and `__len__`",
+        "zh": "`__init__`与`__len__`"
+      },
+      {
+        "en": "`__getitem__` and `__contains__`",
+        "zh": "`__getitem__`与`__contains__`"
+      },
+      {
+        "en": "`__str__` and `__repr__`",
+        "zh": "`__str__`与`__repr__`"
+      }
+    ],
+    "answer": 0,
+    "verification": "class One:\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        raise StopIteration\nassert list(One()) == []"
+  },
+  {
+    "id": "L8-018",
+    "chapter": "lecture8",
+    "topic": "custom-iterator",
+    "topicLabel": {
+      "en": "Custom iterator classes",
+      "zh": "自定义迭代器类"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "What __iter__ should return",
+      "zh": "`__iter__`应该返回什么"
+    },
+    "prompt": {
+      "en": "In a custom iterator class, what should `__iter__` return so that `for` loops work correctly?",
+      "zh": "在自定义迭代器类中，`__iter__`应返回什么，`for`循环才能正常工作？"
+    },
+    "explanation": {
+      "en": "The for statement first calls iter(obj), and that call must produce an iterator. Returning self says the object is already its own iterator, so the loop then calls __next__ on it. Returning None makes iter() fail with TypeError because None is not an iterator.",
+      "zh": "`for`语句先调用`iter(obj)`，这次调用必须得到迭代器。返回self表示对象本身就是迭代器，随后循环在它上面调用`__next__`。若返回None，`iter()`会因None不是迭代器而抛出`TypeError`。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 17",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "`None`, because only `__next__` matters",
+        "zh": "`None`，因为只有`__next__`重要"
+      },
+      {
+        "en": "A new list built from all the values",
+        "zh": "由全部值组成的新列表"
+      },
+      {
+        "en": "`StopIteration`, to mark the end immediately",
+        "zh": "`StopIteration`，用于立刻标记结束"
+      },
+      {
+        "en": "`self`, the iterator object itself",
+        "zh": "`self`，即迭代器对象自身"
+      }
+    ],
+    "answer": 3,
+    "verification": "class Counter:\n    def __init__(self):\n        self.n = 0\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        self.n += 1\n        if self.n > 2:\n            raise StopIteration\n        return self.n\ncounter = Counter()\nassert iter(counter) is counter\nassert list(counter) == [1, 2]"
+  },
+  {
+    "id": "L8-019",
+    "chapter": "lecture8",
+    "topic": "custom-iterator",
+    "topicLabel": {
+      "en": "Custom iterator classes",
+      "zh": "自定义迭代器类"
+    },
+    "difficulty": 2,
+    "type": "mcq",
+    "title": {
+      "en": "StopIteration inside a for loop",
+      "zh": "for循环中的StopIteration"
+    },
+    "prompt": {
+      "en": "A custom iterator's `__next__` raises `StopIteration`. What does a normal `for` loop do when that happens?",
+      "zh": "某自定义迭代器的`__next__`抛出`StopIteration`，正常的`for`循环遇到它时会怎样？"
+    },
+    "explanation": {
+      "en": "StopIteration is the agreed signal that no values are left, so the for statement catches it and quietly leaves the loop. The same exception raised outside a loop is not caught and produces a traceback. That is why __next__ should raise it only when finished.",
+      "zh": "`StopIteration`是约定好的“没有更多值”信号，`for`语句会捕获它并安静地退出循环。同样的异常如果出现在循环之外，就没有代码捕获它，会显示错误回溯。因此`__next__`只应在确实结束时抛出它。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 17",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "The loop restarts from the first value.",
+        "zh": "循环从第一个值重新开始。"
+      },
+      {
+        "en": "Only the current value is skipped and looping continues.",
+        "zh": "只跳过当前值，循环继续进行。"
+      },
+      {
+        "en": "It ends the loop normally and execution continues after the loop.",
+        "zh": "循环正常结束，并继续执行循环之后的代码。"
+      },
+      {
+        "en": "The whole program crashes with an uncaught exception.",
+        "zh": "整个程序因异常未被捕获而崩溃。"
+      }
+    ],
+    "answer": 2,
+    "verification": "class Two:\n    def __init__(self):\n        self.n = 0\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        self.n += 1\n        if self.n > 2:\n            raise StopIteration\n        return self.n\ntotal = 0\nfor value in Two():\n    total += value\nassert total == 3"
+  },
+  {
+    "id": "L8-020",
+    "chapter": "lecture8",
+    "topic": "custom-iterator",
+    "topicLabel": {
+      "en": "Custom iterator classes",
+      "zh": "自定义迭代器类"
+    },
+    "difficulty": 2,
+    "type": "mcq",
+    "title": {
+      "en": "Trace a custom iterator",
+      "zh": "追踪自定义迭代器的输出"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Doubler:\n    def __init__(self):\n        self.value = 1\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.value > 8:\n            raise StopIteration\n        result = self.value\n        self.value *= 2\n        return result\n\nprint(list(Doubler()))\n```",
+      "zh": "下面代码输出什么？\n```python\nclass Doubler:\n    def __init__(self):\n        self.value = 1\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.value > 8:\n            raise StopIteration\n        result = self.value\n        self.value *= 2\n        return result\n\nprint(list(Doubler()))\n```"
+    },
+    "explanation": {
+      "en": "Each __next__ returns the current value and then doubles the stored state, so the yielded values are 1, 2, 4 and 8. When value becomes 16, the check value > 8 raises StopIteration and list() stops. Updating the state before returning would shift the whole sequence.",
+      "zh": "每次`__next__`先返回当前值，再把状态翻倍，因此依次得到1、2、4、8。当value变成16时，检查发现它大于8，于是抛出`StopIteration`，`list()`随之停止。若在返回前就更新状态，整个序列会错位。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 18",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "[1, 2, 3, 4]",
+        "zh": "[1, 2, 3, 4]"
+      },
+      {
+        "en": "[1, 2, 4, 8]",
+        "zh": "[1, 2, 4, 8]"
+      },
+      {
+        "en": "[1, 2, 4, 8, 16]",
+        "zh": "[1, 2, 4, 8, 16]"
+      },
+      {
+        "en": "[2, 4, 8]",
+        "zh": "[2, 4, 8]"
+      }
+    ],
+    "answer": 1,
+    "verification": "class Doubler:\n    def __init__(self):\n        self.value = 1\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.value > 8:\n            raise StopIteration\n        result = self.value\n        self.value *= 2\n        return result\nassert list(Doubler()) == [1, 2, 4, 8]"
+  },
+  {
+    "id": "L8-021",
+    "chapter": "lecture8",
+    "topic": "custom-iterator",
+    "topicLabel": {
+      "en": "Custom iterator classes",
+      "zh": "自定义迭代器类"
+    },
+    "difficulty": 3,
+    "type": "mcq",
+    "title": {
+      "en": "Missing __iter__ on purpose",
+      "zh": "故意缺少`__iter__`"
+    },
+    "prompt": {
+      "en": "What happens when this code runs?\n```python\nclass Ticker:\n    def __init__(self):\n        self.i = 0\n\n    def __next__(self):\n        self.i += 1\n        return self.i\n\nt = Ticker()\nprint(next(t))\nfor value in t:\n    print(value)\n```",
+      "zh": "下面代码运行时会发生什么？\n```python\nclass Ticker:\n    def __init__(self):\n        self.i = 0\n\n    def __next__(self):\n        self.i += 1\n        return self.i\n\nt = Ticker()\nprint(next(t))\nfor value in t:\n    print(value)\n```"
+    },
+    "explanation": {
+      "en": "next(t) only needs __next__, so it works and prints 1. A for loop, however, starts with iter(t), which requires __iter__; without it Python raises TypeError because Ticker is not iterable. Implementing both methods is what makes a class usable in loops.",
+      "zh": "`next(t)`只需要`__next__`，因此能正常工作并打印1。但`for`循环会先调用`iter(t)`，这要求类实现`__iter__`；缺少它时Python会抛出`TypeError`，指出Ticker不可迭代。两个方法都实现，类才能用于循环。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 17",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "It prints 1, then a `TypeError` saying the object is not iterable.",
+        "zh": "先打印1，随后出现`TypeError`，指出该对象不可迭代。"
+      },
+      {
+        "en": "It prints 1, then prints 2.",
+        "zh": "先打印1，再打印2。"
+      },
+      {
+        "en": "It prints 1 over and over forever.",
+        "zh": "不断打印1，陷入死循环。"
+      },
+      {
+        "en": "The first `next(t)` already raises `TypeError`.",
+        "zh": "第一次`next(t)`就抛出`TypeError`。"
+      }
+    ],
+    "answer": 0,
+    "verification": "class Ticker:\n    def __init__(self):\n        self.i = 0\n\n    def __next__(self):\n        self.i += 1\n        return self.i\nt = Ticker()\nassert next(t) == 1\ntry:\n    iter(t)\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"Ticker without __iter__ must not be iterable\")"
+  },
+  {
+    "id": "L8-022",
+    "chapter": "lecture8",
+    "topic": "generators",
+    "topicLabel": {
+      "en": "Generator functions & yield",
+      "zh": "生成器函数与yield"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Calling a generator function",
+      "zh": "调用生成器函数得到什么"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\ndef numbers():\n    yield 1\n    yield 2\n\ng = numbers()\nprint(type(g).__name__)\n```",
+      "zh": "下面代码输出什么？\n```python\ndef numbers():\n    yield 1\n    yield 2\n\ng = numbers()\nprint(type(g).__name__)\n```"
+    },
+    "explanation": {
+      "en": "A function containing yield is a generator function. Calling it does not run the body; it immediately returns a generator object. Values are produced later, one per next() call, until the function ends and StopIteration is raised automatically.",
+      "zh": "包含`yield`的函数是生成器函数。调用它不会立刻执行函数体，而是立即返回一个生成器对象。之后每次`next()`才产生一个值，直到函数结束并自动抛出`StopIteration`。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 25",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "list",
+        "zh": "list"
+      },
+      {
+        "en": "int",
+        "zh": "int"
+      },
+      {
+        "en": "NoneType",
+        "zh": "NoneType"
+      },
+      {
+        "en": "generator",
+        "zh": "generator"
+      }
+    ],
+    "answer": 3,
+    "verification": "def numbers():\n    yield 1\n    yield 2\ng = numbers()\nassert type(g).__name__ == \"generator\"\nassert iter(g) is g"
+  },
+  {
+    "id": "L8-023",
+    "chapter": "lecture8",
+    "topic": "generators",
+    "topicLabel": {
+      "en": "Generator functions & yield",
+      "zh": "生成器函数与yield"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Generators have no len",
+      "zh": "生成器不能求长度"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\ndef sizes():\n    yield 10\n    yield 20\n\ng = sizes()\nprint(len(g))\n```",
+      "zh": "下面代码输出什么？\n```python\ndef sizes():\n    yield 10\n    yield 20\n\ng = sizes()\nprint(len(g))\n```"
+    },
+    "explanation": {
+      "en": "A generator produces values only when asked, and it may even be infinite, so it cannot promise a length in advance. That is why len(g) raises TypeError. If the count really matters, consume the generator into a list first and take len of that list.",
+      "zh": "生成器只有在被请求时才产生值，甚至可能是无限的，因此无法预先保证长度，`len(g)`会抛出`TypeError`。确实需要数量时，应先把生成器转成列表，再对列表求`len()`。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 29",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "0",
+        "zh": "0"
+      },
+      {
+        "en": "20",
+        "zh": "20"
+      },
+      {
+        "en": "A `TypeError`, because a generator has no length.",
+        "zh": "抛出`TypeError`，因为生成器没有长度。"
+      },
+      {
+        "en": "2",
+        "zh": "2"
+      }
+    ],
+    "answer": 2,
+    "verification": "def sizes():\n    yield 10\n    yield 20\ng = sizes()\ntry:\n    len(g)\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"a generator must not support len()\")\nassert list(g) == [10, 20]"
+  },
+  {
+    "id": "L8-024",
+    "chapter": "lecture8",
+    "topic": "generators",
+    "topicLabel": {
+      "en": "Generator functions & yield",
+      "zh": "生成器函数与yield"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Third next call",
+      "zh": "第三次next调用"
+    },
+    "prompt": {
+      "en": "What happens when this code runs?\n```python\ndef pair():\n    yield \"a\"\n    yield \"b\"\n\ng = pair()\nprint(next(g))\nprint(next(g))\nprint(next(g))\n```",
+      "zh": "下面代码运行时会发生什么？\n```python\ndef pair():\n    yield \"a\"\n    yield \"b\"\n\ng = pair()\nprint(next(g))\nprint(next(g))\nprint(next(g))\n```"
+    },
+    "explanation": {
+      "en": "The generator has exactly two yield points. The first two next() calls resume it and return a then b. The third call finds that the function has finished and raises StopIteration automatically, which would silently end a for loop.",
+      "zh": "生成器恰好有两个`yield`点。前两次`next()`让它继续执行，先后返回a和b。第三次调用时函数已经结束，于是自动抛出`StopIteration`；若放在`for`循环里，这个异常会让循环安静结束。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 25",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "It raises `StopIteration` on the first next call.",
+        "zh": "第一次`next`调用就抛出`StopIteration`。"
+      },
+      {
+        "en": "It prints a and b, then raises `StopIteration` for the third next.",
+        "zh": "先打印a和b，第三次`next`时抛出`StopIteration`。"
+      },
+      {
+        "en": "It prints a, b and then b again.",
+        "zh": "先打印a、b，再打印一次b。"
+      },
+      {
+        "en": "It prints a, b and then `None`.",
+        "zh": "先打印a、b，再打印`None`。"
+      }
+    ],
+    "answer": 1,
+    "verification": "def pair():\n    yield \"a\"\n    yield \"b\"\ng = pair()\nassert next(g) == \"a\"\nassert next(g) == \"b\"\ntry:\n    next(g)\nexcept StopIteration:\n    pass\nelse:\n    raise AssertionError(\"expected StopIteration\")"
+  },
+  {
+    "id": "L8-025",
+    "chapter": "lecture8",
+    "topic": "generators",
+    "topicLabel": {
+      "en": "Generator functions & yield",
+      "zh": "生成器函数与yield"
+    },
+    "difficulty": 2,
+    "type": "mcq",
+    "title": {
+      "en": "Body starts at first next",
+      "zh": "函数体在第一次next才启动"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\ndef gen():\n    print(\"start\")\n    yield 1\n\ng = gen()\nprint(\"between\")\nprint(next(g))\n```",
+      "zh": "下面代码输出什么？\n```python\ndef gen():\n    print(\"start\")\n    yield 1\n\ng = gen()\nprint(\"between\")\nprint(next(g))\n```"
+    },
+    "explanation": {
+      "en": "Creating the generator with gen() only builds the object and does not execute the body, so between is printed first. The first next(g) starts the body: it prints start, reaches yield 1 and pauses by returning 1. The body would only continue on another next call.",
+      "zh": "`gen()`只是创建生成器对象，并不会执行函数体，所以先打印between。第一次`next(g)`才启动函数体：先打印start，执行到`yield 1`时暂停并返回1。函数体要等下一次`next`调用才会继续。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 25",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "between\nstart\n1",
+        "zh": "between\nstart\n1"
+      },
+      {
+        "en": "start\nbetween\n1",
+        "zh": "start\nbetween\n1"
+      },
+      {
+        "en": "start\n1",
+        "zh": "start\n1"
+      },
+      {
+        "en": "between\n1\nstart",
+        "zh": "between\n1\nstart"
+      }
+    ],
+    "answer": 0,
+    "verification": "import io, contextlib\ndef gen():\n    print(\"start\")\n    yield 1\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    g = gen()\n    print(\"between\")\n    print(next(g))\nassert buffer.getvalue() == \"between\\nstart\\n1\\n\""
+  },
+  {
+    "id": "L8-026",
+    "chapter": "lecture8",
+    "topic": "generators",
+    "topicLabel": {
+      "en": "Generator functions & yield",
+      "zh": "生成器函数与yield"
+    },
+    "difficulty": 2,
+    "type": "mcq",
+    "title": {
+      "en": "Looping over a generator",
+      "zh": "用for循环消费生成器"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\ndef letters():\n    for ch in \"ab\":\n        yield ch.upper()\n\nfor ch in letters():\n    print(ch)\n```",
+      "zh": "下面代码输出什么？\n```python\ndef letters():\n    for ch in \"ab\":\n        yield ch.upper()\n\nfor ch in letters():\n    print(ch)\n```"
+    },
+    "explanation": {
+      "en": "letters is a generator function, so its inner for loop runs lazily and yields A, then B. The outer for loop prints each yielded value. When the inner loop ends, the generator raises StopIteration, which the outer for loop catches, so no traceback is printed.",
+      "zh": "`letters`是生成器函数，它内部的`for`循环惰性地产生A和B，外层的`for`循环逐个打印。内部循环结束时生成器自动抛出`StopIteration`，外层`for`会捕获它并正常结束，因此不会显示错误回溯。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 25",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "a\nb",
+        "zh": "a\nb"
+      },
+      {
+        "en": "A\nB\n`StopIteration` traceback",
+        "zh": "A\nB\n后跟`StopIteration`错误回溯"
+      },
+      {
+        "en": "AB",
+        "zh": "AB"
+      },
+      {
+        "en": "A\nB",
+        "zh": "A\nB"
+      }
+    ],
+    "answer": 3,
+    "verification": "import io, contextlib\ndef letters():\n    for ch in \"ab\":\n        yield ch.upper()\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    for ch in letters():\n        print(ch)\nassert buffer.getvalue() == \"A\\nB\\n\""
+  },
+  {
+    "id": "L8-027",
+    "chapter": "lecture8",
+    "topic": "generators",
+    "topicLabel": {
+      "en": "Generator functions & yield",
+      "zh": "生成器函数与yield"
+    },
+    "difficulty": 3,
+    "type": "mcq",
+    "title": {
+      "en": "Summing a generator twice",
+      "zh": "对生成器求和两次"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\ndef small_numbers():\n    yield 1\n    yield 2\n    yield 3\n\ng = small_numbers()\nprint(sum(g))\nprint(sum(g))\n```",
+      "zh": "下面代码输出什么？\n```python\ndef small_numbers():\n    yield 1\n    yield 2\n    yield 3\n\ng = small_numbers()\nprint(sum(g))\nprint(sum(g))\n```"
+    },
+    "explanation": {
+      "en": "The first sum(g) consumes all three values and leaves the generator exhausted. The second call has no values left, and the sum of nothing is 0. To add the numbers again you must create a new generator with small_numbers().",
+      "zh": "第一次`sum(g)`取完三个值后，生成器已经耗尽。第二次调用没有剩余值，空序列求和得到0。想再算一遍，必须重新调用`small_numbers()`创建新的生成器。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 30",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "0\n6",
+        "zh": "0\n6"
+      },
+      {
+        "en": "3\n3",
+        "zh": "3\n3"
+      },
+      {
+        "en": "6\n0",
+        "zh": "6\n0"
+      },
+      {
+        "en": "6\n6",
+        "zh": "6\n6"
+      }
+    ],
+    "answer": 2,
+    "verification": "def small_numbers():\n    yield 1\n    yield 2\n    yield 3\ng = small_numbers()\nassert sum(g) == 6\nassert sum(g) == 0"
+  },
+  {
+    "id": "L8-028",
+    "chapter": "lecture8",
+    "topic": "laziness",
+    "topicLabel": {
+      "en": "Laziness & memory",
+      "zh": "惰性与内存"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Range versus list memory",
+      "zh": "range与列表的内存差别"
+    },
+    "prompt": {
+      "en": "Both `range(1000000)` and `list(range(1000000))` can be iterated. Which statement about their memory use is correct?",
+      "zh": "`range(1000000)`和`list(range(1000000))`都能被遍历，关于它们的内存占用哪种说法正确？"
+    },
+    "explanation": {
+      "en": "A range object is tiny: it keeps three integers and computes each value when next() asks for it. A list must store every element plus its references, which grows with the number of values. That is why range(int(1e20)) is possible while the same list would be impossible.",
+      "zh": "range对象很小，只保存三个整数，每次`next()`时再计算对应的值。列表则要保存每个元素以及引用，内存随元素个数增长。这正是`range(int(1e20))`可以存在、而同样规模的列表不可能创建的原因。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 32",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "Neither of them can represent a million values.",
+        "zh": "二者都无法表示一百万个值。"
+      },
+      {
+        "en": "The range object stores only start, stop and step, while the list stores a reference for every value.",
+        "zh": "range对象只保存start、stop、step，而列表要为每个值保存一个引用。"
+      },
+      {
+        "en": "The list uses less memory because all of its values are already computed.",
+        "zh": "列表更省内存，因为它的值都已经提前算好。"
+      },
+      {
+        "en": "They need exactly the same memory because they contain the same numbers.",
+        "zh": "二者内存完全相同，因为它们包含相同的数字。"
+      }
+    ],
+    "answer": 1,
+    "verification": "import sys\nassert sys.getsizeof(range(1000000)) < 200\nassert sys.getsizeof(list(range(1000))) > sys.getsizeof(range(1000000))"
+  },
+  {
+    "id": "L8-029",
+    "chapter": "lecture8",
+    "topic": "laziness",
+    "topicLabel": {
+      "en": "Laziness & memory",
+      "zh": "惰性与内存"
+    },
+    "difficulty": 2,
+    "type": "mcq",
+    "title": {
+      "en": "Why a huge range works",
+      "zh": "为什么超大range也能遍历"
+    },
+    "prompt": {
+      "en": "Why can `for i in range(int(1e20)): ...` start running without a memory error?",
+      "zh": "为什么`for i in range(int(1e20)): ...`可以直接开始运行而不出现内存错误？"
+    },
+    "explanation": {
+      "en": "The range object holds start, stop and step, and each next() computes the next integer. The loop needs only the current value, so memory stays small even for enormous limits. Converting that range to a list, however, would immediately try to allocate an impossible amount of memory.",
+      "zh": "range对象只保存start、stop、step，每次`next()`才计算下一个整数。循环只需要当前值，所以即使上限巨大，内存占用仍然很小。但若把这个range转成列表，就会立刻尝试分配无法承受的内存。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 32",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "Because range produces one value at a time instead of storing all 10**20 values.",
+        "zh": "因为range一次只产生一个值，并不会把10**20个值全部存起来。"
+      },
+      {
+        "en": "Because range stores all values in a compressed form.",
+        "zh": "因为range用压缩形式保存了全部值。"
+      },
+      {
+        "en": "Because the loop silently runs only the first ten iterations.",
+        "zh": "因为循环会悄悄地只执行前10次。"
+      },
+      {
+        "en": "Because Python saves the range to disk before looping.",
+        "zh": "因为Python先把range保存到磁盘再循环。"
+      }
+    ],
+    "answer": 0,
+    "verification": "import sys\nassert sys.getsizeof(range(10 ** 20)) < 200\nassert next(iter(range(10 ** 20))) == 0"
+  },
+  {
+    "id": "L8-030",
+    "chapter": "lecture8",
+    "topic": "laziness",
+    "topicLabel": {
+      "en": "Laziness & memory",
+      "zh": "惰性与内存"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Turning an infinite generator into a list",
+      "zh": "把无限生成器转成列表"
+    },
+    "prompt": {
+      "en": "What happens if this code runs with `values = list(multiples(2))`?\n```python\ndef multiples(n):\n    i = 0\n    while True:\n        yield i\n        i += n\n\nvalues = list(multiples(2))\n```",
+      "zh": "已知下面的代码，执行`values = list(multiples(2))`会怎样？\n```python\ndef multiples(n):\n    i = 0\n    while True:\n        yield i\n        i += n\n\nvalues = list(multiples(2))\n```"
+    },
+    "explanation": {
+      "en": "The while True loop means the generator never raises StopIteration, so list() keeps appending values forever and memory grows without limit. An infinite generator must be consumed carefully, for example with a for loop that breaks or with itertools.islice.",
+      "zh": "`while True`让生成器永远不会抛出`StopIteration`，于是`list()`会不断追加，内存无限增长。使用无限生成器必须小心：用带`break`的`for`循环，或用`itertools.islice`限制取多少项。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 33",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "It returns an empty list because the generator is infinite.",
+        "zh": "因为生成器是无限的，所以返回空列表。"
+      },
+      {
+        "en": "It returns the first ten multiples and then stops.",
+        "zh": "返回前十个倍数后自动停止。"
+      },
+      {
+        "en": "It raises `StopIteration` as soon as the loop starts.",
+        "zh": "循环一开始就抛出`StopIteration`。"
+      },
+      {
+        "en": "The call never finishes and memory keeps growing until the program is stopped.",
+        "zh": "调用永远不会结束，内存不断增长，直到程序被终止。"
+      }
+    ],
+    "answer": 3,
+    "verification": "import itertools\ndef multiples(n):\n    i = 0\n    while True:\n        yield i\n        i += n\nassert list(itertools.islice(multiples(2), 4)) == [0, 2, 4, 6]"
+  },
+  {
+    "id": "L8-031",
+    "chapter": "lecture8",
+    "topic": "laziness",
+    "topicLabel": {
+      "en": "Laziness & memory",
+      "zh": "惰性与内存"
+    },
+    "difficulty": 3,
+    "type": "mcq",
+    "title": {
+      "en": "Break out of an infinite generator",
+      "zh": "用break离开无限生成器"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\ndef naturals():\n    n = 0\n    while True:\n        yield n\n        n += 1\n\ntotal = 0\nfor value in naturals():\n    if value > 4:\n        break\n    total += value\nprint(total)\n```",
+      "zh": "下面代码输出什么？\n```python\ndef naturals():\n    n = 0\n    while True:\n        yield n\n        n += 1\n\ntotal = 0\nfor value in naturals():\n    if value > 4:\n        break\n    total += value\nprint(total)\n```"
+    },
+    "explanation": {
+      "en": "The generator is infinite, but the for loop is not: it stops as soon as value is greater than 4. The values added are 0, 1, 2, 3 and 4, whose sum is 10; 5 only triggers the break and is never added. A finite loop can safely consume an infinite generator.",
+      "zh": "生成器是无限的，但`for`循环不是：value一旦大于4就立刻`break`。被加入total的是0、1、2、3、4，和为10；5只用来触发`break`，不会加入。有限的循环可以安全地消费无限生成器。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 33",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "4",
+        "zh": "4"
+      },
+      {
+        "en": "The program loops forever.",
+        "zh": "程序陷入死循环。"
+      },
+      {
+        "en": "10",
+        "zh": "10"
+      },
+      {
+        "en": "15",
+        "zh": "15"
+      }
+    ],
+    "answer": 2,
+    "verification": "total = 0\ndef naturals():\n    n = 0\n    while True:\n        yield n\n        n += 1\nfor value in naturals():\n    if value > 4:\n        break\n    total += value\nassert total == 10"
+  },
+  {
+    "id": "L8-032",
+    "chapter": "lecture8",
+    "topic": "pandas-iterrows",
+    "topicLabel": {
+      "en": "pandas iterrows",
+      "zh": "pandas逐行迭代"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "What next on iterrows gives",
+      "zh": "iterrows的next返回什么"
+    },
+    "prompt": {
+      "en": "`row_iterator = iris_df.iterrows()`. What does `next(row_iterator)` return?",
+      "zh": "执行`row_iterator = iris_df.iterrows()`后，`next(row_iterator)`返回什么？"
+    },
+    "explanation": {
+      "en": "iterrows() returns an iterator over the rows of the DataFrame. Each next() call yields a pair: the row index label and a pandas Series with the row values. In a for loop the pair can be unpacked as index, row.",
+      "zh": "`iterrows()`返回遍历DataFrame各行的迭代器。每次`next()`得到一个二元组：该行的索引标签，以及保存该行各列值的pandas Series。在`for`循环中可以直接把它解包为index和row。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 45",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "A single value from the first column only.",
+        "zh": "只来自第一列的一个值。"
+      },
+      {
+        "en": "A tuple `(index, row)`, where row is a Series holding that row's values.",
+        "zh": "元组`(index, row)`，其中row是保存该行各列值的Series。"
+      },
+      {
+        "en": "A list containing every row of the DataFrame.",
+        "zh": "包含DataFrame所有行的列表。"
+      },
+      {
+        "en": "The number of rows in the DataFrame.",
+        "zh": "DataFrame中的行数。"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "id": "L8-033",
+    "chapter": "lecture8",
+    "topic": "pandas-iterrows",
+    "topicLabel": {
+      "en": "pandas iterrows",
+      "zh": "pandas逐行迭代"
+    },
+    "difficulty": 2,
+    "type": "mcq",
+    "title": {
+      "en": "iterrows keeps moving",
+      "zh": "iterrows只会前进"
+    },
+    "prompt": {
+      "en": "`it = iris_df.iterrows()` followed by two calls of `next(it)`. What does the third `next(it)` return?",
+      "zh": "先执行`it = iris_df.iterrows()`，再调用两次`next(it)`。第三次`next(it)`返回什么？"
+    },
+    "explanation": {
+      "en": "iterrows() returns an ordinary iterator, so every next() advances it by one row and nothing rewinds. Two calls reach index labels 0 and 1, so the third call gives the row labeled 2. The DataFrame in the lecture has 150 rows, so many calls are still possible.",
+      "zh": "`iterrows()`返回的是普通迭代器，每次`next()`前进一行，不会回退或重置。两次调用已经到索引0和1，第三次自然得到索引2那一行。讲义中的DataFrame有150行，因此还有很多行可取。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 45",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "The tuple for the next row, whose index label is 2.",
+        "zh": "下一行的元组，其索引标签为2。"
+      },
+      {
+        "en": "The tuple for the first row again, because nothing was saved.",
+        "zh": "第一行的元组，因为没有保存过。"
+      },
+      {
+        "en": "A `StopIteration` error, because only two calls are allowed.",
+        "zh": "抛出`StopIteration`，因为只允许调用两次。"
+      },
+      {
+        "en": "A list containing all the remaining rows.",
+        "zh": "包含全部剩余行的列表。"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "id": "L8-034",
+    "chapter": "lecture8",
+    "topic": "pandas-iterrows",
+    "topicLabel": {
+      "en": "pandas iterrows",
+      "zh": "pandas逐行迭代"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Method that iterates rows",
+      "zh": "哪个方法逐行迭代"
+    },
+    "prompt": {
+      "en": "Which pandas method returns an iterator that yields `(index, row)` pairs, as used in the lecture?",
+      "zh": "按讲义用法，哪个pandas方法返回逐个给出`(index, row)`二元组的迭代器？"
+    },
+    "explanation": {
+      "en": "iterrows() walks the rows and yields one (index, row) pair per call, so it can be passed to next() or unpacked in a for loop. head() merely shows the first rows, while index and values give labels and raw data rather than a row iterator.",
+      "zh": "`iterrows()`逐行走访，每次产出一个`(index, row)`二元组，因此可以交给`next()`，或在`for`循环中直接解包。`head()`只是显示前几行；index和values提供的是标签与原始数据，并不是行迭代器。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 45",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "`DataFrame.head()`",
+        "zh": "`DataFrame.head()`"
+      },
+      {
+        "en": "`DataFrame.index`",
+        "zh": "`DataFrame.index`"
+      },
+      {
+        "en": "`DataFrame.values()`",
+        "zh": "`DataFrame.values()`"
+      },
+      {
+        "en": "`DataFrame.iterrows()`",
+        "zh": "`DataFrame.iterrows()`"
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "id": "L8-035",
+    "chapter": "lecture8",
+    "topic": "pandas-iterrows",
+    "topicLabel": {
+      "en": "pandas iterrows",
+      "zh": "pandas逐行迭代"
+    },
+    "difficulty": 2,
+    "type": "mcq",
+    "title": {
+      "en": "Unpacking rows in a loop",
+      "zh": "循环中解包行"
+    },
+    "prompt": {
+      "en": "In `for index, row in iris_df.iterrows():`, what is `row` and why can it be indexed by a column name?",
+      "zh": "在`for index, row in iris_df.iterrows():`中，row是什么，为什么可以用列名对它取下标？"
+    },
+    "explanation": {
+      "en": "iterrows yields one row at a time as a Series whose index is the column names. A for loop can unpack the (index, row) tuple directly, and row[column_name] then reads one value of that sample. The index variable is the separate row label, not the data.",
+      "zh": "`iterrows`每次把一行作为Series给出，它的索引就是列名。`for`循环可以直接解包`(index, row)`，再用`row[列名]`读取该样本的某个值。前面的index是独立的行标签，不是数据本身。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 46",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "row is a DataFrame with all rows, so the loop processes the whole table each time.",
+        "zh": "row是包含全部行的DataFrame，所以每次循环都处理整张表。"
+      },
+      {
+        "en": "row is a list of the column names only.",
+        "zh": "row只是列名组成的列表。"
+      },
+      {
+        "en": "row is a Series for one row, so `row[\"petal length (cm)\"]` returns that row's value for the column.",
+        "zh": "row是某一行的Series，因此`row[\"petal length (cm)\"]`能取出该行对应列的值。"
+      },
+      {
+        "en": "row is the integer row number, so indexing it gives another row number.",
+        "zh": "row是整数行号，对它取下标只会得到另一个行号。"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "id": "L8-036",
+    "chapter": "lecture8",
+    "topic": "pandas-iterrows",
+    "topicLabel": {
+      "en": "pandas iterrows",
+      "zh": "pandas逐行迭代"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Total of one column",
+      "zh": "用逐行循环求一列总和"
+    },
+    "prompt": {
+      "en": "What does `total` contain after this loop?\n```python\ntotal = 0\nfor index, row in iris_df.iterrows():\n    total += row[\"petal width (cm)\"]\n```",
+      "zh": "这段循环结束后，total保存的是什么？\n```python\ntotal = 0\nfor index, row in iris_df.iterrows():\n    total += row[\"petal width (cm)\"]\n```"
+    },
+    "explanation": {
+      "en": "Each iteration adds one column value from the current row to total, so after the loop total is the column sum. It is not a count of rows, because the added values are the measurements themselves rather than 1. For an average you would also divide by the number of rows.",
+      "zh": "每次迭代把当前行的某个列值加到total上，循环结束后得到的就是该列的总和。它不是行数，因为累加的是测量值本身而不是1。若要平均值，还需要再除以行数。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 47",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "The petal width of the last row only.",
+        "zh": "只有最后一行的花瓣宽度。"
+      },
+      {
+        "en": "The sum of the petal width values over all rows.",
+        "zh": "所有行中花瓣宽度值之和。"
+      },
+      {
+        "en": "The number of rows in the DataFrame.",
+        "zh": "DataFrame中的行数。"
+      },
+      {
+        "en": "The average petal width of all flowers.",
+        "zh": "全部花朵花瓣宽度的平均值。"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "id": "L8-037",
+    "chapter": "lecture8",
+    "topic": "iterables",
+    "topicLabel": {
+      "en": "Iterables & the iteration protocol",
+      "zh": "可迭代对象与迭代协议"
+    },
+    "difficulty": 1,
+    "type": "code",
+    "title": {
+      "en": "Sum with a for loop",
+      "zh": "用for循环求和"
+    },
+    "prompt": {
+      "en": "Complete `sum_with_loop(values)`. values is any iterable of numbers. Return the sum of its values using a `for` loop; do not call `sum()`. An empty iterable must return 0.",
+      "zh": "补全`sum_with_loop(values)`。values是任意数值可迭代对象，用`for`循环返回所有值之和，不要调用`sum()`；空可迭代对象应返回0。"
+    },
+    "explanation": {
+      "en": "A for loop asks the iterable for values one at a time, so no index is needed. Start the accumulator at 0 and add each value; if the iterable is empty the loop body never runs and 0 is returned. range and tuples work here because they are iterable too.",
+      "zh": "`for`循环一次向可迭代对象要一个值，因此不需要下标。累加器从0开始，每次把值加上去；若可迭代对象为空，循环体一次也不执行，正好返回0。range和元组同样可用，因为它们都是可迭代对象。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 11",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def sum_with_loop(values):\n    # Write your code here\n    pass\n",
+    "solution": "def sum_with_loop(values):\n    total = 0\n    for value in values:\n        total += value\n    return total\n",
+    "tests": "assert sum_with_loop([1, 2, 3]) == 6\nassert sum_with_loop([]) == 0\nassert sum_with_loop(range(5)) == 10\nassert sum_with_loop((-2, 5)) == 3\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Three or more examples, including an empty iterable and inputs that are not lists.",
+      "zh": "检查至少三个样例，包含空可迭代对象以及非列表输入。"
+    }
+  },
+  {
+    "id": "L8-038",
+    "chapter": "lecture8",
+    "topic": "iterables",
+    "topicLabel": {
+      "en": "Iterables & the iteration protocol",
+      "zh": "可迭代对象与迭代协议"
+    },
+    "difficulty": 1,
+    "type": "code",
+    "title": {
+      "en": "First item of any iterable",
+      "zh": "任意可迭代对象的第一个元素"
+    },
+    "prompt": {
+      "en": "Complete `first_or_none(iterable)`. Return the first item produced by the iterable, or `None` when the iterable produces nothing. Do not index the input; use a `for` loop, because the input may be a string, tuple or range.",
+      "zh": "补全`first_or_none(iterable)`。返回可迭代对象产生的第一个元素；若它不产生任何元素则返回`None`。不要用下标，改用`for`循环，因为输入可能是字符串、元组或range。"
+    },
+    "explanation": {
+      "en": "A return inside the loop leaves the function immediately, so the first item is returned at once. If the loop never runs, execution reaches the final return None. This pattern works for every iterable, including ones that do not support indexing.",
+      "zh": "循环里的`return`会立刻离开函数，因此第一个元素马上被返回。若循环一次也不执行，就会执行最后的`return None`。这种写法适用于所有可迭代对象，包括不支持下标的类型。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 4",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def first_or_none(iterable):\n    # Write your code here\n    pass\n",
+    "solution": "def first_or_none(iterable):\n    for item in iterable:\n        return item\n    return None\n",
+    "tests": "assert first_or_none([4, 5, 6]) == 4\nassert first_or_none(\"abc\") == \"a\"\nassert first_or_none([]) is None\nassert first_or_none(range(3)) == 0\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks a list, a string, an empty iterable and a range.",
+      "zh": "检查列表、字符串、空可迭代对象和range。"
+    }
+  },
+  {
+    "id": "L8-039",
+    "chapter": "lecture8",
+    "topic": "iterables",
+    "topicLabel": {
+      "en": "Iterables & the iteration protocol",
+      "zh": "可迭代对象与迭代协议"
+    },
+    "difficulty": 1,
+    "type": "code",
+    "title": {
+      "en": "Count values above a threshold",
+      "zh": "统计超过阈值的个数"
+    },
+    "prompt": {
+      "en": "Complete `count_above(values, threshold)`. Count how many values in the iterable are strictly greater than threshold, using a `for` loop. Return 0 for an empty iterable.",
+      "zh": "补全`count_above(values, threshold)`，用`for`循环统计可迭代对象中严格大于threshold的值的个数；空可迭代对象返回0。"
+    },
+    "explanation": {
+      "en": "Only values strictly greater than the threshold are counted, so a value equal to the threshold is not included. The counter starts at 0 and the loop visits every value exactly once. An empty iterable leaves the counter unchanged at 0.",
+      "zh": "只统计严格大于阈值的值，因此等于阈值的值不算。计数器从0开始，循环把每个值访问一次。空可迭代对象不会进入循环，计数器保持为0。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 11",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def count_above(values, threshold):\n    # Write your code here\n    pass\n",
+    "solution": "def count_above(values, threshold):\n    count = 0\n    for value in values:\n        if value > threshold:\n            count += 1\n    return count\n",
+    "tests": "assert count_above([1, 5, 9], 3) == 2\nassert count_above([1, 2], 5) == 0\nassert count_above([], 0) == 0\nassert count_above([4, 4], 4) == 0\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks several matches, no matches, an empty input and values equal to the threshold.",
+      "zh": "检查多个匹配、没有匹配、空输入以及恰好等于阈值的值。"
+    }
+  },
+  {
+    "id": "L8-040",
+    "chapter": "lecture8",
+    "topic": "iterators",
+    "topicLabel": {
+      "en": "iter(), next() & StopIteration",
+      "zh": "iter()、next()与StopIteration"
+    },
+    "difficulty": 1,
+    "type": "code",
+    "title": {
+      "en": "First two values with next",
+      "zh": "用next取前两个值"
+    },
+    "prompt": {
+      "en": "Complete `first_two(iterable)`. Use `iter()` and `next()` to return a tuple containing the first two values. You may assume the iterable has at least two values; do not use indexing.",
+      "zh": "补全`first_two(iterable)`。用`iter()`和`next()`返回包含前两个值的元组。可假设可迭代对象至少有两个值；不要使用下标。"
+    },
+    "explanation": {
+      "en": "iter() asks the iterable for an iterator, and each next() call returns one value and moves the position forward. Two calls give the first two values, no matter whether the input was a list, a string, a range or already an iterator.",
+      "zh": "`iter()`向可迭代对象取得迭代器，每次`next()`返回一个值并把位置前移。调用两次就得到前两个值；无论输入是列表、字符串、range，还是本身已经是迭代器，这个做法都成立。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 13",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def first_two(iterable):\n    # Write your code here\n    pass\n",
+    "solution": "def first_two(iterable):\n    iterator = iter(iterable)\n    return next(iterator), next(iterator)\n",
+    "tests": "assert first_two([10, 20, 30]) == (10, 20)\nassert first_two(\"abc\") == (\"a\", \"b\")\nassert first_two(range(2, 6)) == (2, 3)\nassert first_two(iter([7, 8, 9])) == (7, 8)\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks a list, a string, a range and an iterator as input.",
+      "zh": "检查列表、字符串、range以及迭代器作为输入的情况。"
+    }
+  },
+  {
+    "id": "L8-041",
+    "chapter": "lecture8",
+    "topic": "iterators",
+    "topicLabel": {
+      "en": "iter(), next() & StopIteration",
+      "zh": "iter()、next()与StopIteration"
+    },
+    "difficulty": 2,
+    "type": "code",
+    "title": {
+      "en": "Remaining values of an iterator",
+      "zh": "迭代器中剩余的值"
+    },
+    "prompt": {
+      "en": "Complete `remaining(iterator)`. Return a list of all values that the iterator still produces. The iterator may already have been advanced, and it may be empty; do not reset it.",
+      "zh": "补全`remaining(iterator)`，返回该迭代器仍能产生的全部值组成的列表。这个迭代器可能已经推进过，也可能是空的；不要重置它。"
+    },
+    "explanation": {
+      "en": "A for loop over an iterator consumes whatever is left and stops at StopIteration, so the first call returns the values after the earlier next(). The iterator is now exhausted, which is why the second call returns an empty list. Nothing can rewind it.",
+      "zh": "对迭代器执行`for`循环会消费剩余值，直到遇到`StopIteration`为止，因此第一次调用返回之前`next()`之后的值。此时迭代器已经耗尽，所以第二次调用得到空列表，任何操作都无法让它回到开头。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 15",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def remaining(iterator):\n    # Write your code here\n    pass\n",
+    "solution": "def remaining(iterator):\n    result = []\n    for value in iterator:\n        result.append(value)\n    return result\n",
+    "tests": "it = iter([1, 2, 3])\nnext(it)\nassert remaining(it) == [2, 3]\nassert remaining(it) == []\nassert remaining(iter([])) == []\nassert remaining(iter(\"ab\")) == [\"a\", \"b\"]\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks an already advanced iterator, an exhausted iterator and an empty iterator.",
+      "zh": "检查已部分推进的迭代器、已耗尽的迭代器以及空迭代器。"
+    }
+  },
+  {
+    "id": "L8-042",
+    "chapter": "lecture8",
+    "topic": "iterators",
+    "topicLabel": {
+      "en": "iter(), next() & StopIteration",
+      "zh": "iter()、next()与StopIteration"
+    },
+    "difficulty": 3,
+    "type": "code",
+    "title": {
+      "en": "Take a limited number of values",
+      "zh": "最多取指定个数的值"
+    },
+    "prompt": {
+      "en": "Complete `take(iterator, n)`. Return a list with at most n values from the iterator, stopping once n values have been collected. n may be 0, the iterator may be shorter than n, and it may already be partly consumed.",
+      "zh": "补全`take(iterator, n)`，返回最多n个值组成的列表，收集到n个就停止。n可能为0，迭代器可能不足n个值，也可能已经被部分消费。"
+    },
+    "explanation": {
+      "en": "The loop appends values until the list reaches n, then breaks, so the iterator is not drained beyond what is needed. When the iterator runs out first, the loop simply ends with fewer values. n equal to 0 must be handled before looping, otherwise one extra value would be taken.",
+      "zh": "循环不断追加值，达到n个就`break`，因此不会多消耗迭代器。若迭代器先用完，循环自然结束，返回较少的值。n等于0必须在循环前单独处理，否则会多取走一个值。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 23",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def take(iterator, n):\n    # Write your code here\n    pass\n",
+    "solution": "def take(iterator, n):\n    result = []\n    if n <= 0:\n        return result\n    for value in iterator:\n        result.append(value)\n        if len(result) == n:\n            break\n    return result\n",
+    "tests": "assert take(iter(range(10)), 3) == [0, 1, 2]\nassert take(iter([5]), 5) == [5]\nassert take(iter([1, 2]), 0) == []\nit = iter(\"abcd\")\nnext(it)\nassert take(it, 5) == [\"b\", \"c\", \"d\"]\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks fewer available values, n equal to 0 and an iterator that was already advanced.",
+      "zh": "检查可用值不足、n等于0以及迭代器已被推进的情况。"
+    }
+  },
+  {
+    "id": "L8-043",
+    "chapter": "lecture8",
+    "topic": "range",
+    "topicLabel": {
+      "en": "The range object",
+      "zh": "range对象"
+    },
+    "difficulty": 1,
+    "type": "code",
+    "title": {
+      "en": "List the values of a range",
+      "zh": "把range的值转成列表"
+    },
+    "prompt": {
+      "en": "Complete `range_values(start, stop, step)`. Return a list containing the numbers of `range(start, stop, step)`. The step may be positive or negative; an empty range must give an empty list.",
+      "zh": "补全`range_values(start, stop, step)`，返回包含`range(start, stop, step)`中所有数字的列表。步长可正可负；空range应返回空列表。"
+    },
+    "explanation": {
+      "en": "range itself is lazy, and list() asks it for all values until it stops. The stop value is never included, so range(0, 5, 1) ends at 4. A negative step counts downward, and when the direction does not match start and stop the range is empty.",
+      "zh": "range本身是惰性的，`list()`会不断向它取值直到结束。终点值从不包含，所以`range(0, 5, 1)`到4为止。负步长向下计数；当步长方向与起点终点不匹配时，range就是空的。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def range_values(start, stop, step):\n    # Write your code here\n    pass\n",
+    "solution": "def range_values(start, stop, step):\n    return list(range(start, stop, step))\n",
+    "tests": "assert range_values(0, 5, 1) == [0, 1, 2, 3, 4]\nassert range_values(5, 0, -2) == [5, 3, 1]\nassert range_values(0, 0, 1) == []\nassert range_values(1, 4, 2) == [1, 3]\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks an ascending range, a descending range, an empty range and a step larger than one.",
+      "zh": "检查升序range、降序range、空range以及步长大于1的情况。"
+    }
+  },
+  {
+    "id": "L8-044",
+    "chapter": "lecture8",
+    "topic": "range",
+    "topicLabel": {
+      "en": "The range object",
+      "zh": "range对象"
+    },
+    "difficulty": 2,
+    "type": "code",
+    "title": {
+      "en": "Summarise a range without a list",
+      "zh": "不建列表地概括range"
+    },
+    "prompt": {
+      "en": "Complete `range_summary(start, stop, step)` returning a tuple `(count, first, last)`: the number of values, the first value and the last value of `range(start, stop, step)`. For an empty range return `(0, None, None)`.",
+      "zh": "补全`range_summary(start, stop, step)`，返回元组`(count, first, last)`：`range(start, stop, step)`中值的个数、第一个值和最后一个值。空range返回`(0, None, None)`。"
+    },
+    "explanation": {
+      "en": "A range supports len() and indexing without becoming a list, so the count and the last value can be read directly. The empty case must be handled first, because indexing an empty range raises IndexError. For a single-value range the first and last value are the same number.",
+      "zh": "range不需要变成列表就支持`len()`和下标，所以可以直接读出个数和最后一个值。空range必须最先处理，否则对它取下标会抛出`IndexError`。只有一个值时，第一个值和最后一个值相同。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 10",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def range_summary(start, stop, step):\n    # Write your code here\n    pass\n",
+    "solution": "def range_summary(start, stop, step):\n    numbers = range(start, stop, step)\n    if len(numbers) == 0:\n        return 0, None, None\n    return len(numbers), numbers[0], numbers[-1]\n",
+    "tests": "assert range_summary(0, 43, 7) == (7, 0, 42)\nassert range_summary(5, 0, -1) == (5, 5, 1)\nassert range_summary(3, 3, 1) == (0, None, None)\nassert range_summary(2, 3, 1) == (1, 2, 2)\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks a multi-value ascending range, a descending range, an empty range and a single-value range.",
+      "zh": "检查多值升序range、降序range、空range以及只有一个值的range。"
+    }
+  },
+  {
+    "id": "L8-045",
+    "chapter": "lecture8",
+    "topic": "custom-iterator",
+    "topicLabel": {
+      "en": "Custom iterator classes",
+      "zh": "自定义迭代器类"
+    },
+    "difficulty": 1,
+    "type": "code",
+    "title": {
+      "en": "A Countdown iterator class",
+      "zh": "倒计时迭代器类"
+    },
+    "prompt": {
+      "en": "Complete the iterator class `Countdown`: `Countdown(n)` yields n, n-1, ..., 1 and then stops. Implement `__iter__` (return self) and `__next__` (raise `StopIteration` when nothing is left).",
+      "zh": "补全迭代器类`Countdown`：`Countdown(n)`依次产生n、n-1、…、1，然后停止。实现`__iter__`（返回self）与`__next__`（没有值可给时抛出`StopIteration`）。"
+    },
+    "explanation": {
+      "en": "The class stores the remaining count as state. Each __next__ checks whether any value is left, raises StopIteration if not, and otherwise decreases the state and returns the current value. Because __iter__ returns self, the same object is its own iterator and a for loop can consume it.",
+      "zh": "类里用属性保存剩余数量。每次`__next__`先检查是否还有值，没有就抛出`StopIteration`，否则先减少状态再返回当前值。由于`__iter__`返回self，对象本身就是迭代器，`for`循环可以直接消费它。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 17",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "class Countdown:\n    def __init__(self, n):\n        # Write your code here\n        pass\n\n    def __iter__(self):\n        # Write your code here\n        pass\n\n    def __next__(self):\n        # Write your code here\n        pass\n",
+    "solution": "class Countdown:\n    def __init__(self, n):\n        self.n = n\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.n <= 0:\n            raise StopIteration\n        self.n -= 1\n        return self.n + 1\n",
+    "tests": "assert list(Countdown(3)) == [3, 2, 1]\nassert list(Countdown(0)) == []\ncounter = Countdown(2)\nassert iter(counter) is counter\nassert next(counter) == 2\nassert next(counter) == 1\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks a normal countdown, the empty case and two successive next calls.",
+      "zh": "检查正常倒计时、空情况以及连续两次next调用。"
+    }
+  },
+  {
+    "id": "L8-046",
+    "chapter": "lecture8",
+    "topic": "custom-iterator",
+    "topicLabel": {
+      "en": "Custom iterator classes",
+      "zh": "自定义迭代器类"
+    },
+    "difficulty": 1,
+    "type": "code",
+    "title": {
+      "en": "A Repeat iterator class",
+      "zh": "重复迭代器类"
+    },
+    "prompt": {
+      "en": "Complete the iterator class `Repeat`: `Repeat(value, times)` yields value exactly times times. Implement `__iter__` and `__next__`; times may be 0.",
+      "zh": "补全迭代器类`Repeat`：`Repeat(value, times)`正好产生times次value。实现`__iter__`与`__next__`；times可以为0。"
+    },
+    "explanation": {
+      "en": "The iterator remembers the value and how many repetitions are still due. __next__ raises StopIteration once the count reaches times, so times equal to 0 gives an empty iteration immediately. The repeated value is not consumed or changed by yielding it.",
+      "zh": "迭代器需要保存要重复的值以及还剩多少次。次数达到times时`__next__`抛出`StopIteration`，所以times为0时立刻得到空迭代。重复的值本身不会被消耗或改变。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 17",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "class Repeat:\n    def __init__(self, value, times):\n        # Write your code here\n        pass\n\n    def __iter__(self):\n        # Write your code here\n        pass\n\n    def __next__(self):\n        # Write your code here\n        pass\n",
+    "solution": "class Repeat:\n    def __init__(self, value, times):\n        self.value = value\n        self.times = times\n        self.count = 0\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.count >= self.times:\n            raise StopIteration\n        self.count += 1\n        return self.value\n",
+    "tests": "assert list(Repeat(\"hi\", 2)) == [\"hi\", \"hi\"]\nassert list(Repeat(7, 0)) == []\nassert next(iter(Repeat(5, 3))) == 5\nassert list(Repeat(0, 4)) == [0, 0, 0, 0]\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks two repetitions, the zero case, one next call and a repeated value of 0.",
+      "zh": "检查重复两次、次数为0、单次next以及重复值为0的情况。"
+    }
+  },
+  {
+    "id": "L8-047",
+    "chapter": "lecture8",
+    "topic": "custom-iterator",
+    "topicLabel": {
+      "en": "Custom iterator classes",
+      "zh": "自定义迭代器类"
+    },
+    "difficulty": 1,
+    "type": "code",
+    "title": {
+      "en": "A Squares iterator class",
+      "zh": "平方数迭代器类"
+    },
+    "prompt": {
+      "en": "Complete the iterator class `Squares`: `Squares(n)` yields the squares 1, 4, 9, ..., n*n, that is i*i for i from 1 to n. Implement `__iter__` and `__next__`; n may be 0.",
+      "zh": "补全迭代器类`Squares`：`Squares(n)`依次产生1、4、9、…、n*n，即i从1到n时的i*i。实现`__iter__`与`__next__`；n可以为0。"
+    },
+    "explanation": {
+      "en": "The counter starts at 0 and represents how many squares have been produced. __next__ first checks the limit, then increases the counter and returns its square. The order matters: increasing before returning keeps the sequence at 1, 4, 9 rather than 0, 1, 4.",
+      "zh": "计数器从0开始，表示已经产生了几个平方数。`__next__`先检查上限，再增加计数器并返回它的平方。顺序很重要：先增加再返回，序列才是1、4、9，而不是0、1、4。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 17",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "class Squares:\n    def __init__(self, n):\n        # Write your code here\n        pass\n\n    def __iter__(self):\n        # Write your code here\n        pass\n\n    def __next__(self):\n        # Write your code here\n        pass\n",
+    "solution": "class Squares:\n    def __init__(self, n):\n        self.i = 0\n        self.n = n\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.i >= self.n:\n            raise StopIteration\n        self.i += 1\n        return self.i * self.i\n",
+    "tests": "assert list(Squares(3)) == [1, 4, 9]\nassert list(Squares(0)) == []\nsquares = Squares(2)\nassert next(squares) == 1\nassert next(squares) == 4\nassert list(squares) == []\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks three squares, the empty case, two next calls and the exhausted state afterwards.",
+      "zh": "检查三个平方数、空情况、两次next以及之后的耗尽状态。"
+    }
+  },
+  {
+    "id": "L8-048",
+    "chapter": "lecture8",
+    "topic": "custom-iterator",
+    "topicLabel": {
+      "en": "Custom iterator classes",
+      "zh": "自定义迭代器类"
+    },
+    "difficulty": 2,
+    "type": "code",
+    "title": {
+      "en": "A Leibniz iterator class",
+      "zh": "莱布尼茨级数迭代器类"
+    },
+    "prompt": {
+      "en": "Complete the iterator class `LeibnizNumbers`: `LeibnizNumbers(n)` yields the first n Leibniz terms (-1)**i / (2*i + 1) for i = 0, 1, ..., n-1. Implement `__iter__` and `__next__`.",
+      "zh": "补全迭代器类`LeibnizNumbers`：`LeibnizNumbers(n)`依次产生前n个莱布尼茨项(-1)**i/(2*i+1)，i从0到n-1。实现`__iter__`与`__next__`。"
+    },
+    "explanation": {
+      "en": "The class stores the index of the next term and the total number of terms. __next__ raises StopIteration when the index passes n, otherwise it saves the current index, advances it and returns the term for that index. The first term i=0 is 1.0, and signs alternate because of the power of -1.",
+      "zh": "类里保存下一个项的序号以及总项数。序号超过n时`__next__`抛出`StopIteration`；否则先保存当前序号、再前移，并返回该序号对应的项。第一项i=0为1.0，正负号由-1的幂交替决定。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 18",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "class LeibnizNumbers:\n    def __init__(self, n):\n        # Write your code here\n        pass\n\n    def __iter__(self):\n        # Write your code here\n        pass\n\n    def __next__(self):\n        # Write your code here\n        pass\n",
+    "solution": "class LeibnizNumbers:\n    def __init__(self, n):\n        self.i = 0\n        self.n = n\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.i >= self.n:\n            raise StopIteration\n        x = self.i\n        self.i += 1\n        return (-1.0) ** x / (2 * x + 1)\n",
+    "tests": "terms = list(LeibnizNumbers(3))\nassert len(terms) == 3\nassert terms[0] == 1.0\nassert abs(terms[1] - (-1 / 3)) < 1e-12\nassert abs(terms[2] - 0.2) < 1e-12\nassert list(LeibnizNumbers(0)) == []\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks the first terms, alternation of signs, the empty case and the exact count.",
+      "zh": "检查开头几项、符号交替、空情况以及项的个数。"
+    }
+  },
+  {
+    "id": "L8-049",
+    "chapter": "lecture8",
+    "topic": "generators",
+    "topicLabel": {
+      "en": "Generator functions & yield",
+      "zh": "生成器函数与yield"
+    },
+    "difficulty": 1,
+    "type": "code",
+    "title": {
+      "en": "Generator countdown",
+      "zh": "生成器倒计时"
+    },
+    "prompt": {
+      "en": "Complete the generator function `countdown(n)` that yields n, n-1, ..., 1 using `yield`. n may be 0, which yields nothing.",
+      "zh": "补全生成器函数`countdown(n)`，用`yield`依次产生n、n-1、…、1。n可以为0，此时不产生任何值。"
+    },
+    "explanation": {
+      "en": "A function containing yield is a generator function: calling countdown(2) returns a generator without running the loop yet. Each next() runs until the next yield and pauses there. When n reaches 0 the while loop ends and StopIteration is raised automatically.",
+      "zh": "包含`yield`的函数是生成器函数：调用`countdown(2)`只会得到生成器，循环此时并未执行。每次`next()`运行到下一个`yield`处暂停。当n减到0时`while`循环结束，Python自动抛出`StopIteration`。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 25",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def countdown(n):\n    # Write your code here\n    pass\n",
+    "solution": "def countdown(n):\n    while n > 0:\n        yield n\n        n -= 1\n",
+    "tests": "assert list(countdown(3)) == [3, 2, 1]\nassert list(countdown(0)) == []\ngenerator = countdown(2)\nassert next(generator) == 2\nassert next(generator) == 1\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks a normal countdown, the zero case and two successive next calls.",
+      "zh": "检查正常倒计时、n为0以及连续两次next调用。"
+    }
+  },
+  {
+    "id": "L8-050",
+    "chapter": "lecture8",
+    "topic": "generators",
+    "topicLabel": {
+      "en": "Generator functions & yield",
+      "zh": "生成器函数与yield"
+    },
+    "difficulty": 1,
+    "type": "code",
+    "title": {
+      "en": "Generator that repeats a word",
+      "zh": "重复单词的生成器"
+    },
+    "prompt": {
+      "en": "Complete the generator function `repeat_word(word, times)` that yields word exactly times times using `yield`. times may be 0.",
+      "zh": "补全生成器函数`repeat_word(word, times)`，用`yield`正好产生times次word。times可以为0。"
+    },
+    "explanation": {
+      "en": "The for loop runs times iterations and each one yields the word. A generator function does not build a list, so the values appear one at a time as they are requested. With times equal to 0 the loop body never runs and the generator ends immediately.",
+      "zh": "`for`循环执行times次，每次都`yield`同一个单词。生成器函数不会建列表，所以值在被请求时逐个出现。times为0时循环体一次也不执行，生成器立刻结束。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 25",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def repeat_word(word, times):\n    # Write your code here\n    pass\n",
+    "solution": "def repeat_word(word, times):\n    for _ in range(times):\n        yield word\n",
+    "tests": "assert list(repeat_word(\"go\", 3)) == [\"go\", \"go\", \"go\"]\nassert list(repeat_word(\"x\", 0)) == []\ngenerator = repeat_word(\"hi\", 2)\nassert next(generator) == \"hi\"\nassert next(generator) == \"hi\"\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks several repetitions, the zero case and two successive next calls.",
+      "zh": "检查多次重复、次数为0以及连续两次next调用。"
+    }
+  },
+  {
+    "id": "L8-051",
+    "chapter": "lecture8",
+    "topic": "generators",
+    "topicLabel": {
+      "en": "Generator functions & yield",
+      "zh": "生成器函数与yield"
+    },
+    "difficulty": 1,
+    "type": "code",
+    "title": {
+      "en": "Generator of even numbers",
+      "zh": "偶数生成器"
+    },
+    "prompt": {
+      "en": "Complete the generator function `even_numbers(limit)` that yields the even numbers starting at 0 and smaller than limit, so `even_numbers(5)` yields 0, 2, 4. limit may be 0 or 1.",
+      "zh": "补全生成器函数`even_numbers(limit)`，依次产生从0开始且小于limit的偶数，例如`even_numbers(5)`产生0、2、4。limit可以为0或1。"
+    },
+    "explanation": {
+      "en": "The loop starts at 0 and adds 2 after each yield, so only even values are produced while they stay below the limit. Because the comparison is before the yield, even_numbers(1) still yields 0 but even_numbers(0) yields nothing. The limit itself is excluded.",
+      "zh": "循环从0开始，每次`yield`后加2，因此只产生小于limit的偶数。比较发生在`yield`之前，所以`even_numbers(1)`仍会产生0，而`even_numbers(0)`什么也不产生。limit本身不包含在内。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 25",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def even_numbers(limit):\n    # Write your code here\n    pass\n",
+    "solution": "def even_numbers(limit):\n    value = 0\n    while value < limit:\n        yield value\n        value += 2\n",
+    "tests": "assert list(even_numbers(5)) == [0, 2, 4]\nassert list(even_numbers(0)) == []\nassert list(even_numbers(1)) == [0]\nassert list(even_numbers(6)) == [0, 2, 4]\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks an odd limit, 0, 1 and an even limit to confirm the boundary is excluded.",
+      "zh": "检查奇数limit、0、1以及偶数limit，确认边界不被包含。"
+    }
+  },
+  {
+    "id": "L8-052",
+    "chapter": "lecture8",
+    "topic": "generators",
+    "topicLabel": {
+      "en": "Generator functions & yield",
+      "zh": "生成器函数与yield"
+    },
+    "difficulty": 2,
+    "type": "code",
+    "title": {
+      "en": "Generator of running totals",
+      "zh": "累计和的生成器"
+    },
+    "prompt": {
+      "en": "Complete the generator function `running_totals(values)` that yields the cumulative sums of an iterable of numbers, so [1, 2, 3] yields 1, 3, 6. An empty input yields nothing.",
+      "zh": "补全生成器函数`running_totals(values)`，依次产生数值可迭代对象的累计和，例如[1, 2, 3]产生1、3、6。空输入不产生任何值。"
+    },
+    "explanation": {
+      "en": "The total is a local variable that survives between pauses, because the generator remembers its state while suspended at yield. Each loop iteration adds the next value and yields the new total. Negative numbers can make a later total smaller than an earlier one.",
+      "zh": "total是生成器暂停时被保留下来的局部变量，所以状态能在多次`yield`之间延续。每轮循环先加上新值，再`yield`新的总和。负数会让后面的总和比前面的小。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 27",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def running_totals(values):\n    # Write your code here\n    pass\n",
+    "solution": "def running_totals(values):\n    total = 0\n    for value in values:\n        total += value\n        yield total\n",
+    "tests": "assert list(running_totals([1, 2, 3])) == [1, 3, 6]\nassert list(running_totals([])) == []\nassert list(running_totals([4, -1])) == [4, 3]\nassert list(running_totals((2, 2, 2))) == [2, 4, 6]\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks positive input, an empty input, negative values and a tuple.",
+      "zh": "检查正数输入、空输入、含负数以及元组输入。"
+    }
+  },
+  {
+    "id": "L8-053",
+    "chapter": "lecture8",
+    "topic": "laziness",
+    "topicLabel": {
+      "en": "Laziness & memory",
+      "zh": "惰性与内存"
+    },
+    "difficulty": 1,
+    "type": "code",
+    "title": {
+      "en": "An infinite multiples generator",
+      "zh": "无限的倍数生成器"
+    },
+    "prompt": {
+      "en": "Complete the generator function `multiples(n)` that yields 0, n, 2n, 3n, ... forever. It is infinite, so callers must use `next()` or `itertools.islice()` rather than converting it to a list.",
+      "zh": "补全生成器函数`multiples(n)`，依次产生0、n、2n、3n、…，永不停止。它是无限的，调用者必须用`next()`或`itertools.islice()`取值，绝不能直接转成列表。"
+    },
+    "explanation": {
+      "en": "The while True loop never ends, so the generator never raises StopIteration by itself. Each yield hands out the current value without building a list, which keeps memory tiny. islice() takes only the requested number of values and then stops asking, so it is safe with such a generator.",
+      "zh": "`while True`使循环永不结束，因此生成器自身永远不会抛出`StopIteration`。每次`yield`交出一个当前值，并不建立列表，所以内存占用很小。`islice()`只取指定个数的值然后停止请求，因此对无限生成器是安全的。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 33",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def multiples(n):\n    # Write your code here\n    pass\n",
+    "solution": "def multiples(n):\n    value = 0\n    while True:\n        yield value\n        value += n\n",
+    "tests": "import itertools\nassert next(multiples(3)) == 0\nassert list(itertools.islice(multiples(3), 4)) == [0, 3, 6, 9]\nassert list(itertools.islice(multiples(5), 0)) == []\nassert list(itertools.islice(multiples(2), 3)) == [0, 2, 4]\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks the first value, a few values through islice and the zero-length slice.",
+      "zh": "检查第一个值、用islice取几个值以及取0个值的情况。"
+    }
+  },
+  {
+    "id": "L8-054",
+    "chapter": "lecture8",
+    "topic": "laziness",
+    "topicLabel": {
+      "en": "Laziness & memory",
+      "zh": "惰性与内存"
+    },
+    "difficulty": 2,
+    "type": "code",
+    "title": {
+      "en": "First multiples with islice",
+      "zh": "用islice取前几个倍数"
+    },
+    "prompt": {
+      "en": "The setup already defines the infinite generator `multiples(n)` and imports `itertools`. Complete `first_multiples(n, k)` so it returns a list with the first k multiples 0, n, 2n, ..., (k-1)n. Use `itertools.islice`; k may be 0.",
+      "zh": "setup中已定义无限生成器`multiples(n)`并导入`itertools`。补全`first_multiples(n, k)`，返回前k个倍数0、n、2n、…、(k-1)n组成的列表。使用`itertools.islice`；k可以为0。"
+    },
+    "explanation": {
+      "en": "islice(generator, k) asks the infinite generator for at most k values and then stops, so the program terminates. Wrapping the slice in list() is safe only because islice has already limited the count. A negative n simply makes the multiple values decrease.",
+      "zh": "`islice(generator, k)`最多向无限生成器请求k个值就停止，所以程序能够结束。只有先由`islice`限定了个数，外面再套`list()`才是安全的。n为负数时，产生的倍数会递减。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 33",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def first_multiples(n, k):\n    # Write your code here\n    pass\n",
+    "solution": "def first_multiples(n, k):\n    return list(itertools.islice(multiples(n), k))\n",
+    "tests": "assert first_multiples(3, 4) == [0, 3, 6, 9]\nassert first_multiples(7, 1) == [0]\nassert first_multiples(2, 0) == []\nassert first_multiples(-2, 3) == [0, -2, -4]\n",
+    "setup": "import itertools\n\ndef multiples(n):\n    value = 0\n    while True:\n        yield value\n        value += n\n",
+    "packages": [],
+    "testHint": {
+      "en": "Checks four multiples, one multiple, k equal to 0 and a negative n.",
+      "zh": "检查取四个倍数、取一个倍数、k为0以及n为负的情况。"
+    }
+  },
+  {
+    "id": "L8-055",
+    "chapter": "lecture8",
+    "topic": "laziness",
+    "topicLabel": {
+      "en": "Laziness & memory",
+      "zh": "惰性与内存"
+    },
+    "difficulty": 3,
+    "type": "code",
+    "title": {
+      "en": "Sum only the first values",
+      "zh": "只累加前几个值"
+    },
+    "prompt": {
+      "en": "Complete `sum_first(iterable, count)`: return the sum of at most the first count values of the iterable. count may be 0 and the iterable may be shorter than count. The iterable may be infinite, so never convert it to a list.",
+      "zh": "补全`sum_first(iterable, count)`，返回可迭代对象最多前count个值之和。count可能为0，可迭代对象也可能不足count个值。它可能是无限的，因此绝不能转成列表。"
+    },
+    "explanation": {
+      "en": "The loop counts how many values have already been taken and breaks as soon as count is reached, so the rest of a possibly infinite iterable is never requested. If the iterable ends first, the loop ends naturally and the partial sum is returned. A huge lazy range therefore costs almost no memory.",
+      "zh": "循环记录已经取了多少个值，达到count立即`break`，因此不会继续请求可能无限的剩余部分。若可迭代对象先结束，循环自然结束并返回部分和。这样即使面对巨大的惰性range，内存开销也几乎为零。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 31",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def sum_first(iterable, count):\n    # Write your code here\n    pass\n",
+    "solution": "def sum_first(iterable, count):\n    total = 0\n    taken = 0\n    for value in iterable:\n        if taken >= count:\n            break\n        total += value\n        taken += 1\n    return total\n",
+    "tests": "assert sum_first([5, 5, 5], 2) == 10\nassert sum_first([1, 2], 10) == 3\nassert sum_first([], 5) == 0\nassert sum_first(range(10 ** 12), 3) == 3\nassert sum_first(iter([4, 6]), 0) == 0\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks a short slice, fewer available values, an empty iterable, a huge lazy range and count equal to 0.",
+      "zh": "检查截断求和、可用值不足、空输入、巨大惰性range以及count为0。"
+    }
+  },
+  {
+    "id": "L8-056",
+    "chapter": "lecture8",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integration challenges",
+      "zh": "综合应用"
+    },
+    "difficulty": 2,
+    "type": "code",
+    "title": {
+      "en": "Chunk an iterable",
+      "zh": "把可迭代对象分块"
+    },
+    "prompt": {
+      "en": "Complete the generator function `chunked(iterable, size)` that yields lists of consecutive items with length size, except the last chunk which may be shorter. size is a positive integer; an empty iterable yields nothing. For example `list(chunked([1, 2, 3, 4, 5], 2))` is `[[1, 2], [3, 4], [5]]`.",
+      "zh": "补全生成器函数`chunked(iterable, size)`，依次产生长度为size的连续分块，最后一块可能更短。size为正整数；空可迭代对象不产生任何块。例如`list(chunked([1, 2, 3, 4, 5], 2))`为`[[1, 2], [3, 4], [5]]`。"
+    },
+    "explanation": {
+      "en": "Items are collected until the chunk is full, then the chunk is yielded and a new empty list must be created. Reusing and clearing the same list would corrupt chunks a consumer already received. After the loop, any non-empty remainder is yielded as the final shorter chunk, while an empty iterable yields nothing.",
+      "zh": "不断把元素收集进当前块，装满就`yield`并必须新建一个空列表。若反复复用并清空同一个列表，调用者已经收到的块也会被清空。循环结束后若还剩元素，要把这一块作为最后一个较短块`yield`出去；空输入则什么也不产生。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 25",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def chunked(iterable, size):\n    # Write your code here\n    pass\n",
+    "solution": "def chunked(iterable, size):\n    chunk = []\n    for item in iterable:\n        chunk.append(item)\n        if len(chunk) == size:\n            yield chunk\n            chunk = []\n    if chunk:\n        yield chunk\n",
+    "tests": "assert list(chunked([1, 2, 3, 4, 5], 2)) == [[1, 2], [3, 4], [5]]\nassert list(chunked([], 2)) == []\nassert list(chunked(range(4), 2)) == [[0, 1], [2, 3]]\nassert list(chunked([7], 3)) == [[7]]\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks an uneven split, an empty iterable, an exact split and a single item with a larger size.",
+      "zh": "检查不能整除的分块、空输入、恰好整除以及单个元素小于块长的情况。"
+    }
+  },
+  {
+    "id": "L8-057",
+    "chapter": "lecture8",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integration challenges",
+      "zh": "综合应用"
+    },
+    "difficulty": 2,
+    "type": "code",
+    "title": {
+      "en": "Consecutive pairs generator",
+      "zh": "相邻对的生成器"
+    },
+    "prompt": {
+      "en": "Complete the generator function `pairwise(iterable)` that yields consecutive pairs as tuples: `list(pairwise([1, 2, 3, 4]))` is `[(1, 2), (2, 3), (3, 4)]`. An iterable with fewer than two items yields nothing.",
+      "zh": "补全生成器函数`pairwise(iterable)`，依次产生相邻两项组成的元组：`list(pairwise([1, 2, 3, 4]))`为`[(1, 2), (2, 3), (3, 4)]`。少于两项的可迭代对象不产生任何值。"
+    },
+    "explanation": {
+      "en": "Keep the previous value while walking forward. The first item only becomes the previous value and produces no pair, so one-item and empty iterables yield nothing. Each later item is yielded together with the stored previous item before it replaces it. Strings work because they are iterable as well.",
+      "zh": "往前遍历时保存前一个值。第一个元素只用来作为previous，不产生任何对，因此只有一个元素或空的输入什么也不产生。之后每个元素先与保存的previous组成一对`yield`，然后再取代它。字符串也是可迭代对象，因此同样适用。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 36",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def pairwise(iterable):\n    # Write your code here\n    pass\n",
+    "solution": "def pairwise(iterable):\n    previous = None\n    first = True\n    for current in iterable:\n        if not first:\n            yield previous, current\n        previous = current\n        first = False\n",
+    "tests": "assert list(pairwise([1, 2, 3, 4])) == [(1, 2), (2, 3), (3, 4)]\nassert list(pairwise([5])) == []\nassert list(pairwise([])) == []\nassert list(pairwise(\"abc\")) == [(\"a\", \"b\"), (\"b\", \"c\")]\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks one-item and empty iterables, a two-item case and a string input.",
+      "zh": "检查只有一个元素与空输入、两元素情况以及字符串输入。"
+    }
+  },
+  {
+    "id": "L8-058",
+    "chapter": "lecture8",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integration challenges",
+      "zh": "综合应用"
+    },
+    "difficulty": 2,
+    "type": "code",
+    "title": {
+      "en": "Flatten a list of lists",
+      "zh": "展平嵌套列表"
+    },
+    "prompt": {
+      "en": "Complete the generator function `flatten(nested)` that yields every item from a list of lists in order: `list(flatten([[1, 2], [], [3]]))` is `[1, 2, 3]`. Empty inner lists contribute nothing.",
+      "zh": "补全生成器函数`flatten(nested)`，按顺序产生“列表的列表”中的每个元素：`list(flatten([[1, 2], [], [3]]))`为`[1, 2, 3]`。空的内部列表不贡献任何元素。"
+    },
+    "explanation": {
+      "en": "The outer loop walks the groups and the inner loop walks the items of each group. Every item is yielded immediately, so the flattened result is produced lazily one element at a time. When an inner list is empty, its loop runs zero times and contributes nothing.",
+      "zh": "外层循环逐个访问子列表，内层循环访问每个子列表中的元素。每个元素立刻被`yield`，所以展平结果是惰性地逐个产生的。内部列表为空时，它的内层循环一次也不执行，自然不会贡献任何元素。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 36",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def flatten(nested):\n    # Write your code here\n    pass\n",
+    "solution": "def flatten(nested):\n    for group in nested:\n        for item in group:\n            yield item\n",
+    "tests": "assert list(flatten([[1, 2], [], [3]])) == [1, 2, 3]\nassert list(flatten([])) == []\nassert list(flatten([[], []])) == []\nassert list(flatten([[\"a\"], [\"b\", \"c\"]])) == [\"a\", \"b\", \"c\"]\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks empty inner lists, an empty outer list, mixed lengths and a single group.",
+      "zh": "检查内部列表为空、外层列表为空、长度不一以及单个子列表的情况。"
+    }
+  },
+  {
+    "id": "L8-059",
+    "chapter": "lecture8",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integration challenges",
+      "zh": "综合应用"
+    },
+    "difficulty": 3,
+    "type": "code",
+    "title": {
+      "en": "Merge two sorted sequences",
+      "zh": "合并两个有序序列"
+    },
+    "prompt": {
+      "en": "Complete the generator function `merge_sorted(left, right)` that merges two already sorted lists into one sorted sequence, yielding values one at a time. Do not use `sorted()`; compare the current values. Duplicate values must all appear.",
+      "zh": "补全生成器函数`merge_sorted(left, right)`，把两个已经有序的列表合并成一个有序序列，逐个`yield`。不要使用`sorted()`，而是比较当前元素。重复值必须全部保留。"
+    },
+    "explanation": {
+      "en": "Two indices track the next unused value in each list. The smaller current value is yielded and its index advances, which keeps the output sorted. Once one list is used up, the remaining values of the other list are yielded in order. Using <= when comparing preserves every duplicate.",
+      "zh": "用两个下标分别记录两个列表中下一个未用的值。比较当前值，较小的先`yield`并前移对应下标，输出便保持有序。一个列表用完后，把另一个列表剩下的值按顺序`yield`出去。比较时用`<=`可以保留所有重复值。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 27",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def merge_sorted(left, right):\n    # Write your code here\n    pass\n",
+    "solution": "def merge_sorted(left, right):\n    i = 0\n    j = 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]:\n            yield left[i]\n            i += 1\n        else:\n            yield right[j]\n            j += 1\n    while i < len(left):\n        yield left[i]\n        i += 1\n    while j < len(right):\n        yield right[j]\n        j += 1\n",
+    "tests": "assert list(merge_sorted([1, 3, 5], [2, 4])) == [1, 2, 3, 4, 5]\nassert list(merge_sorted([], [2, 3])) == [2, 3]\nassert list(merge_sorted([-1, -1], [-1])) == [-1, -1, -1]\nassert list(merge_sorted([7], [])) == [7]\nassert list(merge_sorted([], [])) == []\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks interleaving, one empty input, duplicates, two empty inputs and a leftover tail.",
+      "zh": "检查交错合并、一个输入为空、重复值、两个都为空以及剩余尾部。"
+    }
+  },
+  {
+    "id": "L8-060",
+    "chapter": "lecture8",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integration challenges",
+      "zh": "综合应用"
+    },
+    "difficulty": 3,
+    "type": "code",
+    "title": {
+      "en": "Window sums iterator class",
+      "zh": "窗口和迭代器类"
+    },
+    "prompt": {
+      "en": "Complete the iterator class `WindowSums`: `WindowSums(values, size)` iterates over the sums of every consecutive window of length size. For example `list(WindowSums([1, 2, 3, 4], 2))` is `[3, 5, 7]`. values is a non-empty list and size is a positive integer; if no full window fits, yield nothing. Implement `__iter__` and `__next__`.",
+      "zh": "补全迭代器类`WindowSums`：`WindowSums(values, size)`依次给出每个长度为size的连续窗口的和。例如`list(WindowSums([1, 2, 3, 4], 2))`为`[3, 5, 7]`。values为非空列表，size为正整数；若没有任何完整窗口，则不产生值。实现`__iter__`与`__next__`。"
+    },
+    "explanation": {
+      "en": "The class keeps the starting position of the current window. __next__ computes the window end and raises StopIteration when that end would pass the data, then sums the slice and moves the start forward by one. Advancing by one makes windows overlap, which is why the last start position is len(values) - size.",
+      "zh": "类中保存当前窗口的起始位置。`__next__`先算出窗口终点，若超出数据长度就抛出`StopIteration`，否则对切片求和并把起点前移一位。每次只前移一位，窗口因此互相重叠，最后一个合法起点是`len(values) - size`。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 8 · 8_Iterators_filled.ipynb · cell 17",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "class WindowSums:\n    def __init__(self, values, size):\n        # Write your code here\n        pass\n\n    def __iter__(self):\n        # Write your code here\n        pass\n\n    def __next__(self):\n        # Write your code here\n        pass\n",
+    "solution": "class WindowSums:\n    def __init__(self, values, size):\n        self.values = list(values)\n        self.size = size\n        self.start = 0\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        end = self.start + self.size\n        if end > len(self.values):\n            raise StopIteration\n        total = 0\n        for value in self.values[self.start:end]:\n            total += value\n        self.start += 1\n        return total\n",
+    "tests": "assert list(WindowSums([1, 2, 3, 4], 2)) == [3, 5, 7]\nassert list(WindowSums([1, 2, 3], 5)) == []\nassert list(WindowSums([5], 1)) == [5]\nassert list(WindowSums([-1, 1, -1], 2)) == [0, 0]\nwindows = WindowSums([2, 2, 2], 2)\nassert iter(windows) is windows\nassert next(windows) == 4\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks overlapping windows, a size larger than the data, a single value and negatives.",
+      "zh": "检查重叠窗口、size大于数据长度、只有一个值以及含负数的情况。"
+    }
+  }
+]

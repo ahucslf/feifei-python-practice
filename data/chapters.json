@@ -72,6 +72,76 @@
       }
     },
     {
+      "id": "lecture6",
+      "code": "06",
+      "name": {
+        "en": "Classes",
+        "zh": "类与对象"
+      },
+      "file": "6_Classes_filled.ipynb",
+      "icon": "book",
+      "description": {
+        "en": "Model objects with classes, constructors, methods and attributes.",
+        "zh": "用类、构造函数、方法与属性把数据和操作封装成对象。"
+      }
+    },
+    {
+      "id": "lecture7",
+      "code": "07",
+      "name": {
+        "en": "Dunder Methods",
+        "zh": "特殊方法"
+      },
+      "file": "7_Dunder_Methods_filled.ipynb",
+      "icon": "book",
+      "description": {
+        "en": "Make your own objects work with printing, comparison, operators and conversions.",
+        "zh": "用双下划线方法让自定义对象支持打印、比较、运算与类型转换。"
+      }
+    },
+    {
+      "id": "lecture8",
+      "code": "08",
+      "name": {
+        "en": "Iterators",
+        "zh": "迭代器与生成器"
+      },
+      "file": "8_Iterators_filled.ipynb",
+      "icon": "book",
+      "description": {
+        "en": "Understand iterables, iterators and generators that produce values on demand.",
+        "zh": "理解可迭代对象、迭代器与生成器，按需逐个产生值。"
+      }
+    },
+    {
+      "id": "lecture9",
+      "code": "09",
+      "name": {
+        "en": "Class Inheritance",
+        "zh": "类继承"
+      },
+      "file": "9_Class_Inheritance_filled.ipynb",
+      "icon": "book",
+      "description": {
+        "en": "Reuse base-class behaviour and extend subclasses with super().",
+        "zh": "用继承复用基类行为，并用 super() 扩展子类。"
+      }
+    },
+    {
+      "id": "lecture10",
+      "code": "10",
+      "name": {
+        "en": "Matplotlib",
+        "zh": "Matplotlib 绘图"
+      },
+      "file": "10_Matplotlib_filled.ipynb",
+      "icon": "book",
+      "description": {
+        "en": "Explain data with line, scatter, bar, box and histogram plots.",
+        "zh": "用折线、散点、柱状、箱线与直方图把数据讲清楚。"
+      }
+    },
+    {
       "id": "tutorial1",
       "code": "T1",
       "name": {

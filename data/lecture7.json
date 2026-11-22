@@ -1,0 +1,2858 @@
+[
+  {
+    "id": "L7-001",
+    "chapter": "lecture7",
+    "topic": "dunder-intro",
+    "topicLabel": {
+      "en": "What dunder methods are",
+      "zh": "特殊方法入门"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Double underscores on both sides",
+      "zh": "特殊方法的名字形式"
+    },
+    "prompt": {
+      "en": "Which of these is a real special method name that Python calls automatically?",
+      "zh": "下列哪个才是 Python 会主动调用的特殊方法名？"
+    },
+    "explanation": {
+      "en": "A dunder method has two underscores at the start and two at the end of its name, so `__add__` is the special method behind `+`. `__ADD__` has underscores but is an ordinary attribute because Python names are case-sensitive; `add` and `_add_` do not have the required double underscores on both sides.",
+      "zh": "特殊方法要求名字前后各有两个下划线，因此 `__add__` 才是 `+` 背后的特殊方法。`__ADD__` 虽然带下划线，但 Python 区分大小写，它只是普通属性；`add` 和 `_add_` 前后下划线的数量也不符合要求。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 2",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`add`",
+        "zh": "`add`"
+      },
+      {
+        "en": "`_add_`",
+        "zh": "`_add_`"
+      },
+      {
+        "en": "`__ADD__`",
+        "zh": "`__ADD__`"
+      },
+      {
+        "en": "`__add__`",
+        "zh": "`__add__`"
+      }
+    ],
+    "answer": 3,
+    "verification": "assert hasattr(int, '__add__')\nassert not hasattr(int, '__ADD__')\nassert not hasattr(int, 'add')\nassert not hasattr(int, '_add_')\n"
+  },
+  {
+    "id": "L7-002",
+    "chapter": "lecture7",
+    "topic": "dunder-intro",
+    "topicLabel": {
+      "en": "What dunder methods are",
+      "zh": "特殊方法入门"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "What the plus sign calls",
+      "zh": "加号调用了谁"
+    },
+    "prompt": {
+      "en": "`circle1 + circle2` is executed and both objects come from a class that defines `__add__`. Which method is tried first?",
+      "zh": "执行 `circle1 + circle2`，两个对象所属的类都定义了 `__add__`。Python 最先尝试哪个方法？"
+    },
+    "explanation": {
+      "en": "For `x + y` Python first calls the left operand method `x.__add__` and passes the right operand as the argument. The reflected form `y.__radd__(x)` is only a fallback for when the left side cannot handle the operation, which is why the left object method runs first here.",
+      "zh": "计算 `x + y` 时，Python 先调用左操作数的 `__add__`，并把右操作数作为参数传进去。右操作数的 `__radd__` 只是左侧无法处理该运算时的后备方案，所以这里先执行左边对象的方法。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 2",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`circle1.__add__(circle2)`",
+        "zh": "`circle1.__add__(circle2)`"
+      },
+      {
+        "en": "`circle2.__add__(circle1)`",
+        "zh": "`circle2.__add__(circle1)`"
+      },
+      {
+        "en": "`circle1.__radd__(circle2)`",
+        "zh": "`circle1.__radd__(circle2)`"
+      },
+      {
+        "en": "`circle1.__init__(circle2)`",
+        "zh": "`circle1.__init__(circle2)`"
+      }
+    ],
+    "answer": 0,
+    "verification": "class C:\n    def __add__(self, other):\n        return \"left\"\n\nclass D:\n    def __radd__(self, other):\n        return \"right\"\n\nassert C() + D() == \"left\"\nassert 0 + D() == \"right\"\n"
+  },
+  {
+    "id": "L7-003",
+    "chapter": "lecture7",
+    "topic": "dunder-intro",
+    "topicLabel": {
+      "en": "What dunder methods are",
+      "zh": "特殊方法入门"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "When the initializer runs",
+      "zh": "__init__ 何时执行"
+    },
+    "prompt": {
+      "en": "A class defines `__init__`. When does Python call it during normal object creation?",
+      "zh": "某个类定义了 `__init__`，在正常创建对象时，Python 什么时候调用它？"
+    },
+    "explanation": {
+      "en": "Python creates a fresh instance and then calls `__init__` automatically so that the object can set up its attributes. You never need to call it yourself after construction. An explicit call is possible, but it is not how normal object creation gets initialized.",
+      "zh": "Python 先创建新实例，再自动调用 `__init__`，让对象设置属性。创建对象时不需要你手动调用它；虽然可以显式调用，但正常初始化并不依赖手动调用。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 2",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Only if you call `obj.__init__()` yourself",
+        "zh": "只有手动调用 `obj.__init__()` 时"
+      },
+      {
+        "en": "When the object is printed",
+        "zh": "打印对象时"
+      },
+      {
+        "en": "When two objects are added with `+`",
+        "zh": "两个对象用 `+` 相加时"
+      },
+      {
+        "en": "Automatically, right after the new instance is created",
+        "zh": "创建新实例后自动调用"
+      }
+    ],
+    "answer": 3,
+    "verification": "calls = []\n\nclass C:\n    def __init__(self, value):\n        calls.append(value)\n\nC(1)\nC(2)\nassert calls == [1, 2]\n"
+  },
+  {
+    "id": "L7-004",
+    "chapter": "lecture7",
+    "topic": "str-repr",
+    "topicLabel": {
+      "en": "__str__ and __repr__",
+      "zh": "可读字符串与 repr"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Print uses the readable form",
+      "zh": "print 使用可读字符串"
+    },
+    "prompt": {
+      "en": "Which special method does `print(obj)` use to obtain the text it displays?",
+      "zh": "`print(obj)` 通过哪个特殊方法取得要显示的文本？"
+    },
+    "explanation": {
+      "en": "print calls str on its arguments, and str looks for `__str__` first. `__repr__` is the debugging representation that lists and the interactive prompt prefer. There is no `__print__` special method, so that option can never be called by Python.",
+      "zh": "print 会对参数调用 str，而 str 优先查找 `__str__`。`__repr__` 是调试用的表示，列表显示和交互式环境才优先用它。`__print__` 根本不是 Python 的特殊方法，选它不会被调用。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 10",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`__print__`",
+        "zh": "`__print__`"
+      },
+      {
+        "en": "`__str__`",
+        "zh": "`__str__`"
+      },
+      {
+        "en": "`__repr__`, always",
+        "zh": "总是 `__repr__`"
+      },
+      {
+        "en": "`__init__`",
+        "zh": "`__init__`"
+      }
+    ],
+    "answer": 1,
+    "verification": "import io, contextlib\n\nclass C:\n    def __str__(self):\n        return \"readable\"\n\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    print(C())\nassert buffer.getvalue() == \"readable\\n\"\n"
+  },
+  {
+    "id": "L7-005",
+    "chapter": "lecture7",
+    "topic": "str-repr",
+    "topicLabel": {
+      "en": "__str__ and __repr__",
+      "zh": "可读字符串与 repr"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Printing a bare object",
+      "zh": "打印默认对象"
+    },
+    "prompt": {
+      "en": "A class `Circle` defines only `__init__`, with no `__str__` and no `__repr__`. What does `print(Circle())` roughly show?",
+      "zh": "类 `Circle` 只定义了 `__init__`，没有 `__str__` 和 `__repr__`。`print(Circle())` 大致会显示什么？"
+    },
+    "explanation": {
+      "en": "Without a custom string method, print falls back to the default object representation, which contains the class name and a memory address. That output says nothing about the stored data. Defining `__str__` replaces this default text with a useful description.",
+      "zh": "没有自定义字符串方法时，print 会退回到对象的默认表示，其中包含类名和内存地址。这种输出说明不了对象保存的数据。定义 `__str__` 后，就会用有用的描述替换掉这段默认文本。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 4",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`None`",
+        "zh": "`None`"
+      },
+      {
+        "en": "A custom circle description",
+        "zh": "一段自定义的圆形描述"
+      },
+      {
+        "en": "Something like `<__main__.Circle object at 0x...>`",
+        "zh": "类似 `<__main__.Circle object at 0x...>` 的内容"
+      },
+      {
+        "en": "`Circle()`",
+        "zh": "`Circle()`"
+      }
+    ],
+    "answer": 2,
+    "verification": "class Circle:\n    pass\n\ntext = repr(Circle())\nassert \"Circle\" in text\nassert \"object at\" in text\n"
+  },
+  {
+    "id": "L7-006",
+    "chapter": "lecture7",
+    "topic": "str-repr",
+    "topicLabel": {
+      "en": "__str__ and __repr__",
+      "zh": "可读字符串与 repr"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "A list shows the debug form",
+      "zh": "列表显示调试形式"
+    },
+    "prompt": {
+      "en": "`circle1` comes from a class that defines both `__str__` and `__repr__`. What does `print([circle1])` use to display the element?",
+      "zh": "`circle1` 所属的类同时定义了 `__str__` 和 `__repr__`。`print([circle1])` 会用哪个方法显示列表里的元素？"
+    },
+    "explanation": {
+      "en": "Lists display every element with repr, because a list representation should be unambiguous for debugging. Even when a class has a friendly `__str__`, the list view does not switch to it. That is exactly why the lecture prints a list in order to demonstrate `__repr__`.",
+      "zh": "列表显示元素时一律使用 repr，因为列表自身的表示要便于调试、尽量无歧义。即使类定义了友好的 `__str__`，列表视图也不会改用它。讲义正是通过打印列表来演示 `__repr__` 的效果。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 14",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`__str__`",
+        "zh": "`__str__`"
+      },
+      {
+        "en": "Both, joined with a space",
+        "zh": "两者用空格拼接"
+      },
+      {
+        "en": "`__eq__`",
+        "zh": "`__eq__`"
+      },
+      {
+        "en": "`__repr__`",
+        "zh": "`__repr__`"
+      }
+    ],
+    "answer": 3,
+    "verification": "class C:\n    def __str__(self):\n        return \"S\"\n\n    def __repr__(self):\n        return \"R\"\n\nassert repr([C()]) == \"[R]\"\n"
+  },
+  {
+    "id": "L7-007",
+    "chapter": "lecture7",
+    "topic": "equality",
+    "topicLabel": {
+      "en": "Equality and hashing",
+      "zh": "相等与哈希"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Equal data, different objects",
+      "zh": "数据相同，对象不同"
+    },
+    "prompt": {
+      "en": "A class defines `__init__` only. Then `a = C(1)` and `b = C(1)` are created. What does `a == b` evaluate to?",
+      "zh": "某类只定义了 `__init__`。接着创建 `a = C(1)` 与 `b = C(1)`，`a == b` 的结果是什么？"
+    },
+    "explanation": {
+      "en": "Without `__eq__`, the inherited object comparison falls back to identity, so two separately created instances are unequal even when their attributes match. Defining `__eq__` to compare the stored values changes the result. The order of creation has no effect on this rule.",
+      "zh": "没有定义 `__eq__` 时，继承自 object 的比较会退回身份判断：两个分别创建的对象即使属性相同也不相等。若希望按保存的值比较，就要自己定义 `__eq__`。创建顺序不会改变这个规则。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "False, because the default comparison uses object identity",
+        "zh": "False，因为默认比较看对象身份"
+      },
+      {
+        "en": "True, because both store the value 1",
+        "zh": "True，因为两者都保存了 1"
+      },
+      {
+        "en": "`TypeError`",
+        "zh": "`TypeError`"
+      },
+      {
+        "en": "It depends on the order of creation",
+        "zh": "取决于创建顺序"
+      }
+    ],
+    "answer": 0,
+    "verification": "class C:\n    def __init__(self, value):\n        self.value = value\n\na, b = C(1), C(1)\nassert (a == b) is False\nassert a == a\n"
+  },
+  {
+    "id": "L7-008",
+    "chapter": "lecture7",
+    "topic": "equality",
+    "topicLabel": {
+      "en": "Equality and hashing",
+      "zh": "相等与哈希"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "The method behind the equals sign",
+      "zh": "等号背后调用的方法"
+    },
+    "prompt": {
+      "en": "Which method call does `x == y` perform first?",
+      "zh": "`x == y` 最先执行哪个方法调用？"
+    },
+    "explanation": {
+      "en": "Python sends the equality operation to the left operand first, so `x.__eq__(y)` is attempted before any reflected call on the right side. `__hash__` is not used by `==`, and `__ne__` belongs to `!=`. Only if the left method cannot answer may Python try the right operand.",
+      "zh": "Python 先把相等运算交给左操作数，因此先尝试 `x.__eq__(y)`，之后才考虑右侧的反射调用。`==` 不会调用 `__hash__`，而 `__ne__` 对应的是 `!=`。只有左边无法处理时，Python 才可能尝试右操作数。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`y.__eq__(x)`",
+        "zh": "`y.__eq__(x)`"
+      },
+      {
+        "en": "`x.__hash__()`",
+        "zh": "`x.__hash__()`"
+      },
+      {
+        "en": "`x.__ne__(y)`",
+        "zh": "`x.__ne__(y)`"
+      },
+      {
+        "en": "`x.__eq__(y)`",
+        "zh": "`x.__eq__(y)`"
+      }
+    ],
+    "answer": 3,
+    "verification": "class C:\n    def __eq__(self, other):\n        return \"left\"\n\nassert (C() == 1) == \"left\"\n"
+  },
+  {
+    "id": "L7-009",
+    "chapter": "lecture7",
+    "topic": "ordering",
+    "topicLabel": {
+      "en": "Ordering and sorting",
+      "zh": "比较与排序"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "The less-than method",
+      "zh": "小于号对应的方法"
+    },
+    "prompt": {
+      "en": "Which special method does `x < y` call on `x`?",
+      "zh": "`x < y` 会调用 `x` 上的哪个特殊方法？"
+    },
+    "explanation": {
+      "en": "The name `__lt__` stands for less than, so it implements `<`. `__le__` implements `<=`, while `__gt__` implements the reverse comparison `>`. Python 3 no longer uses a single `__cmp__` method for ordering, so defining that old-style name would not affect `<`.",
+      "zh": "`__lt__` 是 less than 的缩写，负责实现 `<`。`__le__` 对应 `<=`，`__gt__` 对应 `>`。Python 3 不再用统一的 `__cmp__` 表示排序比较，定义这个旧式名字不会影响 `<` 的结果。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 7",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`__gt__`",
+        "zh": "`__gt__`"
+      },
+      {
+        "en": "`__cmp__`",
+        "zh": "`__cmp__`"
+      },
+      {
+        "en": "`__lt__`",
+        "zh": "`__lt__`"
+      },
+      {
+        "en": "`__le__`",
+        "zh": "`__le__`"
+      }
+    ],
+    "answer": 2,
+    "verification": "class C:\n    def __lt__(self, other):\n        return \"lt\"\n\nassert (C() < C()) == \"lt\"\n"
+  },
+  {
+    "id": "L7-010",
+    "chapter": "lecture7",
+    "topic": "arithmetic",
+    "topicLabel": {
+      "en": "Arithmetic & reflected operators",
+      "zh": "算术与反射运算"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Adding two circles",
+      "zh": "两个圆相加"
+    },
+    "prompt": {
+      "en": "The lecture's `Circle.__add__` adds radius, center_x and center_y separately. What is the radius of `Circle(2, 1, 0) + Circle(100, 1, 1)`?",
+      "zh": "讲义中的 `Circle.__add__` 把 radius、center_x、center_y 分别相加。`Circle(2, 1, 0) + Circle(100, 1, 1)` 的 radius 是多少？"
+    },
+    "explanation": {
+      "en": "The custom `__add__` creates a new Circle and adds each matching attribute, so the radii 2 and 100 become 102. It is not computing an area and does not keep the larger radius. The center coordinates are combined with the very same rule.",
+      "zh": "自定义的 `__add__` 会创建新圆并把对应属性相加，因此半径 2 和 100 得到 102。它并不是在算几何面积，也没有保留较大的半径。圆心坐标也按完全相同的规则合并。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 3",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "102",
+        "zh": "102"
+      },
+      {
+        "en": "100",
+        "zh": "100"
+      },
+      {
+        "en": "2",
+        "zh": "2"
+      },
+      {
+        "en": "101",
+        "zh": "101"
+      }
+    ],
+    "answer": 0,
+    "verification": "class Circle:\n    def __init__(self, r, x, y):\n        self.radius, self.center_x, self.center_y = r, x, y\n\n    def __add__(self, other):\n        return Circle(self.radius + other.radius,\n                      self.center_x + other.center_x,\n                      self.center_y + other.center_y)\n\nc = Circle(2, 1, 0) + Circle(100, 1, 1)\nassert c.radius == 102\nassert c.center_x == 2 and c.center_y == 1\n"
+  },
+  {
+    "id": "L7-011",
+    "chapter": "lecture7",
+    "topic": "containers",
+    "topicLabel": {
+      "en": "Length, indexing & membership",
+      "zh": "长度、索引与成员判断"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Counting a grocery list",
+      "zh": "统计购物清单数量"
+    },
+    "prompt": {
+      "en": "`len(grocery_list)` is called on an instance of a class that defines `__len__`. Which method runs?",
+      "zh": "对定义了 `__len__` 的类实例调用 `len(grocery_list)`，实际执行哪个方法？"
+    },
+    "explanation": {
+      "en": "len always looks for the special method `__len__` and uses the integer count it returns. Names such as `__length__` or `__size__` are not special and are ignored, so defining them would not change what len returns. `__getitem__` handles indexing, not counting.",
+      "zh": "len 会查找特殊方法 `__len__` 并使用它返回的整数数量。`__length__`、`__size__` 都不是特殊方法名，定义了也不会影响 len 的结果。`__getitem__` 负责索引取值，与计数无关。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 19",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`__size__`",
+        "zh": "`__size__`"
+      },
+      {
+        "en": "`__getitem__`",
+        "zh": "`__getitem__`"
+      },
+      {
+        "en": "`__len__`",
+        "zh": "`__len__`"
+      },
+      {
+        "en": "`__length__`",
+        "zh": "`__length__`"
+      }
+    ],
+    "answer": 2,
+    "verification": "class C:\n    def __len__(self):\n        return 3\n\nassert len(C()) == 3\n"
+  },
+  {
+    "id": "L7-012",
+    "chapter": "lecture7",
+    "topic": "conversion",
+    "topicLabel": {
+      "en": "Boolean and type conversion",
+      "zh": "布尔与类型转换"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Truth testing a custom object",
+      "zh": "自定义对象的真值判断"
+    },
+    "prompt": {
+      "en": "`bool(obj)` is called and the class defines `__bool__`. Which method produces the result?",
+      "zh": "调用 `bool(obj)`，且该类定义了 `__bool__`。最终由哪个方法产生结果？"
+    },
+    "explanation": {
+      "en": "bool first looks for `__bool__` and uses the boolean it returns. `__len__` is only the fallback used when `__bool__` is missing, so a class that defines both is judged by `__bool__`. String methods have no part in truth testing.",
+      "zh": "bool 会优先查找 `__bool__`，采用它返回的布尔值。`__len__` 只在缺少 `__bool__` 时作为后备；两者都定义时以 `__bool__` 为准。字符串方法不参与真值判断。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`__str__`",
+        "zh": "`__str__`"
+      },
+      {
+        "en": "`__init__`",
+        "zh": "`__init__`"
+      },
+      {
+        "en": "`__bool__`",
+        "zh": "`__bool__`"
+      },
+      {
+        "en": "`__len__`, always",
+        "zh": "总是 `__len__`"
+      }
+    ],
+    "answer": 2,
+    "verification": "class C:\n    def __bool__(self):\n        return False\n\nassert bool(C()) is False\n"
+  },
+  {
+    "id": "L7-013",
+    "chapter": "lecture7",
+    "topic": "str-repr",
+    "topicLabel": {
+      "en": "__str__ and __repr__",
+      "zh": "可读字符串与 repr"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "A string method returning a number",
+      "zh": "返回数字的字符串方法"
+    },
+    "prompt": {
+      "en": "What happens when a class defines `def __str__(self): return 42` and you call `str(obj)`?",
+      "zh": "若类定义 `def __str__(self): return 42`，调用 `str(obj)` 会发生什么？"
+    },
+    "explanation": {
+      "en": "Python checks the return type of `__str__` and requires an actual str object. Returning an int raises TypeError instead of converting it for you. Wrapping the value explicitly, for example `return str(42)`, avoids the error while keeping the intended text.",
+      "zh": "Python 会检查 `__str__` 的返回类型，要求它返回真正的字符串对象。返回整数会抛出 TypeError，而不是自动帮你转换。显式写 `return str(42)` 之类，既能避免报错又能得到想要的文本。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 10",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "It silently uses the default representation",
+        "zh": "自动改用默认表示"
+      },
+      {
+        "en": "A TypeError, because `__str__` must return a string",
+        "zh": "抛出 TypeError，因为 `__str__` 必须返回字符串"
+      },
+      {
+        "en": "It returns the integer 42",
+        "zh": "返回整数 42"
+      },
+      {
+        "en": "It returns the string \"42\"",
+        "zh": "返回字符串 \"42\""
+      }
+    ],
+    "answer": 1,
+    "verification": "class C:\n    def __str__(self):\n        return 42\n\ntry:\n    str(C())\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"expected TypeError\")\n"
+  },
+  {
+    "id": "L7-014",
+    "chapter": "lecture7",
+    "topic": "dunder-intro",
+    "topicLabel": {
+      "en": "What dunder methods are",
+      "zh": "特殊方法入门"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Left first, then reflected",
+      "zh": "先左后右的运算规则"
+    },
+    "prompt": {
+      "en": "Which description of `x + y` dispatch matches Python's behaviour?",
+      "zh": "关于 `x + y` 的调用顺序，下面哪种描述符合 Python 的行为？"
+    },
+    "explanation": {
+      "en": "Python sends the operation to the left operand first. Only when that attempt reports that it cannot handle the operation does Python ask the right operand through the reflected method. For one successful addition the two methods are never executed one after the other.",
+      "zh": "Python 先把运算交给左操作数。只有当左侧表示无法处理时，才会通过反射方法请求右操作数处理。一次成功的加法不会把两个方法先后都执行一遍。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 9",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Python looks for `__radd__` in both classes before `__add__`",
+        "zh": "Python 先在两边的类里找 `__radd__`，再找 `__add__`"
+      },
+      {
+        "en": "`x.__add__(y)` is tried first; `y.__radd__(x)` is only a fallback",
+        "zh": "先试 `x.__add__(y)`，`y.__radd__(x)` 只是后备"
+      },
+      {
+        "en": "`y.__radd__(x)` is always called first",
+        "zh": "总是先调用 `y.__radd__(x)`"
+      },
+      {
+        "en": "Both methods are called and the results are compared",
+        "zh": "两个方法都会被调用并比较结果"
+      }
+    ],
+    "answer": 1,
+    "verification": "order = []\n\nclass A:\n    def __add__(self, other):\n        order.append(\"add\")\n        return 1\n\nclass B:\n    def __radd__(self, other):\n        order.append(\"radd\")\n        return 2\n\nassert A() + B() == 1\nassert order == [\"add\"]\nassert 5 + B() == 2\nassert order == [\"add\", \"radd\"]\n"
+  },
+  {
+    "id": "L7-015",
+    "chapter": "lecture7",
+    "topic": "equality",
+    "topicLabel": {
+      "en": "Equality and hashing",
+      "zh": "相等与哈希"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Equal attributes, different identities",
+      "zh": "属性相同，身份不同"
+    },
+    "prompt": {
+      "en": "`Circle.__eq__` compares radius, center_x and center_y. With `circle1 = Circle(2, 1, 0)` and `circle3 = Circle(2, 1, 0)`, what are `circle1 == circle3` and `id(circle1) == id(circle3)`?",
+      "zh": "`Circle.__eq__` 比较 radius、center_x、center_y。`circle1 = Circle(2, 1, 0)`、`circle3 = Circle(2, 1, 0)` 时，`circle1 == circle3` 与 `id(circle1) == id(circle3)` 分别是什么？"
+    },
+    "explanation": {
+      "en": "Equality and identity answer different questions. The custom `__eq__` reports equal stored values, while id shows that two separate objects have different identities in memory. The lecture prints exactly this pair to separate the two concepts clearly.",
+      "zh": "相等与身份回答的是不同问题。自定义 `__eq__` 按保存的值判断相等，而 id 表明两个独立对象在内存中的身份不同。讲义正是同时打印这两者来清楚区分两个概念。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 13",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "True and True",
+        "zh": "True 和 True"
+      },
+      {
+        "en": "False and True",
+        "zh": "False 和 True"
+      },
+      {
+        "en": "True and False",
+        "zh": "True 和 False"
+      },
+      {
+        "en": "False and False",
+        "zh": "False 和 False"
+      }
+    ],
+    "answer": 2,
+    "verification": "class Circle:\n    def __init__(self, r, x, y):\n        self.radius, self.center_x, self.center_y = r, x, y\n\n    def __eq__(self, other):\n        return (self.radius, self.center_x, self.center_y) == (\n            other.radius, other.center_x, other.center_y)\n\nc1 = Circle(2, 1, 0)\nc3 = Circle(2, 1, 0)\nassert (c1 == c3) is True\nassert (id(c1) == id(c3)) is False\n"
+  },
+  {
+    "id": "L7-016",
+    "chapter": "lecture7",
+    "topic": "equality",
+    "topicLabel": {
+      "en": "Equality and hashing",
+      "zh": "相等与哈希"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Equality without hashing",
+      "zh": "只定义相等不定义哈希"
+    },
+    "prompt": {
+      "en": "A class defines `__eq__` but no `__hash__`. What happens when you call `hash(obj)` on one of its instances?",
+      "zh": "某类只定义了 `__eq__`，没有定义 `__hash__`。对其实例调用 `hash(obj)` 会怎样？"
+    },
+    "explanation": {
+      "en": "When a class defines `__eq__`, Python sets its `__hash__` to None unless you also define `__hash__`, because equality and hashing must agree. Hashing such an instance therefore raises TypeError. To use objects in sets or as dictionary keys, define `__hash__` consistently with `__eq__`.",
+      "zh": "类定义了 `__eq__` 后，如果没有同时定义 `__hash__`，Python 会把它的 `__hash__` 设为 None，因为相等与哈希必须保持一致。此时对该实例求哈希会抛出 TypeError。若要把对象放进集合或当作字典键，就要按与 `__eq__` 一致的字段定义 `__hash__`。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "It raises TypeError because the instance is unhashable",
+        "zh": "抛出 TypeError，因为实例不可哈希"
+      },
+      {
+        "en": "It returns the object's id as the hash",
+        "zh": "返回对象 id 作为哈希值"
+      },
+      {
+        "en": "It returns 0 for every instance",
+        "zh": "对每个实例都返回 0"
+      },
+      {
+        "en": "It uses the result of `__eq__` as the hash",
+        "zh": "用 `__eq__` 的结果作为哈希值"
+      }
+    ],
+    "answer": 0,
+    "verification": "class C:\n    def __eq__(self, other):\n        return True\n\ntry:\n    hash(C())\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"expected unhashable\")\n"
+  },
+  {
+    "id": "L7-017",
+    "chapter": "lecture7",
+    "topic": "ordering",
+    "topicLabel": {
+      "en": "Ordering and sorting",
+      "zh": "比较与排序"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Sorting objects without ordering",
+      "zh": "没有顺序方法就排序"
+    },
+    "prompt": {
+      "en": "What happens when `sorted([obj1, obj2])` is called on instances of a class that defines no comparison methods?",
+      "zh": "对一个没有任何比较方法的类的两个实例调用 `sorted([obj1, obj2])`，会发生什么？"
+    },
+    "explanation": {
+      "en": "Sorting compares neighbouring items with `<`. A class with no `__lt__` has no way to answer that comparison, so Python raises TypeError instead of inventing an order. Defining `__lt__` gives sorting an explicit rule to follow.",
+      "zh": "排序会两两用 `<` 比较元素。类没有定义 `__lt__` 时无法回答这种比较，Python 会抛出 TypeError，而不会自己编造顺序。定义 `__lt__` 后，排序才有明确的规则可用。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 7",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "It returns the list unchanged",
+        "zh": "原样返回列表"
+      },
+      {
+        "en": "A TypeError, because Python cannot compare the objects with `<`",
+        "zh": "抛出 TypeError，因为 Python 无法用 `<` 比较这两个对象"
+      },
+      {
+        "en": "It sorts by creation time",
+        "zh": "按创建时间排序"
+      },
+      {
+        "en": "It sorts by attribute definition order",
+        "zh": "按属性定义顺序排序"
+      }
+    ],
+    "answer": 1,
+    "verification": "class C:\n    pass\n\ntry:\n    sorted([C(), C()])\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"expected TypeError\")\n"
+  },
+  {
+    "id": "L7-018",
+    "chapter": "lecture7",
+    "topic": "arithmetic",
+    "topicLabel": {
+      "en": "Arithmetic & reflected operators",
+      "zh": "算术与反射运算"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Integer times a custom object",
+      "zh": "整数乘自定义对象"
+    },
+    "prompt": {
+      "en": "`Circle` defines `__mul__` but not `__rmul__`. What does `5 * circle` do?",
+      "zh": "`Circle` 只定义了 `__mul__`，没有 `__rmul__`。执行 `5 * circle` 会怎样？"
+    },
+    "explanation": {
+      "en": "The int on the left handles multiplication first and does not know how to multiply a Circle. Python then looks for `circle.__rmul__(5)`, but that method is missing, so the operation fails. Adding `__rmul__` would make the reversed form work.",
+      "zh": "左侧的 int 先处理乘法，但它不知道怎样乘一个 Circle。随后 Python 会去找 `circle.__rmul__(5)`，由于没有定义这个方法，运算失败。补上 `__rmul__` 才能让这个反向形式工作。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 9",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Calls `circle.__mul__(5)` automatically",
+        "zh": "自动调用 `circle.__mul__(5)`"
+      },
+      {
+        "en": "Returns five copies of the circle",
+        "zh": "返回五个圆的副本"
+      },
+      {
+        "en": "Calls `__add__` five times",
+        "zh": "调用五次 `__add__`"
+      },
+      {
+        "en": "Raises TypeError, because int cannot multiply a Circle and no reflected method exists",
+        "zh": "抛出 TypeError，因为 int 不会乘 Circle，又没有反射方法"
+      }
+    ],
+    "answer": 3,
+    "verification": "class C:\n    def __mul__(self, n):\n        return \"mul\"\n\ntry:\n    5 * C()\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"expected TypeError\")\nassert C() * 5 == \"mul\"\n"
+  },
+  {
+    "id": "L7-019",
+    "chapter": "lecture7",
+    "topic": "containers",
+    "topicLabel": {
+      "en": "Length, indexing & membership",
+      "zh": "长度、索引与成员判断"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "The method behind indexing",
+      "zh": "索引背后调用的方法"
+    },
+    "prompt": {
+      "en": "For `obj[3]`, which special method does Python call on `obj`?",
+      "zh": "执行 `obj[3]` 时，Python 会在 `obj` 上调用哪个特殊方法？"
+    },
+    "explanation": {
+      "en": "Square brackets on an object trigger `__getitem__`, which receives the index. `__index__` is about converting an object into an integer index, and `__get__` belongs to the descriptor protocol; neither is used by ordinary subscription here. The name `__item__` is simply not special.",
+      "zh": "对方括号取值会触发 `__getitem__`，索引作为参数传给它。`__index__` 用于把对象转换成整数索引，`__get__` 属于描述符协议，普通下标取值都不会调用它们。`__item__` 根本不是特殊方法名。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 11",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`__item__`",
+        "zh": "`__item__`"
+      },
+      {
+        "en": "`__getitem__`",
+        "zh": "`__getitem__`"
+      },
+      {
+        "en": "`__index__`",
+        "zh": "`__index__`"
+      },
+      {
+        "en": "`__get__`",
+        "zh": "`__get__`"
+      }
+    ],
+    "answer": 1,
+    "verification": "class C:\n    def __getitem__(self, index):\n        return \"item\" + str(index)\n\nassert C()[3] == \"item3\"\nassert C()[-1] == \"item-1\"\n"
+  },
+  {
+    "id": "L7-020",
+    "chapter": "lecture7",
+    "topic": "conversion",
+    "topicLabel": {
+      "en": "Boolean and type conversion",
+      "zh": "布尔与类型转换"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "An empty basket is false",
+      "zh": "空篮子为假"
+    },
+    "prompt": {
+      "en": "`Basket` defines `__len__` returning the number of items and has no `__bool__`. What is `bool(Basket([]))`?",
+      "zh": "`Basket` 定义了返回商品数量的 `__len__`，没有定义 `__bool__`。`bool(Basket([]))` 是什么？"
+    },
+    "explanation": {
+      "en": "With no `__bool__`, truth testing falls back to `__len__`: a zero length means False and a positive length means True. That is why an empty collection behaves like a false value in an if statement. The fallback happens automatically without any extra code.",
+      "zh": "没有 `__bool__` 时，真值判断会退回 `__len__`：长度为 0 即 False，长度大于 0 即 True。所以空集合在 if 中表现为假值。这个回退会自动发生，不需要额外代码。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "True until the object is printed",
+        "zh": "打印之前一直是 True"
+      },
+      {
+        "en": "False, because Python falls back to `__len__`",
+        "zh": "False，因为 Python 退回使用 `__len__`"
+      },
+      {
+        "en": "True, because the object exists",
+        "zh": "True，因为对象存在"
+      },
+      {
+        "en": "A TypeError, because `__bool__` is missing",
+        "zh": "抛出 TypeError，因为缺少 `__bool__`"
+      }
+    ],
+    "answer": 1,
+    "verification": "class Basket:\n    def __init__(self, items):\n        self.items = items\n\n    def __len__(self):\n        return len(self.items)\n\nassert bool(Basket([])) is False\nassert bool(Basket([\"apples\"])) is True\n"
+  },
+  {
+    "id": "L7-021",
+    "chapter": "lecture7",
+    "topic": "str-repr",
+    "topicLabel": {
+      "en": "__str__ and __repr__",
+      "zh": "可读字符串与 repr"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Only str defined, then a list",
+      "zh": "只定义 str 再打印列表"
+    },
+    "prompt": {
+      "en": "A class defines `__str__` but not `__repr__`. What does `print([obj])` show for the element?",
+      "zh": "某类只定义了 `__str__`，没有定义 `__repr__`。`print([obj])` 对列表元素会显示什么？"
+    },
+    "explanation": {
+      "en": "Lists use repr for their elements and do not fall back to `__str__`, so the inherited default repr with the class name and address appears. The friendly text from `__str__` only shows when str is requested directly. Defining `__repr__` fixes the list view.",
+      "zh": "列表显示元素时使用 repr，不会退回到 `__str__`，因此出现的是继承来的、带类名和地址的默认 repr。`__str__` 的友好文本只在直接请求 str 时出现。定义 `__repr__` 才能让列表视图也好看。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 14",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "The friendly text from `__str__`",
+        "zh": "`__str__` 返回的友好文本"
+      },
+      {
+        "en": "An empty string",
+        "zh": "空字符串"
+      },
+      {
+        "en": "A TypeError message",
+        "zh": "TypeError 提示"
+      },
+      {
+        "en": "The default representation with a memory address",
+        "zh": "带内存地址的默认表示"
+      }
+    ],
+    "answer": 3,
+    "verification": "class C:\n    def __str__(self):\n        return \"friendly\"\n\ntext = repr([C()])\nassert \"object at\" in text\nassert \"friendly\" not in text\n"
+  },
+  {
+    "id": "L7-022",
+    "chapter": "lecture7",
+    "topic": "ordering",
+    "topicLabel": {
+      "en": "Ordering and sorting",
+      "zh": "比较与排序"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Less-than does not imply less-or-equal",
+      "zh": "小于不会自动带来小于等于"
+    },
+    "prompt": {
+      "en": "A class defines only `__lt__`. What happens when two instances are compared with `<=`?",
+      "zh": "某类只定义了 `__lt__`。用 `<=` 比较两个实例时会发生什么？"
+    },
+    "explanation": {
+      "en": "Python does not derive `<=` from `__lt__` for user classes; each comparison operator looks for its own method. With only `__lt__` available, the `<=` operation has nothing to call and raises TypeError. Define `__le__` as well when that operator is needed.",
+      "zh": "对于自定义类，Python 不会用 `__lt__` 自动推导出 `<=`，每个比较运算符都寻找自己对应的方法。只有 `__lt__` 时，`<=` 没有可用的方法，于是抛出 TypeError。需要该运算符时就应把 `__le__` 也定义上。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 7",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "A TypeError, because `__le__` is not defined and there is no fallback from `__lt__`",
+        "zh": "抛出 TypeError，因为没有 `__le__`，`__lt__` 也不会自动顶替"
+      },
+      {
+        "en": "It works as `not (b < a)`",
+        "zh": "自动按 `not (b < a)` 处理"
+      },
+      {
+        "en": "It works because `__lt__` covers all comparisons",
+        "zh": "因为 `__lt__` 覆盖所有比较，所以能工作"
+      },
+      {
+        "en": "It always returns True",
+        "zh": "总是返回 True"
+      }
+    ],
+    "answer": 0,
+    "verification": "class C:\n    def __lt__(self, other):\n        return False\n\nassert (C() < C()) is False\ntry:\n    C() <= C()\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"expected TypeError\")\n"
+  },
+  {
+    "id": "L7-023",
+    "chapter": "lecture7",
+    "topic": "arithmetic",
+    "topicLabel": {
+      "en": "Arithmetic & reflected operators",
+      "zh": "算术与反射运算"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "What reflected addition receives",
+      "zh": "反射加法收到什么"
+    },
+    "prompt": {
+      "en": "`circle.__radd__` is called because of `5 + circle`. What argument does `__radd__` receive?",
+      "zh": "由于执行 `5 + circle`，`circle.__radd__` 被调用。它收到的参数是什么？"
+    },
+    "explanation": {
+      "en": "The reflected method is called on the right operand and receives the left operand as its argument, so `__radd__(self, 5)` runs. The receiver is already the circle, and the parameter holds the value from the other side. That is why `other` inside `__radd__` should be treated as the left value.",
+      "zh": "反射方法在右操作数上被调用，并把左操作数作为参数，因此执行的是 `__radd__(self, 5)`。接收者已经是 circle，参数里放的是另一边的值。所以在 `__radd__` 中，`other` 应被当作左边的值来处理。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 9",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`circle` itself",
+        "zh": "`circle` 自身"
+      },
+      {
+        "en": "`0`",
+        "zh": "`0`"
+      },
+      {
+        "en": "`None`",
+        "zh": "`None`"
+      },
+      {
+        "en": "`5`, the left operand",
+        "zh": "`5`，也就是左操作数"
+      }
+    ],
+    "answer": 3,
+    "verification": "class C:\n    def __radd__(self, other):\n        return other * 2\n\nassert (5 + C()) == 10\n"
+  },
+  {
+    "id": "L7-024",
+    "chapter": "lecture7",
+    "topic": "containers",
+    "topicLabel": {
+      "en": "Length, indexing & membership",
+      "zh": "长度、索引与成员判断"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Membership with no container protocol",
+      "zh": "没有容器协议的成员判断"
+    },
+    "prompt": {
+      "en": "A class defines none of `__contains__`, `__iter__` or `__getitem__`. What happens for `item in obj`?",
+      "zh": "某类没有定义 `__contains__`、`__iter__` 或 `__getitem__` 中的任何一个。执行 `item in obj` 会怎样？"
+    },
+    "explanation": {
+      "en": "The `in` operator first looks for `__contains__`; without it Python tries iterating the object, and this class supports neither. The result is TypeError rather than a quiet False, because the object does not support the operation at all. Defining `__contains__` gives membership a direct answer.",
+      "zh": "`in` 先查找 `__contains__`；没有定义时，Python 会尝试迭代对象，而这个类既不支持成员判断也不支持迭代。结果是 TypeError，而不是悄悄返回 False，因为对象根本不支持该运算。定义 `__contains__` 才能让成员判断有直接答案。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 11",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "It compares `item == obj` once",
+        "zh": "只比较一次 `item == obj`"
+      },
+      {
+        "en": "It returns True when both are non-empty",
+        "zh": "两者都非空时返回 True"
+      },
+      {
+        "en": "A TypeError, because the object is not iterable and has no membership method",
+        "zh": "抛出 TypeError，因为对象既不可迭代也没有成员判断方法"
+      },
+      {
+        "en": "It returns False",
+        "zh": "返回 False"
+      }
+    ],
+    "answer": 2,
+    "verification": "class C:\n    pass\n\ntry:\n    1 in C()\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"expected TypeError\")\n"
+  },
+  {
+    "id": "L7-025",
+    "chapter": "lecture7",
+    "topic": "conversion",
+    "topicLabel": {
+      "en": "Boolean and type conversion",
+      "zh": "布尔与类型转换"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Converting with int",
+      "zh": "用 int 转换对象"
+    },
+    "prompt": {
+      "en": "A class wants `int(obj)` to work. Which special method should it define?",
+      "zh": "若希望 `int(obj)` 能正常工作，类应该定义哪个特殊方法？"
+    },
+    "explanation": {
+      "en": "int looks for the special method `__int__` when converting an object, and that method must return an integer. Names like `__integer__` or `__to_int__` are ordinary attributes that int never inspects. `__str__` affects text conversion, not numeric conversion.",
+      "zh": "int 在转换对象时会查找特殊方法 `__int__`，该方法必须返回整数。像 `__integer__`、`__to_int__` 只是普通属性，int 不会去查看。`__str__` 影响的是文本转换，不是数值转换。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`__integer__`",
+        "zh": "`__integer__`"
+      },
+      {
+        "en": "`__to_int__`",
+        "zh": "`__to_int__`"
+      },
+      {
+        "en": "`__str__`",
+        "zh": "`__str__`"
+      },
+      {
+        "en": "`__int__`",
+        "zh": "`__int__`"
+      }
+    ],
+    "answer": 3,
+    "verification": "class C:\n    def __int__(self):\n        return 7\n\nassert int(C()) == 7\n"
+  },
+  {
+    "id": "L7-026",
+    "chapter": "lecture7",
+    "topic": "dunder-intro",
+    "topicLabel": {
+      "en": "What dunder methods are",
+      "zh": "特殊方法入门"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "How dunder methods are invoked",
+      "zh": "特殊方法的调用方式"
+    },
+    "prompt": {
+      "en": "Which statement about special (dunder) methods is correct?",
+      "zh": "关于特殊方法（dunder），下面哪种说法正确？"
+    },
+    "explanation": {
+      "en": "The point of dunder methods is the automatic call from syntax or built-in functions. Defining `__len__`, for example, makes len work on your own objects without an explicit method call. Writing the call yourself is possible, but it is not the normal path Python uses.",
+      "zh": "特殊方法的关键在于语法或内建函数会自动调用它们。例如定义 `__len__` 后，len 就能直接作用于你的对象，不需要显式调用方法。你当然也可以手动写出来，但这不是 Python 常规的调用路径。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 2",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "They can only be defined in built-in classes",
+        "zh": "只能在 Python 内建类中定义"
+      },
+      {
+        "en": "They are called automatically for built-in operations such as `+`, `len()` and `print()`",
+        "zh": "执行 `+`、`len()`、`print()` 等内建操作时会自动调用它们"
+      },
+      {
+        "en": "They only run when you call them explicitly with `obj.__method__()`",
+        "zh": "只有显式写 `obj.__method__()` 时才会运行"
+      },
+      {
+        "en": "Only `__init__` is a real special method",
+        "zh": "只有 `__init__` 算真正的特殊方法"
+      }
+    ],
+    "answer": 1,
+    "verification": "class C:\n    def __len__(self):\n        return 2\n\nassert len(C()) == 2\n"
+  },
+  {
+    "id": "L7-027",
+    "chapter": "lecture7",
+    "topic": "str-repr",
+    "topicLabel": {
+      "en": "__str__ and __repr__",
+      "zh": "可读字符串与 repr"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "str falls back to repr",
+      "zh": "str 会回退到 repr"
+    },
+    "prompt": {
+      "en": "A class defines `__repr__` but no `__str__`. What does `str(obj)` return?",
+      "zh": "某类只定义了 `__repr__`，没有定义 `__str__`。`str(obj)` 返回什么？"
+    },
+    "explanation": {
+      "en": "str tries `__str__` first but falls back to `__repr__` when it is absent, so a well-written repr also gives a reasonable readable form. A list, by contrast, never falls back to `__str__`, which shows that the fallback is not symmetric. This is why the lecture gives its Circle class both methods.",
+      "zh": "str 会先找 `__str__`，缺失时退回到 `__repr__`，所以写得好的 repr 也能提供可读形式。反方向则不然：列表显示不会退回到 `__str__`，说明这种回退并不对称。这正是讲义要为 Circle 同时提供两个方法的原因。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "The text produced by `__repr__`",
+        "zh": "`__repr__` 产生的文本"
+      },
+      {
+        "en": "A default address string, ignoring `__repr__`",
+        "zh": "忽略 `__repr__` 的默认地址字符串"
+      },
+      {
+        "en": "A TypeError",
+        "zh": "TypeError"
+      },
+      {
+        "en": "An empty string",
+        "zh": "空字符串"
+      }
+    ],
+    "answer": 0,
+    "verification": "class C:\n    def __repr__(self):\n        return \"C()\"\n\nassert str(C()) == \"C()\"\n"
+  },
+  {
+    "id": "L7-028",
+    "chapter": "lecture7",
+    "topic": "equality",
+    "topicLabel": {
+      "en": "Equality and hashing",
+      "zh": "相等与哈希"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Not-equal from equal",
+      "zh": "由相等推导的不等"
+    },
+    "prompt": {
+      "en": "A class defines `__eq__` but not `__ne__`. What does `a != b` return?",
+      "zh": "某类只定义了 `__eq__`，没有定义 `__ne__`。`a != b` 返回什么？"
+    },
+    "explanation": {
+      "en": "Python derives `!=` from `__eq__` when no `__ne__` is defined, so the result is simply the negation. This keeps equality and inequality consistent automatically. Defining `__ne__` separately is only needed for special behaviour that differs from the plain negation.",
+      "zh": "没有定义 `__ne__` 时，Python 会用 `__eq__` 推导出 `!=`，也就是把结果取反，因此两者自动保持一致。只有需要与简单取反不同的特殊行为时，才需单独定义 `__ne__`。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "The opposite of `a == b`",
+        "zh": "`a == b` 的相反结果"
+      },
+      {
+        "en": "Always True unless `__ne__` exists",
+        "zh": "除非存在 `__ne__`，否则总是 True"
+      },
+      {
+        "en": "A TypeError because `__ne__` is missing",
+        "zh": "因为缺少 `__ne__` 而抛出 TypeError"
+      },
+      {
+        "en": "The identity comparison",
+        "zh": "身份比较的结果"
+      }
+    ],
+    "answer": 0,
+    "verification": "class C:\n    def __init__(self, v):\n        self.v = v\n\n    def __eq__(self, other):\n        return isinstance(other, C) and self.v == other.v\n\nassert (C(1) != C(2)) is True\nassert (C(1) != C(1)) is False\n"
+  },
+  {
+    "id": "L7-029",
+    "chapter": "lecture7",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Putting dunders together",
+      "zh": "特殊方法综合应用"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "A forgotten reassignment",
+      "zh": "忘记重新赋值"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Grocery:\n    def __init__(self, name):\n        self.name = name\n\nclass GroceryList:\n    def __init__(self, items):\n        self.items = items\n\n    def __add__(self, item):\n        return GroceryList(self.items + [item])\n\n    def __len__(self):\n        return len(self.items)\n\ngroceries = GroceryList([])\ngroceries + Grocery(\"Apples\")\nprint(len(groceries))\n```",
+      "zh": "下面代码输出什么？\n```python\nclass Grocery:\n    def __init__(self, name):\n        self.name = name\n\nclass GroceryList:\n    def __init__(self, items):\n        self.items = items\n\n    def __add__(self, item):\n        return GroceryList(self.items + [item])\n\n    def __len__(self):\n        return len(self.items)\n\ngroceries = GroceryList([])\ngroceries + Grocery(\"Apples\")\nprint(len(groceries))\n```"
+    },
+    "explanation": {
+      "en": "`__add__` returns a new GroceryList instead of modifying the existing one, so `groceries` still points to the empty list and the computed result is thrown away. Reassigning with `groceries = groceries + Grocery(...)` would make the printed count 1. The lecture assignment always stores the returned list.",
+      "zh": "`__add__` 返回一个新的 GroceryList，并不修改原来的对象，所以 `groceries` 仍指向空列表，相加的结果被算出来后就被丢掉了。若写成 `groceries = groceries + Grocery(...)`，打印的计数才会是 1。讲义里的练习每次都把返回结果保存下来。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 19",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "2",
+        "zh": "2"
+      },
+      {
+        "en": "TypeError",
+        "zh": "TypeError"
+      },
+      {
+        "en": "0",
+        "zh": "0"
+      },
+      {
+        "en": "1",
+        "zh": "1"
+      }
+    ],
+    "answer": 2,
+    "verification": "class Grocery:\n    def __init__(self, name):\n        self.name = name\n\nclass GroceryList:\n    def __init__(self, items):\n        self.items = items\n\n    def __add__(self, item):\n        return GroceryList(self.items + [item])\n\n    def __len__(self):\n        return len(self.items)\n\ngroceries = GroceryList([])\ngroceries + Grocery(\"Apples\")\nassert len(groceries) == 0\ngroceries = groceries + Grocery(\"Apples\")\nassert len(groceries) == 1\n"
+  },
+  {
+    "id": "L7-030",
+    "chapter": "lecture7",
+    "topic": "equality",
+    "topicLabel": {
+      "en": "Equality and hashing",
+      "zh": "相等与哈希"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "A set with equal points",
+      "zh": "相等点的集合"
+    },
+    "prompt": {
+      "en": "A class defines `__eq__` and `__hash__` from the same `(x, y)` pair. What is `len({Point(1, 2), Point(1, 2)})`?",
+      "zh": "某类用相同的 `(x, y)` 组合定义 `__eq__` 和 `__hash__`。`len({Point(1, 2), Point(1, 2)})` 是多少？"
+    },
+    "explanation": {
+      "en": "A set removes duplicates by checking the hash first and then equality. The two points hash the same because their fields match and compare equal, so the set keeps only one. If `__hash__` were based on different data than `__eq__`, this consistency would break.",
+      "zh": "集合先去重：先比较哈希，再判断相等。两个点的字段相同，所以哈希相同且判等为真，集合只保留一个。如果 `__hash__` 依赖的数据与 `__eq__` 不一致，这种一致性就会被破坏。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "TypeError",
+        "zh": "TypeError"
+      },
+      {
+        "en": "1",
+        "zh": "1"
+      },
+      {
+        "en": "2",
+        "zh": "2"
+      },
+      {
+        "en": "0",
+        "zh": "0"
+      }
+    ],
+    "answer": 1,
+    "verification": "class Point:\n    def __init__(self, x, y):\n        self.x, self.y = x, y\n\n    def __eq__(self, other):\n        return isinstance(other, Point) and (self.x, self.y) == (other.x, other.y)\n\n    def __hash__(self):\n        return hash((self.x, self.y))\n\nassert len({Point(1, 2), Point(1, 2)}) == 1\nassert len({Point(1, 2), Point(2, 1)}) == 2\n"
+  },
+  {
+    "id": "L7-031",
+    "chapter": "lecture7",
+    "topic": "ordering",
+    "topicLabel": {
+      "en": "Ordering and sorting",
+      "zh": "比较与排序"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "A comparison against itself",
+      "zh": "和自己比较的错误"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Student:\n    def __init__(self, score):\n        self.score = score\n\n    def __lt__(self, other):\n        return self.score < self.score\n\nstudents = [Student(70), Student(90), Student(80)]\nprint([s.score for s in sorted(students)])\n```",
+      "zh": "下面代码输出什么？\n```python\nclass Student:\n    def __init__(self, score):\n        self.score = score\n\n    def __lt__(self, other):\n        return self.score < self.score\n\nstudents = [Student(70), Student(90), Student(80)]\nprint([s.score for s in sorted(students)])\n```"
+    },
+    "explanation": {
+      "en": "The bug is that `__lt__` compares `self.score` with `self.score`, which is always False, so the sort never sees any pair as out of order and keeps the original sequence. The correct comparison uses `other.score` on the right of the `<`. This is a realistic copy-and-paste mistake.",
+      "zh": "错误在于 `__lt__` 拿 `self.score` 和 `self.score` 比较，结果永远为 False，排序认为没有任何一对需要交换，于是保持原顺序。正确写法应在 `<` 右边使用 `other.score`。这是很常见的复制粘贴错误。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 7",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "[90, 80, 70]",
+        "zh": "[90, 80, 70]"
+      },
+      {
+        "en": "TypeError",
+        "zh": "TypeError"
+      },
+      {
+        "en": "[70, 90, 80]",
+        "zh": "[70, 90, 80]"
+      },
+      {
+        "en": "[70, 80, 90]",
+        "zh": "[70, 80, 90]"
+      }
+    ],
+    "answer": 2,
+    "verification": "class Student:\n    def __init__(self, score):\n        self.score = score\n\n    def __lt__(self, other):\n        return self.score < self.score\n\nstudents = [Student(70), Student(90), Student(80)]\nassert [s.score for s in sorted(students)] == [70, 90, 80]\n"
+  },
+  {
+    "id": "L7-032",
+    "chapter": "lecture7",
+    "topic": "arithmetic",
+    "topicLabel": {
+      "en": "Arithmetic & reflected operators",
+      "zh": "算术与反射运算"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Addition creates a new circle",
+      "zh": "相加产生新圆"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Circle:\n    def __init__(self, r):\n        self.radius = r\n\n    def __add__(self, other):\n        return Circle(self.radius + other.radius)\n\nc = Circle(2)\nc + Circle(100)\nprint(c.radius)\n```",
+      "zh": "下面代码输出什么？\n```python\nclass Circle:\n    def __init__(self, r):\n        self.radius = r\n\n    def __add__(self, other):\n        return Circle(self.radius + other.radius)\n\nc = Circle(2)\nc + Circle(100)\nprint(c.radius)\n```"
+    },
+    "explanation": {
+      "en": "The `__add__` implementation builds a brand-new Circle and returns it, but the code never assigns that result to a name. The original `c` is untouched, so its radius is still 2. Printing `(c + Circle(100)).radius` would show 102 instead.",
+      "zh": "`__add__` 创建一个全新的 Circle 并返回，但代码没有把结果赋给任何变量，原来的 `c` 完全没被改动，所以半径仍是 2。若打印 `(c + Circle(100)).radius`，才会得到 102。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 13",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "2",
+        "zh": "2"
+      },
+      {
+        "en": "102",
+        "zh": "102"
+      },
+      {
+        "en": "100",
+        "zh": "100"
+      },
+      {
+        "en": "TypeError",
+        "zh": "TypeError"
+      }
+    ],
+    "answer": 0,
+    "verification": "class Circle:\n    def __init__(self, r):\n        self.radius = r\n\n    def __add__(self, other):\n        return Circle(self.radius + other.radius)\n\nc = Circle(2)\nc + Circle(100)\nassert c.radius == 2\nassert (c + Circle(100)).radius == 102\n"
+  },
+  {
+    "id": "L7-033",
+    "chapter": "lecture7",
+    "topic": "containers",
+    "topicLabel": {
+      "en": "Length, indexing & membership",
+      "zh": "长度、索引与成员判断"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Iteration through getitem",
+      "zh": "靠 getitem 迭代"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass Seats:\n    def __init__(self, labels):\n        self.labels = labels\n\n    def __getitem__(self, index):\n        return self.labels[index]\n\nprint([seat for seat in Seats([\"A\", \"B\"])])\n```",
+      "zh": "下面代码输出什么？\n```python\nclass Seats:\n    def __init__(self, labels):\n        self.labels = labels\n\n    def __getitem__(self, index):\n        return self.labels[index]\n\nprint([seat for seat in Seats([\"A\", \"B\"])])\n```"
+    },
+    "explanation": {
+      "en": "When a class has no `__iter__`, Python can still iterate by calling `__getitem__` with 0, 1, 2 and so on. Here the delegated list access raises IndexError at index 2, which ends the loop cleanly and is not printed. This fallback explains why `__getitem__` alone is enough for a simple sequence.",
+      "zh": "类没有 `__iter__` 时，Python 仍可通过依次调用 `__getitem__(0)`、`__getitem__(1)`……来迭代。这里委托给列表取值，索引 2 时自然抛出 IndexError，循环正常结束，异常不会被打印。这个回退机制说明简单序列只实现 `__getitem__` 也能被迭代。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 11",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "['A', 'B']",
+        "zh": "['A', 'B']"
+      },
+      {
+        "en": "TypeError because Seats is not iterable",
+        "zh": "TypeError，因为 Seats 不可迭代"
+      },
+      {
+        "en": "An infinite loop",
+        "zh": "无限循环"
+      },
+      {
+        "en": "['A', 'B'] followed by an IndexError message",
+        "zh": "先输出 ['A', 'B']，再报 IndexError"
+      }
+    ],
+    "answer": 0,
+    "verification": "class Seats:\n    def __init__(self, labels):\n        self.labels = labels\n\n    def __getitem__(self, index):\n        return self.labels[index]\n\nassert [seat for seat in Seats([\"A\", \"B\"])] == [\"A\", \"B\"]\n"
+  },
+  {
+    "id": "L7-034",
+    "chapter": "lecture7",
+    "topic": "conversion",
+    "topicLabel": {
+      "en": "Boolean and type conversion",
+      "zh": "布尔与类型转换"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "A truth method returning 1",
+      "zh": "真值方法返回 1"
+    },
+    "prompt": {
+      "en": "A class defines `def __bool__(self): return 1`. What happens for `bool(obj)`?",
+      "zh": "某类定义 `def __bool__(self): return 1`。执行 `bool(obj)` 会怎样？"
+    },
+    "explanation": {
+      "en": "Python requires `__bool__` to return an actual bool object, not merely a truthy value such as 1. Returning an int raises TypeError with a message about the expected type. Writing `return True`, or returning a comparison result, fixes the problem.",
+      "zh": "Python 要求 `__bool__` 返回真正的 bool 对象，而不是 1 这种“真值”数值。返回 int 会抛出 TypeError，并提示类型不符合要求。改成 `return True`，或直接返回比较表达式的结果，就能解决问题。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "It returns the integer 1",
+        "zh": "返回整数 1"
+      },
+      {
+        "en": "It returns False",
+        "zh": "返回 False"
+      },
+      {
+        "en": "A TypeError, because `__bool__` must return a real bool",
+        "zh": "抛出 TypeError，因为 `__bool__` 必须返回真正的 bool"
+      },
+      {
+        "en": "It returns True",
+        "zh": "返回 True"
+      }
+    ],
+    "answer": 2,
+    "verification": "class C:\n    def __bool__(self):\n        return 1\n\ntry:\n    bool(C())\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"expected TypeError\")\n"
+  },
+  {
+    "id": "L7-035",
+    "chapter": "lecture7",
+    "topic": "arithmetic",
+    "topicLabel": {
+      "en": "Arithmetic & reflected operators",
+      "zh": "算术与反射运算"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Adding the other way round",
+      "zh": "反向相加"
+    },
+    "prompt": {
+      "en": "`Circle` defines `__add__` but not `__radd__`. What happens for `5 + circle`?",
+      "zh": "`Circle` 只定义了 `__add__`，没有 `__radd__`。执行 `5 + circle` 会怎样？"
+    },
+    "explanation": {
+      "en": "The left operand is an int, and int addition does not accept a Circle, so it reports that it cannot handle the operation. Python then looks for the reflected `circle.__radd__(5)`, which does not exist, and raises TypeError. Only `circle + 5` would use `__add__` here.",
+      "zh": "左边是 int，而 int 的加法不接受 Circle，因此表示无法处理。随后 Python 去找反射方法 `circle.__radd__(5)`，但它不存在，于是抛出 TypeError。只有写成 `circle + 5` 才会走 `__add__`。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 9",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "It calls `object.__radd__` successfully",
+        "zh": "成功调用 `object.__radd__`"
+      },
+      {
+        "en": "A TypeError, because int cannot add a Circle and there is no reflected method",
+        "zh": "抛出 TypeError，因为 int 不能加 Circle，也没有反射方法"
+      },
+      {
+        "en": "It quietly calls `circle.__add__(5)`",
+        "zh": "自动调用 `circle.__add__(5)`"
+      },
+      {
+        "en": "It returns 5 unchanged",
+        "zh": "原样返回 5"
+      }
+    ],
+    "answer": 1,
+    "verification": "class C:\n    def __add__(self, other):\n        return \"add\"\n\ntry:\n    5 + C()\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"expected TypeError\")\nassert C() + 5 == \"add\"\n"
+  },
+  {
+    "id": "L7-036",
+    "chapter": "lecture7",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Putting dunders together",
+      "zh": "特殊方法综合应用"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Length of a temporary sum",
+      "zh": "临时和的长度"
+    },
+    "prompt": {
+      "en": "The lecture `GroceryList` has `__add__` returning a new list and `__len__` counting items. What does `print(len(GroceryList([]) + Grocery(\"Apples\", 3)))` show?",
+      "zh": "讲义的 `GroceryList` 中 `__add__` 返回新列表、`__len__` 统计数量。`print(len(GroceryList([]) + Grocery(\"Apples\", 3)))` 输出什么？"
+    },
+    "explanation": {
+      "en": "The addition produces a new GroceryList holding one grocery, and len then calls its `__len__`, which counts that list. The two dunder methods compose without any special extra step. The original empty list is irrelevant because len receives the temporary result.",
+      "zh": "相加产生一个只含一件商品的新 GroceryList，接着 len 调用它的 `__len__` 统计数量。两个特殊方法可以直接组合，不需要额外的特殊处理。原来的空列表不影响结果，因为 len 收到的是相加后的临时对象。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 19",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "0",
+        "zh": "0"
+      },
+      {
+        "en": "2",
+        "zh": "2"
+      },
+      {
+        "en": "A TypeError, because len cannot be applied to the result of +",
+        "zh": "抛出 TypeError，因为不能对 + 的结果调用 len"
+      },
+      {
+        "en": "1",
+        "zh": "1"
+      }
+    ],
+    "answer": 3,
+    "verification": "class Grocery:\n    def __init__(self, product_name, amount):\n        self.name = product_name\n        self.amount = amount\n\nclass GroceryList:\n    def __init__(self, start_list):\n        self.groceries_to_buy = start_list\n\n    def __add__(self, new_grocery):\n        return GroceryList(self.groceries_to_buy + [new_grocery])\n\n    def __len__(self):\n        return len(self.groceries_to_buy)\n\nassert len(GroceryList([]) + Grocery(\"Apples\", 3)) == 1\n"
+  },
+  {
+    "id": "L7-037",
+    "chapter": "lecture7",
+    "topic": "str-repr",
+    "topicLabel": {
+      "en": "__str__ and __repr__",
+      "zh": "可读字符串与 repr"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "A readable movie line",
+      "zh": "可读的电影信息"
+    },
+    "prompt": {
+      "en": "Complete `Movie.__str__` so that `str(movie)` and `print(movie)` return `\"<title> (<year>)\"`, for example `\"Alien (1979)\"`. Keep `__init__` unchanged and do not print inside the method.",
+      "zh": "补全 `Movie.__str__`，使 `str(movie)` 与 `print(movie)` 返回 `\"<标题> (<年份>)\"`，例如 `\"Alien (1979)\"`。保持 `__init__` 不变，也不要在方法里打印。"
+    },
+    "explanation": {
+      "en": "`__str__` must build and return the text, so the method returns an f-string instead of printing. The parentheses and the space between title and year are literal characters of the required format. Because `print(movie)` uses the returned string, the caller needs no extra work, and the long title shows that spaces and punctuation are preserved.",
+      "zh": "`__str__` 要构造并返回文本，所以方法返回 f-string，而不是打印。括号以及标题与年份之间的空格都是规定格式里的普通字符。`print(movie)` 会使用这个返回的字符串，调用方无需额外处理；较长的标题用例说明空格和标点都会被保留。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 10",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Movie:\n    def __init__(self, title, year):\n        self.title = title\n        self.year = year\n\n    def __str__(self):\n        # Write your code here\n        pass\n",
+    "solution": "class Movie:\n    def __init__(self, title, year):\n        self.title = title\n        self.year = year\n\n    def __str__(self):\n        return f\"{self.title} ({self.year})\"\n",
+    "tests": "assert str(Movie(\"Alien\", 1979)) == \"Alien (1979)\"\nassert str(Movie(\"Up\", 2020)) == \"Up (2020)\"\nassert str(Movie(\"2001: A Space Odyssey\", 1968)) == \"2001: A Space Odyssey (1968)\"\nassert f\"{Movie('Coco', 2017)}\" == \"Coco (2017)\"\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks a short title, a long title with punctuation and the f-string form.",
+      "zh": "检查短标题、含空格与标点的长标题，以及 f-string 形式。"
+    }
+  },
+  {
+    "id": "L7-038",
+    "chapter": "lecture7",
+    "topic": "str-repr",
+    "topicLabel": {
+      "en": "__str__ and __repr__",
+      "zh": "可读字符串与 repr"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "A debug-friendly point",
+      "zh": "点的调试表示"
+    },
+    "prompt": {
+      "en": "Complete `Point.__repr__` so that `repr(Point(1, 2))` returns `\"Point(1, 2)\"`, with a comma and a space between the coordinates. Do not define `__str__` and keep `__init__` unchanged.",
+      "zh": "补全 `Point.__repr__`，使 `repr(Point(1, 2))` 返回 `\"Point(1, 2)\"`，两个坐标之间是逗号加空格。不要定义 `__str__`，并保持 `__init__` 不变。"
+    },
+    "explanation": {
+      "en": "repr builds a debug-friendly string, and a list shows its elements with repr, so the third assertion sees the custom text. Because no `__str__` exists, `str()` falls back to `__repr__`, which explains the last assertion. Formatting the two attributes into the required pattern keeps the output predictable.",
+      "zh": "repr 生成便于调试的字符串，而列表也用 repr 显示元素，所以第三条断言能看到自定义文本。由于没有定义 `__str__`，`str()` 会退回到 `__repr__`，这解释了最后一条断言。把两个属性按固定格式拼接，输出就稳定可预期。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 13",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __repr__(self):\n        # Write your code here\n        pass\n",
+    "solution": "class Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __repr__(self):\n        return f\"Point({self.x}, {self.y})\"\n",
+    "tests": "assert repr(Point(1, 2)) == \"Point(1, 2)\"\nassert repr(Point(-3, 0)) == \"Point(-3, 0)\"\nassert repr([Point(0, 0)]) == \"[Point(0, 0)]\"\nassert str(Point(4, 5)) == \"Point(4, 5)\"\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a positive point, a negative coordinate, a list display and the str fallback.",
+      "zh": "覆盖正坐标、负坐标、列表显示以及 str 回退。"
+    }
+  },
+  {
+    "id": "L7-039",
+    "chapter": "lecture7",
+    "topic": "str-repr",
+    "topicLabel": {
+      "en": "__str__ and __repr__",
+      "zh": "可读字符串与 repr"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Two readable product forms",
+      "zh": "商品的双重表示"
+    },
+    "prompt": {
+      "en": "`Product` needs two readable forms. `__str__` returns `\"<name>: $<price>\"` with the price to two decimal places, for example `\"Tea: $3.50\"`. `__repr__` returns a constructor-like `Product('<name>', <price>)`, for example `Product('Tea', 3.5)`. Implement both methods.",
+      "zh": "`Product` 需要两种可读形式。`__str__` 返回 `\"<名称>: $<价格>\"`，价格保留两位小数，例如 `\"Tea: $3.50\"`。`__repr__` 返回类似构造调用的 `Product('<名称>', <价格>)`，例如 `Product('Tea', 3.5)`。请实现这两个方法。"
+    },
+    "explanation": {
+      "en": "The two methods serve different readers: `__str__` is the friendly display and `__repr__` is an unambiguous, constructor-like description. The format spec `.2f` always shows two decimals, while `!r` keeps the raw literal of the price so repr reads like the call that could rebuild the object. Using one method for both purposes would lose one of these roles.",
+      "zh": "两个方法面向不同读者：`__str__` 是友好展示，`__repr__` 是尽量无歧义、像构造调用的描述。格式说明 `.2f` 总是显示两位小数，而 `!r` 保留价格的原始字面量，使 repr 读起来像能重建对象的调用。若只写一个方法兼顾两者，就会丢掉其中一种用途。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 13",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def __str__(self):\n        # Write your code here\n        pass\n\n    def __repr__(self):\n        # Write your code here\n        pass\n",
+    "solution": "class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def __str__(self):\n        return f\"{self.name}: ${self.price:.2f}\"\n\n    def __repr__(self):\n        return f\"Product({self.name!r}, {self.price!r})\"\n",
+    "tests": "product = Product(\"Tea\", 3.5)\nassert str(product) == \"Tea: $3.50\"\nassert repr(product) == \"Product('Tea', 3.5)\"\nassert str(Product(\"Milk\", 12)) == \"Milk: $12.00\"\nassert repr(Product(\"Milk\", 12)) == \"Product('Milk', 12)\"\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks a float price and an integer price, plus both readable forms.",
+      "zh": "检查浮点价格、整数价格以及两种可读形式。"
+    }
+  },
+  {
+    "id": "L7-040",
+    "chapter": "lecture7",
+    "topic": "equality",
+    "topicLabel": {
+      "en": "Equality and hashing",
+      "zh": "相等与哈希"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Equality for money",
+      "zh": "金额相等判断"
+    },
+    "prompt": {
+      "en": "Complete `Money.__eq__` so that two instances are equal only when both `amount` and `currency` match. Comparing with an object that is not a `Money` must not raise; it should simply make the equality false.",
+      "zh": "补全 `Money.__eq__`，只有 `amount` 与 `currency` 都相同时两个实例才相等。与非 `Money` 对象比较时不能报错，而应让相等判断为假。"
+    },
+    "explanation": {
+      "en": "Equality needs both fields, because 10 EUR and 10 USD are different amounts of money even with the same number. The type check keeps comparisons against unrelated values meaningful instead of crashing. Python derives `!=` from `__eq__`, so the negative assertions also pass.",
+      "zh": "相等必须同时比较两个字段，因为 10 欧元与 10 美元即使数字相同也不是同一笔钱。类型判断让无关对象的比较不会崩溃，而是得到有意义的假值。Python 会用 `__eq__` 推导 `!=`，所以反向断言同样成立。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Money:\n    def __init__(self, amount, currency):\n        self.amount = amount\n        self.currency = currency\n\n    def __eq__(self, other):\n        # Write your code here\n        pass\n",
+    "solution": "class Money:\n    def __init__(self, amount, currency):\n        self.amount = amount\n        self.currency = currency\n\n    def __eq__(self, other):\n        if not isinstance(other, Money):\n            return False\n        return self.amount == other.amount and self.currency == other.currency\n",
+    "tests": "a = Money(10, \"EUR\")\nassert a == Money(10, \"EUR\")\nassert not (a == Money(10, \"USD\"))\nassert a != Money(11, \"EUR\")\nassert a != \"10 EUR\"\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers equal values, a different currency, a different amount and an unrelated type.",
+      "zh": "覆盖相同值、不同货币、不同金额和无关类型。"
+    }
+  },
+  {
+    "id": "L7-041",
+    "chapter": "lecture7",
+    "topic": "equality",
+    "topicLabel": {
+      "en": "Equality and hashing",
+      "zh": "相等与哈希"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Equality by student id",
+      "zh": "按学号判断相等"
+    },
+    "prompt": {
+      "en": "Complete `Student.__eq__` so that two students are equal exactly when their `student_id` values match. The `name` must be ignored.",
+      "zh": "补全 `Student.__eq__`，当且仅当 `student_id` 相同时两个学生相等，姓名不参与比较。"
+    },
+    "explanation": {
+      "en": "The student id is the stable identifier, so equality ignores the display name and two records with the same id match even when the names differ. Comparing the id on both objects keeps the rule symmetric. The last assertion shows that an unrelated type is simply unequal instead of causing an error.",
+      "zh": "学号才是稳定标识，因此相等判断忽略姓名，同号的两条记录即使名字不同也相等。双方都比较 id，保证判断对称。最后一条断言说明无关类型只会得到“不相等”，而不会引发错误。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Student:\n    def __init__(self, student_id, name):\n        self.student_id = student_id\n        self.name = name\n\n    def __eq__(self, other):\n        # Write your code here\n        pass\n",
+    "solution": "class Student:\n    def __init__(self, student_id, name):\n        self.student_id = student_id\n        self.name = name\n\n    def __eq__(self, other):\n        if not isinstance(other, Student):\n            return False\n        return self.student_id == other.student_id\n",
+    "tests": "assert Student(1001, \"Alice\") == Student(1001, \"Alicia\")\nassert Student(1002, \"Alice\") != Student(1001, \"Alice\")\nassert Student(7, \"Bob\") == Student(7, \"Bob\")\nassert Student(7, \"Bob\") != \"Bob\"\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers same id with different names, different ids, identical records and an unrelated type.",
+      "zh": "覆盖同号不同名、不同学号、完全相同以及无关类型。"
+    }
+  },
+  {
+    "id": "L7-042",
+    "chapter": "lecture7",
+    "topic": "equality",
+    "topicLabel": {
+      "en": "Equality and hashing",
+      "zh": "相等与哈希"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Hashable points",
+      "zh": "可哈希的点"
+    },
+    "prompt": {
+      "en": "Implement `Point.__eq__` and `Point.__hash__` from the same `(x, y)` pair. After that, `{Point(1, 2), Point(1, 2)}` must contain one element and `{Point(1, 2), Point(2, 1)}` two.",
+      "zh": "请实现 `Point.__eq__` 与 `Point.__hash__`，两者都基于相同的 `(x, y)` 组合。完成后，`{Point(1, 2), Point(1, 2)}` 只含 1 个元素，而 `{Point(1, 2), Point(2, 1)}` 含 2 个。"
+    },
+    "explanation": {
+      "en": "A class that defines `__eq__` without `__hash__` becomes unhashable, so a set cannot be used at all. Hashing the same tuple that `__eq__` compares restores the rule that equal objects share a hash, which is what set deduplication relies on. Using different fields for the two methods would break that rule even though each method looks correct alone.",
+      "zh": "只定义 `__eq__` 而不定义 `__hash__` 的类会变成不可哈希，集合根本无法使用。用与 `__eq__` 相同的元组求哈希，才能满足“相等对象哈希相同”的规则，而集合去重正是依赖这一规则。若两个方法使用的字段不同，即使各自看似正确，也会破坏该规则。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __eq__(self, other):\n        # Write your code here\n        pass\n\n    def __hash__(self):\n        # Write your code here\n        pass\n",
+    "solution": "class Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __eq__(self, other):\n        if not isinstance(other, Point):\n            return False\n        return (self.x, self.y) == (other.x, other.y)\n\n    def __hash__(self):\n        return hash((self.x, self.y))\n",
+    "tests": "assert Point(1, 2) == Point(1, 2)\nassert hash(Point(1, 2)) == hash(Point(1, 2))\nassert len({Point(1, 2), Point(1, 2)}) == 1\nassert len({Point(1, 2), Point(2, 1)}) == 2\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers equality, equal hashes, set deduplication and distinct points.",
+      "zh": "覆盖相等判断、哈希一致、集合去重和不同点。"
+    }
+  },
+  {
+    "id": "L7-043",
+    "chapter": "lecture7",
+    "topic": "ordering",
+    "topicLabel": {
+      "en": "Ordering and sorting",
+      "zh": "比较与排序"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Ordering scores",
+      "zh": "按分数排序"
+    },
+    "prompt": {
+      "en": "Complete `Score.__lt__` so that a score with fewer `points` counts as smaller. With it, `sorted` and `min` should order scores by points.",
+      "zh": "补全 `Score.__lt__`，使 `points` 较少的分数更小。实现后，`sorted` 和 `min` 都能按分数排序和取最小值。"
+    },
+    "explanation": {
+      "en": "`__lt__` supplies the ordering rule that sorted and min rely on. Returning the comparison of the two point values makes the relation transitive, so the list is ordered correctly. Comparing `self.points < self.points` or forgetting `other` would make every comparison false and leave the input order unchanged.",
+      "zh": "`__lt__` 提供 sorted 和 min 依赖的顺序规则。返回两个 points 的比较结果，关系才具有传递性，列表排序才正确。若误写成 `self.points < self.points` 或漏掉 `other`，所有比较都会为假，输入顺序不会被改变。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 7",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Score:\n    def __init__(self, points):\n        self.points = points\n\n    def __lt__(self, other):\n        # Write your code here\n        pass\n",
+    "solution": "class Score:\n    def __init__(self, points):\n        self.points = points\n\n    def __lt__(self, other):\n        return self.points < other.points\n",
+    "tests": "assert Score(10) < Score(20)\nassert not (Score(20) < Score(10))\nassert [s.points for s in sorted([Score(30), Score(10), Score(20)])] == [10, 20, 30]\nassert min([Score(5), Score(9)]).points == 5\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a true comparison, a false comparison, sorting and the min built-in.",
+      "zh": "覆盖真比较、假比较、排序以及 min 内建函数。"
+    }
+  },
+  {
+    "id": "L7-044",
+    "chapter": "lecture7",
+    "topic": "ordering",
+    "topicLabel": {
+      "en": "Ordering and sorting",
+      "zh": "比较与排序"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Two-part task ordering",
+      "zh": "两级任务排序"
+    },
+    "prompt": {
+      "en": "`Task` should be ordered first by `priority` (smaller number first), and tasks with the same priority by `name` alphabetically. Complete `__lt__` with that two-part rule.",
+      "zh": "`Task` 先按 `priority` 排序（数字小的在前），priority 相同时按 `name` 的字母顺序排序。请用这个两级规则补全 `__lt__`。"
+    },
+    "explanation": {
+      "en": "Comparing tuples applies the priority first and only compares names when priorities tie, which gives a deterministic order. Comparing only the priority would leave tied tasks in an arbitrary order. The last assertion checks that the name comparison also works in the opposite direction, so ties do not collapse into equal ordering.",
+      "zh": "比较元组会先看 priority，只有 priority 相同时才比较 name，因此顺序是确定的。若只比较 priority，同优先级的任务顺序就会不确定。最后一条断言检查名称比较在相反方向上的结果，说明平局不会退化成相同顺序。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 7",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Task:\n    def __init__(self, priority, name):\n        self.priority = priority\n        self.name = name\n\n    def __lt__(self, other):\n        # Write your code here\n        pass\n",
+    "solution": "class Task:\n    def __init__(self, priority, name):\n        self.priority = priority\n        self.name = name\n\n    def __lt__(self, other):\n        return (self.priority, self.name) < (other.priority, other.name)\n",
+    "tests": "tasks = [Task(2, \"write\"), Task(1, \"read\"), Task(2, \"email\")]\nassert [t.name for t in sorted(tasks)] == [\"read\", \"email\", \"write\"]\nassert Task(1, \"a\") < Task(2, \"a\")\nassert Task(1, \"a\") < Task(1, \"b\")\nassert not (Task(1, \"b\") < Task(1, \"a\"))\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers priority ordering, a tie broken by name in both directions, and a three-item sort.",
+      "zh": "覆盖优先级排序、同优先级按名称的正反两个方向，以及三元素排序。"
+    }
+  },
+  {
+    "id": "L7-045",
+    "chapter": "lecture7",
+    "topic": "arithmetic",
+    "topicLabel": {
+      "en": "Arithmetic & reflected operators",
+      "zh": "算术与反射运算"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Adding vectors",
+      "zh": "向量相加"
+    },
+    "prompt": {
+      "en": "Complete `Vector.__add__` so that adding two vectors returns a new `Vector` whose `x` and `y` are the coordinate sums. The original vectors must not change.",
+      "zh": "补全 `Vector.__add__`，使两个向量相加后返回一个新的 `Vector`，其 `x`、`y` 分别是坐标之和。原来的向量不能被改动。"
+    },
+    "explanation": {
+      "en": "Returning a new Vector from `__add__` matches how `+` is expected to behave and protects the operands from mutation. Reading `other.x` and `other.y` gives the second vector coordinates. A method that modified `self` would make the identity checks fail and would also make repeated additions give surprising results.",
+      "zh": "从 `__add__` 返回新 Vector，符合 `+` 的通常预期，也能保护两个操作数不被修改。读取 `other.x`、`other.y` 即可取得第二个向量的坐标。若方法直接修改 `self`，检查原对象不变的断言就会失败，连续相加的结果也会变得奇怪。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 3",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Vector:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __add__(self, other):\n        # Write your code here\n        pass\n",
+    "solution": "class Vector:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __add__(self, other):\n        return Vector(self.x + other.x, self.y + other.y)\n",
+    "tests": "v = Vector(1, 2)\nw = v + Vector(3, 4)\nassert (w.x, w.y) == (4, 6)\nassert (v.x, v.y) == (1, 2)\nassert (Vector(0, 0) + Vector(-1, 5)).x == -1\nassert (Vector(-1, 5) + Vector(0, 0)).y == 5\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers two positive vectors, non-mutation, a zero vector and a negative coordinate.",
+      "zh": "覆盖两个正向量、不修改原对象、零向量以及负坐标。"
+    }
+  },
+  {
+    "id": "L7-046",
+    "chapter": "lecture7",
+    "topic": "arithmetic",
+    "topicLabel": {
+      "en": "Arithmetic & reflected operators",
+      "zh": "算术与反射运算"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Adding money",
+      "zh": "金额相加"
+    },
+    "prompt": {
+      "en": "Complete `Money.__add__` for amounts in the same currency: return a new `Money` with the summed amount and the same currency. Do not change the two original objects.",
+      "zh": "补全 `Money.__add__`，用于同货币金额相加：返回一个金额为两者之和、货币不变的新 `Money`。不要改动原来的两个对象。"
+    },
+    "explanation": {
+      "en": "A new object keeps addition non-destructive, so the results are checked from fresh sums rather than by inspecting an operand. The decimal, zero and negative cases show that the rule is plain arithmetic with no special handling for signs. The currency of the left operand is carried into the result.",
+      "zh": "返回新对象可以保证加法不破坏原数据，所以断言都直接检查相加后的结果，而不是查看操作数。小数、零和负数用例表明这里就是普通算术，没有针对符号的特殊处理。结果沿用左操作数的货币。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 3",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Money:\n    def __init__(self, amount, currency):\n        self.amount = amount\n        self.currency = currency\n\n    def __add__(self, other):\n        # Write your code here\n        pass\n",
+    "solution": "class Money:\n    def __init__(self, amount, currency):\n        self.amount = amount\n        self.currency = currency\n\n    def __add__(self, other):\n        return Money(self.amount + other.amount, self.currency)\n",
+    "tests": "assert (Money(3, \"EUR\") + Money(4, \"EUR\")).amount == 7\nassert (Money(0.5, \"EUR\") + Money(0.25, \"EUR\")).amount == 0.75\nassert (Money(-2, \"EUR\") + Money(2, \"EUR\")).amount == 0\nassert (Money(3, \"EUR\") + Money(4, \"EUR\")).currency == \"EUR\"\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers integer amounts, decimals, a sum of zero with a negative amount and the currency.",
+      "zh": "覆盖整数金额、小数、正负相消为 0 以及货币字段。"
+    }
+  },
+  {
+    "id": "L7-047",
+    "chapter": "lecture7",
+    "topic": "arithmetic",
+    "topicLabel": {
+      "en": "Arithmetic & reflected operators",
+      "zh": "算术与反射运算"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Addition from both sides",
+      "zh": "双向加法"
+    },
+    "prompt": {
+      "en": "`Counter` should support adding a plain integer on either side: `Counter(3) + 4` and `4 + Counter(3)` must both return a new `Counter` with value 7. Implement `__add__` and `__radd__`; the original counter must stay unchanged.",
+      "zh": "`Counter` 需要支持整数在左右两侧相加：`Counter(3) + 4` 与 `4 + Counter(3)` 都应返回值为 7 的新 `Counter`。请实现 `__add__` 和 `__radd__`，原计数器不能被改动。"
+    },
+    "explanation": {
+      "en": "For `4 + Counter(3)`, int addition reports that it cannot handle the Counter, so Python falls back to `__radd__` on the counter and passes 4 as the argument. That is why `__radd__` must not assume its receiver is on the left. Both methods return new counters, so the original value is preserved.",
+      "zh": "对 `4 + Counter(3)`，int 的加法表示无法处理 Counter，于是 Python 退回到计数器的 `__radd__`，并把 4 作为参数传入。因此 `__radd__` 不能假设接收者在左边。两个方法都返回新计数器，原值因此保持不变。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 9",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Counter:\n    def __init__(self, value):\n        self.value = value\n\n    def __add__(self, other):\n        # Write your code here\n        pass\n\n    def __radd__(self, other):\n        # Write your code here\n        pass\n",
+    "solution": "class Counter:\n    def __init__(self, value):\n        self.value = value\n\n    def __add__(self, other):\n        return Counter(self.value + other)\n\n    def __radd__(self, other):\n        return Counter(other + self.value)\n",
+    "tests": "assert (Counter(3) + 4).value == 7\nassert (4 + Counter(3)).value == 7\nassert (0 + Counter(10)).value == 10\ncounter = Counter(3)\nassert (counter + 4).value == 7 and counter.value == 3\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers both operand orders, the zero left operand and the unchanged original.",
+      "zh": "覆盖两种操作数顺序、左侧为 0 以及原对象不变。"
+    }
+  },
+  {
+    "id": "L7-048",
+    "chapter": "lecture7",
+    "topic": "arithmetic",
+    "topicLabel": {
+      "en": "Arithmetic & reflected operators",
+      "zh": "算术与反射运算"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Scaling from both sides",
+      "zh": "标量双向乘法"
+    },
+    "prompt": {
+      "en": "`Vector` should support scalar multiplication from both sides: `vector * 3` and `3 * vector` must both return a new `Vector` with each coordinate multiplied by 3. Implement `__mul__` and `__rmul__`; the original vector must stay unchanged.",
+      "zh": "`Vector` 需要支持两侧的标量乘法：`vector * 3` 与 `3 * vector` 都返回每个坐标乘以 3 的新 `Vector`。请实现 `__mul__` 和 `__rmul__`，原向量不能被改动。"
+    },
+    "explanation": {
+      "en": "`vector * 3` calls `__mul__`, while `3 * vector` starts with int multiplication, fails, and then calls `__rmul__` with 3. Both methods therefore need to build a scaled copy. The zero factor and the unchanged original check that scaling does not accidentally edit the operands.",
+      "zh": "`vector * 3` 调用 `__mul__`；而 `3 * vector` 先从 int 乘法开始，失败后才调用 `__rmul__` 并传入 3。所以两个方法都要构造缩放后的副本。乘数为 0 以及原向量不变的断言，用来确认缩放没有意外修改操作数。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 9",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Vector:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __mul__(self, factor):\n        # Write your code here\n        pass\n\n    def __rmul__(self, factor):\n        # Write your code here\n        pass\n",
+    "solution": "class Vector:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __mul__(self, factor):\n        return Vector(self.x * factor, self.y * factor)\n\n    def __rmul__(self, factor):\n        return Vector(self.x * factor, self.y * factor)\n",
+    "tests": "v = Vector(2, -3)\nassert (v * 3).x == 6 and (v * 3).y == -9\nassert (3 * v).x == 6 and (3 * v).y == -9\nassert (v * 0).x == 0 and (v * 0).y == 0\nassert (v.x, v.y) == (2, -3)\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers both orders, a negative coordinate, a zero factor and the unchanged original.",
+      "zh": "覆盖两种顺序、负坐标、乘数为 0 以及原对象不变。"
+    }
+  },
+  {
+    "id": "L7-049",
+    "chapter": "lecture7",
+    "topic": "containers",
+    "topicLabel": {
+      "en": "Length, indexing & membership",
+      "zh": "长度、索引与成员判断"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Counting playlist songs",
+      "zh": "播放列表长度"
+    },
+    "prompt": {
+      "en": "Complete `Playlist.__len__` so that `len(playlist)` returns the number of songs. An empty playlist must have length 0.",
+      "zh": "补全 `Playlist.__len__`，使 `len(playlist)` 返回歌曲数量。空播放列表的长度必须为 0。"
+    },
+    "explanation": {
+      "en": "`__len__` is what len calls, and it must return an integer count. When a class has no `__bool__`, truth testing uses `__len__`, so the empty playlist is also false in an if statement. These two behaviours share the same single method rather than needing separate implementations.",
+      "zh": "len 调用的是 `__len__`，返回值必须是整数数量。类没有 `__bool__` 时，真值判断会使用 `__len__`，所以空播放列表在 if 中也为假。这两个行为共用同一个方法，不需要分别实现。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 19",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Playlist:\n    def __init__(self, songs):\n        self.songs = songs\n\n    def __len__(self):\n        # Write your code here\n        pass\n",
+    "solution": "class Playlist:\n    def __init__(self, songs):\n        self.songs = songs\n\n    def __len__(self):\n        return len(self.songs)\n",
+    "tests": "playlist = Playlist([\"a\", \"b\", \"c\"])\nassert len(playlist) == 3\nassert len(Playlist([])) == 0\nassert bool(Playlist([])) is False\nassert bool(playlist) is True\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a non-empty list, an empty list, and truthiness through the length fallback.",
+      "zh": "覆盖非空列表、空列表以及由长度回退产生的真假值。"
+    }
+  },
+  {
+    "id": "L7-050",
+    "chapter": "lecture7",
+    "topic": "containers",
+    "topicLabel": {
+      "en": "Length, indexing & membership",
+      "zh": "长度、索引与成员判断"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Indexing a basket",
+      "zh": "按索引取商品"
+    },
+    "prompt": {
+      "en": "Complete `Basket.__getitem__` so that `basket[0]` returns the first item. Negative indexes should work, and an out-of-range index must raise `IndexError`.",
+      "zh": "补全 `Basket.__getitem__`，使 `basket[0]` 返回第一件商品。负索引也应可用，越界索引必须抛出 `IndexError`。"
+    },
+    "explanation": {
+      "en": "`obj[index]` calls `__getitem__` with the index as its argument. Delegating to the underlying list preserves its normal rules for negative indexes and for out-of-range errors. Writing custom bounds checks is unnecessary when the list already enforces them, and doing it wrong could break negative indexes.",
+      "zh": "`obj[index]` 会调用 `__getitem__` 并把索引作为参数传入。委托给底层列表，就能保留负索引和越界报错的正常规则。列表本身已经会检查边界，自己再写一遍不仅多余，写错还可能破坏负索引。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 11",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Basket:\n    def __init__(self, items):\n        self.items = items\n\n    def __getitem__(self, index):\n        # Write your code here\n        pass\n",
+    "solution": "class Basket:\n    def __init__(self, items):\n        self.items = items\n\n    def __getitem__(self, index):\n        return self.items[index]\n",
+    "tests": "basket = Basket([\"apples\", \"bananas\", \"tea\"])\nassert basket[0] == \"apples\"\nassert basket[1] == \"bananas\"\nassert basket[-1] == \"tea\"\ntry:\n    basket[3]\nexcept IndexError:\n    pass\nelse:\n    raise AssertionError(\"expected IndexError\")\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers first, second and last items plus the out-of-range IndexError.",
+      "zh": "覆盖首项、第二项、末项以及越界时的 IndexError。"
+    }
+  },
+  {
+    "id": "L7-051",
+    "chapter": "lecture7",
+    "topic": "containers",
+    "topicLabel": {
+      "en": "Length, indexing & membership",
+      "zh": "长度、索引与成员判断"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Membership in a basket",
+      "zh": "商品成员判断"
+    },
+    "prompt": {
+      "en": "Complete `Basket.__contains__` so that `\"apples\" in basket` checks whether that item is in the basket. The comparison is case-sensitive.",
+      "zh": "补全 `Basket.__contains__`，使 `\"apples\" in basket` 检查该商品是否在篮子里。比较区分大小写。"
+    },
+    "explanation": {
+      "en": "The `in` operator calls `__contains__` and uses its boolean answer. Delegating to the list keeps the default exact, case-sensitive string comparison. If the method returned True unconditionally, the negative assertions would fail, and checking a different basket would give the wrong answer.",
+      "zh": "`in` 运算符会调用 `__contains__` 并使用它返回的布尔结果。委托给列表即可保留默认的精确、区分大小写的字符串比较。若方法无条件返回 True，否定断言就会失败，换成别的篮子也会得到错误答案。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 11",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Basket:\n    def __init__(self, items):\n        self.items = items\n\n    def __contains__(self, item):\n        # Write your code here\n        pass\n",
+    "solution": "class Basket:\n    def __init__(self, items):\n        self.items = items\n\n    def __contains__(self, item):\n        return item in self.items\n",
+    "tests": "assert \"apples\" in Basket([\"apples\", \"tea\"])\nassert \"kiwi\" not in Basket([\"apples\", \"tea\"])\nassert \"Apples\" not in Basket([\"apples\"])\nassert \"tea\" in Basket([\"tea\"])\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a present item, a missing item, a case mismatch and a single-item basket.",
+      "zh": "覆盖存在、缺失、大小写不匹配以及单件商品的篮子。"
+    }
+  },
+  {
+    "id": "L7-052",
+    "chapter": "lecture7",
+    "topic": "containers",
+    "topicLabel": {
+      "en": "Length, indexing & membership",
+      "zh": "长度、索引与成员判断"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Indexing and slicing",
+      "zh": "索引与切片"
+    },
+    "prompt": {
+      "en": "Complete `Playlist.__getitem__` so that both single indexes and slices work: `playlist[0]` returns one song and `playlist[1:3]` returns a list of songs. Negative indexes must work too.",
+      "zh": "补全 `Playlist.__getitem__`，同时支持单个索引与切片：`playlist[0]` 返回一首歌，`playlist[1:3]` 返回歌曲列表。负索引也必须可用。"
+    },
+    "explanation": {
+      "en": "Python passes a slice object to `__getitem__` when the brackets contain a slice, so one method can handle both cases by forwarding the argument to the list. The list then returns a single value or a new list as appropriate. Splitting the parameter into start and stop would break the slice form entirely.",
+      "zh": "方括号里是切片时，Python 会把 slice 对象传给 `__getitem__`，因此只要把参数原样转交给列表，一个方法就能同时处理两种形式。列表会相应地返回单个值或新列表。若把参数拆成 start 和 stop，就无法处理切片形式。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 11",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Playlist:\n    def __init__(self, songs):\n        self.songs = songs\n\n    def __getitem__(self, index):\n        # Write your code here\n        pass\n",
+    "solution": "class Playlist:\n    def __init__(self, songs):\n        self.songs = songs\n\n    def __getitem__(self, index):\n        return self.songs[index]\n",
+    "tests": "playlist = Playlist([10, 20, 30, 40])\nassert playlist[0] == 10\nassert playlist[-1] == 40\nassert playlist[1:3] == [20, 30]\nassert playlist[::2] == [10, 30]\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a single index, a negative index, an ordinary slice and a step slice.",
+      "zh": "覆盖单个索引、负索引、普通切片和带步长的切片。"
+    }
+  },
+  {
+    "id": "L7-053",
+    "chapter": "lecture7",
+    "topic": "containers",
+    "topicLabel": {
+      "en": "Length, indexing & membership",
+      "zh": "长度、索引与成员判断"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Iterating with getitem",
+      "zh": "只靠索引迭代"
+    },
+    "prompt": {
+      "en": "`Countdown(start)` should be iterable through `__getitem__` alone. Index 0 returns `start`, index 1 returns `start - 1`, and so on down to 1. An index outside that range must raise `IndexError` so that `list(Countdown(3))` gives `[3, 2, 1]`.",
+      "zh": "`Countdown(start)` 只通过 `__getitem__` 就能被迭代。索引 0 返回 `start`，索引 1 返回 `start - 1`，依此类推直到 1。超出范围的索引必须抛出 `IndexError`，使 `list(Countdown(3))` 得到 `[3, 2, 1]`。"
+    },
+    "explanation": {
+      "en": "With no `__iter__` or `__next__`, `list` and `for` fall back to calling `__getitem__(0)`, `__getitem__(1)` and so on. The IndexError is the signal that stops the loop; without it the iteration would continue forever. The start value 0 boundary confirms that the loop ends immediately with an empty result.",
+      "zh": "没有 `__iter__` 或 `__next__` 时，`list` 和 for 会回退为依次调用 `__getitem__(0)`、`__getitem__(1)`……。IndexError 就是停止循环的信号；没有它迭代会一直继续。start 为 0 的边界用例确认循环会立即结束并得到空列表。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 11",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Countdown:\n    def __init__(self, start):\n        self.start = start\n\n    def __getitem__(self, index):\n        # Write your code here\n        pass\n",
+    "solution": "class Countdown:\n    def __init__(self, start):\n        self.start = start\n\n    def __getitem__(self, index):\n        if index < 0 or index >= self.start:\n            raise IndexError(index)\n        return self.start - index\n",
+    "tests": "assert list(Countdown(3)) == [3, 2, 1]\nassert list(Countdown(1)) == [1]\nassert list(Countdown(0)) == []\nassert [n for n in Countdown(4)][:2] == [4, 3]\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a three-item countdown, one item, the empty start boundary and a longer countdown.",
+      "zh": "覆盖三元素倒数、单元素、start 为 0 的空结果边界以及更长的倒数。"
+    }
+  },
+  {
+    "id": "L7-054",
+    "chapter": "lecture7",
+    "topic": "conversion",
+    "topicLabel": {
+      "en": "Boolean and type conversion",
+      "zh": "布尔与类型转换"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Truth of a task list",
+      "zh": "任务列表真值"
+    },
+    "prompt": {
+      "en": "Complete `TaskList.__bool__` so that a list with no tasks is false and a list with at least one task is true.",
+      "zh": "补全 `TaskList.__bool__`，使没有任务的列表为假，至少有一个任务的列表为真。"
+    },
+    "explanation": {
+      "en": "`bool(obj)` calls `__bool__` and expects a real boolean. Returning the comparison `len(...) > 0` already produces a bool, whereas returning the length itself would raise TypeError. Truth value reflects the object state, not whether the object exists.",
+      "zh": "`bool(obj)` 会调用 `__bool__` 并要求返回真正的布尔值。返回比较表达式 `len(...) > 0` 天然得到 bool；若直接返回长度数字，就会抛出 TypeError。真值由对象的状态决定，而不是对象是否存在。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class TaskList:\n    def __init__(self, tasks):\n        self.tasks = tasks\n\n    def __bool__(self):\n        # Write your code here\n        pass\n",
+    "solution": "class TaskList:\n    def __init__(self, tasks):\n        self.tasks = tasks\n\n    def __bool__(self):\n        return len(self.tasks) > 0\n",
+    "tests": "assert bool(TaskList([])) is False\nassert bool(TaskList([\"write\"])) is True\nassert (not TaskList([])) is True\nassert bool(TaskList([\"a\", \"b\"])) is True\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers an empty list, one task, two tasks and the not-operator.",
+      "zh": "覆盖空列表、一个任务、两个任务以及 not 运算。"
+    }
+  },
+  {
+    "id": "L7-055",
+    "chapter": "lecture7",
+    "topic": "conversion",
+    "topicLabel": {
+      "en": "Boolean and type conversion",
+      "zh": "布尔与类型转换"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Converting a duration",
+      "zh": "时长数值转换"
+    },
+    "prompt": {
+      "en": "`Duration(hours, minutes)` should convert to two number types: `int(duration)` returns the total minutes as an integer, and `float(duration)` returns the total hours as a float. Implement `__int__` and `__float__`.",
+      "zh": "`Duration(hours, minutes)` 需要支持两种数值转换：`int(duration)` 返回总分钟数（整数），`float(duration)` 返回总小时数（浮点数）。请实现 `__int__` 和 `__float__`。"
+    },
+    "explanation": {
+      "en": "int and float look for their own conversion methods, so the class needs both to support both calls. The integer method must return an int, which the whole-minute calculation produces; the float method uses division and therefore yields a float. The 0/0 boundary shows that the conversions still behave sensibly.",
+      "zh": "int 和 float 各自查找对应的转换方法，所以两种调用都要实现各自的方法。整数方法必须返回 int，因此用整分钟数计算；浮点方法含除法，自然得到 float。0 小时 0 分钟的边界说明转换仍然合理。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Duration:\n    def __init__(self, hours, minutes):\n        self.hours = hours\n        self.minutes = minutes\n\n    def __int__(self):\n        # Write your code here\n        pass\n\n    def __float__(self):\n        # Write your code here\n        pass\n",
+    "solution": "class Duration:\n    def __init__(self, hours, minutes):\n        self.hours = hours\n        self.minutes = minutes\n\n    def __int__(self):\n        return self.hours * 60 + self.minutes\n\n    def __float__(self):\n        return self.hours + self.minutes / 60\n",
+    "tests": "assert int(Duration(2, 30)) == 150\nassert float(Duration(2, 30)) == 2.5\nassert int(Duration(0, 0)) == 0\nassert abs(float(Duration(1, 15)) - 1.25) < 1e-9\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers whole minutes, a fractional hour, the zero boundary and a one-and-a-quarter-hour value.",
+      "zh": "覆盖整分钟、带小数的总小时、全 0 边界以及一小时一刻钟的取值。"
+    }
+  },
+  {
+    "id": "L7-056",
+    "chapter": "lecture7",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Putting dunders together",
+      "zh": "特殊方法综合应用"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Growing a grocery list",
+      "zh": "购物清单加法"
+    },
+    "prompt": {
+      "en": "`Grocery` is already defined in the setup code. Complete `GroceryList.__add__` so that adding a `Grocery` returns a new `GroceryList` containing the old items plus the new one. The original list must not change.",
+      "zh": "setup 中已经定义了 `Grocery`。补全 `GroceryList.__add__`，使加上一个 `Grocery` 后返回包含原有商品和新商品的新 `GroceryList`，原列表不能改变。"
+    },
+    "explanation": {
+      "en": "The method builds a new list from the existing items plus the new grocery and wraps it in a fresh GroceryList. Leaving the old attribute unchanged keeps the original object intact, as the third assertion checks. Mutating the existing list with append would change both objects instead of only the result.",
+      "zh": "方法用“原有商品 + 新商品”构造新列表，再包进新的 GroceryList。旧属性保持不变，第三条断言因此能通过。若直接对原列表 append，就会同时改动两个对象，而不只是产生新结果。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 18",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class GroceryList:\n    def __init__(self, start_list):\n        self.groceries_to_buy = start_list\n\n    def __add__(self, new_grocery):\n        # Write your code here\n        pass\n",
+    "solution": "class GroceryList:\n    def __init__(self, start_list):\n        self.groceries_to_buy = start_list\n\n    def __add__(self, new_grocery):\n        return GroceryList(self.groceries_to_buy + [new_grocery])\n",
+    "tests": "empty = GroceryList([])\none = empty + Grocery(\"Apples\", 3)\nassert len(one.groceries_to_buy) == 1\nassert one.groceries_to_buy[0].name == \"Apples\"\nassert len(empty.groceries_to_buy) == 0\ntwo = one + Grocery(\"Bananas\", 5)\nassert [g.name for g in two.groceries_to_buy] == [\"Apples\", \"Bananas\"]\n",
+    "setup": "class Grocery:\n    def __init__(self, product_name, amount):\n        self.name = product_name\n        self.amount = amount\n",
+    "packages": [],
+    "testHint": {
+      "en": "Checks an empty list, a single add, the unchanged original and repeated adds.",
+      "zh": "检查空列表、一次添加、原对象不变以及连续添加。"
+    }
+  },
+  {
+    "id": "L7-057",
+    "chapter": "lecture7",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Putting dunders together",
+      "zh": "特殊方法综合应用"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Counting the groceries",
+      "zh": "购物数量统计"
+    },
+    "prompt": {
+      "en": "The `GroceryList` in the starter already supports adding groceries with `+`. Complete `__len__` so that `len(grocery_list)` returns how many groceries it holds, including lists created by `+`.",
+      "zh": "starter 中的 `GroceryList` 已经支持用 `+` 添加商品。补全 `__len__`，使 `len(grocery_list)` 返回商品数量，对 `+` 创建的新列表也有效。"
+    },
+    "explanation": {
+      "en": "`__len__` reports the number of item entries, which is the length of the stored list, not the amount field of each grocery. Calling len on the result of `+` works because `__add__` returns another GroceryList that also has the method. The original list still returns 2, confirming the add did not mutate it.",
+      "zh": "`__len__` 统计的是商品条目数，也就是所存列表的长度，而不是每件商品的 amount 字段。对 `+` 的结果调用 len 也能工作，因为 `__add__` 返回的仍是带有该方法的新 GroceryList。原列表仍是 2，说明加法没有修改它。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 19",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class GroceryList:\n    def __init__(self, start_list):\n        self.groceries_to_buy = start_list\n\n    def __add__(self, new_grocery):\n        return GroceryList(self.groceries_to_buy + [new_grocery])\n\n    def __len__(self):\n        # Write your code here\n        pass\n",
+    "solution": "class GroceryList:\n    def __init__(self, start_list):\n        self.groceries_to_buy = start_list\n\n    def __add__(self, new_grocery):\n        return GroceryList(self.groceries_to_buy + [new_grocery])\n\n    def __len__(self):\n        return len(self.groceries_to_buy)\n",
+    "tests": "groceries = GroceryList([Grocery(\"Apples\", 3), Grocery(\"Bananas\", 5)])\nassert len(groceries) == 2\nassert len(GroceryList([])) == 0\nassert len(groceries + Grocery(\"Tea\", 1)) == 3\nassert len(groceries) == 2\n",
+    "setup": "class Grocery:\n    def __init__(self, product_name, amount):\n        self.name = product_name\n        self.amount = amount\n",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a two-item list, an empty list, the length of a freshly added list and the unchanged original.",
+      "zh": "覆盖两件商品、空列表、刚相加得到的新列表长度以及原对象不变。"
+    }
+  },
+  {
+    "id": "L7-058",
+    "chapter": "lecture7",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Putting dunders together",
+      "zh": "特殊方法综合应用"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "A grocery list summary",
+      "zh": "购物清单摘要"
+    },
+    "prompt": {
+      "en": "Complete `GroceryList.__str__` so that it summarizes the list: `\"0 items: (empty)\"` for an empty list, `\"1 item: <name>\"` for one grocery, and `\"<n> items: <name1>, <name2>\"` for more. Join names with `\", \"`.",
+      "zh": "补全 `GroceryList.__str__` 以生成清单摘要：空列表用 `\"0 items: (empty)\"`，只有一件商品时用 `\"1 item: <名称>\"`，多件时用 `\"<n> items: <名称1>, <名称2>\"`，名称之间用 `\", \"` 连接。"
+    },
+    "explanation": {
+      "en": "`__str__` must return text, so building the string and returning it is the whole job. The three branches handle the empty case, the singular word `item` and the plural form, while join supplies the separators between names. A list of three groceries checks that the count is computed rather than hard-coded.",
+      "zh": "`__str__` 必须返回文本，因此构造字符串并返回就是全部工作。三个分支分别处理空列表、单数的 `item` 和复数形式，join 负责名称之间的分隔符。三件商品的用例检查数量是计算出来的，而不是写死的。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 19",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class GroceryList:\n    def __init__(self, start_list):\n        self.groceries_to_buy = start_list\n\n    def __str__(self):\n        # Write your code here\n        pass\n",
+    "solution": "class GroceryList:\n    def __init__(self, start_list):\n        self.groceries_to_buy = start_list\n\n    def __str__(self):\n        count = len(self.groceries_to_buy)\n        if count == 0:\n            return \"0 items: (empty)\"\n        names = \", \".join(g.name for g in self.groceries_to_buy)\n        if count == 1:\n            return \"1 item: \" + names\n        return str(count) + \" items: \" + names\n",
+    "tests": "assert str(GroceryList([])) == \"0 items: (empty)\"\nassert str(GroceryList([Grocery(\"Tea\", 1)])) == \"1 item: Tea\"\nmany = GroceryList([Grocery(\"Apples\", 3), Grocery(\"Bananas\", 5)])\nassert str(many) == \"2 items: Apples, Bananas\"\nassert \"3 items:\" in str(GroceryList([Grocery(\"A\", 1), Grocery(\"B\", 2), Grocery(\"C\", 3)]))\n",
+    "setup": "class Grocery:\n    def __init__(self, product_name, amount):\n        self.name = product_name\n        self.amount = amount\n",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the empty list, one item, two items and a three-item list.",
+      "zh": "覆盖空列表、一件商品、两件商品以及三件商品。"
+    }
+  },
+  {
+    "id": "L7-059",
+    "chapter": "lecture7",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Putting dunders together",
+      "zh": "特殊方法综合应用"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Four circle dunders",
+      "zh": "圆的四个特殊方法"
+    },
+    "prompt": {
+      "en": "Build a `Circle` with three dunder methods. `__add__` returns a new Circle whose radius and center coordinates are the sums of the operands. `__eq__` compares radius, center_x and center_y. `__str__` returns text like `\"Circle with radius 2 and center (1, 0)\"`. `__init__` is already given.",
+      "zh": "为 `Circle` 实现三个特殊方法。`__add__` 返回半径与圆心坐标分别相加的新圆；`__eq__` 比较 radius、center_x、center_y；`__str__` 返回如 `\"Circle with radius 2 and center (1, 0)\"` 的文本。`__init__` 已给出。"
+    },
+    "explanation": {
+      "en": "The three methods answer different operations: `+` builds a new circle from summed fields, `==` tests equal stored values, and `str` produces readable text for printing. `__add__` must return a Circle, not a tuple, which the isinstance check verifies. Python derives `!=` from `__eq__`, so the negative comparison also works.",
+      "zh": "三个方法分别响应不同运算：`+` 用字段之和构造新圆，`==` 判断保存的值是否相等，`str` 生成可打印的文本。`__add__` 必须返回 Circle 而不是元组，isinstance 断言检查了这一点。Python 会由 `__eq__` 推导 `!=`，所以否定比较同样成立。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 13",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Circle:\n    def __init__(self, r, x, y):\n        self.radius = r\n        self.center_x = x\n        self.center_y = y\n\n    def __add__(self, other):\n        # Write your code here\n        pass\n\n    def __eq__(self, other):\n        # Write your code here\n        pass\n\n    def __str__(self):\n        # Write your code here\n        pass\n",
+    "solution": "class Circle:\n    def __init__(self, r, x, y):\n        self.radius = r\n        self.center_x = x\n        self.center_y = y\n\n    def __add__(self, other):\n        return Circle(self.radius + other.radius,\n                      self.center_x + other.center_x,\n                      self.center_y + other.center_y)\n\n    def __eq__(self, other):\n        if not isinstance(other, Circle):\n            return False\n        return (self.radius, self.center_x, self.center_y) == (\n            other.radius, other.center_x, other.center_y)\n\n    def __str__(self):\n        return \"Circle with radius \" + str(self.radius) + \" and center (\" + str(self.center_x) + \", \" + str(self.center_y) + \")\"\n",
+    "tests": "c1 = Circle(2, 1, 0)\nc2 = Circle(100, 1, 1)\ntotal = c1 + c2\nassert (total.radius, total.center_x, total.center_y) == (102, 2, 1)\nassert Circle(2, 1, 0) == Circle(2, 1, 0)\nassert Circle(2, 1, 0) != Circle(3, 1, 0)\nassert str(c1) == \"Circle with radius 2 and center (1, 0)\"\nassert isinstance(total, Circle)\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers addition, equality, inequality, readable text and the returned type.",
+      "zh": "覆盖相加、相等、不等、可读文本以及返回类型。"
+    }
+  },
+  {
+    "id": "L7-060",
+    "chapter": "lecture7",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Putting dunders together",
+      "zh": "特殊方法综合应用"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "A complete shopping cart",
+      "zh": "购物车综合方法"
+    },
+    "prompt": {
+      "en": "`ShoppingCart` stores item names. Implement four dunders: `__add__` returns a new cart with the item appended, `__len__` returns the number of items, `__contains__` checks item names exactly, and `__getitem__` returns an item by index. The original cart must never change.",
+      "zh": "`ShoppingCart` 保存商品名称。请实现四个特殊方法：`__add__` 返回追加了该商品的新购物车，`__len__` 返回商品数量，`__contains__` 精确判断名称是否存在，`__getitem__` 按索引返回商品。原购物车不能被改变。"
+    },
+    "explanation": {
+      "en": "Each dunder maps one piece of syntax to the stored list: `+` copies the list with the new item, len counts it, in checks membership, and indexing forwards the index. Keeping `__add__` non-destructive means the second assignment is required to keep the new cart, just as in the GroceryList exercise. The case-sensitive membership check comes from the ordinary string comparison.",
+      "zh": "每个特殊方法把一种语法映射到所存列表：`+` 复制列表并追加，len 统计数量，in 检查成员，索引则转发给列表。`__add__` 不修改原对象，因此要用第二次赋值接住新购物车，这与 GroceryList 练习一致。区分大小写的成员判断来自普通字符串比较。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 7 · 7_Dunder_Methods_filled.ipynb · cell 18",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class ShoppingCart:\n    def __init__(self, items):\n        self.items = items\n\n    def __add__(self, item):\n        # Write your code here\n        pass\n\n    def __len__(self):\n        # Write your code here\n        pass\n\n    def __contains__(self, item):\n        # Write your code here\n        pass\n\n    def __getitem__(self, index):\n        # Write your code here\n        pass\n",
+    "solution": "class ShoppingCart:\n    def __init__(self, items):\n        self.items = items\n\n    def __add__(self, item):\n        return ShoppingCart(self.items + [item])\n\n    def __len__(self):\n        return len(self.items)\n\n    def __contains__(self, item):\n        return item in self.items\n\n    def __getitem__(self, index):\n        return self.items[index]\n",
+    "tests": "cart = ShoppingCart([])\ncart = cart + \"bread\"\ncart = cart + \"milk\"\nassert len(cart) == 2\nassert \"milk\" in cart\nassert \"Milk\" not in cart\nassert cart[0] == \"bread\"\nold = ShoppingCart([\"bread\"])\nnew = old + \"milk\"\nassert len(old) == 1 and len(new) == 2\nassert len(ShoppingCart([])) == 0\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers two adds, exact membership, indexing, the unchanged original and an empty cart.",
+      "zh": "覆盖连续两次添加、精确成员判断、索引、原对象不变以及空购物车。"
+    }
+  }
+]
