@@ -212,6 +212,34 @@
       }
     },
     {
+      "id": "tutorial3",
+      "code": "T3",
+      "name": {
+        "en": "Tutorial 3",
+        "zh": "综合练习三"
+      },
+      "file": "Tutorial3_Solutions.ipynb",
+      "icon": "book",
+      "description": {
+        "en": "Practise classes, invoices and data sets with inheritance, private attributes and operator methods.",
+        "zh": "用类、私有属性、发票与数据集综合练习面向对象写法。"
+      }
+    },
+    {
+      "id": "tutorial4",
+      "code": "T4",
+      "name": {
+        "en": "Tutorial 4",
+        "zh": "综合练习四"
+      },
+      "file": "Tutorial4_Solutions.ipynb",
+      "icon": "book",
+      "description": {
+        "en": "Build generators, iterable data sets and polynomial classes, then prepare plotting data.",
+        "zh": "练习生成器、可迭代数据集与多项式类，并准备绘图数据。"
+      }
+    },
+    {
       "id": "tutorial5",
       "code": "T5",
       "name": {

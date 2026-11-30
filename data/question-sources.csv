@@ -899,6 +899,126 @@ T2-057,Tutorial2.ipynb,综合应用,code,1,Tutorial 2 · exercises 1–4; indepe
 T2-058,Tutorial2.ipynb,综合应用,code,1,Tutorial 2 · exercises 1–4; independent teaching variants,,adapted
 T2-059,Tutorial2.ipynb,综合应用,code,2,Tutorial 2 · exercises 1–4; independent teaching variants,,adapted
 T2-060,Tutorial2.ipynb,综合应用,code,2,Tutorial 2 · exercises 1–4; independent teaching variants,,adapted
+T3-001,Tutorial3_Solutions.ipynb,Car 类与私有属性,mcq,1,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 4,,adapted
+T3-002,Tutorial3_Solutions.ipynb,Car 类与私有属性,mcq,1,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 5,,adapted
+T3-003,Tutorial3_Solutions.ipynb,Car 类与私有属性,mcq,1,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 3,,adapted
+T3-004,Tutorial3_Solutions.ipynb,Car 类与私有属性,mcq,1,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 4,,adapted
+T3-005,Tutorial3_Solutions.ipynb,Car 类与私有属性,mcq,2,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 4,,adapted
+T3-006,Tutorial3_Solutions.ipynb,Car 类与私有属性,mcq,2,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 4,,adapted
+T3-007,Tutorial3_Solutions.ipynb,Invoice 的 due/pay/late,mcq,1,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 7,,adapted
+T3-008,Tutorial3_Solutions.ipynb,Invoice 的 due/pay/late,mcq,1,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 8,,adapted
+T3-009,Tutorial3_Solutions.ipynb,Invoice 的 due/pay/late,mcq,1,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 8,,adapted
+T3-010,Tutorial3_Solutions.ipynb,Invoice 的 due/pay/late,mcq,2,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 8,,adapted
+T3-011,Tutorial3_Solutions.ipynb,Invoice 的 due/pay/late,mcq,2,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 7,,adapted
+T3-012,Tutorial3_Solutions.ipynb,Invoice 的 due/pay/late,mcq,3,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 9,,adapted
+T3-013,Tutorial3_Solutions.ipynb,发票相加,mcq,1,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 13,,adapted
+T3-014,Tutorial3_Solutions.ipynb,发票相加,mcq,1,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 12,,adapted
+T3-015,Tutorial3_Solutions.ipynb,发票相加,mcq,1,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 13,,adapted
+T3-016,Tutorial3_Solutions.ipynb,发票相加,mcq,2,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 12,,adapted
+T3-017,Tutorial3_Solutions.ipynb,发票相加,mcq,2,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 12,,adapted
+T3-018,Tutorial3_Solutions.ipynb,发票相加,mcq,3,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 13,,adapted
+T3-019,Tutorial3_Solutions.ipynb,DataSample 与类变量,mcq,1,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 17,,adapted
+T3-020,Tutorial3_Solutions.ipynb,DataSample 与类变量,mcq,1,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 17,,adapted
+T3-021,Tutorial3_Solutions.ipynb,DataSample 与类变量,mcq,1,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 17,,adapted
+T3-022,Tutorial3_Solutions.ipynb,DataSample 与类变量,mcq,2,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 16,,adapted
+T3-023,Tutorial3_Solutions.ipynb,DataSample 与类变量,mcq,2,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 17,,adapted
+T3-024,Tutorial3_Solutions.ipynb,DataSample 与类变量,mcq,3,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 17,,adapted
+T3-025,Tutorial3_Solutions.ipynb,DataSet 与集合,mcq,1,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 17,,adapted
+T3-026,Tutorial3_Solutions.ipynb,DataSet 与集合,mcq,1,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 16,,adapted
+T3-027,Tutorial3_Solutions.ipynb,DataSet 与集合,mcq,1,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 17,,adapted
+T3-028,Tutorial3_Solutions.ipynb,DataSet 与集合,mcq,2,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 17,,adapted
+T3-029,Tutorial3_Solutions.ipynb,DataSet 与集合,mcq,3,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 18,,adapted
+T3-030,Tutorial3_Solutions.ipynb,特殊方法,mcq,1,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 12,,adapted
+T3-031,Tutorial3_Solutions.ipynb,特殊方法,mcq,1,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 17,,adapted
+T3-032,Tutorial3_Solutions.ipynb,特殊方法,mcq,2,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 9,,adapted
+T3-033,Tutorial3_Solutions.ipynb,特殊方法,mcq,3,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 12,,adapted
+T3-034,Tutorial3_Solutions.ipynb,综合应用,mcq,1,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 3,,adapted
+T3-035,Tutorial3_Solutions.ipynb,综合应用,mcq,2,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 16,,adapted
+T3-036,Tutorial3_Solutions.ipynb,综合应用,mcq,1,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 18,,adapted
+T3-037,Tutorial3_Solutions.ipynb,Car 类与私有属性,code,1,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 4,,adapted
+T3-038,Tutorial3_Solutions.ipynb,Car 类与私有属性,code,1,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 5,,adapted
+T3-039,Tutorial3_Solutions.ipynb,Car 类与私有属性,code,2,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 4,,adapted
+T3-040,Tutorial3_Solutions.ipynb,Invoice 的 due/pay/late,code,1,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 8,,adapted
+T3-041,Tutorial3_Solutions.ipynb,Invoice 的 due/pay/late,code,2,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 8,,adapted
+T3-042,Tutorial3_Solutions.ipynb,Invoice 的 due/pay/late,code,2,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 9,,adapted
+T3-043,Tutorial3_Solutions.ipynb,发票相加,code,1,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 13,,adapted
+T3-044,Tutorial3_Solutions.ipynb,发票相加,code,3,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 11,,adapted
+T3-045,Tutorial3_Solutions.ipynb,发票相加,code,2,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 12,,adapted
+T3-046,Tutorial3_Solutions.ipynb,DataSample 与类变量,code,1,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 17,,adapted
+T3-047,Tutorial3_Solutions.ipynb,DataSample 与类变量,code,2,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 18,,adapted
+T3-048,Tutorial3_Solutions.ipynb,DataSample 与类变量,code,3,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 17,,adapted
+T3-049,Tutorial3_Solutions.ipynb,DataSet 与集合,code,1,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 17,,adapted
+T3-050,Tutorial3_Solutions.ipynb,DataSet 与集合,code,1,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 18,,adapted
+T3-051,Tutorial3_Solutions.ipynb,DataSet 与集合,code,2,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 18,,adapted
+T3-052,Tutorial3_Solutions.ipynb,DataSet 与集合,code,3,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 16,,adapted
+T3-053,Tutorial3_Solutions.ipynb,特殊方法,code,1,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 12,,adapted
+T3-054,Tutorial3_Solutions.ipynb,特殊方法,code,2,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 12,,adapted
+T3-055,Tutorial3_Solutions.ipynb,特殊方法,code,3,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 12,,adapted
+T3-056,Tutorial3_Solutions.ipynb,综合应用,code,1,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 5,,adapted
+T3-057,Tutorial3_Solutions.ipynb,综合应用,code,1,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 18,,adapted
+T3-058,Tutorial3_Solutions.ipynb,综合应用,code,2,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 13,,adapted
+T3-059,Tutorial3_Solutions.ipynb,综合应用,code,2,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 18,,adapted
+T3-060,Tutorial3_Solutions.ipynb,综合应用,code,3,Tutorial 3 · Tutorial3_Solutions.ipynb · cell 9,,adapted
+T4-001,Tutorial4_Solutions.ipynb,斐波那契生成器,mcq,1,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 4,,adapted
+T4-002,Tutorial4_Solutions.ipynb,斐波那契生成器,mcq,1,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 3,,adapted
+T4-003,Tutorial4_Solutions.ipynb,斐波那契生成器,mcq,1,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 5,,adapted
+T4-004,Tutorial4_Solutions.ipynb,斐波那契生成器,mcq,2,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 4,,adapted
+T4-005,Tutorial4_Solutions.ipynb,斐波那契生成器,mcq,3,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 4,,adapted
+T4-006,Tutorial4_Solutions.ipynb,迭代器协议,mcq,1,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 7,,adapted
+T4-007,Tutorial4_Solutions.ipynb,迭代器协议,mcq,1,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 8,,adapted
+T4-008,Tutorial4_Solutions.ipynb,迭代器协议,mcq,2,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 7,,adapted
+T4-009,Tutorial4_Solutions.ipynb,迭代器协议,mcq,1,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 8,,adapted
+T4-010,Tutorial4_Solutions.ipynb,迭代器协议,mcq,2,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 8,,adapted
+T4-011,Tutorial4_Solutions.ipynb,迭代器协议,mcq,3,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 7,,adapted
+T4-012,Tutorial4_Solutions.ipynb,可迭代的DataSet,mcq,1,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 9,,adapted
+T4-013,Tutorial4_Solutions.ipynb,可迭代的DataSet,mcq,2,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 8,,adapted
+T4-014,Tutorial4_Solutions.ipynb,可迭代的DataSet,mcq,2,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 10,,adapted
+T4-015,Tutorial4_Solutions.ipynb,可迭代的DataSet,mcq,2,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 8,,adapted
+T4-016,Tutorial4_Solutions.ipynb,可迭代的DataSet,mcq,3,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 10,,adapted
+T4-017,Tutorial4_Solutions.ipynb,多项式对象,mcq,1,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 14,,adapted
+T4-018,Tutorial4_Solutions.ipynb,多项式对象,mcq,1,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 16,,adapted
+T4-019,Tutorial4_Solutions.ipynb,多项式对象,mcq,1,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 13,,adapted
+T4-020,Tutorial4_Solutions.ipynb,多项式对象,mcq,1,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 14,,adapted
+T4-021,Tutorial4_Solutions.ipynb,多项式对象,mcq,2,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 13,,adapted
+T4-022,Tutorial4_Solutions.ipynb,线性函数与继承,mcq,1,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 15,,adapted
+T4-023,Tutorial4_Solutions.ipynb,线性函数与继承,mcq,1,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 16,,adapted
+T4-024,Tutorial4_Solutions.ipynb,线性函数与继承,mcq,1,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 15,,adapted
+T4-025,Tutorial4_Solutions.ipynb,线性函数与继承,mcq,2,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 16,,adapted
+T4-026,Tutorial4_Solutions.ipynb,线性函数与继承,mcq,2,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 15,,adapted
+T4-027,Tutorial4_Solutions.ipynb,绘图数据与API,mcq,1,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 19,,adapted
+T4-028,Tutorial4_Solutions.ipynb,绘图数据与API,mcq,1,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 19,,adapted
+T4-029,Tutorial4_Solutions.ipynb,绘图数据与API,mcq,1,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 19,,adapted
+T4-030,Tutorial4_Solutions.ipynb,绘图数据与API,mcq,1,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 19,,adapted
+T4-031,Tutorial4_Solutions.ipynb,绘图数据与API,mcq,2,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 19,,adapted
+T4-032,Tutorial4_Solutions.ipynb,绘图数据与API,mcq,2,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 18,,adapted
+T4-033,Tutorial4_Solutions.ipynb,综合应用,mcq,1,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 5,,adapted
+T4-034,Tutorial4_Solutions.ipynb,综合应用,mcq,1,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 19,,adapted
+T4-035,Tutorial4_Solutions.ipynb,综合应用,mcq,2,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 5,,adapted
+T4-036,Tutorial4_Solutions.ipynb,综合应用,mcq,3,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 19,,adapted
+T4-037,Tutorial4_Solutions.ipynb,斐波那契生成器,code,1,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 4,,adapted
+T4-038,Tutorial4_Solutions.ipynb,斐波那契生成器,code,1,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 5,,adapted
+T4-039,Tutorial4_Solutions.ipynb,斐波那契生成器,code,1,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 5,,adapted
+T4-040,Tutorial4_Solutions.ipynb,斐波那契生成器,code,2,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 4,,adapted
+T4-041,Tutorial4_Solutions.ipynb,迭代器协议,code,1,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 7,,adapted
+T4-042,Tutorial4_Solutions.ipynb,迭代器协议,code,2,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 7,,adapted
+T4-043,Tutorial4_Solutions.ipynb,迭代器协议,code,2,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 7,,adapted
+T4-044,Tutorial4_Solutions.ipynb,迭代器协议,code,3,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 10,,adapted
+T4-045,Tutorial4_Solutions.ipynb,可迭代的DataSet,code,2,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 8,,adapted
+T4-046,Tutorial4_Solutions.ipynb,可迭代的DataSet,code,3,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 10,,adapted
+T4-047,Tutorial4_Solutions.ipynb,可迭代的DataSet,code,2,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 11,,adapted
+T4-048,Tutorial4_Solutions.ipynb,多项式对象,code,1,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 14,,adapted
+T4-049,Tutorial4_Solutions.ipynb,多项式对象,code,2,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 14,,adapted
+T4-050,Tutorial4_Solutions.ipynb,多项式对象,code,1,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 16,,adapted
+T4-051,Tutorial4_Solutions.ipynb,多项式对象,code,3,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 13,,adapted
+T4-052,Tutorial4_Solutions.ipynb,线性函数与继承,code,1,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 15,,adapted
+T4-053,Tutorial4_Solutions.ipynb,线性函数与继承,code,2,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 15,,adapted
+T4-054,Tutorial4_Solutions.ipynb,线性函数与继承,code,3,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 15,,adapted
+T4-055,Tutorial4_Solutions.ipynb,绘图数据与API,code,1,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 19,,adapted
+T4-056,Tutorial4_Solutions.ipynb,绘图数据与API,code,1,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 19,,adapted
+T4-057,Tutorial4_Solutions.ipynb,绘图数据与API,code,1,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 19,,adapted
+T4-058,Tutorial4_Solutions.ipynb,绘图数据与API,code,3,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 18,,adapted
+T4-059,Tutorial4_Solutions.ipynb,综合应用,code,2,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 5,,adapted
+T4-060,Tutorial4_Solutions.ipynb,综合应用,code,3,Tutorial 4 · Tutorial4_Solutions.ipynb · cell 4,,adapted
 T5-001,Tutorial5_Solutions.ipynb,发票与小数逗号,mcq,1,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 5,,adapted
 T5-002,Tutorial5_Solutions.ipynb,发票与小数逗号,mcq,1,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 7,,adapted
 T5-003,Tutorial5_Solutions.ipynb,发票与小数逗号,mcq,2,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 6,,adapted

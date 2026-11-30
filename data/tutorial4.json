@@ -1,0 +1,2853 @@
+[
+  {
+    "id": "T4-001",
+    "chapter": "tutorial4",
+    "topic": "fibonacci",
+    "topicLabel": {
+      "en": "Fibonacci generators",
+      "zh": "斐波那契生成器"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "First six values",
+      "zh": "前六个数值"
+    },
+    "prompt": {
+      "en": "What does this code print?\n```python\ndef fibonacci_numbers(n):\n    a, b = 0, 1\n    for _ in range(n):\n        yield a\n        a, b = b, a + b\n\nprint(list(fibonacci_numbers(6)))\n```",
+      "zh": "下面的代码输出什么？\n```python\ndef fibonacci_numbers(n):\n    a, b = 0, 1\n    for _ in range(n):\n        yield a\n        a, b = b, a + b\n\nprint(list(fibonacci_numbers(6)))\n```"
+    },
+    "explanation": {
+      "en": "The loop runs six times and yields `a` before the simultaneous update, so the output is 0, 1, 1, 2, 3, 5. The sequence starts with F0 = 0; starting at 1 or dropping the repeated 1 are the two usual mistakes.",
+      "zh": "循环执行六轮，每轮先产出当前的 a，再做同时赋值，所以得到 0、1、1、2、3、5。序列从 F0=0 开始；把首项当成 1 或漏掉重复的 1 是最常见的两个错误。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 4",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "[0, 1, 1, 2, 3, 5]",
+        "zh": "[0, 1, 1, 2, 3, 5]"
+      },
+      {
+        "en": "[1, 1, 2, 3, 5, 8]",
+        "zh": "[1, 1, 2, 3, 5, 8]"
+      },
+      {
+        "en": "[0, 1, 2, 3, 5, 8]",
+        "zh": "[0, 1, 2, 3, 5, 8]"
+      },
+      {
+        "en": "[0, 1, 1, 2, 3, 5, 8]",
+        "zh": "[0, 1, 1, 2, 3, 5, 8]"
+      }
+    ],
+    "answer": 0,
+    "verification": "def fibonacci_numbers(n):\n    a, b = 0, 1\n    for _ in range(n):\n        yield a\n        a, b = b, a + b\nassert list(fibonacci_numbers(6)) == [0, 1, 1, 2, 3, 5]\nassert list(fibonacci_numbers(3)) == [0, 1, 1]\n"
+  },
+  {
+    "id": "T4-002",
+    "chapter": "tutorial4",
+    "topic": "fibonacci",
+    "topicLabel": {
+      "en": "Fibonacci generators",
+      "zh": "斐波那契生成器"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Calling it first",
+      "zh": "先调用再迭代"
+    },
+    "prompt": {
+      "en": "A function body contains `yield`. Right after the line `g = fibonacci_numbers(20)` runs, before any `next()` or `for` loop, what is `g`?",
+      "zh": "某函数体里含有 yield。执行完 g = fibonacci_numbers(20) 这一行、还没开始任何 next() 或 for 循环时，g 是什么？"
+    },
+    "explanation": {
+      "en": "Calling a generator function executes no body code; it only creates a generator object. The body starts on the first `next()`, which is also why `list()` is needed to see the values. It never returns a plain list by itself.",
+      "zh": "生成器函数被调用时不会执行函数体，只创建一个生成器对象；函数体在第一次 next() 时才启动。所以必须用 list() 之类的操作才能看到数值，它不会自己返回列表。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 3",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "A list that already holds the first 20 Fibonacci numbers",
+        "zh": "A list that already holds the first 20 Fibonacci numbers"
+      },
+      {
+        "en": "A generator object whose body has not started yet",
+        "zh": "A generator object whose body has not started yet"
+      },
+      {
+        "en": "`None`, because a function containing `yield` returns nothing",
+        "zh": "`None`, because a function containing `yield` returns nothing"
+      },
+      {
+        "en": "The integer 0, the first Fibonacci number",
+        "zh": "The integer 0, the first Fibonacci number"
+      }
+    ],
+    "answer": 1,
+    "verification": "started = []\ndef gen():\n    started.append('body')\n    yield 1\ng = gen()\nassert started == []\nassert hasattr(g, '__next__')\nassert next(g) == 1\nassert started == ['body']\n"
+  },
+  {
+    "id": "T4-003",
+    "chapter": "tutorial4",
+    "topic": "fibonacci",
+    "topicLabel": {
+      "en": "Fibonacci generators",
+      "zh": "斐波那契生成器"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Nothing left to yield",
+      "zh": "取完之后"
+    },
+    "prompt": {
+      "en": "`g = fibonacci_numbers(2)` yields 0 and 1. What does the third `next(g)` call raise?",
+      "zh": "g = fibonacci_numbers(2) 依次产出 0 和 1。第三次调用 next(g) 会抛出什么？"
+    },
+    "explanation": {
+      "en": "When a generator function finishes, its iterator raises `StopIteration`; that exception is the normal signal a `for` loop uses to stop. It is not `IndexError`, and the call does not return `None`.",
+      "zh": "生成器函数执行完毕后，迭代器会抛出 StopIteration，这正是 for 循环正常结束的信号。它不是 IndexError，也不会返回 None；误以为会得到 None 是常见错误。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 5",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`TypeError`",
+        "zh": "`TypeError`"
+      },
+      {
+        "en": "`None` is returned",
+        "zh": "`None` is returned"
+      },
+      {
+        "en": "`StopIteration`",
+        "zh": "`StopIteration`"
+      },
+      {
+        "en": "`IndexError`",
+        "zh": "`IndexError`"
+      }
+    ],
+    "answer": 2,
+    "verification": "def gen():\n    yield 0\n    yield 1\ng = gen()\nassert [next(g), next(g)] == [0, 1]\ntry:\n    next(g)\nexcept StopIteration:\n    finished = True\nelse:\n    finished = False\nassert finished\n"
+  },
+  {
+    "id": "T4-004",
+    "chapter": "tutorial4",
+    "topic": "fibonacci",
+    "topicLabel": {
+      "en": "Fibonacci generators",
+      "zh": "斐波那契生成器"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Stop below ten",
+      "zh": "小于十才产出"
+    },
+    "prompt": {
+      "en": "What does this generator produce for `n = 10`?\n```python\ndef fib_below(n):\n    a, b = 0, 1\n    while a < n:\n        yield a\n        a, b = b, a + b\n\nprint(list(fib_below(10)))\n```",
+      "zh": "当 n = 10 时，这个生成器产出什么？\n```python\ndef fib_below(n):\n    a, b = 0, 1\n    while a < n:\n        yield a\n        a, b = b, a + b\n\nprint(list(fib_below(10)))\n```"
+    },
+    "explanation": {
+      "en": "`while a < n` is tested before each yield, so the loop stops at 8; 13 is computed into `b` but never yielded. The condition checks the value that is about to be produced, not the next one.",
+      "zh": "while a < n 在每次产出前检查，所以最后一个产出是 8；13 虽被算进 b，却不会再被产出。条件检查的是当前要产出的值，而不是下一个值，因此列表在小于上限处停止。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 4",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "[0, 1, 1, 2, 3, 5, 8, 13]",
+        "zh": "[0, 1, 1, 2, 3, 5, 8, 13]"
+      },
+      {
+        "en": "[1, 1, 2, 3, 5, 8]",
+        "zh": "[1, 1, 2, 3, 5, 8]"
+      },
+      {
+        "en": "[0, 1, 2, 3, 5, 8]",
+        "zh": "[0, 1, 2, 3, 5, 8]"
+      },
+      {
+        "en": "[0, 1, 1, 2, 3, 5, 8]",
+        "zh": "[0, 1, 1, 2, 3, 5, 8]"
+      }
+    ],
+    "answer": 3,
+    "verification": "def fib_below(n):\n    a, b = 0, 1\n    while a < n:\n        yield a\n        a, b = b, a + b\nassert list(fib_below(10)) == [0, 1, 1, 2, 3, 5, 8]\nassert list(fib_below(1)) == [0]\n"
+  },
+  {
+    "id": "T4-005",
+    "chapter": "tutorial4",
+    "topic": "fibonacci",
+    "topicLabel": {
+      "en": "Fibonacci generators",
+      "zh": "斐波那契生成器"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "The split update",
+      "zh": "拆开的变量更新"
+    },
+    "prompt": {
+      "en": "The pair update was split into two statements. What does this print?\n```python\ndef broken(n):\n    a, b = 0, 1\n    out = []\n    for _ in range(n):\n        out.append(a)\n        a = b\n        b = a + b\n    return out\n\nprint(broken(5))\n```",
+      "zh": "成对更新被拆成了两条语句。下面代码输出什么？\n```python\ndef broken(n):\n    a, b = 0, 1\n    out = []\n    for _ in range(n):\n        out.append(a)\n        a = b\n        b = a + b\n    return out\n\nprint(broken(5))\n```"
+    },
+    "explanation": {
+      "en": "Sequential assignments overwrite `a` before `b` is computed, so the old `a` is lost and each new value doubles the previous one: 0, 1, 2, 4, 8. The simultaneous form `a, b = b, a + b` evaluates the right side first and keeps true Fibonacci values.",
+      "zh": "两条赋值语句先覆盖 a，再计算 b，旧的 a 已经丢失，于是每一项是前一项的两倍：0、1、2、4、8。写成 a, b = b, a + b 会先算右边再同时赋值，才能保持斐波那契关系。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 4",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "[0, 1, 2, 4, 8]",
+        "zh": "[0, 1, 2, 4, 8]"
+      },
+      {
+        "en": "[0, 1, 2, 3, 5]",
+        "zh": "[0, 1, 2, 3, 5]"
+      },
+      {
+        "en": "[1, 2, 4, 8, 16]",
+        "zh": "[1, 2, 4, 8, 16]"
+      },
+      {
+        "en": "[0, 1, 1, 2, 3]",
+        "zh": "[0, 1, 1, 2, 3]"
+      }
+    ],
+    "answer": 0,
+    "verification": "def broken(n):\n    a, b = 0, 1\n    out = []\n    for _ in range(n):\n        out.append(a)\n        a = b\n        b = a + b\n    return out\nassert broken(5) == [0, 1, 2, 4, 8]\nassert broken(3) == [0, 1, 2]\n"
+  },
+  {
+    "id": "T4-006",
+    "chapter": "tutorial4",
+    "topic": "iter-protocol",
+    "topicLabel": {
+      "en": "Iterator protocol",
+      "zh": "迭代器协议"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "What the loop calls",
+      "zh": "循环调用的方法"
+    },
+    "prompt": {
+      "en": "For `for item in obj:` to start, `obj` must be iterable. Which method must `obj` define?",
+      "zh": "要让 for item in obj: 能够开始，obj 必须可迭代。它需要定义哪个方法？"
+    },
+    "explanation": {
+      "en": "The `for` statement calls `iter(obj)`, which runs `obj.__iter__()` and expects an iterator back. `__next__` belongs to the iterator that `__iter__` returns, while `__len__` and `__str__` are unrelated to looping.",
+      "zh": "for 语句会调用 iter(obj)，也就是执行 obj.__iter__() 并期望得到一个迭代器。__next__ 属于 __iter__ 返回的那个迭代器；__len__ 和 __str__ 与循环无关。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 7",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`__next__` only",
+        "zh": "`__next__` only"
+      },
+      {
+        "en": "`__iter__`",
+        "zh": "`__iter__`"
+      },
+      {
+        "en": "`__len__`",
+        "zh": "`__len__`"
+      },
+      {
+        "en": "`__str__`",
+        "zh": "`__str__`"
+      }
+    ],
+    "answer": 1,
+    "verification": "class Box:\n    def __init__(self, items):\n        self.items = items\n    def __iter__(self):\n        return iter(self.items)\nassert list(Box([1, 2])) == [1, 2]\n"
+  },
+  {
+    "id": "T4-007",
+    "chapter": "tutorial4",
+    "topic": "iter-protocol",
+    "topicLabel": {
+      "en": "Iterator protocol",
+      "zh": "迭代器协议"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Two next calls",
+      "zh": "连续两次取值"
+    },
+    "prompt": {
+      "en": "What is printed?\n```python\nscores = [7, 8, 9]\nit = iter(scores)\nprint(next(it))\nprint(next(it))\n```",
+      "zh": "下面代码打印什么？\n```python\nscores = [7, 8, 9]\nit = iter(scores)\nprint(next(it))\nprint(next(it))\n```"
+    },
+    "explanation": {
+      "en": "The iterator returned by `iter` keeps its own cursor. Every `next` moves that cursor forward once, so the calls return 7 and then 8; the list itself is neither consumed nor copied.",
+      "zh": "iter 返回的迭代器内部维护自己的游标，每调用一次 next 游标前进一格，所以依次得到 7、8。列表本身既不会被消耗，也不会被复制。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "8 then 9",
+        "zh": "先 8 再 9"
+      },
+      {
+        "en": "7, then `StopIteration`",
+        "zh": "先 7，然后抛 StopIteration"
+      },
+      {
+        "en": "7 then 8",
+        "zh": "先 7 再 8"
+      },
+      {
+        "en": "7 then 7",
+        "zh": "先 7 再 7"
+      }
+    ],
+    "answer": 2,
+    "verification": "import contextlib, io\nsource = 'scores = [7, 8, 9]\\nit = iter(scores)\\nprint(next(it))\\nprint(next(it))'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == '7\\n8\\n'\n"
+  },
+  {
+    "id": "T4-008",
+    "chapter": "tutorial4",
+    "topic": "iter-protocol",
+    "topicLabel": {
+      "en": "Iterator protocol",
+      "zh": "迭代器协议"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Counting down twice",
+      "zh": "倒计数跑两遍"
+    },
+    "prompt": {
+      "en": "A class implements both protocol methods. What does this print?\n```python\nclass Countdown:\n    def __init__(self, start):\n        self.start = start\n        self.current = start\n\n    def __iter__(self):\n        self.current = self.start\n        return self\n\n    def __next__(self):\n        if self.current == 0:\n            raise StopIteration\n        self.current -= 1\n        return self.current + 1\n\nc = Countdown(3)\nprint(list(c))\nprint(list(c))\n```",
+      "zh": "某个类实现了迭代协议的两个方法。下面代码输出什么？\n```python\nclass Countdown:\n    def __init__(self, start):\n        self.start = start\n        self.current = start\n\n    def __iter__(self):\n        self.current = self.start\n        return self\n\n    def __next__(self):\n        if self.current == 0:\n            raise StopIteration\n        self.current -= 1\n        return self.current + 1\n\nc = Countdown(3)\nprint(list(c))\nprint(list(c))\n```"
+    },
+    "explanation": {
+      "en": "`__iter__` resets `current` before returning `self`, so each new loop restarts from the beginning. Without that reset the second `list()` would be empty, because the object was already exhausted by the first loop.",
+      "zh": "__iter__ 在返回 self 之前把 current 重置，所以每次新循环都从头开始；如果没有这行重置，第一次循环已耗尽对象，第二次 list() 只会得到空列表。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 7",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "[3, 2, 1] then []",
+        "zh": "[3, 2, 1] 和 []"
+      },
+      {
+        "en": "[2, 1, 0] then [2, 1, 0]",
+        "zh": "[2, 1, 0] 和 [2, 1, 0]"
+      },
+      {
+        "en": "TypeError: object is not iterable",
+        "zh": "TypeError：对象不可迭代"
+      },
+      {
+        "en": "[3, 2, 1] then [3, 2, 1]",
+        "zh": "[3, 2, 1] 和 [3, 2, 1]"
+      }
+    ],
+    "answer": 3,
+    "verification": "class Countdown:\n    def __init__(self, start):\n        self.start = start\n        self.current = start\n    def __iter__(self):\n        self.current = self.start\n        return self\n    def __next__(self):\n        if self.current == 0:\n            raise StopIteration\n        self.current -= 1\n        return self.current + 1\nc = Countdown(3)\nassert list(c) == [3, 2, 1]\nassert list(c) == [3, 2, 1]\n"
+  },
+  {
+    "id": "T4-009",
+    "chapter": "tutorial4",
+    "topic": "iter-protocol",
+    "topicLabel": {
+      "en": "Iterator protocol",
+      "zh": "迭代器协议"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Iterable, not iterator",
+      "zh": "可迭代不是迭代器"
+    },
+    "prompt": {
+      "en": "What happens when this code runs?\n```python\nvalues = [4, 5, 6]\nprint(next(values))\n```",
+      "zh": "这段代码运行时会怎样？\n```python\nvalues = [4, 5, 6]\nprint(next(values))\n```"
+    },
+    "explanation": {
+      "en": "A list is iterable but not an iterator: it defines `__iter__` but not `__next__`. `next()` requires the object returned by `iter(values)`, so passing the list itself raises `TypeError`.",
+      "zh": "列表是可迭代对象而不是迭代器：它有 __iter__，却没有 __next__。next() 要求传入 iter(values) 返回的那个对象，直接传列表会抛 TypeError。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "TypeError: 'list' object is not an iterator",
+        "zh": "TypeError：list 对象不是迭代器"
+      },
+      {
+        "en": "It prints 4, and 5 on the next call.",
+        "zh": "先打印 4，再调用会打印 5。"
+      },
+      {
+        "en": "It prints nothing because the list is empty.",
+        "zh": "什么都不打印，因为列表是空的。"
+      },
+      {
+        "en": "It prints 4.",
+        "zh": "打印 4。"
+      }
+    ],
+    "answer": 0,
+    "verification": "values = [4, 5, 6]\nassert hasattr(values, '__iter__')\nassert not hasattr(values, '__next__')\ntry:\n    next(values)\nexcept TypeError:\n    ok = True\nelse:\n    ok = False\nassert ok\n"
+  },
+  {
+    "id": "T4-010",
+    "chapter": "tutorial4",
+    "topic": "iter-protocol",
+    "topicLabel": {
+      "en": "Iterator protocol",
+      "zh": "迭代器协议"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "A used-up iterator",
+      "zh": "已经用尽的迭代器"
+    },
+    "prompt": {
+      "en": "What is printed?\n```python\nit = iter([1, 2, 3])\nprint(list(it))\nprint(list(it))\n```",
+      "zh": "下面代码打印什么？\n```python\nit = iter([1, 2, 3])\nprint(list(it))\nprint(list(it))\n```"
+    },
+    "explanation": {
+      "en": "An iterator can only be consumed once; after the first `list()` it is exhausted and the second call sees no values. To loop twice you must ask the original container for a fresh iterator again.",
+      "zh": "迭代器只能被消费一次：第一次 list() 之后它已耗尽，第二次调用看不到任何值。想循环两次，必须重新对原始容器调用 iter() 取得新的迭代器。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "[1, 2, 3] then [1, 2, 3]",
+        "zh": "[1, 2, 3] 和 [1, 2, 3]"
+      },
+      {
+        "en": "[1, 2, 3] then []",
+        "zh": "[1, 2, 3] 和 []"
+      },
+      {
+        "en": "[] then [1, 2, 3]",
+        "zh": "[] 和 [1, 2, 3]"
+      },
+      {
+        "en": "TypeError on the second `list()`",
+        "zh": "第二次 list() 时抛 TypeError"
+      }
+    ],
+    "answer": 1,
+    "verification": "it = iter([1, 2, 3])\nassert list(it) == [1, 2, 3]\nassert list(it) == []\n"
+  },
+  {
+    "id": "T4-011",
+    "chapter": "tutorial4",
+    "topic": "iter-protocol",
+    "topicLabel": {
+      "en": "Iterator protocol",
+      "zh": "迭代器协议"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "The wrong return type",
+      "zh": "返回了错误的对象"
+    },
+    "prompt": {
+      "en": "What happens when the loop starts?\n```python\nclass Team:\n    def __init__(self, names):\n        self.names = names\n\n    def __iter__(self):\n        return self.names\n\nfor name in Team([\"Ann\", \"Bob\"]):\n    print(name)\n```",
+      "zh": "循环开始时会发生什么？\n```python\nclass Team:\n    def __init__(self, names):\n        self.names = names\n\n    def __iter__(self):\n        return self.names\n\nfor name in Team([\"Ann\", \"Bob\"]):\n    print(name)\n```"
+    },
+    "explanation": {
+      "en": "`__iter__` must return an iterator, but a list only has `__iter__`, not `__next__`; `iter()` therefore raises `TypeError` about a non-iterator return. Returning `iter(self.names)` or making the method a generator fixes it.",
+      "zh": "__iter__ 必须返回迭代器，而列表只有 __iter__、没有 __next__，于是 iter() 会抛出“返回值不是迭代器”的 TypeError。改成 return iter(self.names)，或把该方法写成生成器即可。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 7",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "It prints Ann and Bob.",
+        "zh": "正常打印 Ann 和 Bob。"
+      },
+      {
+        "en": "Nothing is printed; the loop ends immediately.",
+        "zh": "什么都不打印，循环立刻结束。"
+      },
+      {
+        "en": "TypeError: iter() returned non-iterator of type 'list'",
+        "zh": "TypeError：iter() 返回了非迭代器 list"
+      },
+      {
+        "en": "AttributeError: 'Team' object has no attribute '__iter__'",
+        "zh": "AttributeError：Team 没有 __iter__"
+      }
+    ],
+    "answer": 2,
+    "verification": "class Team:\n    def __init__(self, names):\n        self.names = names\n    def __iter__(self):\n        return self.names\ntry:\n    iter(Team(['Ann', 'Bob']))\nexcept TypeError:\n    ok = True\nelse:\n    ok = False\nassert ok\n"
+  },
+  {
+    "id": "T4-012",
+    "chapter": "tutorial4",
+    "topic": "dataset-iter",
+    "topicLabel": {
+      "en": "Iterable DataSet",
+      "zh": "可迭代的DataSet"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Length of the set",
+      "zh": "数据集里的样本数"
+    },
+    "prompt": {
+      "en": "A `DataSet` stores four `DataSample` objects. Which method does `len(dataset)` use, and what does it return?",
+      "zh": "某个 DataSet 存放了四个 DataSample 对象。len(dataset) 会调用哪个方法、返回什么？"
+    },
+    "explanation": {
+      "en": "`len()` looks up `__len__` on the object and returns whatever that method reports. Iteration is a separate protocol; `__next__` belongs to iterators, and `__str__` only affects printing.",
+      "zh": "len() 会调用对象的 __len__ 并返回它报告的值。迭代是另一套协议；__next__ 属于迭代器，而 __str__ 只影响打印显示，二者都与 len 无关。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 9",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`__next__`; it returns 3, the last index.",
+        "zh": "__next__；返回最后一个下标 3。"
+      },
+      {
+        "en": "`__str__`; it returns the formatted table.",
+        "zh": "__str__；返回格式化后的表格。"
+      },
+      {
+        "en": "`__iter__`; it returns 4 because a loop can visit four samples.",
+        "zh": "__iter__；因为循环能访问四个样本，所以返回 4。"
+      },
+      {
+        "en": "`__len__`; it returns the number of stored samples, 4.",
+        "zh": "__len__；返回已存样本的数量 4。"
+      }
+    ],
+    "answer": 3,
+    "verification": "class DataSet:\n    def __init__(self):\n        self.samples = [1, 2, 3, 4]\n    def __len__(self):\n        return len(self.samples)\nassert len(DataSet()) == 4\n"
+  },
+  {
+    "id": "T4-013",
+    "chapter": "tutorial4",
+    "topic": "dataset-iter",
+    "topicLabel": {
+      "en": "Iterable DataSet",
+      "zh": "可迭代的DataSet"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Resetting the cursor",
+      "zh": "重置游标"
+    },
+    "prompt": {
+      "en": "In the index-based `DataSet`, `__iter__` starts with `self.__index = 0` and then returns `self`. Why is the reset needed?",
+      "zh": "在索引式 DataSet 中，__iter__ 先把 self.__index 设为 0，再返回 self。为什么需要这步重置？"
+    },
+    "explanation": {
+      "en": "The index is a cursor stored on the object. A completed loop leaves it at the end, so without the reset a second loop would immediately stop; resetting makes the data set restartable.",
+      "zh": "索引是保存在对象上的游标，一轮循环结束后它停在末尾。若不重置，第二次循环会立刻结束；重置才能让同一个数据集被反复遍历。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "So that every new loop starts at the first sample again.",
+        "zh": "让每次新循环都重新从第一个样本开始。"
+      },
+      {
+        "en": "To delete the samples added by the previous loop.",
+        "zh": "为了删除上一轮循环添加的样本。"
+      },
+      {
+        "en": "Because `__next__` cannot run while the index is zero.",
+        "zh": "因为索引为 0 时 __next__ 无法运行。"
+      },
+      {
+        "en": "To sort the samples before the loop starts.",
+        "zh": "为了在循环开始前给样本排序。"
+      }
+    ],
+    "answer": 0,
+    "verification": "class DataSet:\n    def __init__(self):\n        self.samples = [1, 2, 3]\n        self.index = 0\n    def __iter__(self):\n        self.index = 0\n        return self\n    def __next__(self):\n        if self.index >= len(self.samples):\n            raise StopIteration\n        value = self.samples[self.index]\n        self.index += 1\n        return value\nds = DataSet()\nassert list(ds) == [1, 2, 3]\nassert list(ds) == [1, 2, 3]\n"
+  },
+  {
+    "id": "T4-014",
+    "chapter": "tutorial4",
+    "topic": "dataset-iter",
+    "topicLabel": {
+      "en": "Iterable DataSet",
+      "zh": "可迭代的DataSet"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Generator alternative",
+      "zh": "改用生成器版本"
+    },
+    "prompt": {
+      "en": "The alternative `DataSetGenerator` writes `__iter__` with `yield` and has no `__next__` at all. Which statement about it is correct?",
+      "zh": "另一种写法 DataSetGenerator 把 __iter__ 写成含 yield 的生成器，完全没有 __next__。关于它哪句话正确？"
+    },
+    "explanation": {
+      "en": "When `__iter__` contains `yield`, each call creates a new generator, so no index or `__next__` is needed and every loop restarts automatically. The object itself is still the iterable; the generator is the iterator.",
+      "zh": "__iter__ 含 yield 时，每次调用都会新建一个生成器，因此不需要索引和 __next__，每轮循环也自动从头开始。对象本身仍是可迭代对象，生成器才是那个迭代器。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 10",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "It fails, because a class without `__next__` cannot be iterated.",
+        "zh": "它会失败，因为类缺少 __next__ 就无法被迭代。"
+      },
+      {
+        "en": "It works, because calling `__iter__` returns a fresh generator on every loop.",
+        "zh": "它能工作，因为每次循环调用 __iter__ 都会得到新的生成器。"
+      },
+      {
+        "en": "It works only once; the second loop yields nothing.",
+        "zh": "它只能工作一次，第二次循环什么都不产出。"
+      },
+      {
+        "en": "It needs an index attribute to know where the next sample is.",
+        "zh": "它仍需要索引属性才知道下一个样本在哪。"
+      }
+    ],
+    "answer": 1,
+    "verification": "class DataSetGenerator:\n    def __init__(self):\n        self.samples = []\n    def add_sample(self, sample):\n        self.samples.append(sample)\n    def __iter__(self):\n        for sample in self.samples:\n            yield sample\nds = DataSetGenerator()\nds.add_sample('a')\nassert list(ds) == ['a']\nassert list(ds) == ['a']\n"
+  },
+  {
+    "id": "T4-015",
+    "chapter": "tutorial4",
+    "topic": "dataset-iter",
+    "topicLabel": {
+      "en": "Iterable DataSet",
+      "zh": "可迭代的DataSet"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Where the index stops",
+      "zh": "循环结束后索引在哪"
+    },
+    "prompt": {
+      "en": "An index-based `DataSet` holds four samples and a full `for sample in dataset:` loop finishes. What is the private index attribute right after the loop?",
+      "zh": "索引式 DataSet 有四个样本，一轮完整的 for sample in dataset: 结束之后，私有索引属性的值是多少？"
+    },
+    "explanation": {
+      "en": "`__next__` returns the sample at `index` and then increments it, so after the fourth sample the index is 4. The loop ends when the next call would go out of range; only a new `__iter__` puts it back to 0.",
+      "zh": "__next__ 先返回 index 处的样本再自增，所以取完第四个样本后索引是 4。下一次调用越界时循环结束；只有新的 __iter__ 才会把它改回 0。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "-1, a marker for exhaustion.",
+        "zh": "-1，表示已经耗尽。"
+      },
+      {
+        "en": "0, because the loop resets it at the end.",
+        "zh": "0，因为循环结束时会重置它。"
+      },
+      {
+        "en": "4, one past the last valid index.",
+        "zh": "4，比最后一个有效下标多一。"
+      },
+      {
+        "en": "3, the index of the last sample.",
+        "zh": "3，也就是最后一个样本的下标。"
+      }
+    ],
+    "answer": 2,
+    "verification": "class Cursor:\n    def __init__(self, n):\n        self.n = n\n        self.i = 0\n    def __iter__(self):\n        self.i = 0\n        return self\n    def __next__(self):\n        if self.i >= self.n:\n            raise StopIteration\n        value = self.i\n        self.i += 1\n        return value\nr = Cursor(4)\nassert list(r) == [0, 1, 2, 3]\nassert r.i == 4\n"
+  },
+  {
+    "id": "T4-016",
+    "chapter": "tutorial4",
+    "topic": "dataset-iter",
+    "topicLabel": {
+      "en": "Iterable DataSet",
+      "zh": "可迭代的DataSet"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Nested loops on a DataSet",
+      "zh": "嵌套遍历数据集"
+    },
+    "prompt": {
+      "en": "What is printed at the end?\n```python\nclass DataSetGenerator:\n    def __init__(self):\n        self.samples = []\n\n    def add_sample(self, sample):\n        self.samples.append(sample)\n\n    def __iter__(self):\n        for sample in self.samples:\n            yield sample\n\nds = DataSetGenerator()\nfor value in (1, 2, 3):\n    ds.add_sample(value)\n\ncount = 0\nfor a in ds:\n    for b in ds:\n        count += 1\nprint(count)\n```",
+      "zh": "最后打印的数字是多少？\n```python\nclass DataSetGenerator:\n    def __init__(self):\n        self.samples = []\n\n    def add_sample(self, sample):\n        self.samples.append(sample)\n\n    def __iter__(self):\n        for sample in self.samples:\n            yield sample\n\nds = DataSetGenerator()\nfor value in (1, 2, 3):\n    ds.add_sample(value)\n\ncount = 0\nfor a in ds:\n    for b in ds:\n        count += 1\nprint(count)\n```"
+    },
+    "explanation": {
+      "en": "A generator-based `__iter__` returns an independent generator per call, so the inner loop runs fully three times for each of the three outer values: 3 x 3 = 9. A self-returning index iterator would instead be exhausted by the first inner loop.",
+      "zh": "生成器版 __iter__ 每次调用都返回独立生成器，因此内层循环在外层每个值上都完整跑三遍：3×3=9。如果 __iter__ 返回 self 的索引迭代器，内层第一次循环就会把外层游标耗尽。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 10",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "0",
+        "zh": "0"
+      },
+      {
+        "en": "3",
+        "zh": "3"
+      },
+      {
+        "en": "6",
+        "zh": "6"
+      },
+      {
+        "en": "9",
+        "zh": "9"
+      }
+    ],
+    "answer": 3,
+    "verification": "class DataSetGenerator:\n    def __init__(self):\n        self.samples = []\n    def add_sample(self, sample):\n        self.samples.append(sample)\n    def __iter__(self):\n        for sample in self.samples:\n            yield sample\nds = DataSetGenerator()\nfor value in (1, 2, 3):\n    ds.add_sample(value)\ncount = 0\nfor a in ds:\n    for b in ds:\n        count += 1\nassert count == 9\n"
+  },
+  {
+    "id": "T4-017",
+    "chapter": "tutorial4",
+    "topic": "polynomial",
+    "topicLabel": {
+      "en": "Polynomial objects",
+      "zh": "多项式对象"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Degree of three terms",
+      "zh": "三项多项式的次数"
+    },
+    "prompt": {
+      "en": "`p = Polynomial(3, 10, 1)` stores the coefficients a0 = 3, a1 = 10, a2 = 1. What is `p.degree`?",
+      "zh": "p = Polynomial(3, 10, 1) 存储系数 a0=3、a1=10、a2=1。p.degree 是多少？"
+    },
+    "explanation": {
+      "en": "The degree is the highest exponent with a non-zero coefficient, and three coefficients a0..a2 give exponent 2. Counting the number of coefficients (3) instead of the last exponent is the classic off-by-one error.",
+      "zh": "次数是最高次项的指数：系数 a0、a1、a2 共三个，最高指数是 2。把系数个数 3 当成次数是最典型的差一错误。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 14",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "2",
+        "zh": "2"
+      },
+      {
+        "en": "1",
+        "zh": "1"
+      },
+      {
+        "en": "0",
+        "zh": "0"
+      },
+      {
+        "en": "3",
+        "zh": "3"
+      }
+    ],
+    "answer": 0,
+    "verification": "def degree_of(coefficients):\n    return len(coefficients) - 1\nassert degree_of([3, 10, 1]) == 2\nassert degree_of([5]) == 0\n"
+  },
+  {
+    "id": "T4-018",
+    "chapter": "tutorial4",
+    "topic": "polynomial",
+    "topicLabel": {
+      "en": "Polynomial objects",
+      "zh": "多项式对象"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Value at x = 2",
+      "zh": "在x等于2处的值"
+    },
+    "prompt": {
+      "en": "With `p = Polynomial(3, 10, 1)`, what is `p.f(2)`?",
+      "zh": "已知 p = Polynomial(3, 10, 1)，p.f(2) 是多少？"
+    },
+    "explanation": {
+      "en": "Compute 3 + 10*2 + 1*2**2 = 3 + 20 + 4 = 27. Forgetting to square the x in the last term, or using x as the exponent, produces the wrong answers 23 or 33; each coefficient pairs with its own power.",
+      "zh": "逐项计算：3 + 10×2 + 1×2² = 3 + 20 + 4 = 27。忘记给最后一项平方，或把 x 当成指数，会得到 23 或 33 这类错误答案；每个系数对应自己的幂次。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 16",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "33",
+        "zh": "33"
+      },
+      {
+        "en": "27",
+        "zh": "27"
+      },
+      {
+        "en": "23",
+        "zh": "23"
+      },
+      {
+        "en": "16",
+        "zh": "16"
+      }
+    ],
+    "answer": 1,
+    "verification": "def evaluate(a, x):\n    return sum(a[i] * x ** i for i in range(len(a)))\nassert evaluate([3, 10, 1], 2) == 27\nassert evaluate([3, 10, 1], 0) == 3\n"
+  },
+  {
+    "id": "T4-019",
+    "chapter": "tutorial4",
+    "topic": "polynomial",
+    "topicLabel": {
+      "en": "Polynomial objects",
+      "zh": "多项式对象"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Coefficients in order",
+      "zh": "按顺序写系数"
+    },
+    "prompt": {
+      "en": "Which argument list creates the polynomial f(x) = 5 - 2x + x**3?",
+      "zh": "哪个参数列表能创建多项式 f(x) = 5 - 2x + x³？"
+    },
+    "explanation": {
+      "en": "Coefficients follow increasing powers: a0 = 5, a1 = -2, a2 = 0 for the missing x**2 term, a3 = 1. The zero placeholder must be present, otherwise x is taken as the quadratic coefficient and the whole function shifts.",
+      "zh": "系数按幂次从低到高排列：a0=5、a1=−2、x² 项缺失所以 a2=0、a3=1。中间的 0 必须占位，否则 x 就会被错当成二次项系数，整个函数都错位了。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 13",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "(1, 0, -2, 5)",
+        "zh": "(1, 0, -2, 5)"
+      },
+      {
+        "en": "(5, -2, 1)",
+        "zh": "(5, -2, 1)"
+      },
+      {
+        "en": "(5, -2, 0, 1)",
+        "zh": "(5, -2, 0, 1)"
+      },
+      {
+        "en": "(5, 2, 0, 1)",
+        "zh": "(5, 2, 0, 1)"
+      }
+    ],
+    "answer": 2,
+    "verification": "def evaluate(a, x):\n    return sum(a[i] * x ** i for i in range(len(a)))\nassert evaluate([5, -2, 0, 1], 2) == 9\nassert evaluate([5, -2, 1], 2) == 5\n"
+  },
+  {
+    "id": "T4-020",
+    "chapter": "tutorial4",
+    "topic": "polynomial",
+    "topicLabel": {
+      "en": "Polynomial objects",
+      "zh": "多项式对象"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Loop over coefficients",
+      "zh": "遍历系数的循环"
+    },
+    "prompt": {
+      "en": "The method `f` iterates with `for i in range(self.degree + 1)`. If the `+ 1` were removed, what would `Polynomial(3, 10, 1).f(2)` return?\n```python\nclass Polynomial:\n    def __init__(self, *parameters):\n        self.a = list(parameters)\n        self.degree = len(self.a) - 1\n\n    def f(self, x):\n        total = 0\n        for i in range(self.degree):\n            total += self.a[i] * x ** i\n        return total\n\nprint(Polynomial(3, 10, 1).f(2))\n```",
+      "zh": "f 方法用 for i in range(self.degree + 1) 遍历。如果去掉 + 1，下面的代码会输出什么？\n```python\nclass Polynomial:\n    def __init__(self, *parameters):\n        self.a = list(parameters)\n        self.degree = len(self.a) - 1\n\n    def f(self, x):\n        total = 0\n        for i in range(self.degree):\n            total += self.a[i] * x ** i\n        return total\n\nprint(Polynomial(3, 10, 1).f(2))\n```"
+    },
+    "explanation": {
+      "en": "`degree + 1` is the number of coefficients, so the loop must include exponent 2. Dropping the `+ 1` skips a2*x**2 and leaves 3 + 20 = 23; the missing 4 is exactly the highest-order term.",
+      "zh": "degree + 1 才是系数个数，循环必须包含指数 2 的那一项。去掉 + 1 就漏算了 a2·x²，只剩 3+20=23，少掉的 4 正是最高次项。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 14",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "27",
+        "zh": "27"
+      },
+      {
+        "en": "13",
+        "zh": "13"
+      },
+      {
+        "en": "3",
+        "zh": "3"
+      },
+      {
+        "en": "23",
+        "zh": "23"
+      }
+    ],
+    "answer": 3,
+    "verification": "def buggy(a, x):\n    degree = len(a) - 1\n    total = 0\n    for i in range(degree):\n        total += a[i] * x ** i\n    return total\nassert buggy([3, 10, 1], 2) == 23\nassert buggy([3, 10, 1], 2) != 27\n"
+  },
+  {
+    "id": "T4-021",
+    "chapter": "tutorial4",
+    "topic": "polynomial",
+    "topicLabel": {
+      "en": "Polynomial objects",
+      "zh": "多项式对象"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Leading zeros count too",
+      "zh": "高位的零仍算次数"
+    },
+    "prompt": {
+      "en": "`Polynomial(1, 2, 0)` stores three coefficients, the last one zero. Which statement about its `degree` is correct?",
+      "zh": "Polynomial(1, 2, 0) 存了三个系数，最后一个为 0。关于它的 degree，哪句话正确？"
+    },
+    "explanation": {
+      "en": "In this class `degree = len(a) - 1`, so it is 2 even though the highest coefficient is zero. Mathematically one would trim the zero and say 1; seeing this gap between implementation and convention is the point.",
+      "zh": "这个类里 degree = len(a) − 1，所以即使最高次系数是 0，次数仍是 2。数学上会去掉这个零、称其次数为 1；能看出实现与数学约定之间的差别才是关键。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 13",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "degree is 2, because it is built from the length of the coefficient list.",
+        "zh": "degree 是 2，因为它由系数列表的长度算出。"
+      },
+      {
+        "en": "degree is 1, because the x**2 coefficient is zero.",
+        "zh": "degree 是 1，因为 x² 的系数是 0。"
+      },
+      {
+        "en": "degree is 0, because a stored value of zero is ignored.",
+        "zh": "degree 是 0，因为存的 0 会被忽略。"
+      },
+      {
+        "en": "AttributeError, because a zero coefficient has no exponent.",
+        "zh": "抛 AttributeError，因为零系数没有指数。"
+      }
+    ],
+    "answer": 0,
+    "verification": "def degree_of(coefficients):\n    return len(coefficients) - 1\nassert degree_of([1, 2, 0]) == 2\nassert degree_of([1, 2]) == 1\n"
+  },
+  {
+    "id": "T4-022",
+    "chapter": "tutorial4",
+    "topic": "inheritance",
+    "topicLabel": {
+      "en": "LinearFunction & inheritance",
+      "zh": "线性函数与继承"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "The parent call",
+      "zh": "调用父类构造"
+    },
+    "prompt": {
+      "en": "Inside `LinearFunction.__init__(self, a0, a1)`, which line correctly runs the constructor of `Polynomial`?",
+      "zh": "在 LinearFunction.__init__(self, a0, a1) 里，哪一行能正确执行 Polynomial 的构造函数？"
+    },
+    "explanation": {
+      "en": "`super()` returns the parent bound to the same instance, so `super().__init__(a0, a1)` passes two coefficients to `Polynomial`. Calling the parent on the class without `self`, or recursing into `self.__init__`, is wrong.",
+      "zh": "super() 返回绑定到同一实例的父类，所以 super().__init__(a0, a1) 能把两个系数交给 Polynomial。通过类名直接调用却漏写 self，或调用 self.__init__ 造成递归，都是错的。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 15",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`self.__init__(a0, a1)`",
+        "zh": "`self.__init__(a0, a1)`"
+      },
+      {
+        "en": "`super().__init__(a0, a1)`",
+        "zh": "`super().__init__(a0, a1)`"
+      },
+      {
+        "en": "`super().__init__()`",
+        "zh": "`super().__init__()`"
+      },
+      {
+        "en": "`Polynomial.__init__(a0, a1)`",
+        "zh": "`Polynomial.__init__(a0, a1)`"
+      }
+    ],
+    "answer": 1,
+    "verification": "class Polynomial:\n    def __init__(self, *parameters):\n        self.a = list(parameters)\n        self.degree = len(self.a) - 1\n    def f(self, x):\n        return sum(self.a[i] * x ** i for i in range(self.degree + 1))\nclass LinearFunction(Polynomial):\n    def __init__(self, a0, a1):\n        super().__init__(a0, a1)\ng = LinearFunction(3, 10)\nassert g.a == [3, 10]\nassert g.f(2) == 23\n"
+  },
+  {
+    "id": "T4-023",
+    "chapter": "tutorial4",
+    "topic": "inheritance",
+    "topicLabel": {
+      "en": "LinearFunction & inheritance",
+      "zh": "线性函数与继承"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Root of a line",
+      "zh": "直线的根"
+    },
+    "prompt": {
+      "en": "For `g = LinearFunction(3, 10)`, what does `g.root()` return?",
+      "zh": "已知 g = LinearFunction(3, 10)，g.root() 返回什么？"
+    },
+    "explanation": {
+      "en": "Solve 3 + 10x = 0, so x = -3/10 = -0.3. The root is -a0/a1; forgetting the minus sign or dividing the other way round gives 0.3 or -3.0.",
+      "zh": "解方程 3 + 10x = 0，得 x = −3/10 = −0.3。公式是 −a0/a1；漏掉负号或把除法写反就会得到 0.3 或 −3.0。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 16",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "-3.0",
+        "zh": "-3.0"
+      },
+      {
+        "en": "10/3",
+        "zh": "10/3"
+      },
+      {
+        "en": "-0.3",
+        "zh": "-0.3"
+      },
+      {
+        "en": "0.3",
+        "zh": "0.3"
+      }
+    ],
+    "answer": 2,
+    "verification": "def root(a0, a1):\n    return -a0 / a1\nassert root(3, 10) == -0.3\nassert root(0, 4) == 0.0\n"
+  },
+  {
+    "id": "T4-024",
+    "chapter": "tutorial4",
+    "topic": "inheritance",
+    "topicLabel": {
+      "en": "LinearFunction & inheritance",
+      "zh": "线性函数与继承"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Missing parent call",
+      "zh": "忘了调用父类构造"
+    },
+    "prompt": {
+      "en": "The parent class is `Polynomial` from the tutorial. What happens when this code runs?\n```python\nclass LinearFunction(Polynomial):\n    def __init__(self, a0, a1):\n        pass\n\n    def root(self):\n        return -self.a[0] / self.a[1]\n\nprint(LinearFunction(3, 10).root())\n```",
+      "zh": "父类是讲义里的 Polynomial。这段代码运行时会怎样？\n```python\nclass LinearFunction(Polynomial):\n    def __init__(self, a0, a1):\n        pass\n\n    def root(self):\n        return -self.a[0] / self.a[1]\n\nprint(LinearFunction(3, 10).root())\n```"
+    },
+    "explanation": {
+      "en": "Attributes are created only when a constructor assigns them. Since the child `__init__` ignores its arguments and never calls `super().__init__`, `self.a` does not exist and `root` raises AttributeError.",
+      "zh": "属性只会在构造函数赋值时产生。子类 __init__ 既不使用参数也没有调用 super().__init__，因此 self.a 根本不存在，root 访问时会抛 AttributeError。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 15",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "TypeError: LinearFunction() takes no arguments",
+        "zh": "TypeError：LinearFunction() 不接受参数"
+      },
+      {
+        "en": "It prints 0, because a0 and a1 were never stored.",
+        "zh": "打印 0，因为 a0 和 a1 从未被保存。"
+      },
+      {
+        "en": "It prints -0.3, because the attributes come from the parent class.",
+        "zh": "打印 −0.3，因为属性会从父类继承。"
+      },
+      {
+        "en": "AttributeError: 'LinearFunction' object has no attribute 'a'",
+        "zh": "AttributeError：LinearFunction 对象没有属性 a"
+      }
+    ],
+    "answer": 3,
+    "verification": "class Polynomial:\n    def __init__(self, *parameters):\n        self.a = list(parameters)\nclass LinearFunction(Polynomial):\n    def __init__(self, a0, a1):\n        pass\n    def root(self):\n        return -self.a[0] / self.a[1]\ntry:\n    LinearFunction(3, 10).root()\nexcept AttributeError:\n    ok = True\nelse:\n    ok = False\nassert ok\n"
+  },
+  {
+    "id": "T4-025",
+    "chapter": "tutorial4",
+    "topic": "inheritance",
+    "topicLabel": {
+      "en": "LinearFunction & inheritance",
+      "zh": "线性函数与继承"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Is it a Polynomial?",
+      "zh": "它也是多项式吗"
+    },
+    "prompt": {
+      "en": "`g = LinearFunction(3, 10)`. What does `isinstance(g, Polynomial)` return, and why?",
+      "zh": "已知 g = LinearFunction(3, 10)。isinstance(g, Polynomial) 返回什么？为什么？"
+    },
+    "explanation": {
+      "en": "`isinstance` walks the inheritance chain, and every LinearFunction instance is also a Polynomial instance. Having the same method names is not what makes it true; the class relationship is.",
+      "zh": "isinstance 会沿继承链向上检查：LinearFunction 的实例同时也是 Polynomial 的实例。让它为 True 的是类之间的继承关系，而不是两个类恰好都有 f 方法。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 16",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "True, because LinearFunction is a child class of Polynomial.",
+        "zh": "True，因为 LinearFunction 是 Polynomial 的子类。"
+      },
+      {
+        "en": "False, because g was created by LinearFunction, not Polynomial.",
+        "zh": "False，因为 g 是由 LinearFunction 创建的。"
+      },
+      {
+        "en": "True, because both classes define an f method.",
+        "zh": "True，因为两个类都定义了 f 方法。"
+      },
+      {
+        "en": "TypeError, because isinstance needs a string class name.",
+        "zh": "TypeError，因为 isinstance 需要字符串类名。"
+      }
+    ],
+    "answer": 0,
+    "verification": "class Polynomial:\n    def __init__(self, *parameters):\n        self.a = list(parameters)\nclass LinearFunction(Polynomial):\n    def __init__(self, a0, a1):\n        super().__init__(a0, a1)\ng = LinearFunction(3, 10)\nassert isinstance(g, Polynomial)\nassert not isinstance(Polynomial(3, 10), LinearFunction)\n"
+  },
+  {
+    "id": "T4-026",
+    "chapter": "tutorial4",
+    "topic": "inheritance",
+    "topicLabel": {
+      "en": "LinearFunction & inheritance",
+      "zh": "线性函数与继承"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Wrong number of arguments",
+      "zh": "少传一个参数"
+    },
+    "prompt": {
+      "en": "The parent class is `Polynomial` from the tutorial. What happens when this code runs?\n```python\nclass LinearFunction(Polynomial):\n    def __init__(self, a0, a1):\n        super().__init__(a0)\n\n    def root(self):\n        return -self.a[0] / self.a[1]\n\nprint(LinearFunction(3, 10).root())\n```",
+      "zh": "父类是讲义里的 Polynomial。这段代码运行时会怎样？\n```python\nclass LinearFunction(Polynomial):\n    def __init__(self, a0, a1):\n        super().__init__(a0)\n\n    def root(self):\n        return -self.a[0] / self.a[1]\n\nprint(LinearFunction(3, 10).root())\n```"
+    },
+    "explanation": {
+      "en": "`super().__init__(a0)` stores a single coefficient, so `self.a == [3]` and `degree == 0`. Accessing `self.a[1]` in `root` then raises IndexError; Python does not remember the unused `a1` argument.",
+      "zh": "super().__init__(a0) 只存入一个系数，于是 self.a == [3]、degree == 0。root 里访问 self.a[1] 就会抛 IndexError；Python 不会自动记住没用上的 a1 参数。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 15",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "It prints -0.3, because a1 is still available as an argument.",
+        "zh": "打印 −0.3，因为 a1 仍作为参数可用。"
+      },
+      {
+        "en": "IndexError: list index out of range, because `a` holds only [3].",
+        "zh": "IndexError：列表下标越界，因为 a 里只有 [3]。"
+      },
+      {
+        "en": "TypeError, because super().__init__ requires two arguments.",
+        "zh": "TypeError，因为 super().__init__ 需要两个参数。"
+      },
+      {
+        "en": "It prints 0, because the missing coefficient defaults to 0.",
+        "zh": "打印 0，因为缺失的系数默认为 0。"
+      }
+    ],
+    "answer": 1,
+    "verification": "class Polynomial:\n    def __init__(self, *parameters):\n        self.a = list(parameters)\n        self.degree = len(self.a) - 1\nclass LinearFunction(Polynomial):\n    def __init__(self, a0, a1):\n        super().__init__(a0)\n    def root(self):\n        return -self.a[0] / self.a[1]\ntry:\n    LinearFunction(3, 10).root()\nexcept IndexError:\n    ok = True\nelse:\n    ok = False\nassert ok\n"
+  },
+  {
+    "id": "T4-027",
+    "chapter": "tutorial4",
+    "topic": "plot-prep",
+    "topicLabel": {
+      "en": "Plotting data & API",
+      "zh": "绘图数据与API"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Marking the root",
+      "zh": "标出根的位置"
+    },
+    "prompt": {
+      "en": "The root of the linear function is stored in `x0`. Which call draws a red dot at the point (x0, 0) on the current figure?",
+      "zh": "线性函数的根存放在 x0 中。哪个调用能在当前图形上画出坐标为 (x0, 0) 的红点？"
+    },
+    "explanation": {
+      "en": "`plt.scatter` draws markers at the given coordinates, so passing one-element lists puts a dot at the root. `axhline` draws a full horizontal line, `plot` with a single point and no marker style shows nothing, and `xlabel` only writes text.",
+      "zh": "plt.scatter 会在给定坐标上画标记点，传入单元素列表就能在根处画一个点。axhline 画的是整条水平线；plot 只给一个点又不指定 marker 时画不出可见点；xlabel 只写坐标轴文字。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 19",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`plt.plot(x0, 0)`",
+        "zh": "`plt.plot(x0, 0)`"
+      },
+      {
+        "en": "`plt.xlabel(x0, color=\"red\")`",
+        "zh": "`plt.xlabel(x0, color=\"red\")`"
+      },
+      {
+        "en": "`plt.scatter([x0], [0], color=\"red\")`",
+        "zh": "`plt.scatter([x0], [0], color=\"red\")`"
+      },
+      {
+        "en": "`plt.axhline(x0, color=\"red\")`",
+        "zh": "`plt.axhline(x0, color=\"red\")`"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "id": "T4-028",
+    "chapter": "tutorial4",
+    "topic": "plot-prep",
+    "topicLabel": {
+      "en": "Plotting data & API",
+      "zh": "绘图数据与API"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "The zero line",
+      "zh": "零水平线"
+    },
+    "prompt": {
+      "en": "The notebook marks y = 0 with `plt.axhline(0, color=\"gray\", linewidth=0.8)`. What does this call draw?",
+      "zh": "讲义用 plt.axhline(0, color=\"gray\", linewidth=0.8) 标出 y = 0。这个调用画的是什么？"
+    },
+    "explanation": {
+      "en": "`axhline` stands for axes-horizontal-line and runs at the given y value from the left to the right edge of the axes. `axvline` would be the vertical one; neither of them connects data points.",
+      "zh": "axhline 即 axes horizontal line，在给定 y 值处从左到右横跨整个坐标区。画竖线要用 axvline；两者都不会去连接数据点。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 19",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "A vertical line at x = 0 across the whole axes.",
+        "zh": "在 x = 0 处横跨整个坐标区的竖直线。"
+      },
+      {
+        "en": "A grey point at the origin (0, 0) only.",
+        "zh": "只在原点 (0, 0) 的一个灰点。"
+      },
+      {
+        "en": "A line joining the first and last data points.",
+        "zh": "连接第一个和最后一个数据点的线。"
+      },
+      {
+        "en": "A horizontal line at y = 0 across the whole axes.",
+        "zh": "在 y = 0 处横跨整个坐标区的水平线。"
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "id": "T4-029",
+    "chapter": "tutorial4",
+    "topic": "plot-prep",
+    "topicLabel": {
+      "en": "Plotting data & API",
+      "zh": "绘图数据与API"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Making a legend",
+      "zh": "生成图例"
+    },
+    "prompt": {
+      "en": "Two `plt.plot` calls both pass `label=...`. What else is required before those labels appear in a legend?",
+      "zh": "两次 plt.plot 调用都传了 label=...。还需要什么操作，标签才会出现在图例里？"
+    },
+    "explanation": {
+      "en": "`label=` only stores a name with the plotted artist; the legend is rendered by an explicit `plt.legend()` call. `show()` merely displays the figure and does not create a legend on its own.",
+      "zh": "label= 只是给画出的线条登记一个名字，图例要由 plt.legend() 明确绘制出来。show() 只是显示图形，并不会自动生成图例。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 19",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Call `plt.legend()`.",
+        "zh": "Call `plt.legend()`."
+      },
+      {
+        "en": "Call `plt.show()`.",
+        "zh": "Call `plt.show()`."
+      },
+      {
+        "en": "Pass `color=` to both plot calls.",
+        "zh": "Pass `color=` to both plot calls."
+      },
+      {
+        "en": "Add `plt.title(...)`.",
+        "zh": "Add `plt.title(...)`."
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "id": "T4-030",
+    "chapter": "tutorial4",
+    "topic": "plot-prep",
+    "topicLabel": {
+      "en": "Plotting data & API",
+      "zh": "绘图数据与API"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "How many x values",
+      "zh": "x 值的个数"
+    },
+    "prompt": {
+      "en": "The notebook computes x values with `np.linspace(-12, 2, 200)`. Which description is correct?",
+      "zh": "讲义用 np.linspace(-12, 2, 200) 生成 x 值。哪种描述是正确的？"
+    },
+    "explanation": {
+      "en": "The third argument of `linspace` is the number of values, and both endpoints are included by default. There are 200 values and therefore 199 intervals, so the step is 14/199 and not 14/200.",
+      "zh": "linspace 的第三个参数是取值个数，默认包含两个端点：共 200 个值、199 个间隔，步长是 14/199 而不是 14/200。把 200 当成间隔数会算错步长。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 19",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "199 values, because there are 199 gaps.",
+        "zh": "199 个值，因为只有 199 个间隔。"
+      },
+      {
+        "en": "200 values, including both -12 and 2.",
+        "zh": "200 个值，包含 −12 和 2 两个端点。"
+      },
+      {
+        "en": "200 values, including -12 but not 2.",
+        "zh": "200 个值，包含 −12 但不含 2。"
+      },
+      {
+        "en": "200 values between -12 and 2, excluding both ends.",
+        "zh": "−12 到 2 之间的 200 个值，不含端点。"
+      }
+    ],
+    "answer": 1,
+    "verification": "count = 200\nassert count - 1 == 199\nassert abs((2 - (-12)) / (count - 1) - 14 / 199) < 1e-12\n"
+  },
+  {
+    "id": "T4-031",
+    "chapter": "tutorial4",
+    "topic": "plot-prep",
+    "topicLabel": {
+      "en": "Plotting data & API",
+      "zh": "绘图数据与API"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Computing the y list",
+      "zh": "计算 y 值列表"
+    },
+    "prompt": {
+      "en": "`xs = [-12, -6, 0, 6]` is ready and `p` is a Polynomial object. Which expression gives the matching y list for `plt.plot(xs, y)`?",
+      "zh": "已有 xs = [-12, -6, 0, 6] 和多项式对象 p。哪个表达式能得到与 plt.plot(xs, y) 匹配的 y 列表？"
+    },
+    "explanation": {
+      "en": "`f` expects one number, so it must be called once per x and the results collected in order; a list comprehension does exactly that. Calling `f(xs)` passes the whole list as x, and the other two fragments are not valid code that builds a list.",
+      "zh": "f 只接受一个数，必须对每个 x 各调用一次，再按顺序收集结果，列表推导正好做到这一点。写 f(xs) 是把整个列表当成 x；另外两个写法根本不是能生成列表的合法代码。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 19",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`p.f(x) for x in xs`",
+        "zh": "`p.f(x) for x in xs`"
+      },
+      {
+        "en": "`[p.f(xs[i]) for i in range(xs)]`",
+        "zh": "`[p.f(xs[i]) for i in range(xs)]`"
+      },
+      {
+        "en": "`[p.f(x) for x in xs]`",
+        "zh": "`[p.f(x) for x in xs]`"
+      },
+      {
+        "en": "`p.f(xs)`",
+        "zh": "`p.f(xs)`"
+      }
+    ],
+    "answer": 2,
+    "verification": "def f(a, x):\n    return sum(a[i] * x ** i for i in range(len(a)))\nxs = [-12, -6, 0, 6]\nys = [f([3, 10, 1], x) for x in xs]\nassert ys == [27, -21, 3, 99]\n"
+  },
+  {
+    "id": "T4-032",
+    "chapter": "tutorial4",
+    "topic": "plot-prep",
+    "topicLabel": {
+      "en": "Plotting data & API",
+      "zh": "绘图数据与API"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Endpoint off by one",
+      "zh": "端点差一"
+    },
+    "prompt": {
+      "en": "Someone builds 200 x values with `xs = [-12 + i * (2 - (-12)) / 200 for i in range(200)]`. What is `xs[-1]`, and what is wrong?",
+      "zh": "有人用 xs = [-12 + i * (2 - (-12)) / 200 for i in range(200)] 生成 200 个 x 值。xs[-1] 是多少？错在哪里？"
+    },
+    "explanation": {
+      "en": "There are 199 intervals between 200 points, so the divisor must be `count - 1`. Dividing by 200 makes every step too small and the last x is 2 - 14/200 = 1.93, so the curve stops short of the intended endpoint.",
+      "zh": "200 个点之间有 199 个间隔，除数必须是 count − 1。除以 200 会让步长偏小，最后一个 x 只有 2 − 14/200 = 1.93，曲线因此到不了目标端点。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 18",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "-12.0; the list is reversed.",
+        "zh": "−12.0；列表顺序反了。"
+      },
+      {
+        "en": "1.9999999; it is only a rounding issue.",
+        "zh": "1.9999999；这只是舍入误差。"
+      },
+      {
+        "en": "2.0; nothing is wrong.",
+        "zh": "2.0；没有任何问题。"
+      },
+      {
+        "en": "1.93; the last value stops short of the endpoint 2.",
+        "zh": "1.93；最后一个值到不了端点 2。"
+      }
+    ],
+    "answer": 3,
+    "verification": "xs = [-12 + i * (2 - (-12)) / 200 for i in range(200)]\nassert abs(xs[-1] - 1.93) < 1e-9\nassert abs(xs[-1] - 2) > 0.05\n"
+  },
+  {
+    "id": "T4-033",
+    "chapter": "tutorial4",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated practice",
+      "zh": "综合应用"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Sum of six values",
+      "zh": "生成器求和"
+    },
+    "prompt": {
+      "en": "What does this code print?\n```python\ndef fibonacci_numbers(n):\n    a, b = 0, 1\n    for _ in range(n):\n        yield a\n        a, b = b, a + b\n\nprint(sum(fibonacci_numbers(6)))\n```",
+      "zh": "下面代码打印什么？\n```python\ndef fibonacci_numbers(n):\n    a, b = 0, 1\n    for _ in range(n):\n        yield a\n        a, b = b, a + b\n\nprint(sum(fibonacci_numbers(6)))\n```"
+    },
+    "explanation": {
+      "en": "`sum` consumes the generator and adds 0 + 1 + 1 + 2 + 3 + 5 = 12. The generator yields exactly six values; including 8 would be the seventh, which is the usual miscount.",
+      "zh": "sum 会消费这个生成器并把 0+1+1+2+3+5 相加得 12。生成器恰好产出六个值；把 8 也算进去就变成第七个，这是最常见的数错项。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 5",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "12",
+        "zh": "12"
+      },
+      {
+        "en": "20",
+        "zh": "20"
+      },
+      {
+        "en": "6",
+        "zh": "6"
+      },
+      {
+        "en": "7",
+        "zh": "7"
+      }
+    ],
+    "answer": 0,
+    "verification": "def fibonacci_numbers(n):\n    a, b = 0, 1\n    for _ in range(n):\n        yield a\n        a, b = b, a + b\nassert sum(fibonacci_numbers(6)) == 12\nassert sum(fibonacci_numbers(1)) == 0\n"
+  },
+  {
+    "id": "T4-034",
+    "chapter": "tutorial4",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated practice",
+      "zh": "综合应用"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Both curves together",
+      "zh": "两条曲线同图"
+    },
+    "prompt": {
+      "en": "After computing `xs`, `ys_polynomial` and `ys_linear`, which sequence draws both curves in one figure?",
+      "zh": "已经算好 xs、ys_polynomial 和 ys_linear。哪个顺序能把两条曲线画在同一幅图里？"
+    },
+    "explanation": {
+      "en": "Each `plt.plot` call adds one line to the current axes, so calling it twice before `show()` gives two curves in one figure. Calling `show()` first ends the drawing step, and the other two calls do not have valid signatures.",
+      "zh": "每次 plt.plot 都会向当前坐标区添加一条线，所以在 show() 之前调用两次就能得到同图两条曲线。先调 show() 会结束绘制阶段；另两种写法参数本身就不合法。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 19",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "plt.subplot(xs, ys_polynomial); plt.plot(xs, ys_linear)",
+        "zh": "plt.subplot(xs, ys_polynomial) 之后 plt.plot(xs, ys_linear)"
+      },
+      {
+        "en": "plt.plot(xs, ys_polynomial); plt.plot(xs, ys_linear); plt.show()",
+        "zh": "先 plt.plot(xs, ys_polynomial)，再 plt.plot(xs, ys_linear)，最后 plt.show()"
+      },
+      {
+        "en": "plt.show(); plt.plot(xs, ys_polynomial); plt.plot(xs, ys_linear)",
+        "zh": "先 plt.show()，再按顺序调用两次 plt.plot"
+      },
+      {
+        "en": "plt.plot(xs, ys_polynomial, ys_linear)",
+        "zh": "plt.plot(xs, ys_polynomial, ys_linear)"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "id": "T4-035",
+    "chapter": "tutorial4",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated practice",
+      "zh": "综合应用"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Reusing a generator",
+      "zh": "重复使用生成器"
+    },
+    "prompt": {
+      "en": "What is printed?\n```python\ng = fibonacci_numbers(6)\nprint(sum(g))\nprint(sum(g))\n```",
+      "zh": "下面代码打印什么？\n```python\ng = fibonacci_numbers(6)\nprint(sum(g))\nprint(sum(g))\n```"
+    },
+    "explanation": {
+      "en": "A generator is a one-shot iterator: the first `sum` drains it, and the exhausted generator adds nothing, so the second result is 0. Wrap it in `list()` first if the values must be used twice.",
+      "zh": "生成器是一次性迭代器：第一次 sum 就把它耗尽，已经耗尽的生成器再加就是 0，所以第二次输出 0。若这些值要重复使用，应先 list() 保存下来。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 5",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "12, then `StopIteration`",
+        "zh": "先 12，然后抛 StopIteration"
+      },
+      {
+        "en": "6 then 6",
+        "zh": "先 6 再 6"
+      },
+      {
+        "en": "12 then 0",
+        "zh": "先 12 再 0"
+      },
+      {
+        "en": "12 then 12",
+        "zh": "先 12 再 12"
+      }
+    ],
+    "answer": 2,
+    "verification": "def fibonacci_numbers(n):\n    a, b = 0, 1\n    for _ in range(n):\n        yield a\n        a, b = b, a + b\ng = fibonacci_numbers(6)\nassert sum(g) == 12\nassert sum(g) == 0\n"
+  },
+  {
+    "id": "T4-036",
+    "chapter": "tutorial4",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated practice",
+      "zh": "综合应用"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "The full plot recipe",
+      "zh": "完整的绘图步骤"
+    },
+    "prompt": {
+      "en": "Which ordering of steps produces a figure with two labelled curves, the root marked as a red dot, axis labels, a title and a visible legend?",
+      "zh": "哪种步骤顺序能得到一幅包含两条带标签曲线、红点标出的根、坐标轴标签、标题和可见图例的图？"
+    },
+    "explanation": {
+      "en": "Everything must be added to the current axes before `plt.show()` displays the figure, and `legend()` needs the labelled artists to exist already. Calling `show()` or `legend()` first leaves the later additions outside the displayed figure.",
+      "zh": "所有元素都要在 plt.show() 之前加到当前坐标区上，而 legend() 需要带 label 的图形对象已经存在。先 show() 或先 legend()，之后添加的内容就不会出现在已显示的图里。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 19",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Scatter the root first, call show(), then plot the curves, then legend().",
+        "zh": "先 scatter 根，调用 show()，再画曲线，最后 legend()。"
+      },
+      {
+        "en": "Plot the curves, then xlabel, then show(), then legend().",
+        "zh": "先画曲线，再 xlabel，然后 show()，最后 legend()。"
+      },
+      {
+        "en": "Call legend() before any plot, then plot the curves and show().",
+        "zh": "先在任何 plot 之前调用 legend()，再画曲线并 show()。"
+      },
+      {
+        "en": "Plot both curves with label=, then scatter the root, axhline(0), set labels and title, call legend(), then show().",
+        "zh": "先用 label= 画两条曲线，再 scatter 根、axhline(0)，设置标签和标题，调用 legend()，最后 show()。"
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "id": "T4-037",
+    "chapter": "tutorial4",
+    "topic": "fibonacci",
+    "topicLabel": {
+      "en": "Fibonacci generators",
+      "zh": "斐波那契生成器"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Yield the first n",
+      "zh": "产出前n个数"
+    },
+    "prompt": {
+      "en": "Write a generator `fibonacci_numbers(n)` that yields the first `n` Fibonacci numbers, beginning with 0 and 1. For `n = 0` it must yield nothing. The function body must contain `yield`.",
+      "zh": "编写生成器 fibonacci_numbers(n)，依次产出前 n 个斐波那契数，从 0 和 1 开始；n 为 0 时不产出任何值。函数体中必须使用 yield。"
+    },
+    "explanation": {
+      "en": "Keep two running values: yield the first, then update both at once with `a, b = b, a + b`. Because the body contains `yield`, calling the function returns a generator rather than a list, which is why the tests wrap each call in `list()`.",
+      "zh": "维护两个滚动值：先产出第一个，再用 a, b = b, a + b 同时更新。函数体含 yield，所以调用得到的是生成器而不是列表，测试因此用 list() 把它展开。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 4",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def fibonacci_numbers(n):\n    # Write your code here.\n    pass\n",
+    "solution": "def fibonacci_numbers(n):\n    a, b = 0, 1\n    for _ in range(n):\n        yield a\n        a, b = b, a + b\n",
+    "tests": "assert list(fibonacci_numbers(6)) == [0, 1, 1, 2, 3, 5]\nassert list(fibonacci_numbers(0)) == []\nassert list(fibonacci_numbers(1)) == [0]\nassert list(fibonacci_numbers(10)) == [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Tests cover the tutorial example, the empty case n = 0, the single value n = 1, and a longer sequence.",
+      "zh": "测试覆盖讲义示例、n = 0 的空情况、n = 1 的单个值以及更长的数列。"
+    }
+  },
+  {
+    "id": "T4-038",
+    "chapter": "tutorial4",
+    "topic": "fibonacci",
+    "topicLabel": {
+      "en": "Fibonacci generators",
+      "zh": "斐波那契生成器"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Collect the values",
+      "zh": "收集生成的值"
+    },
+    "prompt": {
+      "en": "Write `fibonacci_list(n)` that returns a list of the first `n` Fibonacci numbers (0, 1, 1, 2, ...). Return `[]` for `n = 0` and also for a negative `n`.",
+      "zh": "编写 fibonacci_list(n)，返回前 n 个斐波那契数组成的列表（0、1、1、2……）。n 为 0 时返回 []，n 为负数时同样返回 []。"
+    },
+    "explanation": {
+      "en": "A function that stores results instead of yielding them needs a list and a loop that appends before the update. `range(n)` already does nothing for zero or negative n, so those cases need no special branch; they simply return the empty list.",
+      "zh": "不用 yield 而是保存结果时，需要准备列表并在更新前 append。range(n) 对 0 或负数本来就什么都不做，因此不必额外分支，直接返回空列表即可。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 5",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def fibonacci_list(n):\n    # Write your code here.\n    pass\n",
+    "solution": "def fibonacci_list(n):\n    result = []\n    a, b = 0, 1\n    for _ in range(n):\n        result.append(a)\n        a, b = b, a + b\n    return result\n",
+    "tests": "assert fibonacci_list(5) == [0, 1, 1, 2, 3]\nassert fibonacci_list(0) == []\nassert fibonacci_list(1) == [0]\nassert fibonacci_list(-3) == []\nassert isinstance(fibonacci_list(2), list)\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Tests cover an example, n = 0, n = 1, a negative n, and the returned type.",
+      "zh": "测试覆盖示例、n = 0、n = 1、负数 n 以及返回类型。"
+    }
+  },
+  {
+    "id": "T4-039",
+    "chapter": "tutorial4",
+    "topic": "fibonacci",
+    "topicLabel": {
+      "en": "Fibonacci generators",
+      "zh": "斐波那契生成器"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Sum of first n",
+      "zh": "前n项之和"
+    },
+    "prompt": {
+      "en": "Write `fibonacci_sum(n)` returning the sum of the first `n` Fibonacci numbers, where the sequence starts 0, 1, 1, 2, ... . `fibonacci_sum(0)` and `fibonacci_sum(1)` are both 0 because the first value is 0.",
+      "zh": "编写 fibonacci_sum(n)，返回前 n 个斐波那契数之和，数列从 0、1、1、2…… 开始。因为首项是 0，fibonacci_sum(0) 与 fibonacci_sum(1) 都等于 0。"
+    },
+    "explanation": {
+      "en": "Accumulate the current value before updating the pair; the first value is 0 so it does not change the total. A common slip is to start the pair at 1, 1, which shifts every term and makes all the sums wrong.",
+      "zh": "先累加当前值再更新两数；首项是 0，所以不影响总和。常见错误是把初始对写成 1, 1，这会让每项整体错位，求和结果也就不对。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 5",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def fibonacci_sum(n):\n    # Write your code here.\n    pass\n",
+    "solution": "def fibonacci_sum(n):\n    total = 0\n    a, b = 0, 1\n    for _ in range(n):\n        total += a\n        a, b = b, a + b\n    return total\n",
+    "tests": "assert fibonacci_sum(0) == 0\nassert fibonacci_sum(1) == 0\nassert fibonacci_sum(5) == 7\nassert fibonacci_sum(10) == 88\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Tests cover n = 0 and n = 1 where the sum is 0, plus n = 5 and n = 10.",
+      "zh": "测试覆盖和为 0 的 n = 0、n = 1，以及 n = 5 和 n = 10。"
+    }
+  },
+  {
+    "id": "T4-040",
+    "chapter": "tutorial4",
+    "topic": "fibonacci",
+    "topicLabel": {
+      "en": "Fibonacci generators",
+      "zh": "斐波那契生成器"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Values below a limit",
+      "zh": "小于上限的值"
+    },
+    "prompt": {
+      "en": "Write a generator `fibonacci_below(limit)` that yields Fibonacci numbers (starting at 0) strictly smaller than `limit`. For a limit of 0 or a negative limit it yields nothing.",
+      "zh": "编写生成器 fibonacci_below(limit)，产出严格小于 limit 的斐波那契数（从 0 开始）。limit 为 0 或负数时不产出任何值。"
+    },
+    "explanation": {
+      "en": "Test the current value with `while a < limit` before yielding, then update the pair. The last value below the limit is yielded; the first value at or above it is computed but not emitted, so the generator ends naturally.",
+      "zh": "先用 while a < limit 判断当前值再产出，然后更新两数。小于上限的最后一个值会被产出，而第一个达到或超过上限的值只被算出、不会产出，生成器就此自然结束。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 4",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def fibonacci_below(limit):\n    # Write your code here.\n    pass\n",
+    "solution": "def fibonacci_below(limit):\n    a, b = 0, 1\n    while a < limit:\n        yield a\n        a, b = b, a + b\n",
+    "tests": "assert list(fibonacci_below(10)) == [0, 1, 1, 2, 3, 5, 8]\nassert list(fibonacci_below(1)) == [0]\nassert list(fibonacci_below(0)) == []\nassert list(fibonacci_below(2)) == [0, 1, 1]\nassert list(fibonacci_below(20))[-1] == 13\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Tests cover a normal limit, limit = 1, limit = 0, a boundary limit of 2, and the last value for limit = 20.",
+      "zh": "测试覆盖普通上限、limit = 1、limit = 0、边界值 2，以及 limit = 20 时的最后一个值。"
+    }
+  },
+  {
+    "id": "T4-041",
+    "chapter": "tutorial4",
+    "topic": "iter-protocol",
+    "topicLabel": {
+      "en": "Iterator protocol",
+      "zh": "迭代器协议"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Take the first item",
+      "zh": "取第一个元素"
+    },
+    "prompt": {
+      "en": "Write `first_item(iterable)` returning the first value the iterable produces, or `None` if it is empty. Use `iter()` and `next()` rather than indexing, because the argument may be a generator or a set that does not support `[0]`.",
+      "zh": "编写 first_item(iterable)，返回可迭代对象产出的第一个值；若为空则返回 None。请使用 iter() 和 next() 而不是下标，因为参数可能是生成器或不支持 [0] 的集合。"
+    },
+    "explanation": {
+      "en": "`iter()` turns any iterable into an iterator, and `next()` asks it for one value; an empty iterable raises `StopIteration`, which is caught and turned into `None`. This works for sequences, strings, ranges, sets and generators alike.",
+      "zh": "iter() 把任意可迭代对象变成迭代器，next() 向它要一个值；空的可迭代对象会抛 StopIteration，捕获后返回 None。序列、字符串、range、集合和生成器都适用。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 7",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def first_item(iterable):\n    # Write your code here.\n    pass\n",
+    "solution": "def first_item(iterable):\n    iterator = iter(iterable)\n    try:\n        return next(iterator)\n    except StopIteration:\n        return None\n",
+    "tests": "assert first_item([4, 5, 6]) == 4\nassert first_item([]) is None\nassert first_item(\"ab\") == \"a\"\nassert first_item(iter([9, 10])) == 9\nassert first_item(range(3)) == 0\nassert first_item(()) is None\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Tests cover a list, the empty list, a string, an existing iterator, a range and an empty tuple.",
+      "zh": "测试覆盖列表、空列表、字符串、已有迭代器、range 和空元组。"
+    }
+  },
+  {
+    "id": "T4-042",
+    "chapter": "tutorial4",
+    "topic": "iter-protocol",
+    "topicLabel": {
+      "en": "Iterator protocol",
+      "zh": "迭代器协议"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "At most n values",
+      "zh": "最多取n个值"
+    },
+    "prompt": {
+      "en": "Write `take(iterable, n)` returning a list with at most the first `n` items of the iterable. Stop early when the iterable runs out; `n = 0` gives `[]` and a negative `n` also gives `[]`.",
+      "zh": "编写 take(iterable, n)，返回可迭代对象开头最多 n 个元素组成的列表。数据源提前用完就停下；n = 0 与负数 n 都返回 []。"
+    },
+    "explanation": {
+      "en": "Wrap the iterable in `iter` once, then call `next` at most n times; `StopIteration` means the source is shorter, so break instead of failing. Checking the source length first would not work for generators, which never report one.",
+      "zh": "先用 iter 包一次，再最多调用 n 次 next；遇到 StopIteration 说明数据源更短，直接 break 而不是报错。若先检查长度则对生成器无效，因为生成器根本没有长度。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 7",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def take(iterable, n):\n    # Write your code here.\n    pass\n",
+    "solution": "def take(iterable, n):\n    result = []\n    if n <= 0:\n        return result\n    iterator = iter(iterable)\n    for _ in range(n):\n        try:\n            result.append(next(iterator))\n        except StopIteration:\n            break\n    return result\n",
+    "tests": "assert take([1, 2, 3, 4], 2) == [1, 2]\nassert take([1, 2], 5) == [1, 2]\nassert take([], 3) == []\nassert take([1, 2, 3], 0) == []\nassert take(iter(range(4)), 3) == [0, 1, 2]\nassert take([1], -1) == []\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Tests cover n smaller than the source, n larger, an empty source, n = 0, a real iterator, and a negative n.",
+      "zh": "测试覆盖 n 小于数据量、n 大于数据量、空数据源、n = 0、真正的迭代器以及负数 n。"
+    }
+  },
+  {
+    "id": "T4-043",
+    "chapter": "tutorial4",
+    "topic": "iter-protocol",
+    "topicLabel": {
+      "en": "Iterator protocol",
+      "zh": "迭代器协议"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "A restartable countdown",
+      "zh": "可重复的倒计时"
+    },
+    "prompt": {
+      "en": "Implement the iterator class `Countdown(start)`: a `for` loop over it must produce `start, start-1, ..., 1`, and looping over the same object a second time must produce the full sequence again. `Countdown(0)` produces nothing.",
+      "zh": "实现迭代器类 Countdown(start)：对它 for 循环应依次得到 start、start−1、…、1；对同一个对象再循环一次必须再次得到完整序列。Countdown(0) 不产出任何值。"
+    },
+    "explanation": {
+      "en": "Store both the starting value and a cursor; `__iter__` resets the cursor and returns `self`, while `__next__` raises `StopIteration` at 0. The reset is what allows the same object to be looped over repeatedly, which is the usual gap in a first try.",
+      "zh": "同时保存起始值和游标；__iter__ 重置游标并返回 self，__next__ 在到 0 时抛 StopIteration。正是这个重置让同一对象可以反复被 for 循环使用，而第一版实现通常漏掉它。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 7",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Countdown:\n    def __init__(self, start):\n        # Write your code here.\n        pass\n\n    def __iter__(self):\n        # Write your code here.\n        pass\n\n    def __next__(self):\n        # Write your code here.\n        pass\n",
+    "solution": "class Countdown:\n    def __init__(self, start):\n        self.start = start\n        self.current = start\n\n    def __iter__(self):\n        self.current = self.start\n        return self\n\n    def __next__(self):\n        if self.current <= 0:\n            raise StopIteration\n        self.current -= 1\n        return self.current + 1\n",
+    "tests": "c = Countdown(3)\nassert list(c) == [3, 2, 1]\nassert list(c) == [3, 2, 1]\nassert list(Countdown(1)) == [1]\nassert list(Countdown(0)) == []\nassert sum(Countdown(4)) == 10\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Tests loop twice over one object, cover start = 1 and start = 0, and use sum() to check the sequence.",
+      "zh": "测试对同一对象循环两次、覆盖 start = 1 与 start = 0，并用 sum() 检查序列。"
+    }
+  },
+  {
+    "id": "T4-044",
+    "chapter": "tutorial4",
+    "topic": "iter-protocol",
+    "topicLabel": {
+      "en": "Iterator protocol",
+      "zh": "迭代器协议"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Peek without consuming",
+      "zh": "窥视但不消费"
+    },
+    "prompt": {
+      "en": "Implement `Peekable(iterable)`: `peek()` returns the next value without consuming it, `next()` and a `for` loop consume values normally, and `iter(peekable)` returns the same object so a partly used wrapper continues where it stopped. `peek()` on an exhausted input raises `StopIteration`.",
+      "zh": "实现 Peekable(iterable)：peek() 返回下一个值但不消费它；next() 与 for 循环正常消费；iter(peekable) 返回同一对象，使已经用掉一部分的包装器从停下的地方继续。输入已耗尽时 peek() 抛 StopIteration。"
+    },
+    "explanation": {
+      "en": "Keep a one-slot buffer: when `peek` pulls an item it stores it, and `__next__` serves the buffer before touching the underlying iterator. Returning `self` from `__iter__` means the wrapper is the iterator and keeps its position.",
+      "zh": "用一个单槽缓冲区：peek 真正取出元素后先存起来，__next__ 优先从缓冲区取，取完才去碰底层迭代器。__iter__ 返回 self 表示包装器本身就是迭代器，位置因此得以保持。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 10",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Peekable:\n    def __init__(self, iterable):\n        # Write your code here.\n        pass\n\n    def __iter__(self):\n        # Write your code here.\n        pass\n\n    def __next__(self):\n        # Write your code here.\n        pass\n\n    def peek(self):\n        # Write your code here.\n        pass\n",
+    "solution": "class Peekable:\n    def __init__(self, iterable):\n        self._iterator = iter(iterable)\n        self._buffer = []\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self._buffer:\n            return self._buffer.pop()\n        return next(self._iterator)\n\n    def peek(self):\n        if not self._buffer:\n            self._buffer.append(next(self._iterator))\n        return self._buffer[-1]\n",
+    "tests": "p = Peekable([1, 2, 3])\nassert p.peek() == 1\nassert p.peek() == 1\nassert next(p) == 1\nassert p.peek() == 2\nassert list(p) == [2, 3]\nq = Peekable(iter([\"a\"]))\nassert q.peek() == \"a\"\nassert next(q) == \"a\"\ntry:\n    q.peek()\nexcept StopIteration:\n    empty = True\nelse:\n    empty = False\nassert empty\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Tests cover repeated peek without consuming, peek after next, a partly consumed list() continuation, and StopIteration when exhausted.",
+      "zh": "测试覆盖重复 peek 不消费、next 之后再 peek、部分消费后 list() 续读，以及耗尽时的 StopIteration。"
+    }
+  },
+  {
+    "id": "T4-045",
+    "chapter": "tutorial4",
+    "topic": "dataset-iter",
+    "topicLabel": {
+      "en": "Iterable DataSet",
+      "zh": "可迭代的DataSet"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "An index-based DataSet",
+      "zh": "索引式数据集"
+    },
+    "prompt": {
+      "en": "The setup defines `DataSample`. Implement `DataSet` so that `add_sample` appends a sample, `__len__` returns the number of samples, iterating visits them in insertion order, and every new `for` loop starts again at the first sample. `__next__` raises `StopIteration` when no sample is left.",
+      "zh": "setup 中已定义 DataSample。实现 DataSet：add_sample 追加样本，__len__ 返回样本数，迭代按插入顺序访问，并且每次新的 for 循环都重新从第一个样本开始；没有样本时 __next__ 抛 StopIteration。"
+    },
+    "explanation": {
+      "en": "The data set holds the samples in a list plus an index cursor. `__iter__` resets the cursor and returns `self`, and `__next__` compares the cursor with the list length before returning a sample and incrementing.",
+      "zh": "数据集用列表存放样本，并维护一个索引游标。__iter__ 重置游标后返回 self，__next__ 先比较游标与列表长度，再返回样本并把游标加一。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class DataSet:\n    def __init__(self):\n        # Write your code here.\n        pass\n\n    def add_sample(self, sample):\n        # Write your code here.\n        pass\n\n    def __iter__(self):\n        # Write your code here.\n        pass\n\n    def __next__(self):\n        # Write your code here.\n        pass\n\n    def __len__(self):\n        # Write your code here.\n        pass\n",
+    "solution": "class DataSet:\n    def __init__(self):\n        self.__samples = []\n        self.__index = 0\n\n    def add_sample(self, sample):\n        self.__samples.append(sample)\n\n    def __iter__(self):\n        self.__index = 0\n        return self\n\n    def __next__(self):\n        if self.__index >= len(self.__samples):\n            raise StopIteration\n        sample = self.__samples[self.__index]\n        self.__index += 1\n        return sample\n\n    def __len__(self):\n        return len(self.__samples)\n",
+    "tests": "ds = DataSet()\nassert len(ds) == 0\nassert list(ds) == []\nds.add_sample(DataSample(1, 7.0))\nds.add_sample(DataSample(2, 6.5))\nassert len(ds) == 2\nassert [s.sample_id for s in ds] == [1, 2]\nassert [s.sample_id for s in ds] == [1, 2]\nassert sum(s.ph for s in ds) == 13.5\n",
+    "setup": "class DataSample:\n    def __init__(self, sample_id, ph):\n        self.sample_id = sample_id\n        self.ph = ph\n",
+    "packages": [],
+    "testHint": {
+      "en": "Tests cover an empty data set, length, one full loop, a repeated loop, and summing an attribute through the iterator.",
+      "zh": "测试覆盖空数据集、长度、一次完整循环、重复循环，以及通过迭代器对属性求和。"
+    }
+  },
+  {
+    "id": "T4-046",
+    "chapter": "tutorial4",
+    "topic": "dataset-iter",
+    "topicLabel": {
+      "en": "Iterable DataSet",
+      "zh": "可迭代的DataSet"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Generators inside DataSet",
+      "zh": "数据集里的生成器"
+    },
+    "prompt": {
+      "en": "The setup defines `DataSample`. Implement `DataSet` again, but this time `__iter__` must be a generator that yields the stored samples; no `__next__` or index is needed. Because each call of `__iter__` creates a fresh generator, a nested loop `for a in ds: for b in ds:` must visit every pair. Provide `add_sample` and `__len__` too.",
+      "zh": "setup 中已定义 DataSample。再实现一次 DataSet，但这次 __iter__ 必须是产出已存样本的生成器，不需要 __next__ 或索引。由于每次调用 __iter__ 都新建生成器，嵌套循环 for a in ds: for b in ds: 必须访问到所有配对。同时提供 add_sample 与 __len__。"
+    },
+    "explanation": {
+      "en": "A generator-based `__iter__` puts no cursor state on the data set: Python creates a new generator object at every call. That is why repeated loops restart on their own and nested loops do not steal each other's position.",
+      "zh": "生成器版 __iter__ 不把游标状态放在数据集上：每次调用都会新建一个生成器对象。因此重复循环自动从头开始，嵌套循环也不会互相抢位置。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 10",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class DataSet:\n    def __init__(self):\n        # Write your code here.\n        pass\n\n    def add_sample(self, sample):\n        # Write your code here.\n        pass\n\n    def __iter__(self):\n        # Write your code here.\n        pass\n\n    def __len__(self):\n        # Write your code here.\n        pass\n",
+    "solution": "class DataSet:\n    def __init__(self):\n        self.__samples = []\n\n    def add_sample(self, sample):\n        self.__samples.append(sample)\n\n    def __iter__(self):\n        for sample in self.__samples:\n            yield sample\n\n    def __len__(self):\n        return len(self.__samples)\n",
+    "tests": "ds = DataSet()\nds.add_sample(DataSample(1, 7.0))\nds.add_sample(DataSample(2, 6.5))\nds.add_sample(DataSample(3, 7.2))\nassert [s.sample_id for s in ds] == [1, 2, 3]\nassert [s.sample_id for s in ds] == [1, 2, 3]\ncount = 0\nfor a in ds:\n    for b in ds:\n        count += 1\nassert count == 9\nassert len(ds) == 3\n",
+    "setup": "class DataSample:\n    def __init__(self, sample_id, ph):\n        self.sample_id = sample_id\n        self.ph = ph\n",
+    "packages": [],
+    "testHint": {
+      "en": "Tests cover insertion order, two independent loops, nested loops counting 3 x 3 pairs, and length.",
+      "zh": "测试覆盖插入顺序、两次独立循环、嵌套循环共 3×3 对，以及长度。"
+    }
+  },
+  {
+    "id": "T4-047",
+    "chapter": "tutorial4",
+    "topic": "dataset-iter",
+    "topicLabel": {
+      "en": "Iterable DataSet",
+      "zh": "可迭代的DataSet"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Filter samples lazily",
+      "zh": "惰性筛选样本"
+    },
+    "prompt": {
+      "en": "The setup defines `DataSample` and an iterable `DataSet`. Write a generator `samples_above(dataset, min_ph)` that yields the samples whose `ph` is greater than or equal to `min_ph`, in insertion order. Each call must return a fresh generator, so the same data set can be filtered more than once.",
+      "zh": "setup 中已定义 DataSample 和可迭代的 DataSet。编写生成器 samples_above(dataset, min_ph)，按插入顺序产出 ph 大于等于 min_ph 的样本。每次调用都要返回新生成器，使同一数据集可以被反复筛选。"
+    },
+    "explanation": {
+      "en": "The generator loops over the data set and yields only samples that pass the threshold. Filtering while iterating keeps memory flat, and returning a new generator per call means the data set can be filtered again without extra state.",
+      "zh": "生成器遍历数据集，只产出通过阈值的样本。边迭代边筛选不需要额外内存；每次调用都返回新生成器，因此同一个数据集可以被反复筛选而不需要额外状态。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 11",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def samples_above(dataset, min_ph):\n    # Write your code here.\n    pass\n",
+    "solution": "def samples_above(dataset, min_ph):\n    for sample in dataset:\n        if sample.ph >= min_ph:\n            yield sample\n",
+    "tests": "ds = DataSet()\nds.add_sample(DataSample(1, 7.0))\nds.add_sample(DataSample(2, 6.4))\nds.add_sample(DataSample(3, 7.2))\nassert [s.sample_id for s in samples_above(ds, 7.0)] == [1, 3]\nassert [s.sample_id for s in samples_above(ds, 8.0)] == []\nassert [s.sample_id for s in samples_above(ds, 7.0)] == [1, 3]\nassert [s.sample_id for s in samples_above(DataSet(), 0.0)] == []\n",
+    "setup": "class DataSample:\n    def __init__(self, sample_id, ph):\n        self.sample_id = sample_id\n        self.ph = ph\n\n\nclass DataSet:\n    def __init__(self):\n        self.samples = []\n\n    def add_sample(self, sample):\n        self.samples.append(sample)\n\n    def __iter__(self):\n        for sample in self.samples:\n            yield sample\n\n    def __len__(self):\n        return len(self.samples)\n",
+    "packages": [],
+    "testHint": {
+      "en": "Tests cover several matches, no matches, running the same filter twice, and an empty data set.",
+      "zh": "测试覆盖有多个匹配、没有匹配、同一筛选执行两次，以及空数据集。"
+    }
+  },
+  {
+    "id": "T4-048",
+    "chapter": "tutorial4",
+    "topic": "polynomial",
+    "topicLabel": {
+      "en": "Polynomial objects",
+      "zh": "多项式对象"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Evaluate a polynomial",
+      "zh": "计算多项式的值"
+    },
+    "prompt": {
+      "en": "Write `evaluate(coefficients, x)`: the list holds a0, a1, a2, ... in increasing powers, so the result is `a0 + a1*x + a2*x**2 + ...`. An empty list gives 0. Do not modify the input list.",
+      "zh": "编写 evaluate(coefficients, x)：列表按幂次递增存放 a0、a1、a2……，结果是 a0 + a1·x + a2·x² + ……。空列表返回 0。不要修改传入的列表。"
+    },
+    "explanation": {
+      "en": "Walk the coefficients with their indices, multiply each by `x ** index`, and add. An empty list means the loop never runs, so the result is the initial 0; the original list is only read, never changed.",
+      "zh": "按索引遍历系数，把每项乘以 x 的对应幂次后累加。空列表时循环一次都不执行，结果就是初始值 0；整个过程只读取原列表，不会修改它。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 14",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def evaluate(coefficients, x):\n    # Write your code here.\n    pass\n",
+    "solution": "def evaluate(coefficients, x):\n    total = 0\n    for index in range(len(coefficients)):\n        total += coefficients[index] * x ** index\n    return total\n",
+    "tests": "assert evaluate([3, 10, 1], 2) == 27\nassert evaluate([3, 10, 1], 0) == 3\nassert evaluate([], 5) == 0\nassert evaluate([7], -3) == 7\nassert evaluate([1, 2], 0.5) == 2.0\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Tests cover the lecture polynomial at x = 2 and x = 0, the empty list, a single constant coefficient, and a float x.",
+      "zh": "测试覆盖讲义多项式在 x = 2、x = 0 处的值、空列表、单个常数系数以及浮点 x。"
+    }
+  },
+  {
+    "id": "T4-049",
+    "chapter": "tutorial4",
+    "topic": "polynomial",
+    "topicLabel": {
+      "en": "Polynomial objects",
+      "zh": "多项式对象"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "The Polynomial class",
+      "zh": "多项式类"
+    },
+    "prompt": {
+      "en": "Implement `Polynomial(*parameters)`: store the coefficients in the public list `a`, set `degree` to `len(a) - 1`, and implement `f(x)`. With no arguments `a == []`, `degree == -1` and `f(x) == 0`; with one coefficient the function is constant.",
+      "zh": "实现 Polynomial(*parameters)：把系数存进公开列表 a，令 degree = len(a) − 1，并实现 f(x)。无参数时 a == []、degree == −1、f(x) == 0；只有一个系数时函数是常数。"
+    },
+    "explanation": {
+      "en": "`*parameters` collects the arguments into a tuple, which the constructor copies into a list so it can be inspected later. For an empty call `range(0)` never runs, so `f` returns the initial total 0 even though `degree` is -1.",
+      "zh": "*parameters 把参数收集成元组，构造函数再复制成列表方便查看。无参数调用时 range(0) 一次都不执行，因此即使 degree 是 −1，f 也会返回初始累计值 0。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 14",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Polynomial:\n    def __init__(self, *parameters):\n        # Write your code here.\n        pass\n\n    def f(self, x):\n        # Write your code here.\n        pass\n",
+    "solution": "class Polynomial:\n    def __init__(self, *parameters):\n        self.a = []\n        for value in parameters:\n            self.a.append(value)\n        self.degree = len(self.a) - 1\n\n    def f(self, x):\n        total = 0\n        for index in range(self.degree + 1):\n            total += self.a[index] * x ** index\n        return total\n",
+    "tests": "p = Polynomial(3, 10, 1)\nassert p.a == [3, 10, 1]\nassert p.degree == 2\nassert p.f(1.5) == 20.25\nassert Polynomial(5).degree == 0\nassert Polynomial(5).f(-2) == 5\nempty = Polynomial()\nassert empty.a == []\nassert empty.degree == -1\nassert empty.f(4) == 0\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Tests cover the lecture example, a constant polynomial, and the empty coefficients boundary.",
+      "zh": "测试覆盖讲义示例、常数多项式，以及无系数的边界情况。"
+    }
+  },
+  {
+    "id": "T4-050",
+    "chapter": "tutorial4",
+    "topic": "polynomial",
+    "topicLabel": {
+      "en": "Polynomial objects",
+      "zh": "多项式对象"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Many values at once",
+      "zh": "一次求多个值"
+    },
+    "prompt": {
+      "en": "The setup defines `Polynomial`. Write `values(polynomial, x_values)` returning a list with `polynomial.f(x)` for every x in `x_values`, in the same order. An empty `x_values` gives `[]`.",
+      "zh": "setup 中已定义 Polynomial。编写 values(polynomial, x_values)，按相同顺序返回对 x_values 中每个 x 求 polynomial.f(x) 的列表。x_values 为空时返回 []。"
+    },
+    "explanation": {
+      "en": "Call the object's `f` method once per x and append the result in the same order, which is exactly how the y list for a plot is built. Calling `f` on the whole list instead of on each element is the usual mistake.",
+      "zh": "对每个 x 调用对象的 f 方法，并按同样顺序 append 结果，这正是构造绘图 y 列表的方式。常见错误是把整个列表传给 f，而不是逐个元素调用。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 16",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def values(polynomial, x_values):\n    # Write your code here.\n    pass\n",
+    "solution": "def values(polynomial, x_values):\n    result = []\n    for x in x_values:\n        result.append(polynomial.f(x))\n    return result\n",
+    "tests": "p = Polynomial(3, 10, 1)\nassert values(p, [-12, 0, 2]) == [27, 3, 27]\nassert values(p, []) == []\nassert values(p, [1, 2]) == [14, 27]\nassert values(Polynomial(5), [1, 2, 3]) == [5, 5, 5]\n",
+    "setup": "class Polynomial:\n    def __init__(self, *parameters):\n        self.a = list(parameters)\n        self.degree = len(self.a) - 1\n\n    def f(self, x):\n        total = 0\n        for index in range(self.degree + 1):\n            total += self.a[index] * x ** index\n        return total\n",
+    "packages": [],
+    "testHint": {
+      "en": "Tests cover three x values, the empty list, the lecture example, and a constant polynomial.",
+      "zh": "测试覆盖三个 x 值、空列表、讲义示例，以及常数多项式。"
+    }
+  },
+  {
+    "id": "T4-051",
+    "chapter": "tutorial4",
+    "topic": "polynomial",
+    "topicLabel": {
+      "en": "Polynomial objects",
+      "zh": "多项式对象"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Degree after trimming",
+      "zh": "去掉高位零的次数"
+    },
+    "prompt": {
+      "en": "Write `trim_degree(coefficients)` returning the index of the last non-zero coefficient, which is the mathematical degree once trailing zeros are ignored. Return -1 when every coefficient is zero or the list is empty.",
+      "zh": "编写 trim_degree(coefficients)，返回最后一个非零系数的下标，也就是忽略高位零之后的数学次数。所有系数都是 0 或列表为空时返回 −1。"
+    },
+    "explanation": {
+      "en": "Scan from the highest index downwards and return the first non-zero position; if the loop finishes, every coefficient was zero, so the answer is -1. Starting from the front would report the first non-zero, not the degree.",
+      "zh": "从最高下标向前扫描，返回第一个非零位置；若循环走完说明全是零，答案为 −1。若从前向后扫，得到的是第一个非零项而不是次数。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 13",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def trim_degree(coefficients):\n    # Write your code here.\n    pass\n",
+    "solution": "def trim_degree(coefficients):\n    for index in range(len(coefficients) - 1, -1, -1):\n        if coefficients[index] != 0:\n            return index\n    return -1\n",
+    "tests": "assert trim_degree([3, 10, 1]) == 2\nassert trim_degree([7, 0, 0]) == 0\nassert trim_degree([0, 0, 5]) == 2\nassert trim_degree([0, 0]) == -1\nassert trim_degree([]) == -1\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Tests cover a normal list, high trailing zeros, low leading zeros, an all-zero list, and the empty list.",
+      "zh": "测试覆盖普通列表、高位连续零、低位前导零、全零列表和空列表。"
+    }
+  },
+  {
+    "id": "T4-052",
+    "chapter": "tutorial4",
+    "topic": "inheritance",
+    "topicLabel": {
+      "en": "LinearFunction & inheritance",
+      "zh": "线性函数与继承"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Linear function child",
+      "zh": "线性函数子类"
+    },
+    "prompt": {
+      "en": "The setup defines `Polynomial`. Implement the child class `LinearFunction(a0, a1)` for f(x) = a0 + a1*x: call the parent constructor through `super()` so that `a`, `degree` and the inherited `f` work, and add `root()` returning the x with f(x) = 0 (assume a1 != 0).",
+      "zh": "setup 中已定义 Polynomial。实现子类 LinearFunction(a0, a1) 表示 f(x) = a0 + a1·x：通过 super() 调用父类构造函数，使 a、degree 和继承的 f 都能用；再添加 root()，返回满足 f(x) = 0 的 x（假设 a1 ≠ 0）。"
+    },
+    "explanation": {
+      "en": "Pass both coefficients up with `super().__init__(a0, a1)` so the parent stores `a` and `degree`; the child then only adds `root`, which solves a0 + a1*x = 0. Re-implementing `f` would duplicate logic the parent already provides.",
+      "zh": "用 super().__init__(a0, a1) 把两个系数交给父类，让父类保存 a 和 degree；子类只需新增 root，解 a0 + a1·x = 0。重复实现 f 会复制父类已有的逻辑。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 15",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class LinearFunction(Polynomial):\n    def __init__(self, a0, a1):\n        # Write your code here.\n        pass\n\n    def root(self):\n        # Write your code here.\n        pass\n",
+    "solution": "class LinearFunction(Polynomial):\n    def __init__(self, a0, a1):\n        super().__init__(a0, a1)\n\n    def root(self):\n        return -self.a[0] / self.a[1]\n",
+    "tests": "g = LinearFunction(3, 10)\nassert g.a == [3, 10]\nassert g.degree == 1\nassert g.f(1.5) == 18.0\nassert g.root() == -0.3\nassert LinearFunction(10, -2).root() == 5.0\nassert isinstance(g, Polynomial)\n",
+    "setup": "class Polynomial:\n    def __init__(self, *parameters):\n        self.a = list(parameters)\n        self.degree = len(self.a) - 1\n\n    def f(self, x):\n        total = 0\n        for index in range(self.degree + 1):\n            total += self.a[index] * x ** index\n        return total\n",
+    "packages": [],
+    "testHint": {
+      "en": "Tests cover inherited attributes, the inherited f, the positive root case, a negative slope, and isinstance.",
+      "zh": "测试覆盖继承的属性、继承的 f、正根情况、负斜率以及 isinstance。"
+    }
+  },
+  {
+    "id": "T4-053",
+    "chapter": "tutorial4",
+    "topic": "inheritance",
+    "topicLabel": {
+      "en": "LinearFunction & inheritance",
+      "zh": "线性函数与继承"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Slope and intercept",
+      "zh": "斜率与截距"
+    },
+    "prompt": {
+      "en": "The setup defines `Polynomial`. Implement the child class `LinearFunction(a0, a1)` with `super()` in the constructor, the inherited `f(x)`, plus `slope()` returning a1, `intercept()` returning a0, and `root()` computed as `-intercept() / slope()`.",
+      "zh": "setup 中已定义 Polynomial。实现子类 LinearFunction(a0, a1)：构造函数中用 super()，保留继承的 f(x)，并添加 slope() 返回 a1、intercept() 返回 a0，以及按 −intercept()/slope() 计算的 root()。"
+    },
+    "explanation": {
+      "en": "Read the coefficients from the inherited list `a`: the constant term is the intercept and the x coefficient is the slope. Writing `root` in terms of those two accessors keeps the sign convention in one place and makes the formula easy to check.",
+      "zh": "从继承来的列表 a 读取系数：常数项是截距，x 的系数是斜率。用这两个访问方法来表达 root，把符号约定集中在一处，公式也更容易检查。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 15",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class LinearFunction(Polynomial):\n    def __init__(self, a0, a1):\n        # Write your code here.\n        pass\n\n    def slope(self):\n        # Write your code here.\n        pass\n\n    def intercept(self):\n        # Write your code here.\n        pass\n\n    def root(self):\n        # Write your code here.\n        pass\n",
+    "solution": "class LinearFunction(Polynomial):\n    def __init__(self, a0, a1):\n        super().__init__(a0, a1)\n\n    def slope(self):\n        return self.a[1]\n\n    def intercept(self):\n        return self.a[0]\n\n    def root(self):\n        return -self.intercept() / self.slope()\n",
+    "tests": "g = LinearFunction(3, 10)\nassert g.slope() == 10\nassert g.intercept() == 3\nassert g.root() == -0.3\nassert LinearFunction(0, 4).root() == 0.0\nassert LinearFunction(6, 3).root() == -2.0\nassert g.f(2) == 23\n",
+    "setup": "class Polynomial:\n    def __init__(self, *parameters):\n        self.a = list(parameters)\n        self.degree = len(self.a) - 1\n\n    def f(self, x):\n        total = 0\n        for index in range(self.degree + 1):\n            total += self.a[index] * x ** index\n        return total\n",
+    "packages": [],
+    "testHint": {
+      "en": "Tests cover slope, intercept, the tutorial root, a root at zero, a negative root, and the inherited f.",
+      "zh": "测试覆盖斜率、截距、讲义中的根、根为 0、负根，以及继承的 f。"
+    }
+  },
+  {
+    "id": "T4-054",
+    "chapter": "tutorial4",
+    "topic": "inheritance",
+    "topicLabel": {
+      "en": "LinearFunction & inheritance",
+      "zh": "线性函数与继承"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Both classes from scratch",
+      "zh": "从头写两个类"
+    },
+    "prompt": {
+      "en": "Without using the setup, implement both classes: `Polynomial(*parameters)` with public `a`, `degree` and `f(x)`, and `LinearFunction(a0, a1)` that inherits from it and adds `root()`. Use `super()` in the child constructor. Tests check that a linear function is also a `Polynomial` and that it inherits `f`.",
+      "zh": "不使用 setup，直接实现两个类：Polynomial(*parameters) 具有公开的 a、degree 和 f(x)；LinearFunction(a0, a1) 继承它并添加 root()。子类构造函数中要使用 super()。测试会检查线性函数也是 Polynomial，并继承了 f。"
+    },
+    "explanation": {
+      "en": "Build the parent first: store coefficients, derive `degree`, and sum a_i*x**i. The child then only calls `super().__init__(a0, a1)` and adds `root`, so `isinstance` succeeds and `f` is inherited rather than copied.",
+      "zh": "先实现父类：保存系数、算出 degree、累加 a_i·x^i。子类只需调用 super().__init__(a0, a1) 并添加 root，这样 isinstance 成立，f 也是继承而来而不是复制。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 15",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Polynomial:\n    def __init__(self, *parameters):\n        # Write your code here.\n        pass\n\n    def f(self, x):\n        # Write your code here.\n        pass\n\n\nclass LinearFunction(Polynomial):\n    def __init__(self, a0, a1):\n        # Write your code here.\n        pass\n\n    def root(self):\n        # Write your code here.\n        pass\n",
+    "solution": "class Polynomial:\n    def __init__(self, *parameters):\n        self.a = list(parameters)\n        self.degree = len(self.a) - 1\n\n    def f(self, x):\n        total = 0\n        for index in range(self.degree + 1):\n            total += self.a[index] * x ** index\n        return total\n\n\nclass LinearFunction(Polynomial):\n    def __init__(self, a0, a1):\n        super().__init__(a0, a1)\n\n    def root(self):\n        return -self.a[0] / self.a[1]\n",
+    "tests": "assert issubclass(LinearFunction, Polynomial)\np = Polynomial(1, 0, 2)\nassert p.f(3) == 19\ng = LinearFunction(3, 10)\nassert isinstance(g, Polynomial)\nassert g.f(2) == 23\nassert g.root() == -0.3\nassert g.a == [3, 10] and g.degree == 1\nassert LinearFunction(0, 5).root() == 0.0\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Tests cover issubclass, a cubic evaluation, isinstance, the inherited f, the root, and the inherited attributes.",
+      "zh": "测试覆盖 issubclass、三次多项式求值、isinstance、继承的 f、根以及继承的属性。"
+    }
+  },
+  {
+    "id": "T4-055",
+    "chapter": "tutorial4",
+    "topic": "plot-prep",
+    "topicLabel": {
+      "en": "Plotting data & API",
+      "zh": "绘图数据与API"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Evenly spaced values",
+      "zh": "等间距取值"
+    },
+    "prompt": {
+      "en": "Write `linspace(start, stop, count)` returning `count` evenly spaced numbers from `start` to `stop`, with both endpoints included - the plain-Python version of the helper used in the notebook. `linspace(-12, 2, 3)` is `[-12, -5, 2]`; `count == 1` gives `[start]`; `count <= 0` gives `[]`.",
+      "zh": "编写 linspace(start, stop, count)，返回从 start 到 stop 的 count 个等间距数值，含两端点，相当于讲义所用辅助函数的纯 Python 版。linspace(-12, 2, 3) 为 [-12, -5, 2]；count == 1 返回 [start]；count <= 0 返回 []。"
+    },
+    "explanation": {
+      "en": "There are `count - 1` equal gaps between the endpoints, so the step is `(stop - start) / (count - 1)`. The special cases matter: one point cannot form a gap, and a non-positive count has no points, so both need their own branch.",
+      "zh": "端点之间有 count − 1 个等长间隔，所以步长是 (stop − start)/(count − 1)。特例不可省：一个点构不成间隔，非正个数则没有点，两种情况都要单独分支。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 19",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def linspace(start, stop, count):\n    # Write your code here.\n    pass\n",
+    "solution": "def linspace(start, stop, count):\n    if count <= 0:\n        return []\n    if count == 1:\n        return [start]\n    step = (stop - start) / (count - 1)\n    values = []\n    for index in range(count):\n        values.append(start + index * step)\n    return values\n",
+    "tests": "assert linspace(-12, 2, 3) == [-12, -5, 2]\nassert linspace(0, 1, 5) == [0, 0.25, 0.5, 0.75, 1]\nassert linspace(4, 4, 3) == [4, 4, 4]\nassert linspace(0, 10, 1) == [0]\nassert linspace(0, 10, 0) == []\nassert len(linspace(-12, 2, 200)) == 200\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Tests cover the notebook range with 3 values, five values on [0, 1], equal endpoints, count = 1, count = 0, and the 200-point length.",
+      "zh": "测试覆盖讲义的 3 点范围、[0,1] 上 5 个值、首尾相等、count = 1、count = 0 以及 200 点的长度。"
+    }
+  },
+  {
+    "id": "T4-056",
+    "chapter": "tutorial4",
+    "topic": "plot-prep",
+    "topicLabel": {
+      "en": "Plotting data & API",
+      "zh": "绘图数据与API"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Root marker coordinates",
+      "zh": "根标记的坐标"
+    },
+    "prompt": {
+      "en": "The setup defines `Polynomial` and its child `LinearFunction`. Write `root_marker(linear_function)` returning the pair of lists `([root], [0.0])` that can be passed to `plt.scatter(xs, ys)` to mark the root on the zero line.",
+      "zh": "setup 中已定义 Polynomial 及其子类 LinearFunction。编写 root_marker(linear_function)，返回列表对 ([root], [0.0])，可传给 plt.scatter(xs, ys) 在零线上标出根。"
+    },
+    "explanation": {
+      "en": "Ask the object for its root and wrap the single coordinate in two one-element lists, because `plt.scatter` expects sequences of x and y values. Returning bare numbers or swapping the axes would mark the wrong place on the figure.",
+      "zh": "向对象求出根，再把单个坐标分别包进两个单元素列表，因为 plt.scatter 需要 x 与 y 的序列。直接返回数字或把两个坐标写反，都会把标记画到错误位置。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 19",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def root_marker(linear_function):\n    # Write your code here.\n    pass\n",
+    "solution": "def root_marker(linear_function):\n    root = linear_function.root()\n    return [root], [0.0]\n",
+    "tests": "xs, ys = root_marker(LinearFunction(3, 10))\nassert xs == [-0.3]\nassert ys == [0.0]\nxs, ys = root_marker(LinearFunction(10, -2))\nassert xs == [5.0]\nassert ys == [0.0]\nxs, ys = root_marker(LinearFunction(0, 4))\nassert xs == [0.0]\nassert ys == [0.0]\n",
+    "setup": "class Polynomial:\n    def __init__(self, *parameters):\n        self.a = list(parameters)\n        self.degree = len(self.a) - 1\n\n    def f(self, x):\n        total = 0\n        for index in range(self.degree + 1):\n            total += self.a[index] * x ** index\n        return total\n\n\nclass LinearFunction(Polynomial):\n    def __init__(self, a0, a1):\n        super().__init__(a0, a1)\n\n    def root(self):\n        return -self.a[0] / self.a[1]\n",
+    "packages": [],
+    "testHint": {
+      "en": "Tests cover a negative root, a positive root, a root at zero, and that y is always [0.0].",
+      "zh": "测试覆盖负根、正根、根为 0，以及 y 始终为 [0.0]。"
+    }
+  },
+  {
+    "id": "T4-057",
+    "chapter": "tutorial4",
+    "topic": "plot-prep",
+    "topicLabel": {
+      "en": "Plotting data & API",
+      "zh": "绘图数据与API"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Two lists for plotting",
+      "zh": "绘图的两组数据"
+    },
+    "prompt": {
+      "en": "The setup defines `Polynomial`. Write `curve_points(f, start, stop, count)` where `f` is any function of one variable: return the tuple `(xs, ys)`, with `count` evenly spaced x values including both endpoints and `ys[i] == f(xs[i])`. `count == 0` gives `([], [])`; `count == 1` gives one point at `start`.",
+      "zh": "setup 中已定义 Polynomial。编写 curve_points(f, start, stop, count)，其中 f 是任意一元函数：返回元组 (xs, ys)，xs 为含两端的 count 个等间距 x 值，且 ys[i] == f(xs[i])。count == 0 返回 ([], [])；count == 1 时只有 start 一个点。"
+    },
+    "explanation": {
+      "en": "Treat `f` as data: first build the x list with `count - 1` gaps, then map the function over it with a comprehension or loop. Passing the function itself instead of calling it per element, or mixing up the two returned lists, are the errors to avoid.",
+      "zh": "把 f 当作数据来用：先按 count − 1 个间隔构造 x 列表，再把函数逐元素映射上去（推导式或循环）。常见错误是忘记逐个调用函数，或者把返回的两个列表顺序弄反。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 19",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def curve_points(f, start, stop, count):\n    # Write your code here.\n    pass\n",
+    "solution": "def curve_points(f, start, stop, count):\n    if count <= 0:\n        return [], []\n    if count == 1:\n        xs = [start]\n    else:\n        step = (stop - start) / (count - 1)\n        xs = [start + index * step for index in range(count)]\n    ys = [f(x) for x in xs]\n    return xs, ys\n",
+    "tests": "xs, ys = curve_points(lambda x: x * x, 0, 2, 3)\nassert xs == [0, 1, 2]\nassert ys == [0, 1, 4]\np = Polynomial(3, 10, 1)\nxs, ys = curve_points(p.f, -2, 2, 5)\nassert xs == [-2, -1, 0, 1, 2]\nassert ys == [-13, -6, 3, 14, 27]\nassert curve_points(lambda x: x, 0, 5, 0) == ([], [])\nxs, ys = curve_points(abs, -5, -5, 1)\nassert xs == [-5] and ys == [5]\n",
+    "setup": "class Polynomial:\n    def __init__(self, *parameters):\n        self.a = list(parameters)\n        self.degree = len(self.a) - 1\n\n    def f(self, x):\n        total = 0\n        for index in range(self.degree + 1):\n            total += self.a[index] * x ** index\n        return total\n",
+    "packages": [],
+    "testHint": {
+      "en": "Tests cover a lambda square, a Polynomial bound method, count = 0, and count = 1 with a built-in callable.",
+      "zh": "测试覆盖 lambda 平方函数、Polynomial 的绑定方法、count = 0，以及 count = 1 配合内置可调用对象。"
+    }
+  },
+  {
+    "id": "T4-058",
+    "chapter": "tutorial4",
+    "topic": "plot-prep",
+    "topicLabel": {
+      "en": "Plotting data & API",
+      "zh": "绘图数据与API"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Prepare the whole figure",
+      "zh": "准备整幅绘图数据"
+    },
+    "prompt": {
+      "en": "The setup defines `Polynomial` and its child `LinearFunction`. Write `prepare_plot_data(polynomial, linear_function, start, stop, count)` returning a dict with keys `xs`, `ys_polynomial`, `ys_linear`, `root_x`. The `xs` list must have `count` evenly spaced values with `xs[0] == start` and `xs[-1] == stop` exactly (this matters for 200 points), the y lists use the objects' `f` methods, and `root_x` comes from the linear function's `root`. `count == 0` gives empty lists.",
+      "zh": "setup 中已定义 Polynomial 及其子类 LinearFunction。编写 prepare_plot_data(polynomial, linear_function, start, stop, count)，返回含 xs、ys_polynomial、ys_linear、root_x 四个键的字典。xs 必须是有 count 个等间距值、且 xs[0] == start、xs[-1] == stop 精确成立的列表（200 点时尤其重要）；两个 y 列表用对象的 f 方法计算；root_x 来自线性函数的 root。count == 0 时各列表为空。"
+    },
+    "explanation": {
+      "en": "Build the x list with `count - 1` gaps, then overwrite the last element with `stop` so the endpoint is exact instead of a rounded sum. The y lists reuse the objects' own `f` methods, and `root_x` is independent of the sampled x values, so it is available even when the lists are empty.",
+      "zh": "先按 count − 1 个间隔构造 x 列表，再把最后一个元素直接改成 stop，使端点精确而不是累加后的舍入值。两个 y 列表复用对象自己的 f 方法；root_x 与采样点无关，所以即使列表为空也能给出。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 18",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def prepare_plot_data(polynomial, linear_function, start, stop, count):\n    # Write your code here.\n    pass\n",
+    "solution": "def prepare_plot_data(polynomial, linear_function, start, stop, count):\n    if count <= 0:\n        xs = []\n    elif count == 1:\n        xs = [start]\n    else:\n        step = (stop - start) / (count - 1)\n        xs = [start + index * step for index in range(count)]\n        xs[-1] = stop\n    return {\n        'xs': xs,\n        'ys_polynomial': [polynomial.f(x) for x in xs],\n        'ys_linear': [linear_function.f(x) for x in xs],\n        'root_x': linear_function.root(),\n    }\n",
+    "tests": "p = Polynomial(3, 10, 1)\ng = LinearFunction(3, 10)\ndata = prepare_plot_data(p, g, -12, 2, 200)\nassert len(data['xs']) == 200\nassert data['xs'][0] == -12\nassert data['xs'][-1] == 2\nassert data['root_x'] == -0.3\nassert data['ys_linear'][0] == -117\nassert data['ys_polynomial'][-1] == 27\nassert abs(data['xs'][1] - (-12 + 14 / 199)) < 1e-9\ntiny = prepare_plot_data(p, g, -4, 8, 1)\nassert tiny['xs'] == [-4]\nassert tiny['ys_polynomial'] == [p.f(-4)]\nassert tiny['root_x'] == -0.3\nempty = prepare_plot_data(p, g, 0, 10, 0)\nassert empty['xs'] == [] and empty['ys_linear'] == []\nassert empty['ys_polynomial'] == [] and empty['root_x'] == -0.3\n",
+    "setup": "class Polynomial:\n    def __init__(self, *parameters):\n        self.a = list(parameters)\n        self.degree = len(self.a) - 1\n\n    def f(self, x):\n        total = 0\n        for index in range(self.degree + 1):\n            total += self.a[index] * x ** index\n        return total\n\n\nclass LinearFunction(Polynomial):\n    def __init__(self, a0, a1):\n        super().__init__(a0, a1)\n\n    def root(self):\n        return -self.a[0] / self.a[1]\n",
+    "packages": [],
+    "testHint": {
+      "en": "Tests cover the 200-point lecture range with exact endpoints, the spacing of the second point, count = 1, count = 0, and the root.",
+      "zh": "测试覆盖讲义的 200 点范围与精确端点、第二个点的间距、count = 1、count = 0 以及根。"
+    }
+  },
+  {
+    "id": "T4-059",
+    "chapter": "tutorial4",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated practice",
+      "zh": "综合应用"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Sum of even values",
+      "zh": "偶数项之和"
+    },
+    "prompt": {
+      "en": "Write `even_fibonacci_sum(limit)` returning the sum of the even Fibonacci numbers strictly below `limit`, starting from F0 = 0. A limit of 0 or below gives 0.",
+      "zh": "编写 even_fibonacci_sum(limit)，返回严格小于 limit 的偶数斐波那契数之和（从 F0 = 0 开始）。limit 为 0 或负数时返回 0。"
+    },
+    "explanation": {
+      "en": "Generate values below the limit, test each for evenness, and add the even ones; 0 is even but contributes nothing. Keeping the pair update outside the `if` means odd values still advance the sequence, which is the step learners often forget.",
+      "zh": "生成小于上限的值，逐个判断奇偶，把偶数累加；0 是偶数但加进去也没有影响。把两数更新放在 if 之外，保证奇数也会推进序列，这一步最容易被漏掉。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 5",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def even_fibonacci_sum(limit):\n    # Write your code here.\n    pass\n",
+    "solution": "def even_fibonacci_sum(limit):\n    total = 0\n    a, b = 0, 1\n    while a < limit:\n        if a % 2 == 0:\n            total += a\n        a, b = b, a + b\n    return total\n",
+    "tests": "assert even_fibonacci_sum(10) == 10\nassert even_fibonacci_sum(1) == 0\nassert even_fibonacci_sum(0) == 0\nassert even_fibonacci_sum(100) == 44\nassert even_fibonacci_sum(3) == 2\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Tests cover the lecture-style limit 10, limit 1, limit 0, a larger limit, and an odd limit boundary.",
+      "zh": "测试覆盖讲义风格的 limit 10、limit 1、limit 0、更大的上限，以及奇数上限边界。"
+    }
+  },
+  {
+    "id": "T4-060",
+    "chapter": "tutorial4",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated practice",
+      "zh": "综合应用"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Fibonacci as an iterator",
+      "zh": "用迭代器类生成"
+    },
+    "prompt": {
+      "en": "Implement the iterator class `FibonacciIterator(limit)` that yields Fibonacci numbers (0, 1, 1, 2, ...) strictly below `limit`. Implement the protocol yourself with `__iter__` and `__next__`; every new loop over the same object must start from 0 again, and `__next__` raises `StopIteration` when the next value would reach the limit.",
+      "zh": "实现迭代器类 FibonacciIterator(limit)，产出严格小于 limit 的斐波那契数（0、1、1、2……）。用 __iter__ 与 __next__ 亲自实现协议；对同一对象的每次新循环都必须重新从 0 开始；下一个值达到上限时 __next__ 抛 StopIteration。"
+    },
+    "explanation": {
+      "en": "Keep the two Fibonacci values on the instance; `__iter__` resets them and returns `self`, and `__next__` checks the current value against the limit before advancing. Storing the cursor on the object is what makes the protocol explicit, unlike a generator that hides its state.",
+      "zh": "把两个斐波那契值保存在实例上；__iter__ 重置它们并返回 self，__next__ 在推进前用当前值与上限比较。把游标放在对象上，正是迭代协议显式实现与生成器隐藏状态的区别。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 4 · Tutorial4_Solutions.ipynb · cell 4",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class FibonacciIterator:\n    def __init__(self, limit):\n        # Write your code here.\n        pass\n\n    def __iter__(self):\n        # Write your code here.\n        pass\n\n    def __next__(self):\n        # Write your code here.\n        pass\n",
+    "solution": "class FibonacciIterator:\n    def __init__(self, limit):\n        self.limit = limit\n        self.current = 0\n        self.next_value = 1\n\n    def __iter__(self):\n        self.current = 0\n        self.next_value = 1\n        return self\n\n    def __next__(self):\n        if self.current >= self.limit:\n            raise StopIteration\n        value = self.current\n        self.current, self.next_value = self.next_value, self.current + self.next_value\n        return value\n",
+    "tests": "it = FibonacciIterator(10)\nassert list(it) == [0, 1, 1, 2, 3, 5, 8]\nassert list(it) == [0, 1, 1, 2, 3, 5, 8]\nassert list(FibonacciIterator(1)) == [0]\nassert list(FibonacciIterator(0)) == []\nassert sum(it) == 20\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Tests cover a normal limit, looping twice over the same object, limit = 1, limit = 0, and the sum of the sequence.",
+      "zh": "测试覆盖普通上限、对同一对象循环两次、limit = 1、limit = 0，以及整个序列的和。"
+    }
+  }
+]
