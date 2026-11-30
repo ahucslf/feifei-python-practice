@@ -599,6 +599,186 @@ L10-057,10_Matplotlib_filled.ipynb,Leibniz 综合与数据准备,code,1,Lecture 
 L10-058,10_Matplotlib_filled.ipynb,Leibniz 综合与数据准备,code,1,Lecture 10 · 10_Matplotlib_filled.ipynb · cell 21,,adapted
 L10-059,10_Matplotlib_filled.ipynb,Leibniz 综合与数据准备,code,2,Lecture 10 · 10_Matplotlib_filled.ipynb · cell 21,,adapted
 L10-060,10_Matplotlib_filled.ipynb,Leibniz 综合与数据准备,code,3,Lecture 10 · 10_Matplotlib_filled.ipynb · cell 20,,adapted
+L11-001,11_Debugging_filled.ipynb,错误类型与常见异常,mcq,1,Lecture 11 · 11_Debugging_filled.ipynb · cell 3,,adapted
+L11-002,11_Debugging_filled.ipynb,错误类型与常见异常,mcq,1,Lecture 11 · 11_Debugging_filled.ipynb · cell 3,,adapted
+L11-003,11_Debugging_filled.ipynb,错误类型与常见异常,mcq,1,Lecture 11 · 11_Debugging_filled.ipynb · cell 3,,adapted
+L11-004,11_Debugging_filled.ipynb,错误类型与常见异常,mcq,1,Lecture 11 · 11_Debugging_filled.ipynb · cell 14,,adapted
+L11-005,11_Debugging_filled.ipynb,错误类型与常见异常,mcq,1,Lecture 11 · 11_Debugging_filled.ipynb · cell 14,,adapted
+L11-006,11_Debugging_filled.ipynb,错误类型与常见异常,mcq,1,Lecture 11 · 11_Debugging_filled.ipynb · cell 14,,adapted
+L11-007,11_Debugging_filled.ipynb,错误类型与常见异常,mcq,1,Lecture 11 · 11_Debugging_filled.ipynb · cell 14,,adapted
+L11-008,11_Debugging_filled.ipynb,读懂报错信息,mcq,1,Lecture 11 · 11_Debugging_filled.ipynb · cell 5,,adapted
+L11-009,11_Debugging_filled.ipynb,读懂报错信息,mcq,1,Lecture 11 · 11_Debugging_filled.ipynb · cell 5,,adapted
+L11-010,11_Debugging_filled.ipynb,读懂报错信息,mcq,1,Lecture 11 · 11_Debugging_filled.ipynb · cell 5,,adapted
+L11-011,11_Debugging_filled.ipynb,读懂报错信息,mcq,2,Lecture 11 · 11_Debugging_filled.ipynb · cell 8,,adapted
+L11-012,11_Debugging_filled.ipynb,读懂报错信息,mcq,2,Lecture 11 · 11_Debugging_filled.ipynb · cell 8,,adapted
+L11-013,11_Debugging_filled.ipynb,读懂报错信息,mcq,2,Lecture 11 · 11_Debugging_filled.ipynb · cell 5,,adapted
+L11-014,11_Debugging_filled.ipynb,读懂报错信息,mcq,1,Lecture 11 · 11_Debugging_filled.ipynb · cell 5,,adapted
+L11-015,11_Debugging_filled.ipynb,异常捕获与处理,mcq,1,Lecture 11 · 11_Debugging_filled.ipynb · cell 10,,adapted
+L11-016,11_Debugging_filled.ipynb,异常捕获与处理,mcq,1,Lecture 11 · 11_Debugging_filled.ipynb · cell 10,,adapted
+L11-017,11_Debugging_filled.ipynb,异常捕获与处理,mcq,2,Lecture 11 · 11_Debugging_filled.ipynb · cell 10,,adapted
+L11-018,11_Debugging_filled.ipynb,异常捕获与处理,mcq,3,Lecture 11 · 11_Debugging_filled.ipynb · cell 10,,adapted
+L11-019,11_Debugging_filled.ipynb,异常捕获与处理,mcq,2,Lecture 11 · 11_Debugging_filled.ipynb · cell 10,,adapted
+L11-020,11_Debugging_filled.ipynb,主动抛出与自定义异常,mcq,1,Lecture 11 · 11_Debugging_filled.ipynb · cell 15,,adapted
+L11-021,11_Debugging_filled.ipynb,主动抛出与自定义异常,mcq,1,Lecture 11 · 11_Debugging_filled.ipynb · cell 15,,adapted
+L11-022,11_Debugging_filled.ipynb,主动抛出与自定义异常,mcq,2,Lecture 11 · 11_Debugging_filled.ipynb · cell 22,,adapted
+L11-023,11_Debugging_filled.ipynb,主动抛出与自定义异常,mcq,3,Lecture 11 · 11_Debugging_filled.ipynb · cell 17,,adapted
+L11-024,11_Debugging_filled.ipynb,断言调试,mcq,1,Lecture 11 · 11_Debugging_filled.ipynb · cell 38,,adapted
+L11-025,11_Debugging_filled.ipynb,断言调试,mcq,1,Lecture 11 · 11_Debugging_filled.ipynb · cell 38,,adapted
+L11-026,11_Debugging_filled.ipynb,断言调试,mcq,2,Lecture 11 · 11_Debugging_filled.ipynb · cell 38,,adapted
+L11-027,11_Debugging_filled.ipynb,断言调试,mcq,3,Lecture 11 · 11_Debugging_filled.ipynb · cell 39,,adapted
+L11-028,11_Debugging_filled.ipynb,调试技巧,mcq,1,Lecture 11 · 11_Debugging_filled.ipynb · cell 32,,adapted
+L11-029,11_Debugging_filled.ipynb,调试技巧,mcq,1,Lecture 11 · 11_Debugging_filled.ipynb · cell 32,,adapted
+L11-030,11_Debugging_filled.ipynb,调试技巧,mcq,2,Lecture 11 · 11_Debugging_filled.ipynb · cell 41,,adapted
+L11-031,11_Debugging_filled.ipynb,调试技巧,mcq,2,Lecture 11 · 11_Debugging_filled.ipynb · cell 41,,adapted
+L11-032,11_Debugging_filled.ipynb,调试技巧,mcq,2,Lecture 11 · 11_Debugging_filled.ipynb · cell 4,,adapted
+L11-033,11_Debugging_filled.ipynb,常见 bug,mcq,1,Lecture 11 · 11_Debugging_filled.ipynb · cell 47,,adapted
+L11-034,11_Debugging_filled.ipynb,常见 bug,mcq,2,Lecture 11 · 11_Debugging_filled.ipynb · cell 49,,adapted
+L11-035,11_Debugging_filled.ipynb,常见 bug,mcq,3,Lecture 11 · 11_Debugging_filled.ipynb · cell 53,,adapted
+L11-036,11_Debugging_filled.ipynb,综合调试,mcq,3,Lecture 11 · 11_Debugging_filled.ipynb · cell 58,,adapted
+L11-037,11_Debugging_filled.ipynb,错误类型与常见异常,code,2,Lecture 11 · 11_Debugging_filled.ipynb · cell 14,,adapted
+L11-038,11_Debugging_filled.ipynb,读懂报错信息,code,2,Lecture 11 · 11_Debugging_filled.ipynb · cell 5,,adapted
+L11-039,11_Debugging_filled.ipynb,异常捕获与处理,code,1,Lecture 11 · 11_Debugging_filled.ipynb · cell 11,,adapted
+L11-040,11_Debugging_filled.ipynb,异常捕获与处理,code,1,Lecture 11 · 11_Debugging_filled.ipynb · cell 13,,adapted
+L11-041,11_Debugging_filled.ipynb,异常捕获与处理,code,1,Lecture 11 · 11_Debugging_filled.ipynb · cell 10,,adapted
+L11-042,11_Debugging_filled.ipynb,异常捕获与处理,code,2,Lecture 11 · 11_Debugging_filled.ipynb · cell 13,,adapted
+L11-043,11_Debugging_filled.ipynb,主动抛出与自定义异常,code,1,Lecture 11 · 11_Debugging_filled.ipynb · cell 16,,adapted
+L11-044,11_Debugging_filled.ipynb,主动抛出与自定义异常,code,2,Lecture 11 · 11_Debugging_filled.ipynb · cell 29,,adapted
+L11-045,11_Debugging_filled.ipynb,主动抛出与自定义异常,code,3,Lecture 11 · 11_Debugging_filled.ipynb · cell 23,,adapted
+L11-046,11_Debugging_filled.ipynb,主动抛出与自定义异常,code,3,Lecture 11 · 11_Debugging_filled.ipynb · cell 17,,adapted
+L11-047,11_Debugging_filled.ipynb,断言调试,code,1,Lecture 11 · 11_Debugging_filled.ipynb · cell 39,,adapted
+L11-048,11_Debugging_filled.ipynb,断言调试,code,2,Lecture 11 · 11_Debugging_filled.ipynb · cell 61,,adapted
+L11-049,11_Debugging_filled.ipynb,断言调试,code,3,Lecture 11 · 11_Debugging_filled.ipynb · cell 38,,adapted
+L11-050,11_Debugging_filled.ipynb,调试技巧,code,2,Lecture 11 · 11_Debugging_filled.ipynb · cell 35,,adapted
+L11-051,11_Debugging_filled.ipynb,调试技巧,code,1,Lecture 11 · 11_Debugging_filled.ipynb · cell 4,,adapted
+L11-052,11_Debugging_filled.ipynb,常见 bug,code,1,Lecture 11 · 11_Debugging_filled.ipynb · cell 43,,adapted
+L11-053,11_Debugging_filled.ipynb,常见 bug,code,1,Lecture 11 · 11_Debugging_filled.ipynb · cell 49,,adapted
+L11-054,11_Debugging_filled.ipynb,常见 bug,code,1,Lecture 11 · 11_Debugging_filled.ipynb · cell 52,,adapted
+L11-055,11_Debugging_filled.ipynb,常见 bug,code,2,Lecture 11 · 11_Debugging_filled.ipynb · cell 34,,adapted
+L11-056,11_Debugging_filled.ipynb,常见 bug,code,1,Lecture 11 · 11_Debugging_filled.ipynb · cell 42,,adapted
+L11-057,11_Debugging_filled.ipynb,综合调试,code,2,Lecture 11 · 11_Debugging_filled.ipynb · cell 57,,adapted
+L11-058,11_Debugging_filled.ipynb,综合调试,code,2,Lecture 11 · 11_Debugging_filled.ipynb · cell 19,,adapted
+L11-059,11_Debugging_filled.ipynb,综合调试,code,3,Lecture 11 · 11_Debugging_filled.ipynb · cell 30,,adapted
+L11-060,11_Debugging_filled.ipynb,综合调试,code,3,Lecture 11 · 11_Debugging_filled.ipynb · cell 57,,adapted
+L12-001,12_Unit_Testing_filled.ipynb,为什么测试,mcq,1,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 2,,adapted
+L12-002,12_Unit_Testing_filled.ipynb,为什么测试,mcq,1,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 2,,adapted
+L12-003,12_Unit_Testing_filled.ipynb,为什么测试,mcq,2,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 3,,adapted
+L12-004,12_Unit_Testing_filled.ipynb,为什么测试,mcq,1,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 2,,adapted
+L12-005,12_Unit_Testing_filled.ipynb,为什么测试,mcq,2,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 2,,adapted
+L12-006,12_Unit_Testing_filled.ipynb,测试用例设计,mcq,1,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 4,,adapted
+L12-007,12_Unit_Testing_filled.ipynb,测试用例设计,mcq,1,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 4,,adapted
+L12-008,12_Unit_Testing_filled.ipynb,测试用例设计,mcq,2,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 7,,adapted
+L12-009,12_Unit_Testing_filled.ipynb,测试用例设计,mcq,1,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 13,,adapted
+L12-010,12_Unit_Testing_filled.ipynb,测试用例设计,mcq,3,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 15,,adapted
+L12-011,12_Unit_Testing_filled.ipynb,断言与单元测试,mcq,2,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 6,,adapted
+L12-012,12_Unit_Testing_filled.ipynb,断言与单元测试,mcq,1,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 4,,adapted
+L12-013,12_Unit_Testing_filled.ipynb,断言与单元测试,mcq,1,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 6,,adapted
+L12-014,12_Unit_Testing_filled.ipynb,断言与单元测试,mcq,2,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 4,,adapted
+L12-015,12_Unit_Testing_filled.ipynb,断言与单元测试,mcq,1,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 6,,adapted
+L12-016,12_Unit_Testing_filled.ipynb,断言与单元测试,mcq,3,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 4,,adapted
+L12-017,12_Unit_Testing_filled.ipynb,unittest 与测试运行,mcq,1,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 8,,adapted
+L12-018,12_Unit_Testing_filled.ipynb,unittest 与测试运行,mcq,1,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 8,,adapted
+L12-019,12_Unit_Testing_filled.ipynb,unittest 与测试运行,mcq,1,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 8,,adapted
+L12-020,12_Unit_Testing_filled.ipynb,unittest 与测试运行,mcq,3,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 19,,adapted
+L12-021,12_Unit_Testing_filled.ipynb,unittest 与测试运行,mcq,1,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 13,,adapted
+L12-022,12_Unit_Testing_filled.ipynb,unittest 与测试运行,mcq,2,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 9,,adapted
+L12-023,12_Unit_Testing_filled.ipynb,浮点数比较,mcq,1,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 17,,adapted
+L12-024,12_Unit_Testing_filled.ipynb,浮点数比较,mcq,2,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 17,,adapted
+L12-025,12_Unit_Testing_filled.ipynb,浮点数比较,mcq,1,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 8,,adapted
+L12-026,12_Unit_Testing_filled.ipynb,浮点数比较,mcq,3,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 8,,adapted
+L12-027,12_Unit_Testing_filled.ipynb,类的状态测试,mcq,1,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 19,,adapted
+L12-028,12_Unit_Testing_filled.ipynb,类的状态测试,mcq,2,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 21,,adapted
+L12-029,12_Unit_Testing_filled.ipynb,类的状态测试,mcq,1,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 21,,adapted
+L12-030,12_Unit_Testing_filled.ipynb,类的状态测试,mcq,2,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 21,,adapted
+L12-031,12_Unit_Testing_filled.ipynb,LLM 代码审计,mcq,1,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 28,,adapted
+L12-032,12_Unit_Testing_filled.ipynb,LLM 代码审计,mcq,1,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 29,,adapted
+L12-033,12_Unit_Testing_filled.ipynb,LLM 代码审计,mcq,3,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 33,,adapted
+L12-034,12_Unit_Testing_filled.ipynb,LLM 代码审计,mcq,2,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 30,,adapted
+L12-035,12_Unit_Testing_filled.ipynb,综合测试设计,mcq,1,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 7,,adapted
+L12-036,12_Unit_Testing_filled.ipynb,综合测试设计,mcq,3,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 23,,adapted
+L12-037,12_Unit_Testing_filled.ipynb,为什么测试,code,1,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 6,,adapted
+L12-038,12_Unit_Testing_filled.ipynb,为什么测试,code,1,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 9,,adapted
+L12-039,12_Unit_Testing_filled.ipynb,测试用例设计,code,2,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 12,,adapted
+L12-040,12_Unit_Testing_filled.ipynb,测试用例设计,code,3,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 23,,adapted
+L12-041,12_Unit_Testing_filled.ipynb,断言与单元测试,code,2,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 6,,adapted
+L12-042,12_Unit_Testing_filled.ipynb,断言与单元测试,code,2,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 13,,adapted
+L12-043,12_Unit_Testing_filled.ipynb,unittest 与测试运行,code,1,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 8,,adapted
+L12-044,12_Unit_Testing_filled.ipynb,unittest 与测试运行,code,1,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 9,,adapted
+L12-045,12_Unit_Testing_filled.ipynb,unittest 与测试运行,code,3,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 10,,adapted
+L12-046,12_Unit_Testing_filled.ipynb,浮点数比较,code,1,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 18,,adapted
+L12-047,12_Unit_Testing_filled.ipynb,浮点数比较,code,3,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 40,,adapted
+L12-048,12_Unit_Testing_filled.ipynb,类的状态测试,code,2,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 20,,adapted
+L12-049,12_Unit_Testing_filled.ipynb,类的状态测试,code,1,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 21,,adapted
+L12-050,12_Unit_Testing_filled.ipynb,类的状态测试,code,1,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 21,,adapted
+L12-051,12_Unit_Testing_filled.ipynb,LLM 代码审计,code,3,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 33,,adapted
+L12-052,12_Unit_Testing_filled.ipynb,LLM 代码审计,code,2,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 29,,adapted
+L12-053,12_Unit_Testing_filled.ipynb,LLM 代码审计,code,1,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 29,,adapted
+L12-054,12_Unit_Testing_filled.ipynb,LLM 代码审计,code,2,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 36,,adapted
+L12-055,12_Unit_Testing_filled.ipynb,LLM 代码审计,code,2,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 31,,adapted
+L12-056,12_Unit_Testing_filled.ipynb,综合测试设计,code,1,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 7,,adapted
+L12-057,12_Unit_Testing_filled.ipynb,综合测试设计,code,2,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 9,,adapted
+L12-058,12_Unit_Testing_filled.ipynb,综合测试设计,code,1,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 12,,adapted
+L12-059,12_Unit_Testing_filled.ipynb,综合测试设计,code,2,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 18,,adapted
+L12-060,12_Unit_Testing_filled.ipynb,综合测试设计,code,2,Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 30,,adapted
+L13-001,13_Decomposition_Pattern_Recognition_filled.ipynb,计算思维,mcq,1,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 2,,adapted
+L13-002,13_Decomposition_Pattern_Recognition_filled.ipynb,计算思维,mcq,1,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 3,,adapted
+L13-003,13_Decomposition_Pattern_Recognition_filled.ipynb,计算思维,mcq,1,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 3,,adapted
+L13-004,13_Decomposition_Pattern_Recognition_filled.ipynb,计算思维,mcq,2,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 3,,adapted
+L13-005,13_Decomposition_Pattern_Recognition_filled.ipynb,计算思维,mcq,2,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 3,,adapted
+L13-006,13_Decomposition_Pattern_Recognition_filled.ipynb,计算思维,mcq,3,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 4,,adapted
+L13-007,13_Decomposition_Pattern_Recognition_filled.ipynb,计算思维,mcq,1,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 2,,adapted
+L13-008,13_Decomposition_Pattern_Recognition_filled.ipynb,问题解决流程,mcq,1,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 8,,adapted
+L13-009,13_Decomposition_Pattern_Recognition_filled.ipynb,问题解决流程,mcq,1,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 8,,adapted
+L13-010,13_Decomposition_Pattern_Recognition_filled.ipynb,问题解决流程,mcq,1,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 14,,adapted
+L13-011,13_Decomposition_Pattern_Recognition_filled.ipynb,问题解决流程,mcq,1,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 8,,adapted
+L13-012,13_Decomposition_Pattern_Recognition_filled.ipynb,问题解决流程,mcq,2,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 8,,adapted
+L13-013,13_Decomposition_Pattern_Recognition_filled.ipynb,问题分解与契约,mcq,1,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 10,,adapted
+L13-014,13_Decomposition_Pattern_Recognition_filled.ipynb,问题分解与契约,mcq,1,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 11,,adapted
+L13-015,13_Decomposition_Pattern_Recognition_filled.ipynb,问题分解与契约,mcq,2,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 10,,adapted
+L13-016,13_Decomposition_Pattern_Recognition_filled.ipynb,问题分解与契约,mcq,1,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 11,,adapted
+L13-017,13_Decomposition_Pattern_Recognition_filled.ipynb,问题分解与契约,mcq,3,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 14,,adapted
+L13-018,13_Decomposition_Pattern_Recognition_filled.ipynb,自顶向下与桩函数,mcq,1,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 16,,adapted
+L13-019,13_Decomposition_Pattern_Recognition_filled.ipynb,自顶向下与桩函数,mcq,1,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 16,,adapted
+L13-020,13_Decomposition_Pattern_Recognition_filled.ipynb,自顶向下与桩函数,mcq,1,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 23,,adapted
+L13-021,13_Decomposition_Pattern_Recognition_filled.ipynb,自顶向下与桩函数,mcq,2,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 23,,adapted
+L13-022,13_Decomposition_Pattern_Recognition_filled.ipynb,函数粒度与职责,mcq,1,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 24,,adapted
+L13-023,13_Decomposition_Pattern_Recognition_filled.ipynb,函数粒度与职责,mcq,1,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 24,,adapted
+L13-024,13_Decomposition_Pattern_Recognition_filled.ipynb,函数粒度与职责,mcq,2,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 24,,adapted
+L13-025,13_Decomposition_Pattern_Recognition_filled.ipynb,函数粒度与职责,mcq,3,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 24,,adapted
+L13-026,13_Decomposition_Pattern_Recognition_filled.ipynb,模式识别与算法模式,mcq,1,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 26,,adapted
+L13-027,13_Decomposition_Pattern_Recognition_filled.ipynb,模式识别与算法模式,mcq,1,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 26,,adapted
+L13-028,13_Decomposition_Pattern_Recognition_filled.ipynb,模式识别与算法模式,mcq,2,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 26,,adapted
+L13-029,13_Decomposition_Pattern_Recognition_filled.ipynb,模式识别与算法模式,mcq,2,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 26,,adapted
+L13-030,13_Decomposition_Pattern_Recognition_filled.ipynb,模式识别与算法模式,mcq,3,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 28,,adapted
+L13-031,13_Decomposition_Pattern_Recognition_filled.ipynb,Python内置函数,mcq,1,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 27,,adapted
+L13-032,13_Decomposition_Pattern_Recognition_filled.ipynb,Python内置函数,mcq,1,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 19,,adapted
+L13-033,13_Decomposition_Pattern_Recognition_filled.ipynb,Python内置函数,mcq,1,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 39,,adapted
+L13-034,13_Decomposition_Pattern_Recognition_filled.ipynb,综合应用,mcq,2,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 32,,adapted
+L13-035,13_Decomposition_Pattern_Recognition_filled.ipynb,综合应用,mcq,2,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 37,,adapted
+L13-036,13_Decomposition_Pattern_Recognition_filled.ipynb,综合应用,mcq,3,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 39,,adapted
+L13-037,13_Decomposition_Pattern_Recognition_filled.ipynb,计算思维,code,1,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 6,,adapted
+L13-038,13_Decomposition_Pattern_Recognition_filled.ipynb,问题解决流程,code,1,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 8,,adapted
+L13-039,13_Decomposition_Pattern_Recognition_filled.ipynb,问题分解与契约,code,1,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 34,,adapted
+L13-040,13_Decomposition_Pattern_Recognition_filled.ipynb,问题分解与契约,code,2,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 34,,adapted
+L13-041,13_Decomposition_Pattern_Recognition_filled.ipynb,自顶向下与桩函数,code,1,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 34,,adapted
+L13-042,13_Decomposition_Pattern_Recognition_filled.ipynb,自顶向下与桩函数,code,2,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 22,,adapted
+L13-043,13_Decomposition_Pattern_Recognition_filled.ipynb,自顶向下与桩函数,code,3,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 18,,adapted
+L13-044,13_Decomposition_Pattern_Recognition_filled.ipynb,函数粒度与职责,code,1,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 24,,adapted
+L13-045,13_Decomposition_Pattern_Recognition_filled.ipynb,函数粒度与职责,code,2,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 24,,adapted
+L13-046,13_Decomposition_Pattern_Recognition_filled.ipynb,模式识别与算法模式,code,1,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 26,,adapted
+L13-047,13_Decomposition_Pattern_Recognition_filled.ipynb,模式识别与算法模式,code,1,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 39,,adapted
+L13-048,13_Decomposition_Pattern_Recognition_filled.ipynb,模式识别与算法模式,code,2,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 39,,adapted
+L13-049,13_Decomposition_Pattern_Recognition_filled.ipynb,模式识别与算法模式,code,2,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 29,,adapted
+L13-050,13_Decomposition_Pattern_Recognition_filled.ipynb,模式识别与算法模式,code,3,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 28,,adapted
+L13-051,13_Decomposition_Pattern_Recognition_filled.ipynb,Python内置函数,code,1,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 39,,adapted
+L13-052,13_Decomposition_Pattern_Recognition_filled.ipynb,Python内置函数,code,2,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 19,,adapted
+L13-053,13_Decomposition_Pattern_Recognition_filled.ipynb,Python内置函数,code,2,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 27,,adapted
+L13-054,13_Decomposition_Pattern_Recognition_filled.ipynb,Python内置函数,code,3,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 27,,adapted
+L13-055,13_Decomposition_Pattern_Recognition_filled.ipynb,综合应用,code,1,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 34,,adapted
+L13-056,13_Decomposition_Pattern_Recognition_filled.ipynb,综合应用,code,2,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 35,,adapted
+L13-057,13_Decomposition_Pattern_Recognition_filled.ipynb,综合应用,code,2,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 32,,adapted
+L13-058,13_Decomposition_Pattern_Recognition_filled.ipynb,综合应用,code,2,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 39,,adapted
+L13-059,13_Decomposition_Pattern_Recognition_filled.ipynb,综合应用,code,3,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 39,,adapted
+L13-060,13_Decomposition_Pattern_Recognition_filled.ipynb,综合应用,code,3,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 16,,adapted
 T1-001,Tutorial1_Solutions.ipynb,输入与类型转换,mcq,1,Tutorial1_Solutions.ipynb · Exercise 1 (cells 2–3); related: ubvu March 2026 Python Fundamentals challenges,https://github.com/ubvu/Python-Software-Carpentry/blob/main/Introductory/Code/2026/March/1_Python_Fundamentals_Challenges.ipynb,adapted
 T1-002,Tutorial1_Solutions.ipynb,输入与类型转换,mcq,1,Tutorial1_Solutions.ipynb · Exercise 1 (cells 2–3); related: ubvu March 2026 Python Fundamentals challenges,https://github.com/ubvu/Python-Software-Carpentry/blob/main/Introductory/Code/2026/March/1_Python_Fundamentals_Challenges.ipynb,adapted
 T1-003,Tutorial1_Solutions.ipynb,输入与类型转换,mcq,1,Tutorial1_Solutions.ipynb · Exercise 1 (cells 2–3); related: ubvu March 2026 Python Fundamentals challenges,https://github.com/ubvu/Python-Software-Carpentry/blob/main/Introductory/Code/2026/March/1_Python_Fundamentals_Challenges.ipynb,adapted
@@ -719,3 +899,63 @@ T2-057,Tutorial2.ipynb,综合应用,code,1,Tutorial 2 · exercises 1–4; indepe
 T2-058,Tutorial2.ipynb,综合应用,code,1,Tutorial 2 · exercises 1–4; independent teaching variants,,adapted
 T2-059,Tutorial2.ipynb,综合应用,code,2,Tutorial 2 · exercises 1–4; independent teaching variants,,adapted
 T2-060,Tutorial2.ipynb,综合应用,code,2,Tutorial 2 · exercises 1–4; independent teaching variants,,adapted
+T5-001,Tutorial5_Solutions.ipynb,发票与小数逗号,mcq,1,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 5,,adapted
+T5-002,Tutorial5_Solutions.ipynb,发票与小数逗号,mcq,1,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 7,,adapted
+T5-003,Tutorial5_Solutions.ipynb,发票与小数逗号,mcq,2,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 6,,adapted
+T5-004,Tutorial5_Solutions.ipynb,发票与小数逗号,mcq,1,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 7,,adapted
+T5-005,Tutorial5_Solutions.ipynb,发票与小数逗号,mcq,2,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 7,,adapted
+T5-006,Tutorial5_Solutions.ipynb,累进税,mcq,1,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 10,,adapted
+T5-007,Tutorial5_Solutions.ipynb,累进税,mcq,1,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 9,,adapted
+T5-008,Tutorial5_Solutions.ipynb,累进税,mcq,1,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 11,,adapted
+T5-009,Tutorial5_Solutions.ipynb,累进税,mcq,2,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 9,,adapted
+T5-010,Tutorial5_Solutions.ipynb,累进税,mcq,3,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 13,,adapted
+T5-011,Tutorial5_Solutions.ipynb,购物车与状态,mcq,2,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 16,,adapted
+T5-012,Tutorial5_Solutions.ipynb,购物车与状态,mcq,3,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 16,,adapted
+T5-013,Tutorial5_Solutions.ipynb,购物车与状态,mcq,1,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 16,,adapted
+T5-014,Tutorial5_Solutions.ipynb,购物车与状态,mcq,1,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 16,,adapted
+T5-015,Tutorial5_Solutions.ipynb,购物车与状态,mcq,2,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 18,,adapted
+T5-016,Tutorial5_Solutions.ipynb,分账与舍入,mcq,1,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 24,,adapted
+T5-017,Tutorial5_Solutions.ipynb,分账与舍入,mcq,3,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 26,,adapted
+T5-018,Tutorial5_Solutions.ipynb,分账与舍入,mcq,1,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 26,,adapted
+T5-019,Tutorial5_Solutions.ipynb,分账与舍入,mcq,2,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 22,,adapted
+T5-020,Tutorial5_Solutions.ipynb,分账与舍入,mcq,1,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 21,,adapted
+T5-021,Tutorial5_Solutions.ipynb,unittest 测试设计,mcq,1,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 3,,adapted
+T5-022,Tutorial5_Solutions.ipynb,unittest 测试设计,mcq,1,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 12,,adapted
+T5-023,Tutorial5_Solutions.ipynb,unittest 测试设计,mcq,1,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 12,,adapted
+T5-024,Tutorial5_Solutions.ipynb,unittest 测试设计,mcq,2,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 19,,adapted
+T5-025,Tutorial5_Solutions.ipynb,unittest 测试设计,mcq,2,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 19,,adapted
+T5-026,Tutorial5_Solutions.ipynb,unittest 测试设计,mcq,2,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 12,,adapted
+T5-027,Tutorial5_Solutions.ipynb,审计 LLM 代码,mcq,1,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 22,,adapted
+T5-028,Tutorial5_Solutions.ipynb,审计 LLM 代码,mcq,2,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 24,,adapted
+T5-029,Tutorial5_Solutions.ipynb,审计 LLM 代码,mcq,3,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 25,,adapted
+T5-030,Tutorial5_Solutions.ipynb,审计 LLM 代码,mcq,1,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 21,,adapted
+T5-031,Tutorial5_Solutions.ipynb,审计 LLM 代码,mcq,3,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 24,,adapted
+T5-032,Tutorial5_Solutions.ipynb,综合调试,mcq,1,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 7,,adapted
+T5-033,Tutorial5_Solutions.ipynb,综合调试,mcq,2,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 7,,adapted
+T5-034,Tutorial5_Solutions.ipynb,综合调试,mcq,1,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 6,,adapted
+T5-035,Tutorial5_Solutions.ipynb,综合调试,mcq,2,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 18,,adapted
+T5-036,Tutorial5_Solutions.ipynb,综合调试,mcq,3,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 18,,adapted
+T5-037,Tutorial5_Solutions.ipynb,发票与小数逗号,code,1,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 6,,adapted
+T5-038,Tutorial5_Solutions.ipynb,发票与小数逗号,code,2,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 6,,adapted
+T5-039,Tutorial5_Solutions.ipynb,发票与小数逗号,code,1,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 7,,adapted
+T5-040,Tutorial5_Solutions.ipynb,发票与小数逗号,code,1,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 7,,adapted
+T5-041,Tutorial5_Solutions.ipynb,累进税,code,2,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 10,,adapted
+T5-042,Tutorial5_Solutions.ipynb,累进税,code,1,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 13,,adapted
+T5-043,Tutorial5_Solutions.ipynb,累进税,code,1,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 9,,adapted
+T5-044,Tutorial5_Solutions.ipynb,累进税,code,2,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 13,,adapted
+T5-045,Tutorial5_Solutions.ipynb,购物车与状态,code,3,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 18,,adapted
+T5-046,Tutorial5_Solutions.ipynb,购物车与状态,code,1,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 16,,adapted
+T5-047,Tutorial5_Solutions.ipynb,购物车与状态,code,1,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 18,,adapted
+T5-048,Tutorial5_Solutions.ipynb,分账与舍入,code,1,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 26,,adapted
+T5-049,Tutorial5_Solutions.ipynb,分账与舍入,code,2,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 26,,adapted
+T5-050,Tutorial5_Solutions.ipynb,分账与舍入,code,3,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 21,,adapted
+T5-051,Tutorial5_Solutions.ipynb,分账与舍入,code,1,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 22,,adapted
+T5-052,Tutorial5_Solutions.ipynb,unittest 测试设计,code,1,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 22,,adapted
+T5-053,Tutorial5_Solutions.ipynb,unittest 测试设计,code,2,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 3,,adapted
+T5-054,Tutorial5_Solutions.ipynb,unittest 测试设计,code,3,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 3,,adapted
+T5-055,Tutorial5_Solutions.ipynb,审计 LLM 代码,code,2,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 24,,adapted
+T5-056,Tutorial5_Solutions.ipynb,审计 LLM 代码,code,2,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 25,,adapted
+T5-057,Tutorial5_Solutions.ipynb,审计 LLM 代码,code,2,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 10,,adapted
+T5-058,Tutorial5_Solutions.ipynb,综合调试,code,3,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 7,,adapted
+T5-059,Tutorial5_Solutions.ipynb,综合调试,code,1,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 18,,adapted
+T5-060,Tutorial5_Solutions.ipynb,综合调试,code,1,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 13,,adapted

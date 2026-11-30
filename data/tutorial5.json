@@ -1,0 +1,2856 @@
+[
+  {
+    "id": "T5-001",
+    "chapter": "tutorial5",
+    "topic": "invoice",
+    "topicLabel": {
+      "en": "Invoices & decimal commas",
+      "zh": "发票与小数逗号"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Dutch price strings",
+      "zh": "荷兰价格字符串"
+    },
+    "prompt": {
+      "en": "A Dutch accounting export writes prices with a decimal comma, for example `p = \"12,50\"`. Which expression converts this string into the float `12.5`?",
+      "zh": "荷兰会计系统导出的价格使用小数逗号，例如 `p = \"12,50\"`。哪个表达式能把该字符串转换为浮点数 `12.5`？"
+    },
+    "explanation": {
+      "en": "`float()` only accepts a dot as the decimal separator, so `float(\"12,50\")` raises `ValueError: could not convert string to float`. Replacing the comma with a dot before the conversion gives `12.5`. Replacing the dot in the other direction leaves an invalid string, and `int(p) / 100` treats the number as cents rather than fixing the decimal comma.",
+      "zh": "`float()` 只接受小数点，`float(\"12,50\")` 会抛出 `ValueError`，提示无法把字符串转换为浮点数。先把逗号替换成小数点再转换就能得到 `12.5`；反过来替换仍然得到非法字符串，而 `int(p) / 100` 是“分换元”的思路，并没有处理小数逗号。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 5",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`float(p.replace(\",\", \".\"))`",
+        "zh": "`float(p.replace(\",\", \".\"))`"
+      },
+      {
+        "en": "`float(p)`",
+        "zh": "`float(p)`"
+      },
+      {
+        "en": "`int(p) / 100`",
+        "zh": "`int(p) / 100`"
+      },
+      {
+        "en": "`float(p.replace(\".\", \",\"))`",
+        "zh": "`float(p.replace(\".\", \",\"))`"
+      }
+    ],
+    "answer": 0,
+    "verification": "assert float(\"12,50\".replace(\",\", \".\")) == 12.5\ntry:\n    float(\"12,50\")\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"a decimal comma must fail in float()\")\n"
+  },
+  {
+    "id": "T5-002",
+    "chapter": "tutorial5",
+    "topic": "invoice",
+    "topicLabel": {
+      "en": "Invoices & decimal commas",
+      "zh": "发票与小数逗号"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "String times float",
+      "zh": "字符串乘小数"
+    },
+    "prompt": {
+      "en": "The quantities were exported as strings. What happens when this line runs?\n```python\nquantity = \"2\"\nunit_price = 12.5\nprint(quantity * unit_price)\n```",
+      "zh": "导出的数量是字符串。下面这行代码运行时会怎样？\n```python\nquantity = \"2\"\nunit_price = 12.5\nprint(quantity * unit_price)\n```"
+    },
+    "explanation": {
+      "en": "Multiplying a string by an integer repeats the text, but a float is not a valid repeat count, so Python raises `TypeError: can't multiply sequence by non-int of type 'float'`. The quantities must be converted with `int(q)` before multiplying. The trap is that `\"2\" * 2` silently gives `\"22\"`, which can hide the missing conversion when prices are ints.",
+      "zh": "字符串乘整数会重复文本，但浮点数不是合法的重复次数，所以 Python 抛出 `TypeError: can't multiply sequence by non-int of type 'float'`。乘法之前必须先用 `int(q)` 把数量转成整数。陷阱在于 `\"2\" * 2` 会悄悄得到 `\"22\"`，当价格是整数时这个漏转换会被掩盖。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 7",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "It prints `22` and ignores the unit price",
+        "zh": "输出 `22`，忽略单价"
+      },
+      {
+        "en": "A `TypeError`: a string can only be repeated by an integer count",
+        "zh": "抛出 `TypeError`：字符串只能乘以整数来重复"
+      },
+      {
+        "en": "It prints `25.0`",
+        "zh": "输出 `25.0`"
+      },
+      {
+        "en": "It prints `12.512.5`",
+        "zh": "输出 `12.512.5`"
+      }
+    ],
+    "answer": 1,
+    "verification": "try:\n    \"2\" * 12.5\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"a string cannot be multiplied by a float\")\nassert \"2\" * 2 == \"22\"\n"
+  },
+  {
+    "id": "T5-003",
+    "chapter": "tutorial5",
+    "topic": "invoice",
+    "topicLabel": {
+      "en": "Invoices & decimal commas",
+      "zh": "发票与小数逗号"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "One step too far",
+      "zh": "循环多走一步"
+    },
+    "prompt": {
+      "en": "What is printed or raised by this code?\n```python\nquantities = [2, 5, 1, 3]\nprices = [12.5, 3.99, 25.0, 9.95]\ntotal = 0\nfor i in range(len(quantities) + 1):\n    total += quantities[i] * prices[i]\nprint(total)\n```",
+      "zh": "下面代码会输出什么或抛出什么异常？\n```python\nquantities = [2, 5, 1, 3]\nprices = [12.5, 3.99, 25.0, 9.95]\ntotal = 0\nfor i in range(len(quantities) + 1):\n    total += quantities[i] * prices[i]\nprint(total)\n```"
+    },
+    "explanation": {
+      "en": "`range(len(quantities) + 1)` produces the indices 0, 1, 2, 3 and 4, but the last valid index is 3, so the loop raises `IndexError` when it reaches `quantities[4]`. The two lists have the same length and both hold numbers, so neither a `ValueError` nor a `TypeError` applies. The fix is `range(len(quantities))`, or better `zip(quantities, prices)`.",
+      "zh": "`range(len(quantities) + 1)` 会产生 0、1、2、3、4 这些索引，但最后一个合法索引是 3，所以循环访问 `quantities[4]` 时抛出 `IndexError`。两个列表长度相同且都是数字，既不是 `ValueError` 也不是 `TypeError`。修法是 `range(len(quantities))`，更稳妥的写法是 `zip(quantities, prices)`。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`TypeError`, because quantities and prices have different types",
+        "zh": "抛出 `TypeError`，因为数量和价格类型不同"
+      },
+      {
+        "en": "No exception; the extra iteration adds zero and the loop ends",
+        "zh": "不抛异常；多出的那次循环加上 0 后正常结束"
+      },
+      {
+        "en": "`IndexError` on the last iteration, because index 4 is out of range",
+        "zh": "最后一次迭代抛出 `IndexError`，因为索引 4 超出范围"
+      },
+      {
+        "en": "`ValueError`, because the two lists have different lengths",
+        "zh": "抛出 `ValueError`，因为两个列表长度不同"
+      }
+    ],
+    "answer": 2,
+    "verification": "quantities = [2, 5, 1, 3]\nprices = [12.5, 3.99, 25.0, 9.95]\ntotal = 0\ntry:\n    for i in range(len(quantities) + 1):\n        total += quantities[i] * prices[i]\nexcept IndexError:\n    pass\nelse:\n    raise AssertionError(\"the loop should run past the end\")\n"
+  },
+  {
+    "id": "T5-004",
+    "chapter": "tutorial5",
+    "topic": "invoice",
+    "topicLabel": {
+      "en": "Invoices & decimal commas",
+      "zh": "发票与小数逗号"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Average per item",
+      "zh": "每件商品均价"
+    },
+    "prompt": {
+      "en": "An invoice has quantities `[2, 5, 1, 3]` and a total of `99.8`. The average price per item is the total divided by the number of articles. What is that average, rounded to two decimals?",
+      "zh": "一张发票的数量是 `[2, 5, 1, 3]`，总额为 `99.8`。每件商品的平均价格等于总额除以商品总件数。这个平均值保留两位小数是多少？"
+    },
+    "explanation": {
+      "en": "The number of articles is the sum of the quantities, 2 + 5 + 1 + 3 = 11, so the average is 99.8 / 11 = 9.0727..., which rounds to 9.07. Dividing by the number of product lines (4) gives 24.95 and answers a different question, while 12.86 is the plain mean of the four unit prices and ignores the quantities. The value 11 is the number of articles, not a price.",
+      "zh": "商品总件数是数量之和 2 + 5 + 1 + 3 = 11，因此平均价是 99.8 / 11 = 9.0727...，保留两位是 9.07。除以商品行数 4 得到 24.95，回答的是另一个问题；12.86 是四个单价的简单平均，忽略了数量；11 是件数而不是价格。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 7",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`24.95`",
+        "zh": "`24.95`"
+      },
+      {
+        "en": "`12.86`",
+        "zh": "`12.86`"
+      },
+      {
+        "en": "`11.0`",
+        "zh": "`11.0`"
+      },
+      {
+        "en": "`9.07`",
+        "zh": "`9.07`"
+      }
+    ],
+    "answer": 3,
+    "verification": "quantities = [2, 5, 1, 3]\nprices = [12.5, 3.99, 25.0, 9.95]\ntotal = sum(q * p for q, p in zip(quantities, prices))\nassert round(total, 2) == 99.8\nassert round(total / sum(quantities), 2) == 9.07\nassert round(total / len(prices), 2) == 24.95\nassert round(sum(prices) / len(prices), 2) == 12.86\n"
+  },
+  {
+    "id": "T5-005",
+    "chapter": "tutorial5",
+    "topic": "invoice",
+    "topicLabel": {
+      "en": "Invoices & decimal commas",
+      "zh": "发票与小数逗号"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Name looked up late",
+      "zh": "调用时才查名字"
+    },
+    "prompt": {
+      "en": "What happens when this program runs?\n```python\ndef average_price_per_item(quantities, prices):\n    total = 2 * 12.5\n    return total / sum(quantites)\n\nprint(\"Total:\", 99.8)\nprint(\"Average:\", average_price_per_item([2, 5, 1, 3], [12.5, 3.99, 25.0, 9.95]))\n```",
+      "zh": "这个程序运行时会怎样？\n```python\ndef average_price_per_item(quantities, prices):\n    total = 2 * 12.5\n    return total / sum(quantites)\n\nprint(\"Total:\", 99.8)\nprint(\"Average:\", average_price_per_item([2, 5, 1, 3], [12.5, 3.99, 25.0, 9.95]))\n```"
+    },
+    "explanation": {
+      "en": "A function body is only executed when the function is called, so the undefined name `quantites` is discovered at call time, not when the module is imported or the line is defined. The first print statement has already run by then, which is why the Total line appears before the `NameError` traceback. Undefined names are a runtime error, not a syntax error.",
+      "zh": "函数体只有在函数被调用时才执行，所以未定义的名字 `quantites` 是在调用时被发现的，而不是在导入模块或定义函数时。那时第一条 print 已经执行完，因此输出里先看到 Total 行，随后才出现 `NameError` 的 traceback。未定义名字属于运行时错误，不是语法错误。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 7",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "It prints the Total line, then raises `NameError` when the function is called",
+        "zh": "先打印 Total 那一行，然后调用函数时抛出 `NameError`"
+      },
+      {
+        "en": "It raises `NameError` before printing anything",
+        "zh": "什么都还没打印就抛出 `NameError`"
+      },
+      {
+        "en": "It prints both lines, because the typo is only in a parameter",
+        "zh": "两行都会打印，因为拼写错误只出现在参数里"
+      },
+      {
+        "en": "It raises `SyntaxError`, because `quantites` is not defined",
+        "zh": "抛出 `SyntaxError`，因为 `quantites` 未定义"
+      }
+    ],
+    "answer": 0,
+    "verification": "def average_price_per_item(quantities, prices):\n    total = 2 * 12.5\n    return total / sum(quantites)\ntry:\n    average_price_per_item([2], [12.5])\nexcept NameError:\n    pass\nelse:\n    raise AssertionError(\"the typo is only found at call time\")\n"
+  },
+  {
+    "id": "T5-006",
+    "chapter": "tutorial5",
+    "topic": "progressive-tax",
+    "topicLabel": {
+      "en": "Progressive tax",
+      "zh": "累进税"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Taxing the whole income",
+      "zh": "对全部收入计税"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\ndef tax_due(income):\n    if income <= 10000:\n        tax = 0\n    elif income <= 40000:\n        tax = income * 0.20\n    else:\n        tax = 30000 * 0.20 + (income - 40000) * 0.40\n    return round(tax, 2)\n\nprint(tax_due(25000))\n```",
+      "zh": "下面代码输出什么？\n```python\ndef tax_due(income):\n    if income <= 10000:\n        tax = 0\n    elif income <= 40000:\n        tax = income * 0.20\n    else:\n        tax = 30000 * 0.20 + (income - 40000) * 0.40\n    return round(tax, 2)\n\nprint(tax_due(25000))\n```"
+    },
+    "explanation": {
+      "en": "This implementation multiplies the whole income of 25,000 by 20%, giving 5,000.0, but the progressive table applies 20% only to the part above the 10,000 exemption, so the correct tax is 15,000 * 0.20 = 3,000. The branch must use `(income - 10000) * 0.20`. Flat taxation of the whole income is the most common way beginners misread a progressive bracket table.",
+      "zh": "这份实现把 25,000 的全部收入乘以 20%，得到 5000.0；但累进税率只对超过 10,000 免税额的部分收 20%，所以正确税额是 15,000 × 0.20 = 3,000。这个分支必须写成 `(income - 10000) * 0.20`。把全部收入按统一税率计税，是初学者误读累进税率表时最常见的错误。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 10",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`0.0`",
+        "zh": "`0.0`"
+      },
+      {
+        "en": "`5000.0`",
+        "zh": "`5000.0`"
+      },
+      {
+        "en": "`3000.0`",
+        "zh": "`3000.0`"
+      },
+      {
+        "en": "`2500.0`",
+        "zh": "`2500.0`"
+      }
+    ],
+    "answer": 1,
+    "verification": "import contextlib, io\nsource = 'def tax_due(income):\\n    if income <= 10000:\\n        tax = 0\\n    elif income <= 40000:\\n        tax = income * 0.20\\n    else:\\n        tax = 30000 * 0.20 + (income - 40000) * 0.40\\n    return round(tax, 2)\\n\\nprint(tax_due(25000))\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == '5000.0\\n'\n"
+  },
+  {
+    "id": "T5-007",
+    "chapter": "tutorial5",
+    "topic": "progressive-tax",
+    "topicLabel": {
+      "en": "Progressive tax",
+      "zh": "累进税"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Three brackets at work",
+      "zh": "分段相加"
+    },
+    "prompt": {
+      "en": "A country taxes the first 10,000 euros at 0%, the next 30,000 euros at 20% and every euro above 40,000 at 40%. What is the tax for an income of 50,000 euros?",
+      "zh": "某国对前 10,000 欧元征 0%，对接下来 30,000 欧元征 20%，对超过 40,000 欧元的每一欧元征 40%。收入 50,000 欧元时应缴多少税？"
+    },
+    "explanation": {
+      "en": "Each rate applies only inside its own bracket: 0 for the first 10,000, then 30,000 * 0.20 = 6,000, then 10,000 * 0.40 = 4,000, for a total of 10,000. Applying 40% to the whole income gives 20,000, which ignores the lower brackets. The value 6,400 comes from the typo 0.04 in the third bracket, and 9,000 comes from taxing the first 30,000 at 30% instead of 20%.",
+      "zh": "每一档税率只作用于该档内的收入：前 10,000 免税，接着 30,000 × 0.20 = 6,000，最后 10,000 × 0.40 = 4,000，合计 10,000。若对整个收入直接乘 40% 会得到 20,000，忽略了低档优惠。6,400 来自第三档把 0.40 误写成 0.04，9,000 则来自把前 30,000 按 30% 计税。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 9",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`6400`",
+        "zh": "`6400`"
+      },
+      {
+        "en": "`9000`",
+        "zh": "`9000`"
+      },
+      {
+        "en": "`10000`",
+        "zh": "`10000`"
+      },
+      {
+        "en": "`20000`",
+        "zh": "`20000`"
+      }
+    ],
+    "answer": 2,
+    "verification": "tax = 30000 * 0.20 + 10000 * 0.40\nassert round(tax, 2) == 10000\nassert round(50000 * 0.40, 2) == 20000\nassert round(30000 * 0.20 + 10000 * 0.04, 2) == 6400\n"
+  },
+  {
+    "id": "T5-008",
+    "chapter": "tutorial5",
+    "topic": "progressive-tax",
+    "topicLabel": {
+      "en": "Progressive tax",
+      "zh": "累进税"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Exactly at the boundary",
+      "zh": "正好在分段点"
+    },
+    "prompt": {
+      "en": "With the progressive brackets (0% up to 10,000; 20% from 10,000 to 40,000; 40% above 40,000), what does a correct `tax_due(40000)` return?",
+      "zh": "按照累进税率（10,000 以内 0%；10,000 到 40,000 为 20%；40,000 以上 40%），正确的 `tax_due(40000)` 返回多少？"
+    },
+    "explanation": {
+      "en": "An income of exactly 40,000 still belongs to the second bracket, so only the 30,000 above the exemption is taxed at 20%, giving 6,000. Multiplying the whole 40,000 by 20% gives 8,000, and by 40% gives 16,000; both wrongly charge the first bracket. Returning 0 would mean treating 40,000 as still inside the tax-free bracket, an off-by-one bracket mistake.",
+      "zh": "收入正好 40,000 仍属于第二档，只有超过免税额的 30,000 按 20% 计税，得到 6,000。把 40,000 整体乘 20% 得 8,000，乘 40% 得 16,000，两者都错误地给第一档也计了税；返回 0 则等于把 40,000 当成仍在免税档内，是分段边界上的差一错误。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 11",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`8000`",
+        "zh": "`8000`"
+      },
+      {
+        "en": "`16000`",
+        "zh": "`16000`"
+      },
+      {
+        "en": "`0`",
+        "zh": "`0`"
+      },
+      {
+        "en": "`6000`",
+        "zh": "`6000`"
+      }
+    ],
+    "answer": 3,
+    "verification": "assert round(30000 * 0.20, 2) == 6000\nassert round(40000 * 0.20, 2) == 8000\nassert round(40000 * 0.40, 2) == 16000\n"
+  },
+  {
+    "id": "T5-009",
+    "chapter": "tutorial5",
+    "topic": "progressive-tax",
+    "topicLabel": {
+      "en": "Progressive tax",
+      "zh": "累进税"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Reject negative incomes",
+      "zh": "负数收入要报错"
+    },
+    "prompt": {
+      "en": "The specification says `tax_due(income)` raises a `ValueError` for a negative income. What does `tax_due(-1)` do in a correct implementation?",
+      "zh": "规范要求 `tax_due(income)` 对负数收入抛出 `ValueError`。正确的实现中 `tax_due(-1)` 会怎样？"
+    },
+    "explanation": {
+      "en": "The contract deliberately rejects invalid input instead of quietly computing a negative tax. The check `if income < 0: raise ValueError(...)` must run before the bracket tests; otherwise -1 would fall into the `income <= 10000` branch and return 0, hiding a data error. Comparisons with negative numbers are perfectly legal in Python, so no `TypeError` occurs.",
+      "zh": "规范刻意拒绝非法输入，而不是悄悄算出一个负税额。`if income < 0: raise ValueError(...)` 这段检查必须放在所有税率分支之前；否则 -1 会进入 `income <= 10000` 分支并返回 0，把数据错误掩盖掉。Python 中负数比较完全合法，因此不会出现 `TypeError`。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 9",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "It raises a `ValueError` before any tax branch is evaluated",
+        "zh": "在进入任何税率分支之前就抛出 `ValueError`"
+      },
+      {
+        "en": "It returns `0`, because the first bracket is taxed at 0%",
+        "zh": "返回 `0`，因为第一档税率是 0%"
+      },
+      {
+        "en": "It returns `-0.2`, because it taxes -1 at 20%",
+        "zh": "返回 `-0.2`，因为对 -1 按 20% 计税"
+      },
+      {
+        "en": "It raises a `TypeError`, because a negative number cannot be compared",
+        "zh": "抛出 `TypeError`，因为负数不能参与比较"
+      }
+    ],
+    "answer": 0,
+    "verification": "def tax_due(income):\n    if income < 0:\n        raise ValueError(\"income must not be negative\")\n    if income <= 10000:\n        return 0\n    if income <= 40000:\n        return round((income - 10000) * 0.2, 2)\n    return round(30000 * 0.2 + (income - 40000) * 0.4, 2)\ntry:\n    tax_due(-1)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"negative income must raise ValueError\")\nassert tax_due(0) == 0\n"
+  },
+  {
+    "id": "T5-010",
+    "chapter": "tutorial5",
+    "topic": "progressive-tax",
+    "topicLabel": {
+      "en": "Progressive tax",
+      "zh": "累进税"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Two fixes in one branch",
+      "zh": "第二段的两处修复"
+    },
+    "prompt": {
+      "en": "Both branches of this buggy implementation are wrong:\n```python\nelif income <= 40000:\n    tax = income * 0.20\nelse:\n    tax = 30000 * 0.20 + (income - 40000) * 0.04\n```\nWhich pair of changes makes `tax_due(25000)` return 3000 and `tax_due(50000)` return 10000?",
+      "zh": "下面这份错误实现的两个分支都写错了：\n```python\nelif income <= 40000:\n    tax = income * 0.20\nelse:\n    tax = 30000 * 0.20 + (income - 40000) * 0.04\n```\n哪一组修改能让 `tax_due(25000)` 返回 3000、`tax_due(50000)` 返回 10000？"
+    },
+    "explanation": {
+      "en": "The second branch forgets that only income above the 10,000 exemption is taxed, so 25,000 is charged 5,000 instead of 3,000. The third branch has a separate bug: the top rate is 40%, not 4%, so 50,000 returns 6,400 instead of 10,000. Both errors must be fixed together; fixing only the rate still leaves the first bracket charged at 20%.",
+      "zh": "第二分支忘了只有超过 10,000 免税额的部分才计税，因此 25,000 会被算成 5,000 而不是 3,000。第三分支另有错误：最高档税率是 40% 而不是 4%，所以 50,000 会返回 6,400 而不是 10,000。两个错误必须同时修；只改税率的话，第一档仍然会被按 20% 计税。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 13",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Multiply both branch results by 2",
+        "zh": "把两个分支的结果都乘 2"
+      },
+      {
+        "en": "Use `(income - 10000) * 0.20` in the second branch and change `0.04` to `0.40`",
+        "zh": "第二分支改为 `(income - 10000) * 0.20`，并把 `0.04` 改成 `0.40`"
+      },
+      {
+        "en": "Change `0.04` to `0.40` only",
+        "zh": "只把 `0.04` 改成 `0.40`"
+      },
+      {
+        "en": "Use `(income - 10000) * 0.20` only",
+        "zh": "只把第二分支改为 `(income - 10000) * 0.20`"
+      }
+    ],
+    "answer": 1,
+    "verification": "def fixed_tax(income):\n    if income <= 10000:\n        tax = 0\n    elif income <= 40000:\n        tax = (income - 10000) * 0.20\n    else:\n        tax = 30000 * 0.20 + (income - 40000) * 0.40\n    return round(tax, 2)\nassert fixed_tax(25000) == 3000\nassert fixed_tax(50000) == 10000\n"
+  },
+  {
+    "id": "T5-011",
+    "chapter": "tutorial5",
+    "topic": "shopping-cart",
+    "topicLabel": {
+      "en": "ShoppingCart & state",
+      "zh": "购物车与状态"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Two carts, one list",
+      "zh": "两个购物车共用一个列表"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass ShoppingCart:\n    def __init__(self, items=[]):\n        self.items = items\n\nfirst = ShoppingCart()\nsecond = ShoppingCart()\nfirst.items.append({\"name\": \"Tea\", \"price\": 2.49, \"quantity\": 1})\nprint(len(second.items))\n```",
+      "zh": "下面代码输出什么？\n```python\nclass ShoppingCart:\n    def __init__(self, items=[]):\n        self.items = items\n\nfirst = ShoppingCart()\nsecond = ShoppingCart()\nfirst.items.append({\"name\": \"Tea\", \"price\": 2.49, \"quantity\": 1})\nprint(len(second.items))\n```"
+    },
+    "explanation": {
+      "en": "A default argument is evaluated once, when the `def` line runs, so every cart created without an explicit list shares that same list object. Appending Tea through `first` is visible through `second`, whose length becomes 1. Appending a dict to a list is fine, and the usual fix is the `None` sentinel: `def __init__(self, items=None)` followed by a new list when `items is None`.",
+      "zh": "默认参数只在 `def` 那一行执行时求值一次，因此所有没有显式传列表的购物车共享同一个列表对象。通过 `first` 加入 Tea 后，`second` 也能看到它，长度变成 1。向列表 append 字典本身没有类型问题；常见修法是 `None` 哨兵：`def __init__(self, items=None)`，在 `items is None` 时新建列表。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 16",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`2`",
+        "zh": "`2`"
+      },
+      {
+        "en": "`TypeError`, because a dictionary cannot be appended to a list",
+        "zh": "抛出 `TypeError`，因为字典不能 append 到列表"
+      },
+      {
+        "en": "`1`",
+        "zh": "`1`"
+      },
+      {
+        "en": "`0`",
+        "zh": "`0`"
+      }
+    ],
+    "answer": 2,
+    "verification": "import contextlib, io\nsource = 'class ShoppingCart:\\n    def __init__(self, items=[]):\\n        self.items = items\\n\\nfirst = ShoppingCart()\\nsecond = ShoppingCart()\\nfirst.items.append({\"name\": \"Tea\", \"price\": 2.49, \"quantity\": 1})\\nprint(len(second.items))\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == '1\\n'\n"
+  },
+  {
+    "id": "T5-012",
+    "chapter": "tutorial5",
+    "topic": "shopping-cart",
+    "topicLabel": {
+      "en": "ShoppingCart & state",
+      "zh": "购物车与状态"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Remove and skip",
+      "zh": "边遍历边删除"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nitems = [\"Milk\", \"Milk\", \"Coffee\"]\nfor item in items:\n    if item == \"Milk\":\n        items.remove(item)\nprint(items)\n```",
+      "zh": "下面代码输出什么？\n```python\nitems = [\"Milk\", \"Milk\", \"Coffee\"]\nfor item in items:\n    if item == \"Milk\":\n        items.remove(item)\nprint(items)\n```"
+    },
+    "explanation": {
+      "en": "The list iterator keeps an internal index. On the first step it yields index 0, \"Milk\", and `remove` shifts the second \"Milk\" into index 0; the iterator then moves on to index 1, which now holds \"Coffee\", so the shifted Milk is never visited. The result is one leftover \"Milk\". Removing all names requires a new list, for example a comprehension, or iterating over a copy.",
+      "zh": "列表迭代器内部维护着一个索引。第一步取出索引 0 的 \"Milk\"，`remove` 后第二个 \"Milk\" 前移到索引 0；迭代器接着走到索引 1，此时那里是 \"Coffee\"，被前移的 Milk 就永远不会被访问，所以结果里还剩下一个 \"Milk\"。要删除全部同名项，应新建列表（例如用列表推导式）或遍历原列表的副本。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 16",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`['Coffee']`",
+        "zh": "`['Coffee']`"
+      },
+      {
+        "en": "`['Milk', 'Milk', 'Coffee']`",
+        "zh": "`['Milk', 'Milk', 'Coffee']`"
+      },
+      {
+        "en": "`[]`",
+        "zh": "`[]`"
+      },
+      {
+        "en": "`['Milk', 'Coffee']`",
+        "zh": "`['Milk', 'Coffee']`"
+      }
+    ],
+    "answer": 3,
+    "verification": "import contextlib, io\nsource = 'items = [\"Milk\", \"Milk\", \"Coffee\"]\\nfor item in items:\\n    if item == \"Milk\":\\n        items.remove(item)\\nprint(items)\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == \"['Milk', 'Coffee']\\n\"\n"
+  },
+  {
+    "id": "T5-013",
+    "chapter": "tutorial5",
+    "topic": "shopping-cart",
+    "topicLabel": {
+      "en": "ShoppingCart & state",
+      "zh": "购物车与状态"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Quantity ignored in total",
+      "zh": "总价漏乘数量"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nclass ShoppingCart:\n    def __init__(self):\n        self.items = []\n\n    def add_item(self, name, price, quantity=1):\n        self.items.append({\"name\": name, \"price\": price, \"quantity\": quantity})\n\n    def total(self):\n        total = 0\n        for item in self.items:\n            total += item[\"price\"]\n        return round(total, 2)\n\ncart = ShoppingCart()\ncart.add_item(\"Coffee\", 4.99, 3)\ncart.add_item(\"Milk\", 1.29)\ncart.add_item(\"Milk\", 1.29)\nprint(cart.total())\n```",
+      "zh": "下面代码输出什么？\n```python\nclass ShoppingCart:\n    def __init__(self):\n        self.items = []\n\n    def add_item(self, name, price, quantity=1):\n        self.items.append({\"name\": name, \"price\": price, \"quantity\": quantity})\n\n    def total(self):\n        total = 0\n        for item in self.items:\n            total += item[\"price\"]\n        return round(total, 2)\n\ncart = ShoppingCart()\ncart.add_item(\"Coffee\", 4.99, 3)\ncart.add_item(\"Milk\", 1.29)\ncart.add_item(\"Milk\", 1.29)\nprint(cart.total())\n```"
+    },
+    "explanation": {
+      "en": "This `total` adds each unit price exactly once, so it returns 4.99 + 1.29 + 1.29 = 7.57 and silently ignores the three coffees. The correct line multiplies before adding: `total += item[\"price\"] * item[\"quantity\"]`, which gives 17.55. A total of 14.97 would count only the coffees, and 6.28 would add one coffee and one milk.",
+      "zh": "这个 `total` 每个单价只加一次，返回 4.99 + 1.29 + 1.29 = 7.57，三杯咖啡的数量被悄悄忽略。正确写法是先乘后加：`total += item[\"price\"] * item[\"quantity\"]`，结果为 17.55。14.97 只算了咖啡，6.28 则只算了一杯咖啡和一杯牛奶。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 16",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`7.57`",
+        "zh": "`7.57`"
+      },
+      {
+        "en": "`17.55`",
+        "zh": "`17.55`"
+      },
+      {
+        "en": "`14.97`",
+        "zh": "`14.97`"
+      },
+      {
+        "en": "`6.28`",
+        "zh": "`6.28`"
+      }
+    ],
+    "answer": 0,
+    "verification": "import contextlib, io\nsource = 'class ShoppingCart:\\n    def __init__(self):\\n        self.items = []\\n\\n    def add_item(self, name, price, quantity=1):\\n        self.items.append({\"name\": name, \"price\": price, \"quantity\": quantity})\\n\\n    def total(self):\\n        total = 0\\n        for item in self.items:\\n            total += item[\"price\"]\\n        return round(total, 2)\\n\\ncart = ShoppingCart()\\ncart.add_item(\"Coffee\", 4.99, 3)\\ncart.add_item(\"Milk\", 1.29)\\ncart.add_item(\"Milk\", 1.29)\\nprint(cart.total())\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == '7.57\\n'\n"
+  },
+  {
+    "id": "T5-014",
+    "chapter": "tutorial5",
+    "topic": "shopping-cart",
+    "topicLabel": {
+      "en": "ShoppingCart & state",
+      "zh": "购物车与状态"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Length of entries",
+      "zh": "len 数的是条目"
+    },
+    "prompt": {
+      "en": "A cart contains `{\"name\": \"Coffee\", \"price\": 4.99, \"quantity\": 3}` and two separate milk entries with quantity 1. The buggy `__len__` returns `len(self.items)`. What does `len(cart)` return, and what should it return?",
+      "zh": "购物车里有 `{\"name\": \"Coffee\", \"price\": 4.99, \"quantity\": 3}` 和两条数量为 1 的牛奶记录。错误的 `__len__` 返回 `len(self.items)`。`len(cart)` 现在返回多少，本应返回多少？"
+    },
+    "explanation": {
+      "en": "`len(self.items)` counts list entries, and the cart has three entries: Coffee, Milk and Milk, so it returns 3. The requirement says `len(cart)` is the number of articles, the sum of all quantities: 3 + 1 + 1 = 5. The fixed `__len__` loops over the items and accumulates `item[\"quantity\"]` instead of counting dictionaries.",
+      "zh": "`len(self.items)` 数的是列表条目，而购物车正好有 3 条记录：Coffee、Milk、Milk，所以返回 3。规范要求 `len(cart)` 表示商品件数，也就是所有数量之和：3 + 1 + 1 = 5。修好的 `__len__` 应遍历条目并累加 `item[\"quantity\"]`，而不是数字典的个数。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 16",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`4` now; it should return `5`",
+        "zh": "现在返回 `4`；本应返回 `5`"
+      },
+      {
+        "en": "`3` now; it should return `5`",
+        "zh": "现在返回 `3`；本应返回 `5`"
+      },
+      {
+        "en": "`5` now; it should return `3`",
+        "zh": "现在返回 `5`；本应返回 `3`"
+      },
+      {
+        "en": "`2` now; it should return `3`",
+        "zh": "现在返回 `2`；本应返回 `3`"
+      }
+    ],
+    "answer": 1,
+    "verification": "import contextlib, io\nsource = 'class ShoppingCart:\\n    def __init__(self):\\n        self.items = []\\n\\n    def add_item(self, name, price, quantity=1):\\n        self.items.append({\"name\": name, \"price\": price, \"quantity\": quantity})\\n\\n    def __len__(self):\\n        return len(self.items)\\n\\ncart = ShoppingCart()\\ncart.add_item(\"Coffee\", 4.99, 3)\\ncart.add_item(\"Milk\", 1.29)\\ncart.add_item(\"Milk\", 1.29)\\nprint(len(cart))\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == '3\\n'\n"
+  },
+  {
+    "id": "T5-015",
+    "chapter": "tutorial5",
+    "topic": "shopping-cart",
+    "topicLabel": {
+      "en": "ShoppingCart & state",
+      "zh": "购物车与状态"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Remove every match",
+      "zh": "删除全部同名商品"
+    },
+    "prompt": {
+      "en": "`remove_item(name)` must remove every item with the given name and keep the other items in order. Which implementation is correct?",
+      "zh": "`remove_item(name)` 必须删除所有同名商品，并保持其他商品的顺序。哪个实现是正确的？"
+    },
+    "explanation": {
+      "en": "A list comprehension that keeps every item whose name differs builds the correct filtered list in one step and cannot skip neighbours. The loop with `remove` is the original bug: it deletes while iterating and skips adjacent duplicates. `self.items.remove(name)` compares a dict with a string and raises `ValueError`, and the last option keeps exactly the items that should go.",
+      "zh": "用列表推导式保留所有名字不同、即“不等于该名字”的条目，可以一步得到正确的过滤列表，也不会跳过相邻元素。边遍历边 `remove` 正是最初的 bug：删除导致相邻重复项被跳过。`self.items.remove(name)` 拿字典和字符串比较，会抛出 `ValueError`；最后一个选项保留的恰好是需要删除的条目。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 18",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`self.items.remove(name)`",
+        "zh": "`self.items.remove(name)`"
+      },
+      {
+        "en": "`self.items = [item for item in self.items if item[\"name\"] == name]`",
+        "zh": "`self.items = [item for item in self.items if item[\"name\"] == name]`"
+      },
+      {
+        "en": "`self.items = [item for item in self.items if item[\"name\"] != name]`",
+        "zh": "`self.items = [item for item in self.items if item[\"name\"] != name]`"
+      },
+      {
+        "en": "`for item in self.items:` then `self.items.remove(item)` when the name matches",
+        "zh": "`for item in self.items:` 在名字匹配时执行 `self.items.remove(item)`"
+      }
+    ],
+    "answer": 2,
+    "verification": "items = [{\"name\": \"Milk\"}, {\"name\": \"Coffee\"}, {\"name\": \"Milk\"}]\nkept = [item for item in items if item[\"name\"] != \"Milk\"]\nassert [item[\"name\"] for item in kept] == [\"Coffee\"]\nassert len(items) == 3\n"
+  },
+  {
+    "id": "T5-016",
+    "chapter": "tutorial5",
+    "topic": "split-bill",
+    "topicLabel": {
+      "en": "Bill splitting & rounding",
+      "zh": "分账与舍入"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "The lost cent",
+      "zh": "算丢的一分钱"
+    },
+    "prompt": {
+      "en": "A first LLM answer contains `share = round(total / n_people, 2)` followed by `return [share] * n_people`. For `split_bill(10, 3)` it returns `[3.33, 3.33, 3.33]`. Which specification rule does this violate?",
+      "zh": "某个 LLM 的第一版代码里有 `share = round(total / n_people, 2)` 和 `return [share] * n_people`。`split_bill(10, 3)` 返回 `[3.33, 3.33, 3.33]`。这违反了规范的哪一条？"
+    },
+    "explanation": {
+      "en": "Rounding every equal share independently discards the remainder: 3 * 3.33 = 9.99, so a cent disappears. The specification requires the returned amounts to sum exactly to the total. Only one amount may differ, and the leftover cent must be given to one person: the correct answer is `[3.34, 3.33, 3.33]`. Rounding is not distributive over repeated addition.",
+      "zh": "把每一份相同的份额分别取整会丢掉余数：3 × 3.33 = 9.99，一分钱凭空消失。规范要求返回的金额之和必须精确等于总额。只能有一个人多一分钱，余下的分要分给某个人：正确答案是 `[3.34, 3.33, 3.33]`。取整运算并不满足“先除后乘再取整仍相等”的分配律。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 24",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "The amounts sum to `10.01`, so one cent is created",
+        "zh": "金额合计为 `10.01`，凭空多了一分钱"
+      },
+      {
+        "en": "Nothing is violated; rounding each share always preserves the total",
+        "zh": "没有违反规范；对每份金额取整总能保持总额不变"
+      },
+      {
+        "en": "It raises `ValueError`, because 10 is not divisible by 3",
+        "zh": "抛出 `ValueError`，因为 10 不能被 3 整除"
+      },
+      {
+        "en": "The amounts sum to `9.99`, so one cent is lost",
+        "zh": "金额合计为 `9.99`，凭空少了一分钱"
+      }
+    ],
+    "answer": 3,
+    "verification": "share = round(10 / 3, 2)\nassert share == 3.33\nassert round(share * 3, 2) == 9.99\nassert round(sum([share] * 3) * 100) == 999\n"
+  },
+  {
+    "id": "T5-017",
+    "chapter": "tutorial5",
+    "topic": "split-bill",
+    "topicLabel": {
+      "en": "Bill splitting & rounding",
+      "zh": "分账与舍入"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Why round before cents",
+      "zh": "转分为什么用 round"
+    },
+    "prompt": {
+      "en": "Which statement about converting 0.29 euros to whole cents is correct?",
+      "zh": "关于把 0.29 欧元转换成整数“分”，哪种说法是正确的？"
+    },
+    "explanation": {
+      "en": "The float 0.29 is stored as a value slightly below 29/100, so `0.29 * 100` evaluates to 28.999999999999996 and `int` truncates it to 28. `round` moves to the nearest integer and gives 29, which is why the correct split_bill converts with `round(total * 100)`. `round` rounds to nearest (ties to even), it does not truncate.",
+      "zh": "浮点数 0.29 实际存储的值略小于 29/100，所以 `0.29 * 100` 得到 28.999999999999996，`int` 截断后变成 28。`round` 取最近的整数得到 29，这正是正确的 split_bill 用 `round(total * 100)` 转分的原因。`round` 是四舍六入五成双，不是截断。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 26",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`round(0.29 * 100)` gives 29, while `int(0.29 * 100)` gives 28 because the float product is slightly below 29",
+        "zh": "`round(0.29 * 100)` 得到 29，而 `int(0.29 * 100)` 得到 28，因为浮点乘积略小于 29"
+      },
+      {
+        "en": "`int(0.29 * 100)` gives 29, so rounding is unnecessary",
+        "zh": "`int(0.29 * 100)` 得到 29，所以根本不需要取整"
+      },
+      {
+        "en": "`round(0.29 * 100)` gives 28 because `round` always truncates",
+        "zh": "`round(0.29 * 100)` 得到 28，因为 `round` 总是截断"
+      },
+      {
+        "en": "Both give 30, because cents are always rounded up",
+        "zh": "两者都得到 30，因为分总是向上取整"
+      }
+    ],
+    "answer": 0,
+    "verification": "assert int(0.29 * 100) == 28\nassert round(0.29 * 100) == 29\nassert 0.29 * 100 < 29\n"
+  },
+  {
+    "id": "T5-018",
+    "chapter": "tutorial5",
+    "topic": "split-bill",
+    "topicLabel": {
+      "en": "Bill splitting & rounding",
+      "zh": "分账与舍入"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Base share and remainder",
+      "zh": "基础份额与余数"
+    },
+    "prompt": {
+      "en": "When 1000 cents are split among 3 people with `base = cents // n_people` and `remainder = cents % n_people`, what are the two values, and who receives the extra cents?",
+      "zh": "把 1000 分钱分给 3 个人，用 `base = cents // n_people` 与 `remainder = cents % n_people` 计算时，这两个值分别是多少，多出来的分给谁？"
+    },
+    "explanation": {
+      "en": "Floor division gives 333 cents per person and the modulo gives 1 leftover cent. The usual loop gives the extra cent to the persons with `i < remainder`, so the first person receives 334 cents and the others 333: `[3.34, 3.33, 3.33]`, which is also in descending order. Giving the extra cent to the last person would violate the larger-amounts-first rule.",
+      "zh": "整除得到每人 333 分，取模得到 1 分余数。常见的循环把多出的分给 `i < remainder` 的人，因此第一个人拿 334 分，其他人 333 分：`[3.34, 3.33, 3.33]`，同时满足从大到小排列。若把余数给最后一个人，就违反了“金额大的在前”这条规则。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 26",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`333` and `3`; each of the first three people gets one extra cent",
+        "zh": "`333` 和 `3`；前三个人各多得一分钱"
+      },
+      {
+        "en": "`333` and `1`; the first person gets the extra cent",
+        "zh": "`333` 和 `1`；第一个人多得一分钱"
+      },
+      {
+        "en": "`333` and `1`; the last person gets the extra cent",
+        "zh": "`333` 和 `1`；最后一个人多得一分钱"
+      },
+      {
+        "en": "`334` and `1`; nobody gets an extra cent",
+        "zh": "`334` 和 `1`；没人多得一分钱"
+      }
+    ],
+    "answer": 1,
+    "verification": "cents, n_people = 1000, 3\nassert cents // n_people == 333\nassert cents % n_people == 1\namounts = [(333 + 1) if i < 1 else 333 for i in range(3)]\nassert amounts == [334, 333, 333]\n"
+  },
+  {
+    "id": "T5-019",
+    "chapter": "tutorial5",
+    "topic": "split-bill",
+    "topicLabel": {
+      "en": "Bill splitting & rounding",
+      "zh": "分账与舍入"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "More people than cents",
+      "zh": "人比钱还多"
+    },
+    "prompt": {
+      "en": "What does a correct `split_bill(0.02, 3)` return?",
+      "zh": "正确的 `split_bill(0.02, 3)` 返回什么？"
+    },
+    "explanation": {
+      "en": "Two cents among three people is a legal input: the first two persons receive one cent each and the third receives 0.0, so the amounts sum exactly to 0.02 and differ by at most one cent. The second option creates a cent, the third leaves gaps larger than one cent and is not sorted, and there is no rule that forbids a zero amount. `n_people > cents` is a boundary worth testing.",
+      "zh": "两个人分两分钱是合法输入：前两人各拿一分，第三个人拿 0.0，合计正好 0.02，且任意两人相差最多一分钱。第二个选项凭空多出一分，第三个选项的差额超过一分且没有从大到小排列；规范里并没有禁止金额为 0。“人数大于分钱数”是必须测试的边界。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 22",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`[0.0, 0.0, 0.02]`",
+        "zh": "`[0.0, 0.0, 0.02]`"
+      },
+      {
+        "en": "It raises `ValueError`, because three people cannot share two cents",
+        "zh": "抛出 `ValueError`，因为三个人无法分两分钱"
+      },
+      {
+        "en": "`[0.01, 0.01, 0.0]`",
+        "zh": "`[0.01, 0.01, 0.0]`"
+      },
+      {
+        "en": "`[0.01, 0.01, 0.01]`",
+        "zh": "`[0.01, 0.01, 0.01]`"
+      }
+    ],
+    "answer": 2,
+    "verification": "cents, n_people = 2, 3\nbase = cents // n_people\nremainder = cents % n_people\namounts = [(base + 1) / 100 if i < remainder else base / 100 for i in range(n_people)]\nassert amounts == [0.01, 0.01, 0.0]\nassert round(sum(amounts) * 100) == 2\n"
+  },
+  {
+    "id": "T5-020",
+    "chapter": "tutorial5",
+    "topic": "split-bill",
+    "topicLabel": {
+      "en": "Bill splitting & rounding",
+      "zh": "分账与舍入"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Which inputs are rejected",
+      "zh": "哪些输入要拒绝"
+    },
+    "prompt": {
+      "en": "According to the specification, which of these calls must raise `ValueError`?",
+      "zh": "按照规范，下面哪些调用必须抛出 `ValueError`？"
+    },
+    "explanation": {
+      "en": "The specification has two independent validation rules: `n_people` must be at least 1 and `total` must not be negative. A zero or negative number of people is invalid, and a negative total is invalid as well, so all three calls must raise `ValueError`. Checking only `n_people` is exactly the validation gap in the first LLM version of split_bill.",
+      "zh": "规范里有两条独立的校验规则：`n_people` 至少为 1，`total` 不能为负。人数为 0 或负数非法，总额为负也非法，所以三个调用都必须抛出 `ValueError`。只检查 `n_people` 正是 LLM 第一版 split_bill 缺失的那条校验。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 21",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Only `split_bill(10, 0)`",
+        "zh": "只有 `split_bill(10, 0)`"
+      },
+      {
+        "en": "Only `split_bill(-10, 2)`",
+        "zh": "只有 `split_bill(-10, 2)`"
+      },
+      {
+        "en": "None of them; the function accepts every number",
+        "zh": "都不需要，函数接受任何数字"
+      },
+      {
+        "en": "`split_bill(10, 0)`, `split_bill(10, -2)` and `split_bill(-10, 2)`",
+        "zh": "`split_bill(10, 0)`、`split_bill(10, -2)` 和 `split_bill(-10, 2)`"
+      }
+    ],
+    "answer": 3,
+    "verification": "def split_bill(total, n_people):\n    if n_people < 1:\n        raise ValueError(\"n_people must be at least 1\")\n    if total < 0:\n        raise ValueError(\"total must not be negative\")\n    cents = round(total * 100)\n    base, remainder = cents // n_people, cents % n_people\n    return [(base + 1) / 100 if i < remainder else base / 100 for i in range(n_people)]\nfor total, n_people in [(10, 0), (10, -2), (-10, 2)]:\n    try:\n        split_bill(total, n_people)\n    except ValueError:\n        pass\n    else:\n        raise AssertionError(f\"expected ValueError for {total}, {n_people}\")\nassert split_bill(10, 2) == [5.0, 5.0]\n"
+  },
+  {
+    "id": "T5-021",
+    "chapter": "tutorial5",
+    "topic": "unit-tests",
+    "topicLabel": {
+      "en": "Test design with unittest",
+      "zh": "unittest 测试设计"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "What the helper runs",
+      "zh": "辅助函数运行什么"
+    },
+    "prompt": {
+      "en": "The tutorial defines this helper:\n```python\nimport unittest\ndef run_tests(test_class):\n    suite = unittest.TestLoader().loadTestsFromTestCase(test_class)\n    unittest.TextTestRunner(verbosity=2).run(suite)\n```\nWhat does `run_tests(TestTaxDue)` do?",
+      "zh": "教程中定义了辅助函数：\n```python\nimport unittest\ndef run_tests(test_class):\n    suite = unittest.TestLoader().loadTestsFromTestCase(test_class)\n    unittest.TextTestRunner(verbosity=2).run(suite)\n```\n`run_tests(TestTaxDue)` 会做什么？"
+    },
+    "explanation": {
+      "en": "`TestLoader.loadTestsFromTestCase` collects the methods whose names start with `test`; other methods such as `setUp` or a custom helper are not test cases. `TextTestRunner(verbosity=2)` then executes the collected tests and prints one line per test with its result. The helper must be called explicitly, - it does not run automatically when the class is defined.",
+      "zh": "`TestLoader.loadTestsFromTestCase` 只收集以 `test` 开头的方法；`setUp` 或自定义辅助方法都不算测试用例。`TextTestRunner(verbosity=2)` 随后执行收集到的测试，并为每个测试打印一行结果。这个辅助函数必须显式调用，类定义时不会自动运行。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 3",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "It discovers every method whose name starts with `test`, runs them and prints verbose results",
+        "zh": "找出所有以 `test` 开头的方法，逐一运行并打印详细结果"
+      },
+      {
+        "en": "It runs only the first method of the class",
+        "zh": "只运行类里的第一个方法"
+      },
+      {
+        "en": "It runs every method of the class, including helper methods",
+        "zh": "运行类里所有方法，包括辅助方法"
+      },
+      {
+        "en": "It checks the syntax of the test class without running the tests",
+        "zh": "只检查测试类的语法，不运行测试"
+      }
+    ],
+    "answer": 0,
+    "verification": "import unittest\nclass Demo(unittest.TestCase):\n    def test_one(self):\n        pass\n    def helper(self):\n        pass\nassert unittest.TestLoader().getTestCaseNames(Demo) == [\"test_one\"]\n"
+  },
+  {
+    "id": "T5-022",
+    "chapter": "tutorial5",
+    "topic": "unit-tests",
+    "topicLabel": {
+      "en": "Test design with unittest",
+      "zh": "unittest 测试设计"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Asserting on floats",
+      "zh": "浮点数怎么断言"
+    },
+    "prompt": {
+      "en": "A test compares the computed value `0.1 + 0.2` with `0.3`. Which assertion is appropriate?",
+      "zh": "某个测试要把计算结果 `0.1 + 0.2` 与 `0.3` 比较。应该用哪种断言？"
+    },
+    "explanation": {
+      "en": "In binary floating point 0.1 + 0.2 evaluates to 0.30000000000000004, so `assertEqual` against 0.3 fails even though the computation is correct. `assertAlmostEqual` allows a small tolerance and is the standard choice for computed floats. The third option is a syntax error (a single `=` is assignment), and the fourth expects an exception that is never raised.",
+      "zh": "二进制浮点里 0.1 + 0.2 的结果是 0.30000000000000004，所以用 `assertEqual` 与 0.3 比较会失败，尽管计算本身是对的。`assertAlmostEqual` 允许很小的误差，是比较计算所得浮点数的标准做法。第三个选项是语法错误（单个 `=` 是赋值），第四个选项期待一个根本不会抛出的异常。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 12",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`self.assertRaises(ValueError, 0.1 + 0.2)`",
+        "zh": "`self.assertRaises(ValueError, 0.1 + 0.2)`"
+      },
+      {
+        "en": "`self.assertAlmostEqual(0.1 + 0.2, 0.3)`",
+        "zh": "`self.assertAlmostEqual(0.1 + 0.2, 0.3)`"
+      },
+      {
+        "en": "`self.assertEqual(0.1 + 0.2, 0.3)`",
+        "zh": "`self.assertEqual(0.1 + 0.2, 0.3)`"
+      },
+      {
+        "en": "`self.assertTrue(0.1 + 0.2 = 0.3)`",
+        "zh": "`self.assertTrue(0.1 + 0.2 = 0.3)`"
+      }
+    ],
+    "answer": 1,
+    "verification": "assert 0.1 + 0.2 != 0.3\nassert abs((0.1 + 0.2) - 0.3) < 1e-9\n"
+  },
+  {
+    "id": "T5-023",
+    "chapter": "tutorial5",
+    "topic": "unit-tests",
+    "topicLabel": {
+      "en": "Test design with unittest",
+      "zh": "unittest 测试设计"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Testing an exception",
+      "zh": "测试异常的写法"
+    },
+    "prompt": {
+      "en": "Which snippet correctly tests inside a unittest method that `tax_due(-1)` raises `ValueError`?",
+      "zh": "在 unittest 测试方法里，哪个片段能正确测试 `tax_due(-1)` 会抛出 `ValueError`？"
+    },
+    "explanation": {
+      "en": "The context-manager form passes only if the exception is raised inside the block, and it reports a helpful failure otherwise. `assertRaises(ValueError, tax_due(-1))` calls the function before assertRaises receives the callable, so the ValueError escapes and the test errors. Comparing the result with the exception class is meaningless, and the try/except version passes even when no exception occurs because it never asserts.",
+      "zh": "上下文管理器写法只有在块内真的抛出异常时才算通过，失败时报告也清晰。`assertRaises(ValueError, tax_due(-1))` 会在 assertRaises 拿到可调用对象之前就调用函数，异常直接逃逸，测试变成 error。把返回值与异常类比较没有意义；try/except 版本因为没有断言，即使没有异常也会通过，属于无效测试。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 12",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`assert tax_due(-1) == ValueError`",
+        "zh": "`assert tax_due(-1) == ValueError`"
+      },
+      {
+        "en": "A `try/except ValueError` block that prints \"ok\" and asserts nothing",
+        "zh": "用 `try/except ValueError` 捕获后打印 \"ok\"，不做任何断言"
+      },
+      {
+        "en": "Start `with self.assertRaises(ValueError):` and call `tax_due(-1)` indented inside the block",
+        "zh": "写 `with self.assertRaises(ValueError):`，在缩进块内调用 `tax_due(-1)`"
+      },
+      {
+        "en": "`self.assertRaises(ValueError, tax_due(-1))`",
+        "zh": "`self.assertRaises(ValueError, tax_due(-1))`"
+      }
+    ],
+    "answer": 2,
+    "verification": "def tax_due(income):\n    if income < 0:\n        raise ValueError(\"income must not be negative\")\n    return 0\ntry:\n    tax_due(-1)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"expected ValueError\")\n"
+  },
+  {
+    "id": "T5-024",
+    "chapter": "tutorial5",
+    "topic": "unit-tests",
+    "topicLabel": {
+      "en": "Test design with unittest",
+      "zh": "unittest 测试设计"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "A test for shared state",
+      "zh": "用测试抓住共享状态"
+    },
+    "prompt": {
+      "en": "Which test fails on the buggy `__init__(self, items=[])` version of ShoppingCart but passes after the mutable default is fixed?",
+      "zh": "哪个测试在 `__init__(self, items=[])` 的错误 ShoppingCart 上失败，而在修复可变默认参数后通过？"
+    },
+    "explanation": {
+      "en": "The shared default list only becomes observable when a second cart is created and the first one is mutated. The single-cart tests all pass on the buggy version, because the shared default list happens to be empty at that moment. A regression test for mutable defaults must therefore create two instances and check that they are independent.",
+      "zh": "只有当创建第二个购物车并修改第一个时，共享的默认列表才会暴露出来。其他测试在错误版本上都会通过，因为那一刻共享的默认列表恰好是空的。因此针对可变默认参数的回归测试必须创建两个实例，并检查它们互不影响。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 19",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Create one empty cart and assert `len(cart.items) == 0`",
+        "zh": "创建一个空购物车并断言 `len(cart.items) == 0`"
+      },
+      {
+        "en": "Add Coffee to one cart and assert `cart.total() == 4.99`",
+        "zh": "往一个购物车加 Coffee 并断言 `cart.total() == 4.99`"
+      },
+      {
+        "en": "Create a cart from a list with Tea and assert its total is 2.49",
+        "zh": "用含 Tea 的列表创建购物车并断言总价为 2.49"
+      },
+      {
+        "en": "Create two empty carts, add Tea to the first, then assert `len(second.items) == 0`",
+        "zh": "创建两个空购物车，往第一个加 Tea，然后断言 `len(second.items) == 0`"
+      }
+    ],
+    "answer": 3,
+    "verification": "class BuggyCart:\n    def __init__(self, items=[]):\n        self.items = items\nonly = BuggyCart()\nassert only.items == []\nfirst = BuggyCart()\nsecond = BuggyCart()\nfirst.items.append({\"name\": \"Tea\"})\nassert second.items == [{\"name\": \"Tea\"}]\n"
+  },
+  {
+    "id": "T5-025",
+    "chapter": "tutorial5",
+    "topic": "unit-tests",
+    "topicLabel": {
+      "en": "Test design with unittest",
+      "zh": "unittest 测试设计"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "A fresh cart per test",
+      "zh": "每个测试独立建车"
+    },
+    "prompt": {
+      "en": "Why should `TestShoppingCart` create `self.cart` in `setUp` instead of sharing one cart created at module level?",
+      "zh": "为什么 `TestShoppingCart` 要在 `setUp` 里创建 `self.cart`，而不是共享一个在模块级别创建的购物车？"
+    },
+    "explanation": {
+      "en": "`setUp` runs before every test method and gives each one a freshly built cart. A module-level cart is shared: a test that removes Milk or adds an item changes the state seen by the next test, so a test can pass or fail depending on execution order. unittest runs tests sequentially, not in parallel, and module-level objects are perfectly legal.",
+      "zh": "`setUp` 在每个测试方法之前运行，为每个测试提供一辆全新的购物车。模块级购物车是共享的：某个测试删除牛奶或添加商品后，会改变下一个测试看到的状态，导致测试结果依赖执行顺序。unittest 顺序执行测试而不是并行，模块级对象也完全合法。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 19",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Because a mutation in one test would leak into later tests and results could depend on test order",
+        "zh": "因为一个测试里的修改会泄漏到后续测试，结果会依赖测试执行顺序"
+      },
+      {
+        "en": "Because `setUp` makes the test methods run in parallel",
+        "zh": "因为 `setUp` 能让测试方法并行执行"
+      },
+      {
+        "en": "Because unittest does not allow module-level objects",
+        "zh": "因为 unittest 不允许模块级别的对象"
+      },
+      {
+        "en": "Because `setUp` runs only when a test fails",
+        "zh": "因为 `setUp` 只在测试失败时运行"
+      }
+    ],
+    "answer": 0,
+    "verification": "entries = []\ndef test_one():\n    entries.append(\"Milk\")\ndef test_two():\n    return entries == []\ntest_one()\nassert test_two() is False\nentries.clear()\nassert test_two() is True\n"
+  },
+  {
+    "id": "T5-026",
+    "chapter": "tutorial5",
+    "topic": "unit-tests",
+    "topicLabel": {
+      "en": "Test design with unittest",
+      "zh": "unittest 测试设计"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Choosing boundary tests",
+      "zh": "边界测试怎么选"
+    },
+    "prompt": {
+      "en": "For the progressive tax with thresholds at 10,000 and 40,000, which set of incomes gives the strongest boundary coverage in a test class?",
+      "zh": "对于阈值在 10,000 和 40,000 的累进税，哪组收入能给测试类提供最强的边界覆盖？"
+    },
+    "explanation": {
+      "en": "The function changes behaviour exactly at the thresholds, so tests should check both sides of each threshold: 10,000 (0% branch) and 10,000.01 (20% branch), 40,000 and 40,000.01. One income inside each bracket then verifies the amounts, for example 25,000 and 50,000. Interior-only values never reveal an off-by-one comparison such as `<` instead of `<=`, and testing only 0 leaves nearly every branch unchecked.",
+      "zh": "函数的行为正好在阈值处改变，所以测试要覆盖每个阈值两侧：10,000（0% 分支）与 10,000.01（20% 分支）、40,000 与 40,000.01。再在每一档内取一个收入验证金额，例如 25,000 和 50,000。只测档内值无法发现 `<` 写成 `<=` 这类差一错误，只测 0 则几乎没覆盖到分支。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 12",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "5000, 15000, 25000, 35000 and 45000 only",
+        "zh": "只用 5000、15000、25000、35000、45000"
+      },
+      {
+        "en": "0, 10000, 10000.01, 40000, 40000.01 and one income inside each bracket",
+        "zh": "0、10000、10000.01、40000、40000.01，外加每一档内的一个收入"
+      },
+      {
+        "en": "25000 and 50000 only",
+        "zh": "只用 25000 和 50000"
+      },
+      {
+        "en": "0 only, because the first bracket is tax-free",
+        "zh": "只用 0，因为第一档免税"
+      }
+    ],
+    "answer": 1,
+    "verification": "def branch(income):\n    if income <= 10000:\n        return 0\n    if income <= 40000:\n        return 1\n    return 2\nassert branch(10000) == 0\nassert branch(10000.01) == 1\nassert branch(40000) == 1\nassert branch(40000.01) == 2\n"
+  },
+  {
+    "id": "T5-027",
+    "chapter": "tutorial5",
+    "topic": "llm-code-audit",
+    "topicLabel": {
+      "en": "Auditing LLM code",
+      "zh": "审计 LLM 代码"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Catch the missing check",
+      "zh": "哪条测试抓漏检查"
+    },
+    "prompt": {
+      "en": "An LLM version of `split_bill` checks `n_people < 1` but forgets the rule that a negative total must raise `ValueError`. Which hand-written test catches this gap?",
+      "zh": "LLM 写的 `split_bill` 检查了 `n_people < 1`，却忘了“负总额必须抛出 `ValueError`”这条规则。哪条手写测试能抓住这个漏洞？"
+    },
+    "explanation": {
+      "en": "Only the negative-total test exercises the missing validation: the buggy function happily returns `[-5.0, -5.0]` and the test fails instead of raising ValueError. The other tests stay green on the buggy version: a normal split, the number of amounts and a zero total are all unaffected. Every rule in the specification needs at least one test, including the error rules.",
+      "zh": "只有负总额的测试覆盖了缺失的校验：错误函数会若无其事地返回 `[-5.0, -5.0]`，测试因此失败而不是抛出 ValueError。其他测试在错误版本上仍然通过：普通分账、金额个数、零总额都不受影响。规范里的每条规则（包括报错规则）都至少要对应一个测试。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 22",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "A test asserting `len(split_bill(99.99, 7)) == 7`",
+        "zh": "断言 `len(split_bill(99.99, 7)) == 7` 的测试"
+      },
+      {
+        "en": "A test asserting `split_bill(0, 3) == [0, 0, 0]`",
+        "zh": "断言 `split_bill(0, 3) == [0, 0, 0]` 的测试"
+      },
+      {
+        "en": "A test using `with self.assertRaises(ValueError): split_bill(-10, 2)`",
+        "zh": "使用 `with self.assertRaises(ValueError): split_bill(-10, 2)` 的测试"
+      },
+      {
+        "en": "A test asserting `split_bill(10, 2) == [5.0, 5.0]`",
+        "zh": "断言 `split_bill(10, 2) == [5.0, 5.0]` 的测试"
+      }
+    ],
+    "answer": 2,
+    "verification": "def buggy_split(total, n_people):\n    if n_people < 1:\n        raise ValueError(\"n_people must be at least 1\")\n    share = round(total / n_people, 2)\n    return [share] * n_people\nassert buggy_split(-10, 2) == [-5.0, -5.0]\nassert buggy_split(10, 2) == [5.0, 5.0]\n"
+  },
+  {
+    "id": "T5-028",
+    "chapter": "tutorial5",
+    "topic": "llm-code-audit",
+    "topicLabel": {
+      "en": "Auditing LLM code",
+      "zh": "审计 LLM 代码"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Looks right, loses cents",
+      "zh": "看着对却丢分"
+    },
+    "prompt": {
+      "en": "An LLM produced this function:\n```python\ndef split_bill(total, n_people):\n    if n_people < 1:\n        raise ValueError(\"n_people must be at least 1\")\n    share = round(total / n_people, 2)\n    return [share] * n_people\n```\nWhich property does `split_bill(10, 3)` violate?",
+      "zh": "某个 LLM 写出了这个函数：\n```python\ndef split_bill(total, n_people):\n    if n_people < 1:\n        raise ValueError(\"n_people must be at least 1\")\n    share = round(total / n_people, 2)\n    return [share] * n_people\n```\n`split_bill(10, 3)` 违反了哪条性质？"
+    },
+    "explanation": {
+      "en": "The function returns `[3.33, 3.33, 3.33]`: the count is right (three), the spread is zero and a valid input does not raise. The defect is the sum, 9.99 instead of 10, because the remainder cent was discarded when each share was rounded. Exactly one amount must absorb the remainder; the example itself in the specification expects `[3.34, 3.33, 3.33]`.",
+      "zh": "函数返回 `[3.33, 3.33, 3.33]`：个数正确（三个），极差为 0，合法输入也不会报错。缺陷在于合计是 9.99 而不是 10：对每份单独取整时把余下的一分丢了。必须有且仅有一个金额吸收余数；规范里的示例本身就期望 `[3.34, 3.33, 3.33]`。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 24",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "The amounts differ by more than one cent",
+        "zh": "各金额之间相差超过一分钱"
+      },
+      {
+        "en": "The function returns the wrong number of amounts",
+        "zh": "返回的金额个数不对"
+      },
+      {
+        "en": "The function raises `ValueError` for a valid input",
+        "zh": "对合法输入抛出了 `ValueError`"
+      },
+      {
+        "en": "The amounts sum to `9.99` instead of `10`",
+        "zh": "金额合计为 `9.99` 而不是 `10`"
+      }
+    ],
+    "answer": 3,
+    "verification": "def buggy_split(total, n_people):\n    if n_people < 1:\n        raise ValueError(\"n_people must be at least 1\")\n    share = round(total / n_people, 2)\n    return [share] * n_people\nresult = buggy_split(10, 3)\nassert result == [3.33, 3.33, 3.33]\nassert round(sum(result) * 100) == 999\nassert len(result) == 3\n"
+  },
+  {
+    "id": "T5-029",
+    "chapter": "tutorial5",
+    "topic": "llm-code-audit",
+    "topicLabel": {
+      "en": "Auditing LLM code",
+      "zh": "审计 LLM 代码"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Test versus generated code",
+      "zh": "测试与代码谁错了"
+    },
+    "prompt": {
+      "en": "A hand-written test fails on LLM-generated code. The specification explicitly says that `split_bill` must raise `ValueError` for a negative total, and the failing test asserts exactly that. What is the right interpretation?",
+      "zh": "手写测试在 LLM 生成的代码上失败。规范明确写着 `split_bill` 对负总额必须抛出 `ValueError`，而失败的测试断言的正是这一点。应如何判断谁错了？"
+    },
+    "explanation": {
+      "en": "The specification is the source of truth: a test that directly encodes a stated rule is legitimate, and a failing test means the implementation misses a requirement. Passing the single example does not prove correctness, because an example cannot cover validation and boundary rules. Tests should only be changed when they contradict or misread the specification, for example by expecting the wrong exception type.",
+      "zh": "规范是判断依据：直接编码了规范条文的测试是合理的，测试失败说明实现漏了需求。通过单个示例并不能证明正确，因为示例覆盖不到校验和边界规则。只有当测试与规范矛盾或误读了规范时（比如期望了错误的异常类型）才应该改测试。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 25",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "The generated code is wrong, because the test encodes a rule stated in the specification",
+        "zh": "生成的代码错了，因为测试编码的是规范里明确写出的规则"
+      },
+      {
+        "en": "The test is wrong, because tests must never fail on generated code",
+        "zh": "测试错了，因为测试不应该在生成的代码上失败"
+      },
+      {
+        "en": "Both are equally wrong, so the requirement should be dropped from the specification",
+        "zh": "两者都错了，所以应该把这条要求从规范里删掉"
+      },
+      {
+        "en": "The LLM is right, because its function already works for the specification example",
+        "zh": "LLM 是对的，因为它的函数已经在规范示例上工作正常"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "id": "T5-030",
+    "chapter": "tutorial5",
+    "topic": "llm-code-audit",
+    "topicLabel": {
+      "en": "Auditing LLM code",
+      "zh": "审计 LLM 代码"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Run the tests first",
+      "zh": "先跑测试再信"
+    },
+    "prompt": {
+      "en": "An LLM returns a `split_bill` implementation and the specification example `split_bill(10, 3)` gives `[3.34, 3.33, 3.33]`. What is the best next step before accepting the code?",
+      "zh": "LLM 返回了一份 `split_bill` 实现，规范示例 `split_bill(10, 3)` 得到 `[3.34, 3.33, 3.33]`。在采纳这段代码之前，最好的下一步是什么？"
+    },
+    "explanation": {
+      "en": "Matching one example only shows that one input works; a fix that adjusts the first amount can pass the example while breaking the ordering rule for `split_bill(0.02, 3)`. The test class checks exact cent sums, the one-cent spread, descending order, zero totals, more people than cents and the two validation rules. Formatting or line counts say nothing about behaviour, so running the tests is the real audit.",
+      "zh": "只匹配一个示例只能说明那一个输入可用；只调整第一个金额的“补丁”可能通过示例，却在 `split_bill(0.02, 3)` 上破坏排序规则。测试类会检查精确到分的总额、一分钱的极差、降序、零总额、人数多于分钱数以及两条校验规则。格式或行数与行为无关，真正有效的审计是跑测试。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 21",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Compare the number of lines with a reference solution",
+        "zh": "和参考解比较代码行数"
+      },
+      {
+        "en": "Run the hand-written test class, including edge and invalid inputs, and check every rule in the specification",
+        "zh": "运行手写测试类，覆盖边界和非法输入，并逐条核对规范要求"
+      },
+      {
+        "en": "Accept it, because the example given in the specification matches exactly",
+        "zh": "直接采纳，因为规范给出的示例完全匹配"
+      },
+      {
+        "en": "Ask the LLM to reformat the code until it looks cleaner",
+        "zh": "让 LLM 反复调整格式直到代码看起来更整洁"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "id": "T5-031",
+    "chapter": "tutorial5",
+    "topic": "llm-code-audit",
+    "topicLabel": {
+      "en": "Auditing LLM code",
+      "zh": "审计 LLM 代码"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Fixing only the example",
+      "zh": "只修好示例的版本"
+    },
+    "prompt": {
+      "en": "This patched version returns `[3.34, 3.33, 3.33]` for `split_bill(10, 3)`:\n```python\ndef split_bill(total, n_people):\n    if n_people < 1:\n        raise ValueError(\"n_people must be at least 1\")\n    share = round(total / n_people, 2)\n    result = [share] * n_people\n    result[0] = round(total - share * (n_people - 1), 2)\n    return result\n```\nWhich specification rule does it still violate for `split_bill(0.02, 3)`?",
+      "zh": "这个修补版对 `split_bill(10, 3)` 返回 `[3.34, 3.33, 3.33]`：\n```python\ndef split_bill(total, n_people):\n    if n_people < 1:\n        raise ValueError(\"n_people must be at least 1\")\n    share = round(total / n_people, 2)\n    result = [share] * n_people\n    result[0] = round(total - share * (n_people - 1), 2)\n    return result\n```\n它对 `split_bill(0.02, 3)` 仍然违反了哪条规范？"
+    },
+    "explanation": {
+      "en": "For 0.02 euros, `round(0.02 / 3, 2)` rounds up to 0.01, then the patched first amount becomes 0.02 - 0.02 = 0.0, so the function returns `[0.0, 0.01, 0.01]`. The sum is exactly 0.02 and the count is three, but the descending-order rule is broken. Fixing only the example hides this edge case; working in integer cents and giving the remainder to the first persons avoids it.",
+      "zh": "对 0.02 欧元，`round(0.02 / 3, 2)` 向上取整为 0.01，修补后的第一个金额变成 0.02 - 0.02 = 0.0，于是函数返回 `[0.0, 0.01, 0.01]`。合计正好 0.02，个数也是三个，但“从大到小”排序被破坏了。只修好示例会掩盖这个边界；改用整数分计算并把余数分给前面的人就能避免。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 24",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "It returns four amounts instead of three",
+        "zh": "返回四个金额而不是三个"
+      },
+      {
+        "en": "It raises `ValueError` for a zero total",
+        "zh": "对零总额抛出 `ValueError`"
+      },
+      {
+        "en": "Larger amounts must come first, but it returns `[0.0, 0.01, 0.01]`",
+        "zh": "金额大的必须在前，但它返回 `[0.0, 0.01, 0.01]`"
+      },
+      {
+        "en": "The amounts sum to less than the total",
+        "zh": "金额合计小于总额"
+      }
+    ],
+    "answer": 2,
+    "verification": "def patched(total, n_people):\n    if n_people < 1:\n        raise ValueError(\"n_people must be at least 1\")\n    share = round(total / n_people, 2)\n    result = [share] * n_people\n    result[0] = round(total - share * (n_people - 1), 2)\n    return result\nassert patched(10, 3) == [3.34, 3.33, 3.33]\nassert patched(0.02, 3) == [0.0, 0.01, 0.01]\nassert round(sum(patched(0.02, 3)) * 100) == 2\n"
+  },
+  {
+    "id": "T5-032",
+    "chapter": "tutorial5",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated debugging",
+      "zh": "综合调试"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "The two printed lines",
+      "zh": "两行输出"
+    },
+    "prompt": {
+      "en": "After every bug in the invoice program is fixed, what does it print for quantities `[2, 5, 1, 3]` and prices `[12.5, 3.99, 25.0, 9.95]`? The program prints the total and the average price per item, each rounded to two decimals.",
+      "zh": "发票程序的所有 bug 修好之后，对数量 `[2, 5, 1, 3]` 和价格 `[12.5, 3.99, 25.0, 9.95]` 会输出什么？程序分别打印总额和每件商品的平均价，都保留两位小数。"
+    },
+    "explanation": {
+      "en": "The total is 2*12.5 + 5*3.99 + 1*25.0 + 3*9.95 = 25 + 19.95 + 25 + 29.85 = 99.8. There are 11 articles, so the average is 99.8 / 11 = 9.07. The value 24.95 is the total divided by the number of product lines, and 51.44 is the sum of the unit prices; neither respects the quantities. The last option confuses the number of articles with a price.",
+      "zh": "总额是 2*12.5 + 5*3.99 + 1*25.0 + 3*9.95 = 25 + 19.95 + 25 + 29.85 = 99.8。商品共 11 件，所以平均价是 99.8 / 11 = 9.07。24.95 是总额除以商品行数，51.44 是单价之和，两者都没有考虑数量；最后一个选项把件数当成了价格。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 7",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Total: 99.8 € and Average price per item: 24.95 €",
+        "zh": "Total: 99.8 € 与 Average price per item: 24.95 €"
+      },
+      {
+        "en": "Total: 51.44 € and Average price per item: 12.86 €",
+        "zh": "Total: 51.44 € 与 Average price per item: 12.86 €"
+      },
+      {
+        "en": "Total: 11.0 € and Average price per item: 1.0 €",
+        "zh": "Total: 11.0 € 与 Average price per item: 1.0 €"
+      },
+      {
+        "en": "Total: 99.8 € and Average price per item: 9.07 €",
+        "zh": "Total: 99.8 € 与 Average price per item: 9.07 €"
+      }
+    ],
+    "answer": 3,
+    "verification": "quantities = [2, 5, 1, 3]\nprices = [12.5, 3.99, 25.0, 9.95]\ntotal = sum(q * p for q, p in zip(quantities, prices))\nassert round(total, 2) == 99.8\nassert round(total / sum(quantities), 2) == 9.07\nassert round(total / len(prices), 2) == 24.95\nassert round(sum(prices), 2) == 51.44\n"
+  },
+  {
+    "id": "T5-033",
+    "chapter": "tutorial5",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated debugging",
+      "zh": "综合调试"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "The next error in line",
+      "zh": "下一个报错"
+    },
+    "prompt": {
+      "en": "The invoice program first crashes with `ValueError` inside `float(p)` because the prices use a decimal comma. The comma is fixed. Which error appears next when the program runs again?",
+      "zh": "发票程序一开始在 `float(p)` 处因价格使用小数逗号而抛出 `ValueError`。修好逗号之后再次运行，接下来会出现哪个错误？"
+    },
+    "explanation": {
+      "en": "Errors surface in execution order. `read_prices` runs first, so the decimal comma raises `ValueError`; once that is fixed, `invoice_total` receives the original quantity strings and multiplies them by floats, which raises `TypeError`. The `IndexError` from the off-by-one loop only appears after the quantities are converted to integers, and the `NameError` typo comes last. Fixing one bug often reveals the next one.",
+      "zh": "错误按执行顺序暴露。`read_prices` 最先运行，所以小数逗号先抛 `ValueError`；修好后，`invoice_total` 拿到的仍是字符串数量，再与浮点数相乘就抛 `TypeError`。循环多走一步的 `IndexError` 要等数量转成整数之后才出现，而 `NameError` 的拼写错误排在最后。修好一个 bug 常常只是让下一个 bug 露出来。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 7",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`TypeError` in `invoice_total`, because the quantities are still strings and a string cannot be multiplied by a float",
+        "zh": "`invoice_total` 中出现 `TypeError`，因为数量还是字符串，而字符串不能乘以浮点数"
+      },
+      {
+        "en": "`IndexError` in `invoice_total`, because the loop runs one step too far",
+        "zh": "`invoice_total` 中出现 `IndexError`，因为循环多走了一步"
+      },
+      {
+        "en": "`NameError`, because the letter e in the price output is undefined",
+        "zh": "出现 `NameError`，因为价格输出里的字符 e 未定义"
+      },
+      {
+        "en": "No error; the program already prints the correct total",
+        "zh": "不再报错；程序已经能打印正确的总额"
+      }
+    ],
+    "answer": 0,
+    "verification": "quantities = [\"2\", \"5\"]\nprices = [12.5, 3.99]\ntry:\n    total = quantities[0] * prices[0]\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"string times float must be a TypeError\")\nassert int(quantities[0]) * prices[0] == 25.0\n"
+  },
+  {
+    "id": "T5-034",
+    "chapter": "tutorial5",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated debugging",
+      "zh": "综合调试"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Reading the traceback",
+      "zh": "从报错中找原因"
+    },
+    "prompt": {
+      "en": "A traceback ends with `TypeError: can't multiply sequence by non-int of type 'float'` on the line `total += quantities[i] * prices[i]`. The prices were converted correctly with `read_prices`. What is the most likely cause?",
+      "zh": "某个 traceback 的最后一行是 `TypeError: can't multiply sequence by non-int of type 'float'`，出错行是 `total += quantities[i] * prices[i]`。价格已经由 `read_prices` 正确转换。最可能的原因是什么？"
+    },
+    "explanation": {
+      "en": "The message \"multiply sequence\" means the left operand is a sequence, here a quantity string, and the right operand is a float. The fix is to convert the exported quantities with `int(q)` before multiplying. An empty prices list would cause `IndexError`, an off-by-one index also `IndexError`, and a string `total` would fail on `+` with a different error message.",
+      "zh": "“multiply sequence”这个信息说明左操作数是序列，也就是数量字符串，而右操作数是浮点数。修法是在相乘前用 `int(q)` 转换导出的数量。价格列表为空会得到 `IndexError`，索引差一同样得到 `IndexError`；若 `total` 是字符串，则会在 `+` 处报另一种错误信息。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`total` was initialised as a string",
+        "zh": "`total` 被初始化成了字符串"
+      },
+      {
+        "en": "The quantities are still strings and must be converted with `int()`",
+        "zh": "数量仍然是字符串，必须用 `int()` 转换"
+      },
+      {
+        "en": "The prices list is empty",
+        "zh": "价格列表是空的"
+      },
+      {
+        "en": "The loop index is off by one",
+        "zh": "循环索引差了一"
+      }
+    ],
+    "answer": 1,
+    "verification": "try:\n    \"2\" * 12.5\nexcept TypeError as error:\n    assert \"multiply sequence\" in str(error)\nelse:\n    raise AssertionError(\"expected a TypeError about multiplying a sequence\")\n"
+  },
+  {
+    "id": "T5-035",
+    "chapter": "tutorial5",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated debugging",
+      "zh": "综合调试"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Numbers after four fixes",
+      "zh": "修好四个 bug 之后"
+    },
+    "prompt": {
+      "en": "The fixed ShoppingCart is used like this:\n```python\ncart = ShoppingCart()\ncart.add_item(\"Coffee\", 4.99, 3)\ncart.add_item(\"Milk\", 1.29)\ncart.add_item(\"Milk\", 1.29)\nprint(cart.total())\nprint(len(cart))\ncart.remove_item(\"Milk\")\nprint([item[\"name\"] for item in cart.items])\n```\nWhat are the three printed values?",
+      "zh": "修好的 ShoppingCart 这样使用：\n```python\ncart = ShoppingCart()\ncart.add_item(\"Coffee\", 4.99, 3)\ncart.add_item(\"Milk\", 1.29)\ncart.add_item(\"Milk\", 1.29)\nprint(cart.total())\nprint(len(cart))\ncart.remove_item(\"Milk\")\nprint([item[\"name\"] for item in cart.items])\n```\n三个输出分别是什么？"
+    },
+    "explanation": {
+      "en": "The fixed `total` multiplies price by quantity: 4.99*3 + 1.29*2 = 14.97 + 2.58 = 17.55. The fixed `__len__` counts articles, 3 + 1 + 1 = 5, not the three item dictionaries. `remove_item` must remove both milk entries, so only Coffee remains. The second option keeps the quantity bug, the third keeps the `__len__` bug, and the fourth keeps only one milk entry.",
+      "zh": "修好的 `total` 会把单价乘以数量：4.99*3 + 1.29*2 = 14.97 + 2.58 = 17.55。修好的 `__len__` 统计件数 3 + 1 + 1 = 5，而不是三个字典条目。`remove_item` 必须删除两条牛奶记录，因此只剩 Coffee。第二个选项保留了总价 bug，第三个保留了 `__len__` bug，第四个只删掉了一条牛奶。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 18",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`17.55`, `3` and `['Coffee']`",
+        "zh": "`17.55`、`3` 和 `['Coffee']`"
+      },
+      {
+        "en": "`17.55`, `5` and `['Milk', 'Coffee']`",
+        "zh": "`17.55`、`5` 和 `['Milk', 'Coffee']`"
+      },
+      {
+        "en": "`17.55`, `5` and `['Coffee']`",
+        "zh": "`17.55`、`5` 和 `['Coffee']`"
+      },
+      {
+        "en": "`7.57`, `5` and `['Coffee']`",
+        "zh": "`7.57`、`5` 和 `['Coffee']`"
+      }
+    ],
+    "answer": 2,
+    "verification": "class Cart:\n    def __init__(self, items=None):\n        self.items = list(items) if items else []\n\n    def add_item(self, name, price, quantity=1):\n        self.items.append({\"name\": name, \"price\": price, \"quantity\": quantity})\n\n    def remove_item(self, name):\n        self.items = [item for item in self.items if item[\"name\"] != name]\n\n    def total(self):\n        return round(sum(item[\"price\"] * item[\"quantity\"] for item in self.items), 2)\n\n    def __len__(self):\n        return sum(item[\"quantity\"] for item in self.items)\n\ncart = Cart()\ncart.add_item(\"Coffee\", 4.99, 3)\ncart.add_item(\"Milk\", 1.29)\ncart.add_item(\"Milk\", 1.29)\nassert cart.total() == 17.55\nassert len(cart) == 5\ncart.remove_item(\"Milk\")\nassert [item[\"name\"] for item in cart.items] == [\"Coffee\"]\n"
+  },
+  {
+    "id": "T5-036",
+    "chapter": "tutorial5",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated debugging",
+      "zh": "综合调试"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Four bugs, four fixes",
+      "zh": "四个 bug 四个修法"
+    },
+    "prompt": {
+      "en": "The ShoppingCart exercise contains four bugs. Which option pairs every bug with the correct fix?",
+      "zh": "ShoppingCart 练习里共有四个 bug。哪个选项把每个 bug 与正确的修法都对应上了？"
+    },
+    "explanation": {
+      "en": "Each bug has a distinct cause: the default list is created once (fix with `None`); deleting during iteration skips shifted elements (fix with a comprehension); the total must use `price * quantity`; and `__len__` must sum the quantities because it counts articles, not entries. The other options replace one bug with another: keeping `[]`, sharing a list or using a tuple does not fix the default, and catching `IndexError` only hides the skipped element.",
+      "zh": "每个 bug 都有独立的原因：默认列表只创建一次（用 `None` 修复）；遍历中删除会跳过被前移的元素（用列表推导式修复）；总价必须用 `price * quantity`；`__len__` 要累加数量，因为它统计的是件数而不是条目数。其他选项只是用一个 bug 换另一个：保留 `[]`、共享列表或改用元组都没解决默认参数问题，捕获 `IndexError` 也只是掩盖被跳过的元素。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 18",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Mutable default list: keep `[]` inside `__init__`; deleting while iterating: use `del` on the same index; total: round more often; `__len__`: return `len(self.items) + 1`",
+        "zh": "可变默认列表：继续在 `__init__` 里用 `[]`；边遍历边删除：对同一索引用 `del`；总价：多取几次整；`__len__`：返回 `len(self.items) + 1`"
+      },
+      {
+        "en": "Mutable default list: share a module-level list; deleting while iterating: remove by index; total: leave it unchanged; `__len__`: count distinct names",
+        "zh": "可变默认列表：共享一个模块级列表；边遍历边删除：按索引删除；总价：保持不变；`__len__`：统计不同名字的个数"
+      },
+      {
+        "en": "Mutable default list: use a tuple; deleting while iterating: catch `IndexError`; total: add one per entry; `__len__`: divide by quantity",
+        "zh": "可变默认列表：改用元组；边遍历边删除：捕获 `IndexError`；总价：每条加一；`__len__`：除以数量"
+      },
+      {
+        "en": "Mutable default list: use the `None` sentinel; deleting while iterating: build a new list; total ignores quantity: multiply price by quantity; `__len__` counts entries: sum the quantities",
+        "zh": "可变默认列表：改用 `None` 哨兵；边遍历边删除：新建列表；总价忽略数量：单价乘以数量；`__len__` 只数条目：改为累加数量"
+      }
+    ],
+    "answer": 3,
+    "verification": "items = [{\"name\": \"Coffee\", \"price\": 4.99, \"quantity\": 3},\n         {\"name\": \"Milk\", \"price\": 1.29, \"quantity\": 1}]\nassert round(sum(item[\"price\"] * item[\"quantity\"] for item in items), 2) == 16.26\nassert sum(item[\"quantity\"] for item in items) == 4\nnames = [\"Milk\", \"Milk\", \"Coffee\"]\nassert [name for name in names if name != \"Milk\"] == [\"Coffee\"]\n"
+  },
+  {
+    "id": "T5-037",
+    "chapter": "tutorial5",
+    "topic": "invoice",
+    "topicLabel": {
+      "en": "Invoices & decimal commas",
+      "zh": "发票与小数逗号"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Read Dutch price strings",
+      "zh": "读取荷兰价格"
+    },
+    "prompt": {
+      "en": "Implement `read_prices(price_strings)`. Each string uses a decimal comma, for example `\"12,50\"`. Return a list of floats in the same order, and return `[]` for an empty input list.",
+      "zh": "实现 `read_prices(price_strings)`。每个字符串使用小数逗号，例如 `\"12,50\"`。按原顺序返回浮点数列表；输入为空列表时返回 `[]`。"
+    },
+    "explanation": {
+      "en": "Convert each string by replacing the decimal comma with a dot before calling `float()`. Starting from a new list keeps the order and handles the empty input naturally. Forgetting the replacement raises `ValueError` on the first real price, which is exactly the crash described in the tutorial.",
+      "zh": "转换时先把小数逗号替换成小数点，再调用 `float()`。从新建的空列表开始逐个追加，既能保持顺序，也自然处理空输入。忘记替换的话，第一个真实价格就会抛出 `ValueError`，这正是教程里描述的崩溃。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def read_prices(price_strings):\n    # Write your code here\n    pass\n",
+    "solution": "def read_prices(price_strings):\n    prices = []\n    for p in price_strings:\n        prices.append(float(p.replace(\",\", \".\")))\n    return prices\n",
+    "tests": "assert read_prices([\"12,50\", \"3,99\", \"25,00\", \"9,95\"]) == [12.5, 3.99, 25.0, 9.95]\nassert read_prices([]) == []\nassert read_prices([\"0,05\"]) == [0.05]\nassert read_prices([\"1000,00\"]) == [1000.0]\nassert all(isinstance(price, float) for price in read_prices([\"1,5\"]))\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the four exported prices, an empty list, a sub-euro price, a four-digit price and the float return type.",
+      "zh": "覆盖四个导出价格、空列表、小于一元的价格、四位数价格以及浮点返回类型。"
+    }
+  },
+  {
+    "id": "T5-038",
+    "chapter": "tutorial5",
+    "topic": "invoice",
+    "topicLabel": {
+      "en": "Invoices & decimal commas",
+      "zh": "发票与小数逗号"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Fix the off-by-one loop",
+      "zh": "修好多走一步的循环"
+    },
+    "prompt": {
+      "en": "The starter below raises `IndexError` for every non-empty invoice because the loop runs one step too far. Fix it so that `invoice_total(quantities, prices)` returns the sum of `quantity * price` for all pairs. Keep the function name and signature.",
+      "zh": "下面的起始代码对任何非空发票都会抛出 `IndexError`，因为循环多走了一步。修好它，使 `invoice_total(quantities, prices)` 返回所有 `quantity * price` 之和。保留函数名和参数。"
+    },
+    "explanation": {
+      "en": "`range(len(quantities) + 1)` yields one index beyond the last valid one, so the loop crashes on an `IndexError` even though the arithmetic is right. Removing the `+ 1` keeps the index inside the list, and an empty invoice then naturally returns the initial total of 0. A `zip(quantities, prices)` loop is an equally valid fix.",
+      "zh": "`range(len(quantities) + 1)` 会产生一个超出最后一个合法索引的值，所以即使算术没错，循环也会因 `IndexError` 崩溃。去掉 `+ 1` 后索引不会越界，空发票也自然返回初始的 0。用 `zip(quantities, prices)` 遍历是同样正确的修法。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def invoice_total(quantities, prices):\n    total = 0\n    for i in range(len(quantities) + 1):\n        total += quantities[i] * prices[i]\n    return total\n",
+    "solution": "def invoice_total(quantities, prices):\n    total = 0\n    for i in range(len(quantities)):\n        total += quantities[i] * prices[i]\n    return total\n",
+    "tests": "assert invoice_total([], []) == 0\nassert round(invoice_total([2, 5, 1, 3], [12.5, 3.99, 25.0, 9.95]), 2) == 99.8\nassert invoice_total([1, 1], [2.5, 3.5]) == 6.0\nassert invoice_total([3], [2.0]) == 6.0\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the tutorial invoice, the empty edge case, two pairs and a single pair; the total is compared after rounding.",
+      "zh": "覆盖教程发票、空输入边界、两对数据和单对数据；总额在取整后比较。"
+    }
+  },
+  {
+    "id": "T5-039",
+    "chapter": "tutorial5",
+    "topic": "invoice",
+    "topicLabel": {
+      "en": "Invoices & decimal commas",
+      "zh": "发票与小数逗号"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Average per article",
+      "zh": "每件平均价"
+    },
+    "prompt": {
+      "en": "Implement `average_price_per_item(quantities, prices)`. It returns the invoice total divided by the total number of articles, rounded to two decimals. If the invoice contains no articles, raise a `ValueError` instead of dividing by zero.",
+      "zh": "实现 `average_price_per_item(quantities, prices)`。它返回发票总额除以商品总件数，保留两位小数。如果发票中没有任何商品，则抛出 `ValueError`，而不是除以零。"
+    },
+    "explanation": {
+      "en": "The divisor is the sum of the quantities, not the number of product lines, because \"per item\" counts every physical article. Summing first and rounding once avoids the double-rounding error of averaging two rounded numbers. The zero-article case would otherwise raise a raw `ZeroDivisionError`, so it is translated into a clear `ValueError`.",
+      "zh": "除数必须是数量之和，而不是商品行数，因为“每件”统计的是每一件实物商品。先求和再统一取整，可以避免两次取整带来的误差。没有商品时直接相除会抛出原始的 `ZeroDivisionError`，因此要转成更清晰的 `ValueError`。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 7",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def average_price_per_item(quantities, prices):\n    # Write your code here\n    pass\n",
+    "solution": "def average_price_per_item(quantities, prices):\n    total = 0\n    for i in range(len(quantities)):\n        total += quantities[i] * prices[i]\n    number_of_articles = sum(quantities)\n    if number_of_articles == 0:\n        raise ValueError(\"The invoice must contain at least one article.\")\n    return round(total / number_of_articles, 2)\n",
+    "tests": "assert average_price_per_item([2, 5, 1, 3], [12.5, 3.99, 25.0, 9.95]) == 9.07\nassert average_price_per_item([1], [4.99]) == 4.99\nassert average_price_per_item([2], [3.0]) == 3.0\ntry:\n    average_price_per_item([], [])\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"an invoice without articles must raise ValueError\")\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the tutorial invoice, a single article, an even price and the empty invoice that must raise ValueError.",
+      "zh": "覆盖教程发票、单件商品、整除价格，以及必须抛出 ValueError 的空发票。"
+    }
+  },
+  {
+    "id": "T5-040",
+    "chapter": "tutorial5",
+    "topic": "invoice",
+    "topicLabel": {
+      "en": "Invoices & decimal commas",
+      "zh": "发票与小数逗号"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Format a euro amount",
+      "zh": "格式化欧元金额"
+    },
+    "prompt": {
+      "en": "Implement `format_euro(amount)`. It returns the amount with two decimals and a decimal comma, followed by a space and the euro sign, for example `format_euro(99.8) == \"99,80 €\"`.",
+      "zh": "实现 `format_euro(amount)`。它返回保留两位小数、使用小数逗号、后面跟着空格和欧元符号的字符串，例如 `format_euro(99.8) == \"99,80 €\"`。"
+    },
+    "explanation": {
+      "en": "Format the number with two decimals first, then replace the dot with a comma; doing it the other way would corrupt the decimal point that `:.2f` produces. The suffix is `\" €\"` with a leading space, matching the tutorial output. The approach works for whole numbers too, because `:.2f` always emits exactly two decimal digits.",
+      "zh": "先用两位小数格式化数字，再把小数点替换成逗号；如果顺序反过来，会破坏 `:.2f` 生成的数点。后缀是带一个空格的 `\" €\"`，与教程输出一致。这个方法对整数同样有效，因为 `:.2f` 始终输出两位小数。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 7",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def format_euro(amount):\n    # Write your code here\n    pass\n",
+    "solution": "def format_euro(amount):\n    return f\"{amount:.2f}\".replace(\".\", \",\") + \" €\"\n",
+    "tests": "assert format_euro(99.8) == \"99,80 €\"\nassert format_euro(0) == \"0,00 €\"\nassert format_euro(12.5) == \"12,50 €\"\nassert format_euro(1000) == \"1000,00 €\"\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the tutorial total, zero, a rounded half euro and a four-digit amount.",
+      "zh": "覆盖教程总额、零值、一位小数金额和四位数金额。"
+    }
+  },
+  {
+    "id": "T5-041",
+    "chapter": "tutorial5",
+    "topic": "progressive-tax",
+    "topicLabel": {
+      "en": "Progressive tax",
+      "zh": "累进税"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Progressive tax function",
+      "zh": "累进税函数"
+    },
+    "prompt": {
+      "en": "Implement `tax_due(income)` for the progressive tax table: the first 10,000 euros are taxed at 0%, the next 30,000 euros at 20% and every euro above 40,000 at 40%. Return the tax rounded to two decimals and raise a `ValueError` for a negative income.",
+      "zh": "实现累进税函数 `tax_due(income)`：前 10,000 欧元税率为 0%，接下来 30,000 欧元税率为 20%，超过 40,000 欧元的每一欧元税率为 40%。返回保留两位小数的税额，收入为负数时抛出 `ValueError`。"
+    },
+    "explanation": {
+      "en": "Each branch applies its rate only to the part of the income inside that bracket: `(income - 10000) * 0.20` for the middle bracket and `30000 * 0.20 + (income - 40000) * 0.40` for the top one. The validation check must come first so that negative input never falls into the 0% branch. Rounding once at the end keeps the expected values exact for the table.",
+      "zh": "每个分支只对落在该档内的那部分收入计税：中间档用 `(income - 10000) * 0.20`，最高档用 `30000 * 0.20 + (income - 40000) * 0.40`。校验必须放在最前面，避免负数落入 0% 的分支。最后只取整一次，就能精确得到税率表里的期望值。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 10",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def tax_due(income):\n    # Write your code here\n    pass\n",
+    "solution": "def tax_due(income):\n    if income < 0:\n        raise ValueError(\"The income must not be negative.\")\n    if income <= 10000:\n        tax = 0\n    elif income <= 40000:\n        tax = (income - 10000) * 0.20\n    else:\n        tax = 30000 * 0.20 + (income - 40000) * 0.40\n    return round(tax, 2)\n",
+    "tests": "assert tax_due(0) == 0\nassert tax_due(5000) == 0\nassert tax_due(10000) == 0\nassert tax_due(25000) == 3000\nassert tax_due(40000) == 6000\nassert tax_due(50000) == 10000\nassert tax_due(100000) == 30000\nassert tax_due(10000.50) == 0.1\nassert tax_due(40000.01) == 6000.0\ntry:\n    tax_due(-1)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"negative income must raise ValueError\")\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers every table value (0, 5,000, 10,000, 25,000, 40,000, 50,000, 100,000), the threshold values just above 10,000 and 40,000, and negative income.",
+      "zh": "覆盖税率表每个值（0、5000、10000、25000、40000、50000、100000）、略高于 10000 和 40000 的临界值，以及负数收入。"
+    }
+  },
+  {
+    "id": "T5-042",
+    "chapter": "tutorial5",
+    "topic": "progressive-tax",
+    "topicLabel": {
+      "en": "Progressive tax",
+      "zh": "累进税"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Net income after tax",
+      "zh": "税后净收入"
+    },
+    "prompt": {
+      "en": "Implement `net_income(income)`: return the income minus the progressive tax, rounded to two decimals. The tax table is 0% up to 10,000, 20% from 10,000 to 40,000 and 40% above 40,000. Raise a `ValueError` for a negative income.",
+      "zh": "实现 `net_income(income)`：返回收入减去累进税后的净收入，保留两位小数。税率表为 10,000 以内 0%、10,000 至 40,000 为 20%、40,000 以上为 40%。收入为负数时抛出 `ValueError`。"
+    },
+    "explanation": {
+      "en": "Net income is the gross income minus the progressive tax, so the tax must be computed on the bracketed amount rather than on the whole income. Comparing the three test values shows the difference: 50,000 pays 10,000 tax and leaves 40,000, while a flat 40% would leave 30,000. Keeping the validation in this function makes it behave like the tax function it builds on.",
+      "zh": "净收入等于税前收入减去累进税，因此税额必须按分段金额计算，而不是对全部收入计税。对比测试值就能看出差别：50,000 缴税 10,000，净收入 40,000；若按统一 40% 计税则只剩 30,000。保留输入校验能让它与所依赖的税额函数行为一致。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 13",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def net_income(income):\n    # Write your code here\n    pass\n",
+    "solution": "def net_income(income):\n    if income < 0:\n        raise ValueError(\"The income must not be negative.\")\n    if income <= 10000:\n        tax = 0\n    elif income <= 40000:\n        tax = (income - 10000) * 0.20\n    else:\n        tax = 30000 * 0.20 + (income - 40000) * 0.40\n    return round(income - tax, 2)\n",
+    "tests": "assert net_income(0) == 0\nassert net_income(25000) == 22000\nassert net_income(50000) == 40000\nassert net_income(100000) == 70000\ntry:\n    net_income(-5)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"negative income must raise ValueError\")\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers zero, one income per bracket, a high income and the negative-income error.",
+      "zh": "覆盖零值、各档内的一个收入、高收入以及负数收入报错。"
+    }
+  },
+  {
+    "id": "T5-043",
+    "chapter": "tutorial5",
+    "topic": "progressive-tax",
+    "topicLabel": {
+      "en": "Progressive tax",
+      "zh": "累进税"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Which bracket",
+      "zh": "属于哪一档"
+    },
+    "prompt": {
+      "en": "Implement `tax_bracket(income)`. Return 0 when the income is at most 10,000, 1 when it is above 10,000 and at most 40,000, and 2 when it is above 40,000. A negative income raises a `ValueError`.",
+      "zh": "实现 `tax_bracket(income)`。收入不超过 10,000 时返回 0，高于 10,000 且不超过 40,000 时返回 1，高于 40,000 时返回 2。收入为负数时抛出 `ValueError`。"
+    },
+    "explanation": {
+      "en": "The comparisons use `<=` so that the exact thresholds 10,000 and 40,000 belong to the lower bracket, matching the tax table where the boundary value is taxed at the rate of that bracket. Testing values just above each threshold (10000.01 and 40000.01) proves the boundary is not shifted. The final `return` needs no condition because everything above 40,000 is bracket 2.",
+      "zh": "比较使用 `<=`，让 10,000 和 40,000 这两个正好等于阈值的收入归入较低的档，与税率表中临界值按该档计税的约定一致。测试略高于阈值的 10000.01 和 40000.01，可以确认边界没有被移动。最后的 `return` 不需要条件，因为超过 40,000 的一律属于第 2 档。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 9",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def tax_bracket(income):\n    # Write your code here\n    pass\n",
+    "solution": "def tax_bracket(income):\n    if income < 0:\n        raise ValueError(\"The income must not be negative.\")\n    if income <= 10000:\n        return 0\n    if income <= 40000:\n        return 1\n    return 2\n",
+    "tests": "assert tax_bracket(0) == 0\nassert tax_bracket(10000) == 0\nassert tax_bracket(10000.01) == 1\nassert tax_bracket(40000) == 1\nassert tax_bracket(40000.01) == 2\nassert tax_bracket(100000) == 2\ntry:\n    tax_bracket(-1)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"negative income must raise ValueError\")\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers zero, both exact thresholds, values just above both thresholds and a high income, plus the negative-income error.",
+      "zh": "覆盖零值、两个正好等于阈值的值、略高于两个阈值的值、高收入，以及负数报错。"
+    }
+  },
+  {
+    "id": "T5-044",
+    "chapter": "tutorial5",
+    "topic": "progressive-tax",
+    "topicLabel": {
+      "en": "Progressive tax",
+      "zh": "累进税"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Marginal tax rate",
+      "zh": "边际税率"
+    },
+    "prompt": {
+      "en": "Implement `marginal_rate(income)`. Return the rate that applies to the next euro: `0.0` for an income up to 10,000, `0.2` up to 40,000 and `0.4` above that. Raise a `ValueError` for a negative income.",
+      "zh": "实现 `marginal_rate(income)`。返回下一欧元适用的税率：收入不超过 10,000 时为 `0.0`，不超过 40,000 时为 `0.2`，再高为 `0.4`。收入为负数时抛出 `ValueError`。"
+    },
+    "explanation": {
+      "en": "The marginal rate is the rate on the next euro, so it is a step function: it stays at the old rate until the income passes a threshold, then jumps. Exactly at 10,000 the next euro is still taxed at 0%, and exactly at 40,000 it is still taxed at 20%. Returning floats (`0.0`, `0.2`, `0.4`) keeps the contract stable and avoids confusing this rate with the total tax amount.",
+      "zh": "边际税率是“下一欧元”的税率，因此是阶梯函数：收入未越过阈值时保持原税率，越过之后才跳变。正好 10,000 时下一欧元仍按 0% 计税，正好 40,000 时仍按 20% 计税。返回浮点数（`0.0`、`0.2`、`0.4`）能让契约保持稳定，也避免把税率与总税额混为一谈。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 13",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def marginal_rate(income):\n    # Write your code here\n    pass\n",
+    "solution": "def marginal_rate(income):\n    if income < 0:\n        raise ValueError(\"The income must not be negative.\")\n    if income <= 10000:\n        return 0.0\n    if income <= 40000:\n        return 0.2\n    return 0.4\n",
+    "tests": "assert marginal_rate(0) == 0.0\nassert marginal_rate(10000) == 0.0\nassert marginal_rate(10000.01) == 0.2\nassert marginal_rate(40000) == 0.2\nassert marginal_rate(40000.01) == 0.4\nassert marginal_rate(100000) == 0.4\ntry:\n    marginal_rate(-1)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"negative income must raise ValueError\")\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers both exact thresholds, values just above each threshold, a high income and the negative-income error.",
+      "zh": "覆盖两个正好等于阈值的值、略高于阈值的值、高收入，以及负数报错。"
+    }
+  },
+  {
+    "id": "T5-045",
+    "chapter": "tutorial5",
+    "topic": "shopping-cart",
+    "topicLabel": {
+      "en": "ShoppingCart & state",
+      "zh": "购物车与状态"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Build the ShoppingCart class",
+      "zh": "实现购物车类"
+    },
+    "prompt": {
+      "en": "Implement the class `ShoppingCart` with the following contract. The constructor optionally receives a list of item dictionaries (`name`, `price`, `quantity`) and starts empty by default; store a copy of a received list so later changes do not affect the caller. `add_item(name, price, quantity=1)` appends a new item dictionary. `remove_item(name)` removes every item with that name. `total()` returns the price sum rounded to two decimals. `len(cart)` returns the number of articles, i.e. the sum of all quantities.",
+      "zh": "实现类 `ShoppingCart`，契约如下：构造函数可选地接收一个商品字典列表（键为 `name`、`price`、`quantity`），默认从空购物车开始；传入列表时要保存副本，之后的修改不能影响调用方的列表。`add_item(name, price, quantity=1)` 追加一个新的商品字典。`remove_item(name)` 删除所有同名商品。`total()` 返回保留两位小数的总价。`len(cart)` 返回商品件数，即所有数量之和。"
+    },
+    "explanation": {
+      "en": "The `None` sentinel gives every cart its own list, which fixes the shared mutable default; `list(items)` additionally keeps the caller list independent. `total` must multiply price by quantity, and `__len__` must add the quantities rather than count dictionaries, because the cart reports articles. `remove_item` builds a new list so that adjacent duplicate names cannot be skipped while iterating.",
+      "zh": "`None` 哨兵让每个购物车拥有自己的列表，修好了共享的可变默认参数；`list(items)` 进一步隔离调用方传入的列表。`total` 必须把单价乘以数量，`__len__` 必须累加数量而不是数字典个数，因为购物车报告的是商品件数。`remove_item` 新建列表，避免边遍历边删除时跳过相邻的同名项。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 18",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class ShoppingCart:\n    def __init__(self, items=None):\n        # Write your code here\n        pass\n\n    def add_item(self, name, price, quantity=1):\n        # Write your code here\n        pass\n\n    def remove_item(self, name):\n        # Write your code here\n        pass\n\n    def total(self):\n        # Write your code here\n        pass\n\n    def __len__(self):\n        # Write your code here\n        pass\n",
+    "solution": "class ShoppingCart:\n    def __init__(self, items=None):\n        if items is None:\n            self.items = []\n        else:\n            self.items = list(items)\n\n    def add_item(self, name, price, quantity=1):\n        self.items.append({\"name\": name, \"price\": price, \"quantity\": quantity})\n\n    def remove_item(self, name):\n        self.items = [item for item in self.items if item[\"name\"] != name]\n\n    def total(self):\n        total = 0\n        for item in self.items:\n            total += item[\"price\"] * item[\"quantity\"]\n        return round(total, 2)\n\n    def __len__(self):\n        number_of_articles = 0\n        for item in self.items:\n            number_of_articles += item[\"quantity\"]\n        return number_of_articles\n",
+    "tests": "cart = ShoppingCart()\nassert cart.items == []\nassert len(cart) == 0\nassert cart.total() == 0\ncart.add_item(\"Coffee\", 4.99, 3)\ncart.add_item(\"Milk\", 1.29)\ncart.add_item(\"Milk\", 1.29)\nassert len(cart) == 5\nassert cart.total() == 17.55\ncart.remove_item(\"Milk\")\nassert [item[\"name\"] for item in cart.items] == [\"Coffee\"]\nassert len(cart) == 3\nfresh = ShoppingCart()\nassert fresh.items == []\nassert len(fresh) == 0\ngiven = [{\"name\": \"Tea\", \"price\": 2.49, \"quantity\": 1}]\ncopy_cart = ShoppingCart(given)\ncopy_cart.add_item(\"Coffee\", 4.99)\nassert len(given) == 1\nassert len(copy_cart) == 2\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers an empty cart, totals and article counts with quantities, removing several matching items, independence of a second empty cart and copying the given list.",
+      "zh": "覆盖空购物车、带数量的总价与件数、删除多个同名商品、第二个空购物车的独立性，以及传入列表的复制。"
+    }
+  },
+  {
+    "id": "T5-046",
+    "chapter": "tutorial5",
+    "topic": "shopping-cart",
+    "topicLabel": {
+      "en": "ShoppingCart & state",
+      "zh": "购物车与状态"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Total of a cart list",
+      "zh": "商品列表总价"
+    },
+    "prompt": {
+      "en": "Implement `cart_total(items)`, which receives a list of item dictionaries with the keys `price` and `quantity` and returns the sum of `price * quantity` rounded to two decimals. An empty list returns 0.",
+      "zh": "实现 `cart_total(items)`：接收一个商品字典列表，字典含 `price` 和 `quantity` 两个键，返回 `price * quantity` 之和并保留两位小数。空列表返回 0。"
+    },
+    "explanation": {
+      "en": "Each item contributes its unit price times its quantity, so the multiplication must happen inside the loop; adding only the prices ignores the quantities and returns 7.57 for the Coffee and Milk example. An empty list leaves the accumulator at 0. A quantity of zero contributes nothing, which the last test confirms.",
+      "zh": "每个商品贡献“单价 × 数量”，所以乘法要在循环里完成；只累加单价会忽略数量，Coffee 和 Milk 的例子会得到 7.57。空列表时累加器保持 0。数量为 0 的商品不贡献金额，最后一个测试确认了这一点。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 16",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def cart_total(items):\n    # Write your code here\n    pass\n",
+    "solution": "def cart_total(items):\n    total = 0\n    for item in items:\n        total += item[\"price\"] * item[\"quantity\"]\n    return round(total, 2)\n",
+    "tests": "assert cart_total([]) == 0\nassert cart_total([{\"name\": \"Coffee\", \"price\": 4.99, \"quantity\": 3},\n                   {\"name\": \"Milk\", \"price\": 1.29, \"quantity\": 2}]) == 17.55\nassert cart_total([{\"name\": \"Tea\", \"price\": 2.49, \"quantity\": 1}]) == 2.49\nassert cart_total([{\"name\": \"Gum\", \"price\": 0.5, \"quantity\": 0}]) == 0\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers an empty list, the two-product example with quantities, a single product and a zero quantity.",
+      "zh": "覆盖空列表、带数量的两商品示例、单件商品和数量为零的商品。"
+    }
+  },
+  {
+    "id": "T5-047",
+    "chapter": "tutorial5",
+    "topic": "shopping-cart",
+    "topicLabel": {
+      "en": "ShoppingCart & state",
+      "zh": "购物车与状态"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Remove all matching items",
+      "zh": "删除所有同名商品"
+    },
+    "prompt": {
+      "en": "Implement `remove_all_named(items, name)`. Return a new list with every item whose `name` is not equal to the given name, keeping the order of the remaining items. The input list must not be modified.",
+      "zh": "实现 `remove_all_named(items, name)`。返回一个新列表，包含所有 `name` 不等于给定名字的商品，其余商品保持原顺序。不能修改输入列表。"
+    },
+    "explanation": {
+      "en": "Building a new list while iterating avoids the classic bug of deleting from a list during iteration, where the next element shifts into the current index and is skipped. Keeping the non-matching items preserves the original order. Returning early for an empty input or when no name matches is unnecessary because the loop naturally returns the unchanged copy.",
+      "zh": "遍历时新建列表，可以避免“边遍历边删除”这个经典 bug——删除会让下一个元素前移到当前索引而被跳过。保留不匹配的商品就能维持原有顺序。输入为空或没有同名商品时无需特殊处理，循环自然返回一个内容不变的副本。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 18",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def remove_all_named(items, name):\n    # Write your code here\n    pass\n",
+    "solution": "def remove_all_named(items, name):\n    kept = []\n    for item in items:\n        if item[\"name\"] != name:\n            kept.append(item)\n    return kept\n",
+    "tests": "items = [{\"name\": \"Milk\", \"price\": 1.29}, {\"name\": \"Coffee\", \"price\": 4.99},\n         {\"name\": \"Milk\", \"price\": 1.29}]\nresult = remove_all_named(items, \"Milk\")\nassert [item[\"name\"] for item in result] == [\"Coffee\"]\nassert len(items) == 3\nassert remove_all_named([], \"Milk\") == []\nassert [item[\"name\"] for item in remove_all_named(items, \"Tea\")] == [\"Milk\", \"Coffee\", \"Milk\"]\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers several matching items, unchanged input list, an empty list and a name that does not occur.",
+      "zh": "覆盖多个匹配商品、输入列表保持不变、空列表，以及不存在的名字。"
+    }
+  },
+  {
+    "id": "T5-048",
+    "chapter": "tutorial5",
+    "topic": "split-bill",
+    "topicLabel": {
+      "en": "Bill splitting & rounding",
+      "zh": "分账与舍入"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Euros to whole cents",
+      "zh": "欧元转整数分"
+    },
+    "prompt": {
+      "en": "Implement `bill_in_cents(total)`. It returns the total converted to whole cents as an integer, so `bill_in_cents(10)` is 1000 and `bill_in_cents(0.05)` is 5.",
+      "zh": "实现 `bill_in_cents(total)`。它把总额转换成整数“分”，例如 `bill_in_cents(10)` 返回 1000，`bill_in_cents(0.05)` 返回 5。"
+    },
+    "explanation": {
+      "en": "Multiplying by 100 cannot be combined with `int`, because many two-decimal amounts are stored as floats slightly below their mathematical value: `0.29 * 100` is 28.999999999999996 and `int` would give 28. `round` moves to the nearest integer and keeps the cent. All later splitting then works with exact integers instead of floats.",
+      "zh": "不能乘 100 之后直接用 `int`，因为很多两位小数在浮点里被存成略小于数学值：`0.29 * 100` 是 28.999999999999996，`int` 会得到 28。`round` 取最近的整数，才能保住这一分钱。之后的分账全部用精确整数进行，而不是浮点数。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 26",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def bill_in_cents(total):\n    # Write your code here\n    pass\n",
+    "solution": "def bill_in_cents(total):\n    return round(total * 100)\n",
+    "tests": "assert bill_in_cents(10) == 1000\nassert bill_in_cents(0) == 0\nassert bill_in_cents(0.05) == 5\nassert bill_in_cents(99.99) == 9999\nassert bill_in_cents(123.45) == 12345\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a whole euro, zero, a single cent and two two-decimal amounts.",
+      "zh": "覆盖整欧元、零值、一分钱以及两个两位小数金额。"
+    }
+  },
+  {
+    "id": "T5-049",
+    "chapter": "tutorial5",
+    "topic": "split-bill",
+    "topicLabel": {
+      "en": "Bill splitting & rounding",
+      "zh": "分账与舍入"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Split integer cents",
+      "zh": "按整数分账"
+    },
+    "prompt": {
+      "en": "Implement `split_in_cents(cents, n_people)`. Return a list of `n_people` integer amounts in cents that sum exactly to `cents`, differ by at most one cent, with the larger amounts first. Raise a `ValueError` when `n_people` is smaller than 1 or `cents` is negative.",
+      "zh": "实现 `split_in_cents(cents, n_people)`。返回含 `n_people` 个整数金额（单位：分）的列表，合计精确等于 `cents`，任意两个金额相差不超过一分钱，且较大的金额在前。`n_people` 小于 1 或 `cents` 为负数时抛出 `ValueError`。"
+    },
+    "explanation": {
+      "en": "Floor division gives everyone the same base amount and the remainder names the first people who receive one extra cent, so the amounts sum exactly and the largest ones come first. Working in integers avoids any float rounding error. Testing the case with more people than cents (`2, 3`) proves that zero amounts are allowed and no cent is invented.",
+      "zh": "整除给每个人相同的基础金额，余数决定前几个人各多拿一分钱，因此合计精确、较大的金额排在前面。全程用整数计算，避免任何浮点误差。测试“人数多于分钱数”的情况（`2, 3`），证明允许金额为 0 且不会凭空多出分币。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 26",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def split_in_cents(cents, n_people):\n    # Write your code here\n    pass\n",
+    "solution": "def split_in_cents(cents, n_people):\n    if n_people < 1:\n        raise ValueError(\"The number of people has to be at least 1.\")\n    if cents < 0:\n        raise ValueError(\"The amount must not be negative.\")\n    base_amount = cents // n_people\n    remainder = cents % n_people\n    amounts = []\n    for i in range(n_people):\n        if i < remainder:\n            amounts.append(base_amount + 1)\n        else:\n            amounts.append(base_amount)\n    return amounts\n",
+    "tests": "assert split_in_cents(1000, 3) == [334, 333, 333]\nassert split_in_cents(0, 3) == [0, 0, 0]\nassert split_in_cents(2, 3) == [1, 1, 0]\nassert split_in_cents(5, 1) == [5]\nassert sum(split_in_cents(9999, 7)) == 9999\nresult = split_in_cents(12345, 11)\nassert len(result) == 11\nassert max(result) - min(result) <= 1\nassert result == sorted(result, reverse=True)\ntry:\n    split_in_cents(10, 0)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"zero people must raise ValueError\")\ntry:\n    split_in_cents(-1, 2)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"negative cents must raise ValueError\")\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers an uneven split, zero total, more people than cents, one person, a large uneven amount and both ValueError cases.",
+      "zh": "覆盖不均匀分账、零总额、人数多于分钱数、只有一个人、大额不均匀金额以及两种报错。"
+    }
+  },
+  {
+    "id": "T5-050",
+    "chapter": "tutorial5",
+    "topic": "split-bill",
+    "topicLabel": {
+      "en": "Bill splitting & rounding",
+      "zh": "分账与舍入"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Split the restaurant bill",
+      "zh": "分餐厅账单"
+    },
+    "prompt": {
+      "en": "Implement `split_bill(total, n_people)` for the specification: return a list of `n_people` euro amounts rounded to cents that sum exactly to `total`, differ by at most one cent, with larger amounts first. Raise a `ValueError` if `n_people` is smaller than 1 or `total` is negative. For example `split_bill(10, 3)` returns `[3.34, 3.33, 3.33]`.",
+      "zh": "按规范实现 `split_bill(total, n_people)`：返回 `n_people` 个精确到分的欧元金额，合计恰好等于 `total`，任意两个金额相差不超过一分钱，较大的在前。`n_people` 小于 1 或 `total` 为负数时抛出 `ValueError`。例如 `split_bill(10, 3)` 返回 `[3.34, 3.33, 3.33]`。"
+    },
+    "explanation": {
+      "en": "The only reliable way to keep the sum exact is to convert the total to integer cents first, split the cents and convert back at the very end. Rounding each share independently loses or creates cents, which is exactly the LLM bug from the tutorial. Giving the remainder to the first people also satisfies the larger-amounts-first rule automatically.",
+      "zh": "要让合计精确，唯一可靠的做法是先把总额转成整数分，按分拆分，最后再转回欧元。对每一份单独取整会丢分或多分，这正是教程里 LLM 版本的问题。把余数分给前面的人，也自动满足了“金额大的在前”这条规则。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 21",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def split_bill(total, n_people):\n    # Write your code here\n    pass\n",
+    "solution": "def split_bill(total, n_people):\n    if n_people < 1:\n        raise ValueError(\"The number of people has to be at least 1.\")\n    if total < 0:\n        raise ValueError(\"The total must not be negative.\")\n    cents = round(total * 100)\n    base_amount = cents // n_people\n    remainder = cents % n_people\n    amounts = []\n    for i in range(n_people):\n        if i < remainder:\n            amounts.append((base_amount + 1) / 100)\n        else:\n            amounts.append(base_amount / 100)\n    return amounts\n",
+    "tests": "assert split_bill(10, 3) == [3.34, 3.33, 3.33]\nassert split_bill(100, 4) == [25.0, 25.0, 25.0, 25.0]\nassert split_bill(12.5, 1) == [12.5]\nassert split_bill(0, 3) == [0.0, 0.0, 0.0]\nassert split_bill(0.02, 3) == [0.01, 0.01, 0.0]\nresult = split_bill(123.45, 11)\nassert len(result) == 11\nassert sum(round(amount * 100) for amount in result) == 12345\nassert result == sorted(result, reverse=True)\nassert round((max(result) - min(result)) * 100) <= 1\ntry:\n    split_bill(10, 0)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"zero people must raise ValueError\")\ntry:\n    split_bill(10, -2)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"negative people must raise ValueError\")\ntry:\n    split_bill(-10, 2)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"negative total must raise ValueError\")\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the example, an even split, one person, zero total, more people than cents, an eleven-way uneven split and all three ValueError cases.",
+      "zh": "覆盖规范示例、均分、只有一个人、零总额、人数多于分钱数、十一人非均分以及三种 ValueError 情况。"
+    }
+  },
+  {
+    "id": "T5-051",
+    "chapter": "tutorial5",
+    "topic": "split-bill",
+    "topicLabel": {
+      "en": "Bill splitting & rounding",
+      "zh": "分账与舍入"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Check a bill split",
+      "zh": "检查分账结果"
+    },
+    "prompt": {
+      "en": "Implement `is_fair_split(amounts, total)`. Return `True` when the list of amounts describes a valid split: the amounts add up to exactly `total` when compared in whole cents and the largest and smallest amounts differ by at most one cent. Return `False` for an empty list or any violation.",
+      "zh": "实现 `is_fair_split(amounts, total)`。当金额列表满足分账要求时返回 `True`：按整数分比较时各金额之和恰好等于 `total`，且最大与最小金额相差不超过一分钱。空列表或任何不满足的情况返回 `False`。"
+    },
+    "explanation": {
+      "en": "Compare in whole cents instead of floats, because a sum such as 3.34 + 3.33 + 3.33 may not be exactly 10.0 in binary floating point even when the cents are right. The split is fair only when both conditions hold: the cents sum to the total and the spread is at most one cent. A single-person split is trivially fair, while the empty list cannot represent a split at all.",
+      "zh": "要用整数分比较而不是浮点数，因为即使分币完全正确，3.34 + 3.33 + 3.33 这类和在二进制浮点里也可能不精确等于 10.0。只有当分币之和等于总额、且极差不超过一分钱时，分账才算公平。只有一个人的分账显然公平，而空列表根本无法表示一次分账。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 22",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def is_fair_split(amounts, total):\n    # Write your code here\n    pass\n",
+    "solution": "def is_fair_split(amounts, total):\n    if not amounts:\n        return False\n    cents = [round(amount * 100) for amount in amounts]\n    return sum(cents) == round(total * 100) and max(cents) - min(cents) <= 1\n",
+    "tests": "assert is_fair_split([3.34, 3.33, 3.33], 10) is True\nassert is_fair_split([3.33, 3.33, 3.33], 10) is False\nassert is_fair_split([0.01, 0.01, 0.0], 0.02) is True\nassert is_fair_split([], 0) is False\nassert is_fair_split([12.5], 12.5) is True\nassert is_fair_split([25.0, 24.0], 50) is False\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a valid split, a lost cent, a fair more-people-than-cents split, the empty list, a single person and a spread of 100 cents.",
+      "zh": "覆盖合法分账、少一分钱、人数多于分钱数仍公平、空列表、只有一个人，以及极差 100 分的情况。"
+    }
+  },
+  {
+    "id": "T5-052",
+    "chapter": "tutorial5",
+    "topic": "unit-tests",
+    "topicLabel": {
+      "en": "Test design with unittest",
+      "zh": "unittest 测试设计"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Compare cents",
+      "zh": "比较分值"
+    },
+    "prompt": {
+      "en": "Implement `check_cents(expected, actual)`. When the two integer cent amounts are equal, return `True`. Otherwise raise an `AssertionError` whose message contains both values, so a failing test reports what was expected and what was received.",
+      "zh": "实现 `check_cents(expected, actual)`。两个整数分值相等时返回 `True`；否则抛出 `AssertionError`，且异常信息里包含这两个值，这样测试失败时能看出期望值和实际值分别是多少。"
+    },
+    "explanation": {
+      "en": "Integer cents compare exactly, so no tolerance is needed for this helper. Raising `AssertionError` with both values makes the failure message actionable instead of a bare mismatch. Returning `True` on success keeps the helper usable inside an `assert` statement, and the negative cent value confirms that the comparison itself is sign-agnostic.",
+      "zh": "整数分可以直接精确比较，这个辅助函数不需要容差。在 `AssertionError` 里带上两个值，失败信息才可操作，而不是只报一个不匹配。成功时返回 `True`，方便在 `assert` 语句里使用；负数分的测试说明比较本身不关心正负。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 22",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def check_cents(expected, actual):\n    # Write your code here\n    pass\n",
+    "solution": "def check_cents(expected, actual):\n    if expected != actual:\n        raise AssertionError(\n            f\"expected {expected} cents but got {actual} cents\"\n        )\n    return True\n",
+    "tests": "assert check_cents(1000, 1000) is True\nassert check_cents(0, 0) is True\nassert check_cents(-5, -5) is True\ntry:\n    check_cents(999, 1000)\nexcept AssertionError as error:\n    assert \"999\" in str(error) and \"1000\" in str(error)\nelse:\n    raise AssertionError(\"a mismatch must raise AssertionError\")\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers equal positive values, zero, equal negative values and a mismatch whose message must contain both numbers.",
+      "zh": "覆盖相等的正数、零、相等的负数，以及信息中必须包含两个数字的不匹配情况。"
+    }
+  },
+  {
+    "id": "T5-053",
+    "chapter": "tutorial5",
+    "topic": "unit-tests",
+    "topicLabel": {
+      "en": "Test design with unittest",
+      "zh": "unittest 测试设计"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Run a test class",
+      "zh": "运行测试类"
+    },
+    "prompt": {
+      "en": "Implement `run_tests(test_class)`. It loads every test method of a `unittest.TestCase` subclass, runs them with `unittest`, and returns `True` only when all tests pass, otherwise `False`. The function itself may import `unittest`.",
+      "zh": "实现 `run_tests(test_class)`。它加载 `unittest.TestCase` 子类中的所有测试方法，用 `unittest` 运行，并且只有全部测试通过时返回 `True`，否则返回 `False`。函数本身可以 `import unittest`。"
+    },
+    "explanation": {
+      "en": "`loadTestsFromTestCase` collects the methods whose names start with `test`, and `TextTestRunner.run` executes them and returns a result object. `wasSuccessful()` turns that result into the boolean the caller needs, which is more useful than merely printing the report. Running the passing class twice confirms the helper has no hidden global state.",
+      "zh": "`loadTestsFromTestCase` 收集以 `test` 开头的方法，`TextTestRunner.run` 执行它们并返回结果对象。`wasSuccessful()` 把结果变成调用方需要的布尔值，比只打印报告更有用。对通过的测试类跑两次，可以确认这个辅助函数没有隐藏的全局状态。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 3",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "import unittest\n\ndef run_tests(test_class):\n    # Write your code here\n    pass\n",
+    "solution": "import unittest\n\ndef run_tests(test_class):\n    suite = unittest.TestLoader().loadTestsFromTestCase(test_class)\n    result = unittest.TextTestRunner(verbosity=0).run(suite)\n    return result.wasSuccessful()\n",
+    "tests": "import unittest\n\nclass PassingTests(unittest.TestCase):\n    def test_equal(self):\n        self.assertEqual(2 + 2, 4)\n\n    def test_almost(self):\n        self.assertAlmostEqual(0.1 + 0.2, 0.3, places=7)\n\nclass FailingTests(unittest.TestCase):\n    def test_fails(self):\n        self.assertEqual(1, 2)\n\nassert run_tests(PassingTests) is True\nassert run_tests(FailingTests) is False\nassert run_tests(PassingTests) is True\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Runs a passing test class, a failing test class, and the passing class again to check that the result is stable.",
+      "zh": "运行一个通过的测试类、一个失败的测试类，再运行一次通过的类以检查结果稳定。"
+    }
+  },
+  {
+    "id": "T5-054",
+    "chapter": "tutorial5",
+    "topic": "unit-tests",
+    "topicLabel": {
+      "en": "Test design with unittest",
+      "zh": "unittest 测试设计"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "A tiny test runner",
+      "zh": "迷你测试运行器"
+    },
+    "prompt": {
+      "en": "Implement `run_test_cases(cases)`. Each case is a tuple `(name, check)` where `check` is a function taking no arguments. Run every check in order and return a list with the names of the checks that raised `AssertionError`. An empty list of cases returns `[]`. Other exceptions are not test failures and must propagate to the caller.",
+      "zh": "实现 `run_test_cases(cases)`。每个用例是一个元组 `(name, check)`，其中 `check` 是无参函数。按顺序运行每个检查，返回一个列表，包含所有抛出 `AssertionError` 的用例名字。空用例列表返回 `[]`。其他异常不算测试失败，必须向调用方传播。"
+    },
+    "explanation": {
+      "en": "Catching only `AssertionError` distinguishes a failed assertion from a programming error: a `ZeroDivisionError` means the test itself is broken and should stop the run instead of being silently counted. Collecting names in execution order keeps the report predictable and matches the order the caller supplied. An empty case list is a legal boundary and returns no failures.",
+      "zh": "只捕获 `AssertionError`，才能区分“断言失败”和“代码本身出错”：`ZeroDivisionError` 说明测试自身有 bug，应该中断运行，而不是被悄悄记成失败。按执行顺序收集名字，报告顺序可预测，也与调用方传入的顺序一致。空用例列表是合法边界，返回空失败列表。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 3",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def run_test_cases(cases):\n    # Write your code here\n    pass\n",
+    "solution": "def run_test_cases(cases):\n    failed = []\n    for name, check in cases:\n        try:\n            check()\n        except AssertionError:\n            failed.append(name)\n    return failed\n",
+    "tests": "def passing():\n    assert 1 + 1 == 2\n\ndef failing():\n    assert 1 + 1 == 3\n\ndef broken():\n    return 1 / 0\n\nassert run_test_cases([]) == []\nassert run_test_cases([(\"passing\", passing)]) == []\nassert run_test_cases([(\"passing\", passing), (\"failing\", failing),\n                       (\"passing again\", passing)]) == [\"failing\"]\nassert run_test_cases([(\"first\", failing), (\"second\", failing)]) == [\"first\", \"second\"]\ntry:\n    run_test_cases([(\"broken\", broken)])\nexcept ZeroDivisionError:\n    pass\nelse:\n    raise AssertionError(\"a non-assertion error must propagate\")\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers an empty list, all passing, one failure among passes, two failures in order and a non-assertion exception that must propagate.",
+      "zh": "覆盖空列表、全部通过、夹在通过用例中的一个失败、按顺序的两个失败，以及必须向外传播的非断言异常。"
+    }
+  },
+  {
+    "id": "T5-055",
+    "chapter": "tutorial5",
+    "topic": "llm-code-audit",
+    "topicLabel": {
+      "en": "Auditing LLM code",
+      "zh": "审计 LLM 代码"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Fix the LLM split",
+      "zh": "修好 LLM 的分账"
+    },
+    "prompt": {
+      "en": "An LLM generated the function below. It is syntactically valid but violates the specification: it loses or creates cents and it never rejects a negative total. Fix the function so that it satisfies the specification: `n_people` euro amounts rounded to cents, summing exactly to `total`, differing by at most one cent, larger amounts first, and a `ValueError` when `n_people < 1` or `total < 0`. Keep the function name and signature.",
+      "zh": "某个 LLM 生成了下面的函数。它语法合法，但违反规范：会丢分或多分，而且从不拒绝负总额。修好这个函数，使其满足规范：返回 `n_people` 个精确到分的欧元金额，合计恰好等于 `total`，任意两个金额相差不超过一分钱，较大的在前；`n_people < 1` 或 `total < 0` 时抛出 `ValueError`。保留函数名和参数。"
+    },
+    "explanation": {
+      "en": "The generated function has two independent defects: it rounds one share and repeats it, which discards the remainder, and it never checks the negative total. Repairing it means replacing the float share with integer cents and adding the missing validation. The fixed version returns 3.34 first because the first person receives the leftover cent, which also keeps the amounts in descending order.",
+      "zh": "生成的函数有两个独立缺陷：只算一份就重复，余数被丢掉；并且从不检查负总额。修复意味着用整数分代替浮点份额，并补上缺失的校验。修好的版本第一个金额是 3.34，因为第一个人拿到余下的一分钱，这同时保持了从大到小的顺序。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 24",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def llm_split_bill(total, n_people):\n    if n_people < 1:\n        raise ValueError(\"n_people must be at least 1\")\n    share = round(total / n_people, 2)\n    return [share] * n_people\n",
+    "solution": "def llm_split_bill(total, n_people):\n    if n_people < 1:\n        raise ValueError(\"The number of people has to be at least 1.\")\n    if total < 0:\n        raise ValueError(\"The total must not be negative.\")\n    cents = round(total * 100)\n    base_amount = cents // n_people\n    remainder = cents % n_people\n    amounts = []\n    for i in range(n_people):\n        if i < remainder:\n            amounts.append((base_amount + 1) / 100)\n        else:\n            amounts.append(base_amount / 100)\n    return amounts\n",
+    "tests": "assert llm_split_bill(10, 3) == [3.34, 3.33, 3.33]\nassert llm_split_bill(100, 4) == [25.0, 25.0, 25.0, 25.0]\nassert llm_split_bill(0.02, 3) == [0.01, 0.01, 0.0]\nassert llm_split_bill(12.5, 1) == [12.5]\nresult = llm_split_bill(123.45, 11)\nassert len(result) == 11\nassert sum(round(amount * 100) for amount in result) == 12345\nassert result == sorted(result, reverse=True)\ntry:\n    llm_split_bill(-10, 2)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"negative total must raise ValueError\")\ntry:\n    llm_split_bill(10, 0)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"zero people must raise ValueError\")\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the tutorial example, an even split, more people than cents, one person, an eleven-way split and both validation errors.",
+      "zh": "覆盖教程示例、均分、人数多于分钱数、只有一个人、十一人分账以及两种校验报错。"
+    }
+  },
+  {
+    "id": "T5-056",
+    "chapter": "tutorial5",
+    "topic": "llm-code-audit",
+    "topicLabel": {
+      "en": "Auditing LLM code",
+      "zh": "审计 LLM 代码"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Audit a split result",
+      "zh": "审计分账结果"
+    },
+    "prompt": {
+      "en": "Implement `audit_split_bill(amounts, total)`. Check a candidate split and return a list of the violated rule names in this fixed order: `\"sum\"` if the amounts do not add up to `total` in whole cents, `\"spread\"` if the largest and smallest amounts differ by more than one cent, and `\"order\"` if the amounts are not in descending order. Return `[]` when the split is valid.",
+      "zh": "实现 `audit_split_bill(amounts, total)`。检查一个候选分账结果，按固定顺序返回被违反的规则名：如果按整数分相加不等于 `total`，返回 `\"sum\"`；如果最大与最小金额相差超过一分钱，返回 `\"spread\"`；如果金额不是降序排列，返回 `\"order\"`。分账合法时返回 `[]`。"
+    },
+    "explanation": {
+      "en": "Auditing means checking each specification rule independently and reporting every violation, not stopping at the first one. Converting to integer cents makes the sum check exact and the spread check reliable. `[]` is only correct when all three rules hold; the empty list is a degenerate input where none of the rules is violated when the total is zero.",
+      "zh": "审计的意思是逐条检查规范规则并报告所有违反项，而不是遇到第一个问题就停下。转成整数分后，求和检查精确、极差检查可靠。只有三条规则全部满足时才返回 `[]`；空列表是退化输入，总额为 0 时没有规则被违反。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 25",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def audit_split_bill(amounts, total):\n    # Write your code here\n    pass\n",
+    "solution": "def audit_split_bill(amounts, total):\n    problems = []\n    cents = [round(amount * 100) for amount in amounts]\n    if sum(cents) != round(total * 100):\n        problems.append(\"sum\")\n    if cents and max(cents) - min(cents) > 1:\n        problems.append(\"spread\")\n    if cents != sorted(cents, reverse=True):\n        problems.append(\"order\")\n    return problems\n",
+    "tests": "assert audit_split_bill([3.34, 3.33, 3.33], 10) == []\nassert audit_split_bill([3.33, 3.33, 3.33], 10) == [\"sum\"]\nassert audit_split_bill([0.0, 0.01, 0.01], 0.02) == [\"order\"]\nassert audit_split_bill([25.0, 24.0], 50) == [\"sum\", \"spread\"]\nassert audit_split_bill([3.34, 3.33, 3.33], 10.01) == [\"sum\"]\nassert audit_split_bill([], 0) == []\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a valid split, a lost cent, wrong ordering, a case violating two rules at once, a wrong total and the empty edge case.",
+      "zh": "覆盖合法分账、少一分钱、排序错误、同时违反两条规则、总额错误以及空列表边界。"
+    }
+  },
+  {
+    "id": "T5-057",
+    "chapter": "tutorial5",
+    "topic": "llm-code-audit",
+    "topicLabel": {
+      "en": "Auditing LLM code",
+      "zh": "审计 LLM 代码"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Audit a tax function",
+      "zh": "审计税额函数"
+    },
+    "prompt": {
+      "en": "Implement `audit_tax_function(tax_func, expected_pairs)`. `tax_func` is a function that takes an income; `expected_pairs` is a list of `(income, expected_tax)` tuples. Run the function on every income and return the list of incomes whose result, rounded to two decimals, differs from the rounded expected tax. Preserve the input order and return `[]` when everything matches.",
+      "zh": "实现 `audit_tax_function(tax_func, expected_pairs)`。`tax_func` 是接收收入的函数；`expected_pairs` 是 `(income, expected_tax)` 元组的列表。对每个收入调用该函数，返回所有“结果保留两位小数后与期望税额不一致”的收入列表，保持输入顺序；全部匹配时返回 `[]`。"
+    },
+    "explanation": {
+      "en": "An audit harness compares a candidate function against hand-computed expected values instead of trusting its output. Rounding both sides to two decimals avoids spurious mismatches caused by float representation. One mismatch is enough to flag the income, and keeping the input order tells the author which case the LLM code missed, here the 25,000 income taxed as flat 20%.",
+      "zh": "审计工具把候选函数的输出与手算期望值比较，而不是相信它打印的结果。两边都保留两位小数，可避免浮点表示造成的假不匹配。只要有一个不一致就把该收入标记出来，保持输入顺序能告诉作者 LLM 代码漏掉了哪个用例，这里是 25,000 被按统一 20% 计税的问题。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 10",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def audit_tax_function(tax_func, expected_pairs):\n    # Write your code here\n    pass\n",
+    "solution": "def audit_tax_function(tax_func, expected_pairs):\n    mismatches = []\n    for income, expected in expected_pairs:\n        actual = tax_func(income)\n        if round(actual, 2) != round(expected, 2):\n            mismatches.append(income)\n    return mismatches\n",
+    "tests": "def reference_tax(income):\n    if income <= 10000:\n        return 0\n    if income <= 40000:\n        return round((income - 10000) * 0.2, 2)\n    return round(30000 * 0.2 + (income - 40000) * 0.4, 2)\n\ndef flat_tax(income):\n    return round(income * 0.2, 2)\n\npairs = [(0, 0), (25000, 3000), (50000, 10000)]\nassert audit_tax_function(reference_tax, pairs) == []\nassert audit_tax_function(flat_tax, pairs) == [25000]\nassert audit_tax_function(lambda income: 0, [(0, 0), (10000, 0)]) == []\nassert audit_tax_function(flat_tax, []) == []\nassert audit_tax_function(lambda income: reference_tax(income) + 1,\n                          [(25000, 3000)]) == [25000]\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a correct reference implementation, a flat-rate implementation that fails one income, a constant function, an empty pair list and an off-by-one function.",
+      "zh": "覆盖正确的参考实现、只在一个收入上失败的统一税率实现、常数函数、空对子列表，以及结果多 1 的函数。"
+    }
+  },
+  {
+    "id": "T5-058",
+    "chapter": "tutorial5",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated debugging",
+      "zh": "综合调试"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Invoice report",
+      "zh": "发票汇总报告"
+    },
+    "prompt": {
+      "en": "Implement `invoice_report(quantity_strings, price_strings)`. Quantities are strings of whole numbers; prices are strings with a decimal comma. Return a dictionary with the invoice total and the average price per article, both rounded to two decimals, under the keys `\"total\"` and `\"average\"`. Raise a `ValueError` for an empty invoice, because the average would divide by zero.",
+      "zh": "实现 `invoice_report(quantity_strings, price_strings)`。数量是整数形式的字符串，价格是使用小数逗号的字符串。返回一个字典，包含发票总额和每件商品平均价，都保留两位小数，键名分别为 `\"total\"` 和 `\"average\"`。空发票要抛出 `ValueError`，因为平均值会除以零。"
+    },
+    "explanation": {
+      "en": "This exercise integrates the three invoice helpers: convert the quantities with `int`, convert the prices by replacing the comma, then multiply and add. The average divides the total by the number of articles, not by the number of lines, and both values are rounded only at the end. Handling the empty invoice explicitly keeps the division safe and the contract clear.",
+      "zh": "这个练习把三个发票辅助函数组合起来：用 `int` 转换数量、替换逗号转换价格，然后相乘再累加。平均值除以商品件数而不是商品行数，两个值都只在最后取整一次。显式处理空发票既能保护除法，也让契约更清晰。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 7",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def invoice_report(quantity_strings, price_strings):\n    # Write your code here\n    pass\n",
+    "solution": "def invoice_report(quantity_strings, price_strings):\n    quantities = [int(quantity) for quantity in quantity_strings]\n    prices = [float(price.replace(\",\", \".\")) for price in price_strings]\n    total = 0\n    for i in range(len(quantities)):\n        total += quantities[i] * prices[i]\n    number_of_articles = sum(quantities)\n    if number_of_articles == 0:\n        raise ValueError(\"The invoice must contain at least one article.\")\n    return {\n        \"total\": round(total, 2),\n        \"average\": round(total / number_of_articles, 2),\n    }\n",
+    "tests": "report = invoice_report([\"2\", \"5\", \"1\", \"3\"], [\"12,50\", \"3,99\", \"25,00\", \"9,95\"])\nassert report[\"total\"] == 99.8\nassert report[\"average\"] == 9.07\nassert set(report) == {\"total\", \"average\"}\nassert invoice_report([\"1\"], [\"4,99\"]) == {\"total\": 4.99, \"average\": 4.99}\nassert invoice_report([\"2\"], [\"3,00\"])[\"average\"] == 3.0\ntry:\n    invoice_report([], [])\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"an empty invoice must raise ValueError\")\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the tutorial invoice totals and average, the single-item invoice, an average equal to a whole number and the empty invoice error.",
+      "zh": "覆盖教程发票的总额与平均价、单件商品发票、平均值为整数，以及空发票报错。"
+    }
+  },
+  {
+    "id": "T5-059",
+    "chapter": "tutorial5",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated debugging",
+      "zh": "综合调试"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Cart summary",
+      "zh": "购物车摘要"
+    },
+    "prompt": {
+      "en": "Implement `cart_summary(items)`. Each item dictionary has `price` and `quantity`. Return a dictionary with the rounded total under `\"total\"` and the number of articles under `\"articles\"`. An empty list returns `{\"total\": 0, \"articles\": 0}`.",
+      "zh": "实现 `cart_summary(items)`。每个商品字典含 `price` 和 `quantity`。返回一个字典，`\"total\"` 为保留两位小数的总价，`\"articles\"` 为商品件数。空列表返回 `{\"total\": 0, \"articles\": 0}`。"
+    },
+    "explanation": {
+      "en": "The summary needs two independent accumulators: one for money and one for article counts. The money accumulator multiplies price by quantity, while the article counter adds only the quantities; mixing them up produces the tutorial bugs. A zero-quantity item contributes nothing to either field, which keeps the totals consistent.",
+      "zh": "摘要需要两个独立的累加器：一个记金额，一个记件数。金额累加器用单价乘以数量，件数计数器只加数量；两者混淆正是教程里的 bug。数量为零的商品对两个字段都没有贡献，因此合计仍然一致。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 18",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def cart_summary(items):\n    # Write your code here\n    pass\n",
+    "solution": "def cart_summary(items):\n    total = 0\n    articles = 0\n    for item in items:\n        total += item[\"price\"] * item[\"quantity\"]\n        articles += item[\"quantity\"]\n    return {\"total\": round(total, 2), \"articles\": articles}\n",
+    "tests": "summary = cart_summary([{\"name\": \"Coffee\", \"price\": 4.99, \"quantity\": 3},\n                        {\"name\": \"Milk\", \"price\": 1.29, \"quantity\": 2}])\nassert summary == {\"total\": 17.55, \"articles\": 5}\nassert cart_summary([]) == {\"total\": 0, \"articles\": 0}\nassert cart_summary([{\"name\": \"Tea\", \"price\": 2.49, \"quantity\": 1}]) == {\"total\": 2.49, \"articles\": 1}\nassert cart_summary([{\"name\": \"Gum\", \"price\": 0.5, \"quantity\": 0}]) == {\"total\": 0, \"articles\": 0}\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers two products with quantities, the empty cart, a single product and a zero-quantity item.",
+      "zh": "覆盖两种带数量的商品、空购物车、单件商品以及数量为零的商品。"
+    }
+  },
+  {
+    "id": "T5-060",
+    "chapter": "tutorial5",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated debugging",
+      "zh": "综合调试"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Tax summary",
+      "zh": "税务摘要"
+    },
+    "prompt": {
+      "en": "Implement `tax_summary(income)`. Using the progressive table (0% up to 10,000, 20% up to 40,000, 40% above), return a dictionary with the rounded tax under `\"tax\"`, the rounded net income under `\"net\"` and the bracket index (0, 1 or 2) under `\"bracket\"`. Raise a `ValueError` for a negative income.",
+      "zh": "实现 `tax_summary(income)`。按累进税率表（10,000 以内 0%、到 40,000 为 20%、以上 40%），返回一个字典：`\"tax\"` 为保留两位小数的税额，`\"net\"` 为保留两位小数的净收入，`\"bracket\"` 为档位编号（0、1 或 2）。收入为负数时抛出 `ValueError`。"
+    },
+    "explanation": {
+      "en": "One pass over the brackets can fill all three outputs at once: the tax uses the amount inside the bracket, the net is income minus that tax, and the bracket index records which branch was taken. Deriving all three from the same computation keeps them consistent; computing each one separately is where mismatched boundary rules creep in. The validation guard comes first.",
+      "zh": "一次分段判断就能同时得到三个输出：税额只用档内金额计算，净收入等于收入减税额，档位编号记录走了哪个分支。三个值都来自同一套计算，彼此保持一致；分开各算一遍，边界规则容易写得不一致。校验保护要放在最前面。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 5 · Tutorial5_Solutions.ipynb · cell 13",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def tax_summary(income):\n    # Write your code here\n    pass\n",
+    "solution": "def tax_summary(income):\n    if income < 0:\n        raise ValueError(\"The income must not be negative.\")\n    if income <= 10000:\n        tax = 0\n        bracket = 0\n    elif income <= 40000:\n        tax = (income - 10000) * 0.20\n        bracket = 1\n    else:\n        tax = 30000 * 0.20 + (income - 40000) * 0.40\n        bracket = 2\n    return {\n        \"tax\": round(tax, 2),\n        \"net\": round(income - tax, 2),\n        \"bracket\": bracket,\n    }\n",
+    "tests": "assert tax_summary(0) == {\"tax\": 0, \"net\": 0, \"bracket\": 0}\nassert tax_summary(25000) == {\"tax\": 3000, \"net\": 22000, \"bracket\": 1}\nassert tax_summary(50000) == {\"tax\": 10000, \"net\": 40000, \"bracket\": 2}\nassert tax_summary(100000) == {\"tax\": 30000, \"net\": 70000, \"bracket\": 2}\ntry:\n    tax_summary(-1)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"negative income must raise ValueError\")\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers zero, one income in each bracket, a high income and the negative-income ValueError.",
+      "zh": "覆盖零值、每一档内的一个收入、高收入，以及负数收入引发的 ValueError。"
+    }
+  }
+]

@@ -142,6 +142,48 @@
       }
     },
     {
+      "id": "lecture11",
+      "code": "11",
+      "name": {
+        "en": "Debugging",
+        "zh": "调试"
+      },
+      "file": "11_Debugging_filled.ipynb",
+      "icon": "book",
+      "description": {
+        "en": "Read tracebacks, isolate a minimal failure and fix bugs with exceptions, assertions and debugging.",
+        "zh": "读懂报错、定位最小复现，用异常、断言与调试方法修正程序。"
+      }
+    },
+    {
+      "id": "lecture12",
+      "code": "12",
+      "name": {
+        "en": "Unit Testing",
+        "zh": "单元测试"
+      },
+      "file": "12_Unit_Testing_filled.ipynb",
+      "icon": "book",
+      "description": {
+        "en": "Use assertions and unittest to cover normal, boundary and invalid inputs, and audit LLM-generated code.",
+        "zh": "用断言和 unittest 覆盖正常、边界与错误输入，也学会审查 LLM 生成的代码。"
+      }
+    },
+    {
+      "id": "lecture13",
+      "code": "13",
+      "name": {
+        "en": "Decomposition & Pattern Recognition",
+        "zh": "问题分解与模式识别"
+      },
+      "file": "13_Decomposition_Pattern_Recognition_filled.ipynb",
+      "icon": "book",
+      "description": {
+        "en": "Break complex problems into testable functions and recognise reusable patterns.",
+        "zh": "把复杂问题拆成可测试的小函数，并识别可复用的代码模式。"
+      }
+    },
+    {
       "id": "tutorial1",
       "code": "T1",
       "name": {
@@ -167,6 +209,20 @@
       "description": {
         "en": "Pi, password rules, exact word counts and fitness tables.",
         "zh": "π 近似、密码规则、精确词频与健身数据分析。"
+      }
+    },
+    {
+      "id": "tutorial5",
+      "code": "T5",
+      "name": {
+        "en": "Tutorial 5",
+        "zh": "综合练习五"
+      },
+      "file": "Tutorial5_Solutions.ipynb",
+      "icon": "book",
+      "description": {
+        "en": "Debug invoices, progressive tax, a shopping cart and bill splitting with unit tests.",
+        "zh": "用单元测试调试发票、累进税、购物车与分账练习。"
       }
     }
   ]

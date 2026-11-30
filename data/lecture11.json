@@ -1,0 +1,2845 @@
+[
+  {
+    "id": "L11-001",
+    "chapter": "lecture11",
+    "topic": "bug-types",
+    "topicLabel": {
+      "en": "Error types & common exceptions",
+      "zh": "错误类型与常见异常"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Caught before it runs",
+      "zh": "运行前就被拦下"
+    },
+    "prompt": {
+      "en": "A script contains the incomplete line `print(\"Hello\"` with no closing parenthesis. Python rejects the whole file before executing anything. Which type of error is this?",
+      "zh": "一个脚本里有不完整的语句 `print(\"Hello\"`，缺少右括号。Python 在执行任何代码之前就拒绝整个文件。这属于哪一类错误？"
+    },
+    "explanation": {
+      "en": "A missing closing parenthesis breaks Python grammar, so the parser rejects the file before the first statement runs. Runtime errors such as ZeroDivisionError only appear while executing, and logic errors produce wrong output without any message at all, so a program that never starts cannot have either.",
+      "zh": "缺少右括号破坏了 Python 的语法，解析器在第一条语句执行前就拒绝整个文件。ZeroDivisionError 这类运行时错误只在执行过程中出现；逻辑错误根本不报错，只是结果不对。所以\"程序完全没开始运行\"不可能是后两者。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 3",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "A syntax error",
+        "zh": "语法错误"
+      },
+      {
+        "en": "A runtime error",
+        "zh": "运行时错误"
+      },
+      {
+        "en": "A logic error",
+        "zh": "逻辑错误"
+      },
+      {
+        "en": "A wrong indentation later in the file",
+        "zh": "文件后面某行的缩进错误"
+      }
+    ],
+    "answer": 0,
+    "verification": "source = 'print(\"Hello\"'\ntry:\n    exec(source, {})\nexcept SyntaxError:\n    pass\nelse:\n    raise AssertionError(\"expected SyntaxError\")\n"
+  },
+  {
+    "id": "L11-002",
+    "chapter": "lecture11",
+    "topic": "bug-types",
+    "topicLabel": {
+      "en": "Error types & common exceptions",
+      "zh": "错误类型与常见异常"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Division by zero category",
+      "zh": "除零属于哪类错误"
+    },
+    "prompt": {
+      "en": "The statement `result = 10 / 0` stops the program with `ZeroDivisionError`. Which type of error is it?",
+      "zh": "语句 `result = 10 / 0` 以 `ZeroDivisionError` 终止程序。它属于哪一类错误？"
+    },
+    "explanation": {
+      "en": "ZeroDivisionError is raised while the program is running, so it is a runtime error: the syntax was valid and the file actually started. A logic error would return a wrong number without raising anything, and a syntax error would have been reported before execution began.",
+      "zh": "ZeroDivisionError 是在程序运行过程中抛出的，因此属于运行时错误：语法本身合法，文件也确实开始执行了。逻辑错误会悄悄返回错误结果而不抛异常；语法错误则在执行之前就被报告。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 3",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "An import error",
+        "zh": "导入错误"
+      },
+      {
+        "en": "A runtime error (exception)",
+        "zh": "运行时错误（异常）"
+      },
+      {
+        "en": "A syntax error",
+        "zh": "语法错误"
+      },
+      {
+        "en": "A logic error",
+        "zh": "逻辑错误"
+      }
+    ],
+    "answer": 1,
+    "verification": "source = 'result = 10 / 0'\ntry:\n    exec(source, {})\nexcept ZeroDivisionError:\n    pass\nelse:\n    raise AssertionError(\"expected ZeroDivisionError\")\n"
+  },
+  {
+    "id": "L11-003",
+    "chapter": "lecture11",
+    "topic": "bug-types",
+    "topicLabel": {
+      "en": "Error types & common exceptions",
+      "zh": "错误类型与常见异常"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "A silently wrong average",
+      "zh": "悄悄算错的平均"
+    },
+    "prompt": {
+      "en": "An analyst writes `average = sum(values) / (len(values) - 1)`. The program runs, prints no error, but the number is slightly too large. Which type of error is this?",
+      "zh": "分析师写下 `average = sum(values) / (len(values) - 1)`。程序跑完、不报任何错，但数值偏大。这属于哪一类错误？"
+    },
+    "explanation": {
+      "en": "The program runs to completion without any exception, but the formula divides by one observation too few, so the result is wrong. That is exactly what makes logic errors dangerous: no traceback points at the mistake, and only a careful check or a test reveals it.",
+      "zh": "程序完整跑完、不抛任何异常，但公式少除了一个观测值，结果因此偏大。这正是逻辑错误危险的地方：没有 traceback 指向错误，只有仔细检查或测试才能发现。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 3",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "A runtime error",
+        "zh": "运行时错误"
+      },
+      {
+        "en": "A ZeroDivisionError",
+        "zh": "除零错误"
+      },
+      {
+        "en": "A logic error",
+        "zh": "逻辑错误"
+      },
+      {
+        "en": "A syntax error",
+        "zh": "语法错误"
+      }
+    ],
+    "answer": 2,
+    "verification": "values = [2.0, 4.0]\nassert sum(values) / (len(values) - 1) == 6.0\nassert sum(values) / len(values) == 3.0\nassert sum(values) / (len(values) - 1) != sum(values) / len(values)\n"
+  },
+  {
+    "id": "L11-004",
+    "chapter": "lecture11",
+    "topic": "bug-types",
+    "topicLabel": {
+      "en": "Error types & common exceptions",
+      "zh": "错误类型与常见异常"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "A comma inside a number",
+      "zh": "数字里的逗号"
+    },
+    "prompt": {
+      "en": "Calling `int(\"12,5\")` fails. Which exception does Python raise?",
+      "zh": "调用 `int(\"12,5\")` 会失败。Python 抛出哪种异常？"
+    },
+    "explanation": {
+      "en": "`int` accepts a string argument, so the data type is fine; what is invalid is the value, because `12,5` is not a valid integer literal in Python. That is the split between TypeError (wrong kind of object) and ValueError (right kind of object, unusable value).",
+      "zh": "`int` 本来就接受字符串参数，所以类型没有问题；真正不合法的是值，因为 `12,5` 不是 Python 认可的整数字面量。这正是 TypeError（对象种类不对）与 ValueError（种类对但值不可用）的区别。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 14",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "TypeError",
+        "zh": "TypeError"
+      },
+      {
+        "en": "SyntaxError",
+        "zh": "SyntaxError"
+      },
+      {
+        "en": "KeyError",
+        "zh": "KeyError"
+      },
+      {
+        "en": "ValueError",
+        "zh": "ValueError"
+      }
+    ],
+    "answer": 3,
+    "verification": "source = 'int(\"12,5\")'\ntry:\n    exec(source, {})\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"expected ValueError\")\n"
+  },
+  {
+    "id": "L11-005",
+    "chapter": "lecture11",
+    "topic": "bug-types",
+    "topicLabel": {
+      "en": "Error types & common exceptions",
+      "zh": "错误类型与常见异常"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Case-sensitive dictionary keys",
+      "zh": "大小写敏感的键"
+    },
+    "prompt": {
+      "en": "A dictionary `revenue = {\"revenue\": 100}` is accessed with `revenue[\"Revenue\"]`. Which exception is raised?",
+      "zh": "字典 `revenue = {\"revenue\": 100}` 被用 `revenue[\"Revenue\"]` 访问。会抛出哪种异常？"
+    },
+    "explanation": {
+      "en": "Dictionary lookup matches keys exactly, and \"revenue\" and \"Revenue\" are different strings, so the key is missing. IndexError belongs to sequences such as lists, AttributeError concerns attributes, and NameError means that the variable name itself is undefined.",
+      "zh": "字典查找要求键完全一致，而 \"revenue\" 和 \"Revenue\" 是两个不同的字符串，所以这个键不存在。IndexError 用于列表这类序列，AttributeError 用于属性，NameError 则表示变量名本身未定义。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 14",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "KeyError",
+        "zh": "KeyError"
+      },
+      {
+        "en": "IndexError",
+        "zh": "IndexError"
+      },
+      {
+        "en": "AttributeError",
+        "zh": "AttributeError"
+      },
+      {
+        "en": "NameError",
+        "zh": "NameError"
+      }
+    ],
+    "answer": 0,
+    "verification": "source = 'revenue = {\"revenue\": 100}\\nrevenue[\"Revenue\"]'\ntry:\n    exec(source, {})\nexcept KeyError:\n    pass\nelse:\n    raise AssertionError(\"expected KeyError\")\n"
+  },
+  {
+    "id": "L11-006",
+    "chapter": "lecture11",
+    "topic": "bug-types",
+    "topicLabel": {
+      "en": "Error types & common exceptions",
+      "zh": "错误类型与常见异常"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Strings have no append",
+      "zh": "字符串没有 append"
+    },
+    "prompt": {
+      "en": "What is raised by evaluating `\"abc\".append(\"d\")`?",
+      "zh": "对 `\"abc\".append(\"d\")` 求值会抛出什么？"
+    },
+    "explanation": {
+      "en": "Attribute lookup happens before any argument is checked: the `str` type simply has no attribute named `append`, which belongs to lists. AttributeError therefore points at a non-existent method or attribute, whereas TypeError would mean the method exists but received unsuitable arguments.",
+      "zh": "查找属性发生在检查参数之前：`str` 类型根本没有 `append` 这个属性，它属于列表。因此 AttributeError 表示属性或方法不存在，而 TypeError 表示方法存在、但传入的参数类型不合适。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 14",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "SyntaxError",
+        "zh": "SyntaxError"
+      },
+      {
+        "en": "AttributeError",
+        "zh": "AttributeError"
+      },
+      {
+        "en": "TypeError",
+        "zh": "TypeError"
+      },
+      {
+        "en": "ValueError",
+        "zh": "ValueError"
+      }
+    ],
+    "answer": 1,
+    "verification": "source = '\"abc\".append(\"d\")'\ntry:\n    exec(source, {})\nexcept AttributeError:\n    pass\nelse:\n    raise AssertionError(\"expected AttributeError\")\n"
+  },
+  {
+    "id": "L11-007",
+    "chapter": "lecture11",
+    "topic": "bug-types",
+    "topicLabel": {
+      "en": "Error types & common exceptions",
+      "zh": "错误类型与常见异常"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Adding text to a number",
+      "zh": "数字加文本"
+    },
+    "prompt": {
+      "en": "Which of these expressions raises a `TypeError`?",
+      "zh": "下列哪个表达式会抛出 `TypeError`？"
+    },
+    "explanation": {
+      "en": "The operator + between a str and an int has no defined meaning in Python, so the operand types are wrong and TypeError is raised. The other lines are all valid operations: converting a numeric string, indexing a list with an existing position, and dividing two numbers.",
+      "zh": "在 Python 中，str 和 int 之间使用 + 运算符没有定义，操作数类型不匹配，因此抛出 TypeError。其余三行都是合法操作：把数字字符串转成整数、用存在的下标取列表元素、两个数相除。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 14",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "[1, 2, 3][1]",
+        "zh": "[1, 2, 3][1]"
+      },
+      {
+        "en": "10 / 2",
+        "zh": "10 / 2"
+      },
+      {
+        "en": "\"5\" + 3",
+        "zh": "\"5\" + 3"
+      },
+      {
+        "en": "int(\"5\")",
+        "zh": "int(\"5\")"
+      }
+    ],
+    "answer": 2,
+    "verification": "source = '\"5\" + 3'\ntry:\n    exec(source, {})\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"expected TypeError\")\n"
+  },
+  {
+    "id": "L11-008",
+    "chapter": "lecture11",
+    "topic": "tracebacks",
+    "topicLabel": {
+      "en": "Reading tracebacks",
+      "zh": "读懂报错信息"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "The last line matters",
+      "zh": "看最后一行"
+    },
+    "prompt": {
+      "en": "Where in a Python traceback do you find the exception type and its error message?",
+      "zh": "在 Python 的 traceback 里，去哪里找异常类型和错误消息？"
+    },
+    "explanation": {
+      "en": "Python prints the call stack first and ends with a line such as \"TypeError: unsupported operand ...\", which names the exception type and the message. The indented lines above are copies of the source code, and the file names only tell you where each call happened.",
+      "zh": "Python 先打印调用栈，最后一行形如 `TypeError: unsupported operand ...`，给出异常类型和消息。上面的缩进行只是源代码副本，文件名只说明各次调用发生在哪个文件。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 5",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "On the first line, before the stack",
+        "zh": "在第一行，调用栈的上面"
+      },
+      {
+        "en": "Only inside the file names printed above the stack",
+        "zh": "只在调用栈上方打印的文件名里"
+      },
+      {
+        "en": "In the indented source line marked by the arrow",
+        "zh": "在箭头标记的缩进源代码行里"
+      },
+      {
+        "en": "On the last line, after the call stack",
+        "zh": "在最后一行，调用栈的下面"
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "id": "L11-009",
+    "chapter": "lecture11",
+    "topic": "tracebacks",
+    "topicLabel": {
+      "en": "Reading tracebacks",
+      "zh": "读懂报错信息"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Read bottom to top",
+      "zh": "从下往上读"
+    },
+    "prompt": {
+      "en": "In which order does the lecture recommend reading a traceback?",
+      "zh": "讲义建议按什么顺序阅读 traceback？"
+    },
+    "explanation": {
+      "en": "The last line gives the exception type and message, the frame just above it shows where the exception was raised, and higher frames show which functions called which. Reading bottom-up therefore moves from the symptom to the chain of calls that produced it.",
+      "zh": "最后一行给出异常类型和消息，紧挨着它上面的一帧显示异常抛出的位置，再往上则是调用它的函数链。从下往上读，就是从\"症状\"走向造成它的调用链。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 5",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "From the last line upwards, from the error to the outer calls",
+        "zh": "从最后一行往上，从错误读到外层调用"
+      },
+      {
+        "en": "From the first line downwards, in file order",
+        "zh": "从第一行往下，按文件顺序读"
+      },
+      {
+        "en": "From left to right on each line",
+        "zh": "每行从左到右"
+      },
+      {
+        "en": "Only the line with the arrow matters, the rest can be ignored",
+        "zh": "只有带箭头的那一行重要，其余可以忽略"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "id": "L11-010",
+    "chapter": "lecture11",
+    "topic": "tracebacks",
+    "topicLabel": {
+      "en": "Reading tracebacks",
+      "zh": "读懂报错信息"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "The top of the call stack",
+      "zh": "栈顶是哪次调用"
+    },
+    "prompt": {
+      "en": "The uppermost frame of a traceback, just below the `Traceback (most recent call last):` header, shows...",
+      "zh": "traceback 最上面的一帧（就在 `Traceback (most recent call last):` 标题下面）显示的是……"
+    },
+    "explanation": {
+      "en": "A traceback is ordered from the outermost call at the top to the failing line at the bottom, so the first frame is where execution of that chain began. The failing line itself is in the lowest frame, not at the top.",
+      "zh": "traceback 按从最外层调用（上）到出错行（下）的顺序排列，所以最上面一帧是这条调用链开始的地方。真正出错的那一行在最下面的一帧，而不是最上面。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 5",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "the Python version and the file encoding",
+        "zh": "Python 版本和文件编码"
+      },
+      {
+        "en": "the outermost call where the chain of calls started",
+        "zh": "这条调用链开始的最外层调用"
+      },
+      {
+        "en": "the exact line that raised the exception",
+        "zh": "抛出异常的那一行"
+      },
+      {
+        "en": "the line that must be edited to fix the bug",
+        "zh": "修 bug 时必须修改的那一行"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "id": "L11-011",
+    "chapter": "lecture11",
+    "topic": "tracebacks",
+    "topicLabel": {
+      "en": "Reading tracebacks",
+      "zh": "读懂报错信息"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Diagnose the VAT crash",
+      "zh": "读懂 VAT 报错"
+    },
+    "prompt": {
+      "en": "The program from the lecture crashed on a list that contains one price read as a string:\n```\nTraceback (most recent call last):\n  File \"report.py\", line 9, in <module>\n    total_price(prices, 21)\n  File \"report.py\", line 5, in total_price\n    total += price + compute_vat(price, rate)\n  File \"report.py\", line 2, in compute_vat\n    return price * rate / 100\nTypeError: unsupported operand type(s) for /: 'str' and 'int'\n```\nWhich conclusion follows directly from this traceback?",
+      "zh": "讲义中的程序崩在这样一份列表上：其中一个价格是以字符串读入的：\n```\nTraceback (most recent call last):\n  File \"report.py\", line 9, in <module>\n    total_price(prices, 21)\n  File \"report.py\", line 5, in total_price\n    total += price + compute_vat(price, rate)\n  File \"report.py\", line 2, in compute_vat\n    return price * rate / 100\nTypeError: unsupported operand type(s) for /: 'str' and 'int'\n```\n从这份 traceback 能直接得出哪个结论？"
+    },
+    "explanation": {
+      "en": "The bottom line names the failing operation: a str is divided by an int inside compute_vat. The call stack shows that total_price passed the element through unchanged, so the bad value was already in prices; line 9 only shows where the chain of calls started.",
+      "zh": "最后一行点明失败的操作：在 compute_vat 里 str 被 int 除。调用栈显示 total_price 原样把元素传了下去，所以坏值本来就在 prices 里；第 9 行只是这条调用链的起点。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "The bug is on line 9, where `total_price` is called",
+        "zh": "bug 在第 9 行调用 `total_price` 的地方"
+      },
+      {
+        "en": "The file has a syntax error and cannot be imported",
+        "zh": "文件有语法错误，无法被导入"
+      },
+      {
+        "en": "A value in `prices` is a string, so the division fails in `compute_vat`",
+        "zh": "`prices` 里有一个值是字符串，所以除法在 `compute_vat` 中失败"
+      },
+      {
+        "en": "The variable `rate` is a string, because the last line mentions `str`",
+        "zh": "变量 `rate` 是字符串，因为最后一行提到了 `str`"
+      }
+    ],
+    "answer": 2,
+    "verification": "tb = '\\nTraceback (most recent call last):\\n  File \"report.py\", line 9, in <module>\\n    total_price(prices, 21)\\n  File \"report.py\", line 5, in total_price\\n    total += price + compute_vat(price, rate)\\n  File \"report.py\", line 2, in compute_vat\\n    return price * rate / 100\\nTypeError: unsupported operand type(s) for /: \\'str\\' and \\'int\\'\\n'\nlines = [line for line in tb.splitlines() if line.strip()]\nassert lines[-1] == \"TypeError: unsupported operand type(s) for /: 'str' and 'int'\"\nassert \"compute_vat\" in lines[-2] or \"compute_vat\" in tb\n"
+  },
+  {
+    "id": "L11-012",
+    "chapter": "lecture11",
+    "topic": "tracebacks",
+    "topicLabel": {
+      "en": "Reading tracebacks",
+      "zh": "读懂报错信息"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Why the multiplication works",
+      "zh": "为什么乘法不报错"
+    },
+    "prompt": {
+      "en": "With `prices = [19.99, \"5.49\", 3.00]`, the expression `\"5.49\" * 21` runs fine, but `\"5.49\" * 21 / 100` fails. Why?",
+      "zh": "当 `prices = [19.99, \"5.49\", 3.00]` 时，表达式 `\"5.49\" * 21` 可以正常运行，但 `\"5.49\" * 21 / 100` 会失败。为什么？"
+    },
+    "explanation": {
+      "en": "Python defines str * int as string repetition, so \"5.49\" * 21 produces a long string and raises nothing. Division is only defined for numbers, so the very next step raises TypeError; that is why the traceback points at the division instead of the multiplication.",
+      "zh": "Python 把 `str * int` 定义为字符串重复，所以 `\"5.49\" * 21` 只是得到一个更长的字符串，不会报错。除法只对数字定义，于是下一步立刻抛出 TypeError；这也是 traceback 指向除法而不是乘法的原因。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Python temporarily converts `\"5.49\"` to a float for multiplication",
+        "zh": "Python 在乘法时会临时把 `\"5.49\"` 转成浮点数"
+      },
+      {
+        "en": "Multiplication never checks types, but division always does",
+        "zh": "乘法从不检查类型，除法才检查"
+      },
+      {
+        "en": "The rate 21 makes the string numeric for one operation",
+        "zh": "乘数 21 会让字符串在某一次运算中变成数值"
+      },
+      {
+        "en": "`*` with a string and an int repeats the string, while `/` only works with numbers",
+        "zh": "`*` 用在字符串和整数上会重复字符串，而 `/` 只对数字有效"
+      }
+    ],
+    "answer": 3,
+    "verification": "assert \"5.49\" * 2 == \"5.495.49\"\nsource = '\"5.49\" * 21 / 100'\ntry:\n    exec(source, {})\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"expected TypeError\")\n"
+  },
+  {
+    "id": "L11-013",
+    "chapter": "lecture11",
+    "topic": "tracebacks",
+    "topicLabel": {
+      "en": "Reading tracebacks",
+      "zh": "读懂报错信息"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "The cause is upstream",
+      "zh": "病根往往在上游"
+    },
+    "prompt": {
+      "en": "A traceback points to `total += price + compute_vat(price, rate)` as the failing line. Why does the lecture warn that the real cause is often somewhere earlier?",
+      "zh": "traceback 指向 `total += price + compute_vat(price, rate)` 这一行。为什么讲义提醒\"真正的病因常常在更早的地方\"？"
+    },
+    "explanation": {
+      "en": "The traceback locates the operation that crashed and the chain of calls, but it says nothing about how the objects reached that state. Here a string entered prices much earlier, so the true fix belongs to the loading step, not to the formula inside compute_vat.",
+      "zh": "traceback 只定位崩溃的操作和调用链，并不说明对象是怎么变成这个状态的。这里的字符串早在 prices 构造时就混进来了，所以真正要修的是数据加载那一步，而不是 compute_vat 里的公式。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 5",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "A variable may have received the wrong value long before it is used",
+        "zh": "变量可能在被使用之前很早就拿到了错误的值"
+      },
+      {
+        "en": "The failing line in a traceback is usually misreported",
+        "zh": "traceback 报告的出错行通常是错的"
+      },
+      {
+        "en": "The exception type on the last line cannot be trusted",
+        "zh": "最后一行的异常类型不可信"
+      },
+      {
+        "en": "Python reports where the program started, not where it failed",
+        "zh": "Python 报告程序开始的位置而不是失败的位置"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "id": "L11-014",
+    "chapter": "lecture11",
+    "topic": "tracebacks",
+    "topicLabel": {
+      "en": "Reading tracebacks",
+      "zh": "读懂报错信息"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "What the last line tells you",
+      "zh": "最后一行告诉你什么"
+    },
+    "prompt": {
+      "en": "A traceback has this shape:\n```\nTraceback (most recent call last):\n  File \"main.py\", line 12, in <module>\n    report.total()\n  File \"report.py\", line 7, in total\n    return self._sum(rows)\n  File \"report.py\", line 3, in _sum\n    return sum(rows) / len(rows)\nZeroDivisionError: division by zero\n```\nWhich statement about its last line is correct?",
+      "zh": "一份 traceback 如下：\n```\nTraceback (most recent call last):\n  File \"main.py\", line 12, in <module>\n    report.total()\n  File \"report.py\", line 7, in total\n    return self._sum(rows)\n  File \"report.py\", line 3, in _sum\n    return sum(rows) / len(rows)\nZeroDivisionError: division by zero\n```\n关于它的最后一行，哪句话是对的？"
+    },
+    "explanation": {
+      "en": "The last line always has the form ExceptionType: message, so it tells you what went wrong, not where. The location is in the frame just above it: report.py, line 3, inside _sum, as the indented source copy in that frame shows.",
+      "zh": "最后一行固定是\"异常类型: 消息\"的形式，它只说明出了什么错，不说明在哪里出错。出错位置在紧挨着它上面的一帧：report.py 第 3 行的 _sum 里，该帧中缩进的源代码副本就是证据。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 5",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "It lists the arguments of the failing call",
+        "zh": "它列出出错调用的参数"
+      },
+      {
+        "en": "It gives the exception type and the message: division by zero",
+        "zh": "它给出异常类型和消息：division by zero"
+      },
+      {
+        "en": "It shows which function must be edited",
+        "zh": "它显示必须修改哪个函数"
+      },
+      {
+        "en": "It is the line where the division actually happened",
+        "zh": "它就是真正发生除法的那一行"
+      }
+    ],
+    "answer": 1,
+    "verification": "tb = '\\nTraceback (most recent call last):\\n  File \"main.py\", line 12, in <module>\\n    report.total()\\n  File \"report.py\", line 7, in total\\n    return self._sum(rows)\\n  File \"report.py\", line 3, in _sum\\n    return sum(rows) / len(rows)\\nZeroDivisionError: division by zero\\n'\nlines = [line for line in tb.splitlines() if line.strip()]\nassert lines[-1] == \"ZeroDivisionError: division by zero\"\nassert \"line 3\" in tb\n"
+  },
+  {
+    "id": "L11-015",
+    "chapter": "lecture11",
+    "topic": "try-except",
+    "topicLabel": {
+      "en": "try / except / else / finally",
+      "zh": "异常捕获与处理"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "When the else block runs",
+      "zh": "else 何时执行"
+    },
+    "prompt": {
+      "en": "In a `try` statement, when is the `else` block executed?",
+      "zh": "在 `try` 语句中，`else` 块什么时候执行？"
+    },
+    "explanation": {
+      "en": "`else` is the no-exception path: it runs only if the try block completes normally. If an exception is raised and caught, the matching except branch runs instead, and `finally` is the block that runs in every case.",
+      "zh": "`else` 是\"没有异常\"时走的路径：只有 try 块正常执行完毕才运行。若发生异常并被捕获，就转而执行对应的 except 分支；无论是否出错都会执行的是 `finally`。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 10",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Only when an exception was caught by an except block",
+        "zh": "只有 except 块捕获到异常时"
+      },
+      {
+        "en": "Before the try block starts",
+        "zh": "在 try 块开始之前"
+      },
+      {
+        "en": "When the try block finished without raising an exception",
+        "zh": "try 块没有抛出异常并正常执行完时"
+      },
+      {
+        "en": "Every time, whether or not an exception occurred",
+        "zh": "每次都会执行，不管有没有异常"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "id": "L11-016",
+    "chapter": "lecture11",
+    "topic": "try-except",
+    "topicLabel": {
+      "en": "try / except / else / finally",
+      "zh": "异常捕获与处理"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "The block that always runs",
+      "zh": "总会执行的块"
+    },
+    "prompt": {
+      "en": "Which block of a `try` statement runs no matter whether an exception occurred or not?",
+      "zh": "`try` 语句的哪个块无论是否发生异常都会执行？"
+    },
+    "explanation": {
+      "en": "`finally` is the cleanup block: it runs after try, except or else in every case, including when the exception is not caught at all. That makes it the right place for releasing resources and the wrong place for logic that should only run on success.",
+      "zh": "`finally` 是清理块：无论走 try、except 还是 else 哪条路径，甚至在异常完全没被捕获时，它都会执行。因此它适合放释放资源的代码，而不适合放\"只在成功时执行\"的逻辑。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 10",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`else`",
+        "zh": "`else`"
+      },
+      {
+        "en": "`except`",
+        "zh": "`except`"
+      },
+      {
+        "en": "`try`",
+        "zh": "`try`"
+      },
+      {
+        "en": "`finally`",
+        "zh": "`finally`"
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "id": "L11-017",
+    "chapter": "lecture11",
+    "topic": "try-except",
+    "topicLabel": {
+      "en": "try / except / else / finally",
+      "zh": "异常捕获与处理"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Catching two types at once",
+      "zh": "一次捕获两种异常"
+    },
+    "prompt": {
+      "en": "Which `except` clause catches both a `ValueError` and a `TypeError`, but nothing else?",
+      "zh": "哪个 `except` 子句能同时捕获 `ValueError` 和 `TypeError`，而不捕获其他异常？"
+    },
+    "explanation": {
+      "en": "Several exception classes are grouped in a tuple, and Python checks whether the raised exception is an instance of any of them. The comma form is Python 2 syntax and is a syntax error in Python 3, while or and only produce a single class object.",
+      "zh": "把多个异常类放进元组，Python 会判断抛出的异常是否属于其中任何一个。逗号写法是 Python 2 语法，在 Python 3 中是语法错误；用 or / and 则只会得到一个类对象，起不到并列的效果。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 10",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`except (ValueError, TypeError):`",
+        "zh": "`except (ValueError, TypeError):`"
+      },
+      {
+        "en": "`except ValueError, TypeError:`",
+        "zh": "`except ValueError, TypeError:`"
+      },
+      {
+        "en": "`except ValueError or TypeError:`",
+        "zh": "`except ValueError or TypeError:`"
+      },
+      {
+        "en": "`except ValueError and TypeError:`",
+        "zh": "`except ValueError and TypeError:`"
+      }
+    ],
+    "answer": 0,
+    "verification": "ns = {}\nexec('def f(x):\\n    try:\\n        return int(x)\\n    except (ValueError, TypeError):\\n        return \"caught\"', ns)\nassert ns[\"f\"](\"x\") == \"caught\"\nassert ns[\"f\"](None) == \"caught\"\nassert ns[\"f\"](\"12\") == 12\n"
+  },
+  {
+    "id": "L11-018",
+    "chapter": "lecture11",
+    "topic": "try-except",
+    "topicLabel": {
+      "en": "try / except / else / finally",
+      "zh": "异常捕获与处理"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Return inside the try block",
+      "zh": "try 里的 return"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\ndef classify(text):\n    try:\n        return int(text)\n    except ValueError:\n        return 0\n    else:\n        return 1\n\nprint(classify(\"7\"))\n```",
+      "zh": "下面代码输出什么？\n```python\ndef classify(text):\n    try:\n        return int(text)\n    except ValueError:\n        return 0\n    else:\n        return 1\n\nprint(classify(\"7\"))\n```"
+    },
+    "explanation": {
+      "en": "The `return int(text)` inside the try leaves the function immediately, so the else block never runs even though no exception occurred. `else` only runs when the try block finishes without leaving it through return, break or continue.",
+      "zh": "try 里的 `return int(text)` 会立刻离开函数，所以即使没有异常，else 块也不会执行。`else` 只在 try 块没有通过 return、break 或 continue 提前离开、并且正常执行完时才运行。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 10",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "ValueError",
+        "zh": "ValueError"
+      },
+      {
+        "en": "7",
+        "zh": "7"
+      },
+      {
+        "en": "1",
+        "zh": "1"
+      },
+      {
+        "en": "0",
+        "zh": "0"
+      }
+    ],
+    "answer": 1,
+    "verification": "import contextlib, io\nsource = '\\ndef classify(text):\\n    try:\\n        return int(text)\\n    except ValueError:\\n        return 0\\n    else:\\n        return 1\\n\\nprint(classify(\"7\"))\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == '7\\n'\n"
+  },
+  {
+    "id": "L11-019",
+    "chapter": "lecture11",
+    "topic": "try-except",
+    "topicLabel": {
+      "en": "try / except / else / finally",
+      "zh": "异常捕获与处理"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Uncaught means passed on",
+      "zh": "未捕获就向上传递"
+    },
+    "prompt": {
+      "en": "Function `inner()` raises a `ValueError` that it does not catch. What happens to that exception?",
+      "zh": "函数 `inner()` 抛出一个它自己没有捕获的 `ValueError`。这个异常会怎样？"
+    },
+    "explanation": {
+      "en": "An uncaught exception is not discarded: it ends inner() and is re-raised in the caller, frame after frame, until an except clause matches somewhere up the call stack. If no frame matches, the program stops and prints the traceback whose last line names the ValueError.",
+      "zh": "未捕获的异常不会被丢弃：它终止 inner()，并在调用者那里继续抛出，沿着调用栈一帧帧向上传，直到某一层有匹配的 except 接住它。如果一直没有匹配的帧，程序停止并打印 traceback，最后一行就是那个 ValueError。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 10",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "The function returns None and the program continues normally",
+        "zh": "函数返回 None，程序照常继续"
+      },
+      {
+        "en": "It turns into a SyntaxError inside the calling function",
+        "zh": "它在调用函数里变成 SyntaxError"
+      },
+      {
+        "en": "It propagates to the caller and keeps going up the call chain until some caller catches it or the program stops",
+        "zh": "它传给调用者，并继续沿调用链向上，直到某一层接住它或程序停止"
+      },
+      {
+        "en": "Python ignores it, because the function has no except block",
+        "zh": "Python 会忽略它，因为这个函数没有 except 块"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "id": "L11-020",
+    "chapter": "lecture11",
+    "topic": "raising",
+    "topicLabel": {
+      "en": "Raising & custom exceptions",
+      "zh": "主动抛出与自定义异常"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "The raise statement",
+      "zh": "抛出异常的写法"
+    },
+    "prompt": {
+      "en": "Which statement raises a `ValueError` with the message \"price must be positive\"?",
+      "zh": "哪条语句抛出的 `ValueError` 带有消息 \"price must be positive\"？"
+    },
+    "explanation": {
+      "en": "The raise keyword is followed by an exception instance, normally created by calling the exception class with the message. The comma form is Python 2 syntax, Python 3 has no throw keyword, and exception classes have no raise method.",
+      "zh": "raise 后面跟一个异常对象，通常就是调用异常类并传入消息。逗号形式是 Python 2 语法；Python 3 没有 throw 关键字；异常类本身也没有 raise 方法。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 15",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`raise ValueError, \"price must be positive\"`",
+        "zh": "`raise ValueError, \"price must be positive\"`"
+      },
+      {
+        "en": "`throw ValueError(\"price must be positive\")`",
+        "zh": "`throw ValueError(\"price must be positive\")`"
+      },
+      {
+        "en": "`ValueError.raise(\"price must be positive\")`",
+        "zh": "`ValueError.raise(\"price must be positive\")`"
+      },
+      {
+        "en": "`raise ValueError(\"price must be positive\")`",
+        "zh": "`raise ValueError(\"price must be positive\")`"
+      }
+    ],
+    "answer": 3,
+    "verification": "source = 'raise ValueError(\"price must be positive\")'\ntry:\n    exec(source, {})\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"expected ValueError\")\n"
+  },
+  {
+    "id": "L11-021",
+    "chapter": "lecture11",
+    "topic": "raising",
+    "topicLabel": {
+      "en": "Raising & custom exceptions",
+      "zh": "主动抛出与自定义异常"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Which exception fits?",
+      "zh": "该抛哪种内置异常"
+    },
+    "prompt": {
+      "en": "A function requires a positive `quantity` but receives the integer `0`. Which built-in exception should it raise?",
+      "zh": "某函数要求 `quantity` 为正，却收到了整数 `0`。它应该抛出哪种内置异常？"
+    },
+    "explanation": {
+      "en": "The object is an int, so the type is right, but the value is outside the accepted range; that is exactly what ValueError describes. TypeError would mean the wrong kind of object, while KeyError and IndexError belong to dictionary and sequence lookups.",
+      "zh": "传入的确实是 int，类型没问题；问题在于数值不在允许范围内，这正是 ValueError 的含义。TypeError 表示对象种类不对，KeyError 和 IndexError 则分别用于字典和序列的查找失败。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 15",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "ValueError",
+        "zh": "ValueError"
+      },
+      {
+        "en": "TypeError",
+        "zh": "TypeError"
+      },
+      {
+        "en": "KeyError",
+        "zh": "KeyError"
+      },
+      {
+        "en": "IndexError",
+        "zh": "IndexError"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "id": "L11-022",
+    "chapter": "lecture11",
+    "topic": "raising",
+    "topicLabel": {
+      "en": "Raising & custom exceptions",
+      "zh": "主动抛出与自定义异常"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "The base class for custom errors",
+      "zh": "自定义异常的父类"
+    },
+    "prompt": {
+      "en": "To define `InvalidOrderError` so that `raise InvalidOrderError(...)` works, the class must inherit from...",
+      "zh": "要让 `raise InvalidOrderError(...)` 能正常工作，`InvalidOrderError` 类必须继承自……"
+    },
+    "explanation": {
+      "en": "Only classes derived from BaseException can be raised, and Exception is the normal base for application errors. A plain object subclass is not raiseable: Python reports TypeError. Inheriting from Error does not work either, because Python has no built-in class with that name.",
+      "zh": "只有继承自 BaseException 的类才能被抛出，Exception 是应用层错误的常用基类。仅继承 object 的类无法 raise，Python 会报 TypeError；继承 Error 也不行，因为 Python 里没有这个内置类名。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 22",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "nothing, a plain class is enough",
+        "zh": "什么都不继承，普通类就够了"
+      },
+      {
+        "en": "`Exception`",
+        "zh": "`Exception`"
+      },
+      {
+        "en": "`object`",
+        "zh": "`object`"
+      },
+      {
+        "en": "`Error`",
+        "zh": "`Error`"
+      }
+    ],
+    "answer": 1,
+    "verification": "class Custom(Exception):\n    pass\nassert issubclass(Custom, BaseException)\ntry:\n    raise Custom(\"boom\")\nexcept Custom as error:\n    assert str(error) == \"boom\"\nclass Plain:\n    pass\ntry:\n    raise Plain()\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"a plain class must not be raiseable\")\n"
+  },
+  {
+    "id": "L11-023",
+    "chapter": "lecture11",
+    "topic": "raising",
+    "topicLabel": {
+      "en": "Raising & custom exceptions",
+      "zh": "主动抛出与自定义异常"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Log it and re-raise",
+      "zh": "记录后再次抛出"
+    },
+    "prompt": {
+      "en": "A function catches an exception and adds useful context about the failed step, but it cannot actually handle the error. What should it do?",
+      "zh": "函数捕获了异常，补充了失败步骤的有用上下文，但它实际上无法处理这个错误。它应该怎么做？"
+    },
+    "explanation": {
+      "en": "A bare raise inside an except block re-raises the exception that is currently being handled, keeping its type and traceback so the caller can still handle or report it. Returning None, raising a generic Exception, or swallowing it all destroy that information and hide the bug.",
+      "zh": "在 except 块里写不带参数的 `raise`，会重新抛出当前正在处理的异常，类型和 traceback 都保留，调用者仍能处理或上报。返回 None、改抛通用的 Exception、或者整个吞掉，都会毁掉这些信息并隐藏 bug。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 17",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Raise a new `Exception()` and forget the original type",
+        "zh": "抛出新的 `Exception()`，不管原来的类型"
+      },
+      {
+        "en": "Catch it with `except: pass` so nothing disturbs the caller",
+        "zh": "用 `except: pass` 吞掉，别打扰调用者"
+      },
+      {
+        "en": "Re-raise the same exception with a bare `raise`",
+        "zh": "用不带参数的 `raise` 重新抛出同一个异常"
+      },
+      {
+        "en": "Return None so that the caller simply continues",
+        "zh": "返回 None，让调用者直接继续"
+      }
+    ],
+    "answer": 2,
+    "verification": "caught = []\ndef f():\n    try:\n        int(\"x\")\n    except ValueError as error:\n        caught.append(error)\n        raise\ntry:\n    f()\nexcept ValueError as error:\n    assert caught[0] is error\n"
+  },
+  {
+    "id": "L11-024",
+    "chapter": "lecture11",
+    "topic": "assertions",
+    "topicLabel": {
+      "en": "Assertions for debugging",
+      "zh": "断言调试"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "A failed assertion",
+      "zh": "断言失败时"
+    },
+    "prompt": {
+      "en": "When the condition in `assert 0 <= discount <= 1, \"...\"` is false, what happens?",
+      "zh": "当 `assert 0 <= discount <= 1, \"...\"` 的条件为假时，会发生什么？"
+    },
+    "explanation": {
+      "en": "A false assert condition raises AssertionError, and the optional message becomes its error text. It does not print and continue, and the type is specifically AssertionError rather than ValueError, which matters when tests filter exception types.",
+      "zh": "assert 条件为假时会抛出 AssertionError，逗号后的字符串就是它的错误信息。它不会打印后继续执行；异常类型也明确是 AssertionError 而不是 ValueError，这在测试按异常类型过滤时很重要。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 38",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "The message is printed and execution continues",
+        "zh": "打印消息后继续执行"
+      },
+      {
+        "en": "The function returns False",
+        "zh": "函数返回 False"
+      },
+      {
+        "en": "A ValueError is raised with the given message",
+        "zh": "抛出带给定消息的 ValueError"
+      },
+      {
+        "en": "An AssertionError is raised with the given message",
+        "zh": "抛出带给定消息的 AssertionError"
+      }
+    ],
+    "answer": 3,
+    "verification": "source = 'assert 0 <= 20 <= 1, \"discount must be a fraction\"'\ntry:\n    exec(source, {})\nexcept AssertionError:\n    pass\nelse:\n    raise AssertionError(\"expected AssertionError\")\n"
+  },
+  {
+    "id": "L11-025",
+    "chapter": "lecture11",
+    "topic": "assertions",
+    "topicLabel": {
+      "en": "Assertions for debugging",
+      "zh": "断言调试"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "An assert with a message",
+      "zh": "给断言加消息"
+    },
+    "prompt": {
+      "en": "Which statement checks that `total` is not negative and raises an AssertionError with the message \"total must not be negative\" when it is?",
+      "zh": "哪条语句检查 `total` 非负，并在它为负时抛出消息为 \"total must not be negative\" 的 AssertionError？"
+    },
+    "explanation": {
+      "en": "The form is assert condition, message. `assert total` would wrongly reject the valid value 0, and `assert total >= 0 or \"message\"` always passes because a non-empty string is truthy, so it would hide the bug instead of reporting it. The last line is not valid Python at all.",
+      "zh": "正确形式是 `assert 条件, 消息`。`assert total` 会错误地拒绝合法值 0；`assert total >= 0 or \"消息\"` 永远为真，因为非空字符串是真值，结果只会掩盖 bug 而不会报告它。最后一行根本不是合法的 Python。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 38",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`assert total >= 0, \"total must not be negative\"`",
+        "zh": "`assert total >= 0, \"total must not be negative\"`"
+      },
+      {
+        "en": "`assert total, \"total must not be negative\"`",
+        "zh": "`assert total, \"total must not be negative\"`"
+      },
+      {
+        "en": "`assert total >= 0 or \"total must not be negative\"`",
+        "zh": "`assert total >= 0 or \"total must not be negative\"`"
+      },
+      {
+        "en": "`raise assert total >= 0`",
+        "zh": "`raise assert total >= 0`"
+      }
+    ],
+    "answer": 0,
+    "verification": "ns = {}\nexec('def f(total):\\n    assert total >= 0, \"total must not be negative\"\\n    return total', ns)\nassert ns[\"f\"](0) == 0\ntry:\n    ns[\"f\"](-1)\nexcept AssertionError as error:\n    assert str(error) == \"total must not be negative\"\nelse:\n    raise AssertionError(\"expected AssertionError\")\n"
+  },
+  {
+    "id": "L11-026",
+    "chapter": "lecture11",
+    "topic": "assertions",
+    "topicLabel": {
+      "en": "Assertions for debugging",
+      "zh": "断言调试"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Asserts are not for user input",
+      "zh": "断言不用于校验输入"
+    },
+    "prompt": {
+      "en": "Why should `assert` not be used to validate data typed in by a user?",
+      "zh": "为什么不应该用 `assert` 来校验用户输入的数据？"
+    },
+    "explanation": {
+      "en": "Assertions express assumptions about the program itself and are meant for finding programming errors; with python -O the interpreter strips them out. User input is not a programming error, so validation must live in real code, for example raise ValueError(...).",
+      "zh": "断言表达的是程序对自身状态的假设，用来抓编程错误；用 python -O 启动时解释器会把它们整体删掉。用户输入并不是编程错误，所以校验必须留在真正的代码里，例如 `raise ValueError(...)`。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 38",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "An AssertionError cannot carry a message",
+        "zh": "AssertionError 不能携带消息"
+      },
+      {
+        "en": "Running Python with `-O` removes assertions, so bad input could pass silently; raise an exception instead",
+        "zh": "用 `-O` 启动 Python 时断言会被删掉，坏输入可能悄悄通过；应该改为抛出异常"
+      },
+      {
+        "en": "Assertions are much slower than if statements",
+        "zh": "断言比 if 语句慢得多"
+      },
+      {
+        "en": "Assertions can only be used at the top level of a script",
+        "zh": "断言只能用在脚本的顶层"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "id": "L11-027",
+    "chapter": "lecture11",
+    "topic": "assertions",
+    "topicLabel": {
+      "en": "Assertions for debugging",
+      "zh": "断言调试"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Discount given in percent",
+      "zh": "把百分比当成了小数"
+    },
+    "prompt": {
+      "en": "What happens when this program runs?\n```python\ndef apply_discount(price, discount):\n    assert 0 <= discount <= 1, \"The discount has to be a fraction between 0 and 1\"\n    return price * (1 - discount)\n\nprint(apply_discount(100, 20))\n```",
+      "zh": "下面程序运行会发生什么？\n```python\ndef apply_discount(price, discount):\n    assert 0 <= discount <= 1, \"The discount has to be a fraction between 0 and 1\"\n    return price * (1 - discount)\n\nprint(apply_discount(100, 20))\n```"
+    },
+    "explanation": {
+      "en": "The call passes 20, but the assertion only accepts values between 0 and 1, so the AssertionError fires before the multiplication and nothing is printed. Without the assertion the same call would silently return -1900, a plausible-looking but meaningless price.",
+      "zh": "调用时传入 20，而断言只接受 0 到 1 之间的值，所以乘法还没执行就抛出 AssertionError，什么价格都不会打印。如果没有这条断言，同一调用会悄悄返回 -1900，一个看似合理却毫无意义的价格。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 39",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "It prints 80",
+        "zh": "输出 80"
+      },
+      {
+        "en": "It raises ValueError",
+        "zh": "抛出 ValueError"
+      },
+      {
+        "en": "It raises AssertionError before printing any price",
+        "zh": "在打印任何价格之前抛出 AssertionError"
+      },
+      {
+        "en": "It prints -1900",
+        "zh": "输出 -1900"
+      }
+    ],
+    "answer": 2,
+    "verification": "ns = {}\nexec('def apply_discount(price, discount):\\n    assert 0 <= discount <= 1, \"bad discount\"\\n    return price * (1 - discount)', ns)\ntry:\n    ns[\"apply_discount\"](100, 20)\nexcept AssertionError:\n    pass\nelse:\n    raise AssertionError(\"expected AssertionError\")\nassert abs(ns[\"apply_discount\"](100, 0.2) - 80.0) < 1e-9\n"
+  },
+  {
+    "id": "L11-028",
+    "chapter": "lecture11",
+    "topic": "debug-techniques",
+    "topicLabel": {
+      "en": "Debugging techniques",
+      "zh": "调试技巧"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "The equals shortcut",
+      "zh": "f-string 的等号捷径"
+    },
+    "prompt": {
+      "en": "With `total = 42`, what does `print(f\"{total=}\")` print?",
+      "zh": "当 `total = 42` 时，`print(f\"{total=}\")` 输出什么？"
+    },
+    "explanation": {
+      "en": "An f-string expression ending in = prints the expression text, then the equals sign, then the value, which is the quickest way to print a variable name and its value together. It adds no spaces by default, so the output is exactly total=42.",
+      "zh": "f-string 里以 `=` 结尾的表达式会先原样输出表达式文本，再输出 `=` 和它的值，这是同时打印变量名和值的最快方式。默认不加空格，所以输出恰好是 `total=42`。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 32",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "42",
+        "zh": "42"
+      },
+      {
+        "en": "total = 42",
+        "zh": "total = 42"
+      },
+      {
+        "en": "f\"{total=}\"",
+        "zh": "f\"{total=}\""
+      },
+      {
+        "en": "total=42",
+        "zh": "total=42"
+      }
+    ],
+    "answer": 3,
+    "verification": "import contextlib, io\nsource = 'total = 42\\nprint(f\"{total=}\")\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == 'total=42\\n'\n"
+  },
+  {
+    "id": "L11-029",
+    "chapter": "lecture11",
+    "topic": "debug-techniques",
+    "topicLabel": {
+      "en": "Debugging techniques",
+      "zh": "调试技巧"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Prints that name their values",
+      "zh": "打印要带名字"
+    },
+    "prompt": {
+      "en": "You want a print statement that shows both the name and the value of `i` and of `total`. Which line is best for debugging?",
+      "zh": "你想要一条打印语句，同时显示 `i` 和 `total` 的名字与值。哪一行最适合调试？"
+    },
+    "explanation": {
+      "en": "Debug output is only useful when you can tell which number is which, so the labels are printed as separate arguments next to the values. print(i, total) shows two bare numbers, print(\"i, total\") shows only literal text, and the last line still has no labels.",
+      "zh": "调试输出必须能分清哪个数字是什么，所以要把标签作为独立参数和值一起打印。`print(i, total)` 只显示两个裸数字，`print(\"i, total\")` 只输出字面文本，最后一行仍然没有标签。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 32",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`print(\"i =\", i, \"total =\", total)`",
+        "zh": "`print(\"i =\", i, \"total =\", total)`"
+      },
+      {
+        "en": "`print(i, total)`",
+        "zh": "`print(i, total)`"
+      },
+      {
+        "en": "`print(\"i, total\")`",
+        "zh": "`print(\"i, total\")`"
+      },
+      {
+        "en": "`print(f\"{i} {total}\")`",
+        "zh": "`print(f\"{i} {total}\")`"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "id": "L11-030",
+    "chapter": "lecture11",
+    "topic": "debug-techniques",
+    "topicLabel": {
+      "en": "Debugging techniques",
+      "zh": "调试技巧"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Step over a call",
+      "zh": "单步越过函数"
+    },
+    "prompt": {
+      "en": "In a debugger, which action executes the current line and moves to the next one **without** entering the functions it calls?",
+      "zh": "在调试器里，哪个操作会执行当前行并移动到下一行，而且**不会**进入它调用的函数？"
+    },
+    "explanation": {
+      "en": "Step over treats the whole call on the current line as one step and stops on the next line of the same function. Step into would jump inside the called function, step out runs until the current function returns, and continue runs to the next breakpoint.",
+      "zh": "Step over 把当前行上的整个调用当成一步，停在同一函数的下一行。Step into 会跳进被调用的函数，Step out 运行到当前函数返回，Continue 则直接跑到下一个断点。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 41",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Continue",
+        "zh": "Continue（继续运行）"
+      },
+      {
+        "en": "Step over",
+        "zh": "Step over（单步越过）"
+      },
+      {
+        "en": "Step into",
+        "zh": "Step into（单步进入）"
+      },
+      {
+        "en": "Step out",
+        "zh": "Step out（单步跳出）"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "id": "L11-031",
+    "chapter": "lecture11",
+    "topic": "debug-techniques",
+    "topicLabel": {
+      "en": "Debugging techniques",
+      "zh": "调试技巧"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "pdb: run to the next breakpoint",
+      "zh": "pdb 跑到下一个断点"
+    },
+    "prompt": {
+      "en": "In the terminal debugger `pdb`, which command continues execution until the next breakpoint?",
+      "zh": "在终端调试器 `pdb` 中，哪个命令会继续执行直到下一个断点？"
+    },
+    "explanation": {
+      "en": "c stands for continue and resumes the program until another breakpoint is hit or it finishes. n steps to the next line in the same frame, s steps into a called function, and p x prints the value of the variable x without advancing the program.",
+      "zh": "`c` 是 continue 的缩写，让程序继续运行到下一个断点或结束。`n` 在同一栈帧内执行到下一行，`s` 进入被调用的函数，`p x` 只是打印变量 `x` 的值，不会让程序前进。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 41",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "s",
+        "zh": "s"
+      },
+      {
+        "en": "p x",
+        "zh": "p x"
+      },
+      {
+        "en": "c",
+        "zh": "c"
+      },
+      {
+        "en": "n",
+        "zh": "n"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "id": "L11-032",
+    "chapter": "lecture11",
+    "topic": "debug-techniques",
+    "topicLabel": {
+      "en": "Debugging techniques",
+      "zh": "调试技巧"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Debugging is not guessing",
+      "zh": "调试不是碰运气"
+    },
+    "prompt": {
+      "en": "Which habit directly contradicts the systematic debugging strategy from the lecture?",
+      "zh": "哪种习惯直接违背了讲义中的系统化调试策略？"
+    },
+    "explanation": {
+      "en": "The strategy is reproduce, read, locate, hypothesise, change one thing, verify; random edits skip the understanding step. If you cannot explain why an edit fixes the bug, the bug is probably not fixed, it is merely hidden until the next input.",
+      "zh": "规范流程是：复现、读报错、定位、提出假设、只改一处、验证；随机改动跳过了\"理解\"这一步。如果你说不清这次修改为什么能修好，bug 多半没有被修掉，只是被暂时掩盖到下一次输入而已。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 4",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Reproducing the failure with a small input first",
+        "zh": "先用一个小输入复现失败"
+      },
+      {
+        "en": "Forming a concrete hypothesis about the cause before editing",
+        "zh": "修改前先对原因提出具体假设"
+      },
+      {
+        "en": "Re-running the failing case after applying the fix",
+        "zh": "修好之后重新运行失败案例"
+      },
+      {
+        "en": "Changing lines randomly until the program somehow works",
+        "zh": "随机修改代码，直到程序\"不知怎么地\"能跑"
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "id": "L11-033",
+    "chapter": "lecture11",
+    "topic": "common-bugs",
+    "topicLabel": {
+      "en": "Common Python bugs",
+      "zh": "常见 bug"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "The float equality trap",
+      "zh": "浮点数相等陷阱"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nimport math\n\nprint(0.1 + 0.2 == 0.3)\nprint(math.isclose(0.1 + 0.2, 0.3))\n```",
+      "zh": "下面代码输出什么？\n```python\nimport math\n\nprint(0.1 + 0.2 == 0.3)\nprint(math.isclose(0.1 + 0.2, 0.3))\n```"
+    },
+    "explanation": {
+      "en": "Binary floating point cannot represent 0.1, 0.2 and 0.3 exactly, so their sum differs from 0.3 by a tiny amount and == is False. math.isclose compares within a tolerance, which is why the second line prints True.",
+      "zh": "二进制浮点无法精确表示 0.1、0.2 和 0.3，它们的和与 0.3 有一点点偏差，所以 `==` 得到 False。`math.isclose` 在容差范围内比较，因此第二行输出 True。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 47",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "False then True",
+        "zh": "先 False 再 True"
+      },
+      {
+        "en": "True then True",
+        "zh": "先 True 再 True"
+      },
+      {
+        "en": "False then False",
+        "zh": "先 False 再 False"
+      },
+      {
+        "en": "True then False",
+        "zh": "先 True 再 False"
+      }
+    ],
+    "answer": 0,
+    "verification": "import contextlib, io\nsource = 'import math\\nprint(0.1 + 0.2 == 0.3)\\nprint(math.isclose(0.1 + 0.2, 0.3))\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == 'False\\nTrue\\n'\n"
+  },
+  {
+    "id": "L11-034",
+    "chapter": "lecture11",
+    "topic": "common-bugs",
+    "topicLabel": {
+      "en": "Common Python bugs",
+      "zh": "常见 bug"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "A default list is shared",
+      "zh": "共享的默认列表"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\ndef add_order(order, order_list=[]):\n    order_list.append(order)\n    return order_list\n\nfirst = add_order(\"Laptop\")\nsecond = add_order(\"Phone\")\nprint(first)\nprint(second)\n```",
+      "zh": "下面代码输出什么？\n```python\ndef add_order(order, order_list=[]):\n    order_list.append(order)\n    return order_list\n\nfirst = add_order(\"Laptop\")\nsecond = add_order(\"Phone\")\nprint(first)\nprint(second)\n```"
+    },
+    "explanation": {
+      "en": "A default argument is evaluated once, when the function is defined, so both calls append to the same list and return that very same object. Because both prints happen after both calls, each line shows the full shared list; even the first variable changes when the second order is added, which is why None is the safe default.",
+      "zh": "默认参数只在函数定义时求值一次，所以两次调用都在向同一个列表追加，并返回同一个对象。两条 print 都在两次调用之后执行，因此各自显示完整的共享列表；第二张订单加入时，连第一个变量也一起变了，这正是默认值要用 None 的原因。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 49",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "['Phone'] then ['Phone']",
+        "zh": "两次都是 ['Phone']"
+      },
+      {
+        "en": "['Laptop', 'Phone'] then ['Laptop', 'Phone']",
+        "zh": "两次都是 ['Laptop', 'Phone']"
+      },
+      {
+        "en": "['Laptop'] then ['Phone']",
+        "zh": "先 ['Laptop'] 再 ['Phone']"
+      },
+      {
+        "en": "['Laptop'] then ['Laptop', 'Phone']",
+        "zh": "先 ['Laptop'] 再 ['Laptop', 'Phone']"
+      }
+    ],
+    "answer": 1,
+    "verification": "import contextlib, io\nsource = 'def add_order(order, order_list=[]):\\n    order_list.append(order)\\n    return order_list\\n\\nfirst = add_order(\"Laptop\")\\nsecond = add_order(\"Phone\")\\nprint(first)\\nprint(second)\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == \"['Laptop', 'Phone']\\n['Laptop', 'Phone']\\n\"\n"
+  },
+  {
+    "id": "L11-035",
+    "chapter": "lecture11",
+    "topic": "common-bugs",
+    "topicLabel": {
+      "en": "Common Python bugs",
+      "zh": "常见 bug"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Skipped while removing",
+      "zh": "边遍历边删除"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nprices = [5, 120, 130, 40, 300]\n\nfor price in prices:\n    if price > 100:\n        prices.remove(price)\n\nprint(prices)\n```",
+      "zh": "下面代码输出什么？\n```python\nprices = [5, 120, 130, 40, 300]\n\nfor price in prices:\n    if price > 100:\n        prices.remove(price)\n\nprint(prices)\n```"
+    },
+    "explanation": {
+      "en": "Removing 120 shifts every later element one position left, but the loop still advances to the next index, so it never visits 130; 300 is eventually removed. Building a new list with a comprehension, as the lecture shows, avoids this entirely.",
+      "zh": "删除 120 后，后面所有元素都左移一位，而循环仍然前进到下一个下标，于是 130 被跳过；300 最后被删掉。改用讲义里的列表推导式构造新列表，就能完全避开这个问题。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 53",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "[5, 130, 40, 300]",
+        "zh": "[5, 130, 40, 300]"
+      },
+      {
+        "en": "[120, 130, 300]",
+        "zh": "[120, 130, 300]"
+      },
+      {
+        "en": "[5, 130, 40]",
+        "zh": "[5, 130, 40]"
+      },
+      {
+        "en": "[5, 40]",
+        "zh": "[5, 40]"
+      }
+    ],
+    "answer": 2,
+    "verification": "import contextlib, io\nsource = 'prices = [5, 120, 130, 40, 300]\\n\\nfor price in prices:\\n    if price > 100:\\n        prices.remove(price)\\n\\nprint(prices)\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == '[5, 130, 40]\\n'\n"
+  },
+  {
+    "id": "L11-036",
+    "chapter": "lecture11",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated debugging",
+      "zh": "综合调试"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Two bugs in one function",
+      "zh": "一个函数里的两处 bug"
+    },
+    "prompt": {
+      "en": "The function below should return `{\"Albert Heijn\": 400, \"Jumbo\": 180}` for orders that use the keys \"customer\" and \"amount\", but it raises a `KeyError`. Which change fixes **both** bugs?\n```python\ndef customer_totals(orders):\n    totals = {}\n    for order in orders:\n        customer = order[\"Customer\"]\n        if customer in totals:\n            totals[customer] = order[\"amount\"]\n        else:\n            totals[customer] += order[\"amount\"]\n    return totals\n```",
+      "zh": "下面的函数本应对使用 \"customer\" 和 \"amount\" 两个键的订单返回 `{\"Albert Heijn\": 400, \"Jumbo\": 180}`，但它抛出了 `KeyError`。哪种修改能修好**两处** bug？\n```python\ndef customer_totals(orders):\n    totals = {}\n    for order in orders:\n        customer = order[\"Customer\"]\n        if customer in totals:\n            totals[customer] = order[\"amount\"]\n        else:\n            totals[customer] += order[\"amount\"]\n    return totals\n```"
+    },
+    "explanation": {
+      "en": "Two independent bugs produce two different symptoms: the capitalised key raises KeyError before any counting happens, and after fixing it the swapped branches add to a key that does not exist yet, or overwrite a running total. The in check must come first, with += for existing customers and = for the first order.",
+      "zh": "两个独立 bug 带来两种不同症状：大写键在任何统计发生之前就抛 KeyError；修好它之后，写反的分支会给尚不存在的键做累加，或把已有累计覆盖掉。必须先做 in 判断，已有客户用 +=，第一单用 =。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 58",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Only read `order[\"customer\"]`; the branches are already correct",
+        "zh": "只把键改成 `order[\"customer\"]`；分支本身已经正确"
+      },
+      {
+        "en": "Only swap the branches; the capitalised key `\"Customer\"` is correct",
+        "zh": "只交换两个分支；大写的 `\"Customer\"` 键本身没错"
+      },
+      {
+        "en": "Change `totals = {}` to `totals = []` and use `append`",
+        "zh": "把 `totals = {}` 改成 `totals = []` 并用 `append`"
+      },
+      {
+        "en": "Read `order[\"customer\"]` and swap the two branches: add with `+=` for an existing customer, assign with `=` otherwise",
+        "zh": "读取 `order[\"customer\"]`，并交换两个分支：已有客户用 `+=` 累加，否则用 `=` 赋值"
+      }
+    ],
+    "answer": 3,
+    "verification": "ns = {}\nexec('def customer_totals(orders):\\n    totals = {}\\n    for order in orders:\\n        customer = order[\"customer\"]\\n        if customer in totals:\\n            totals[customer] += order[\"amount\"]\\n        else:\\n            totals[customer] = order[\"amount\"]\\n    return totals', ns)\norders = [{\"customer\": \"Albert Heijn\", \"amount\": 250},\n          {\"customer\": \"Jumbo\", \"amount\": 180},\n          {\"customer\": \"Albert Heijn\", \"amount\": 150}]\nassert ns[\"customer_totals\"](orders) == {\"Albert Heijn\": 400, \"Jumbo\": 180}\n"
+  },
+  {
+    "id": "L11-037",
+    "chapter": "lecture11",
+    "topic": "bug-types",
+    "topicLabel": {
+      "en": "Error types & common exceptions",
+      "zh": "错误类型与常见异常"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Name the exception",
+      "zh": "说出异常的名字"
+    },
+    "prompt": {
+      "en": "Write `exception_type(func) -> str`. Call `func()` with no arguments and return the name of the exception class it raises, for example `\"ZeroDivisionError\"`; if the call finishes without an error, return `\"NoError\"`. Use `try`/`except` and `type(error).__name__`.",
+      "zh": "编写 `exception_type(func) -> str`：用无参数调用 `func()`，返回它抛出的异常类名，例如 `\"ZeroDivisionError\"`；若调用正常结束则返回 `\"NoError\"`。使用 `try`/`except` 和 `type(error).__name__`。"
+    },
+    "explanation": {
+      "en": "Because every built-in exception derives from Exception, one except clause can classify all of them, and the function returns the class name as a string instead of re-raising. A common mistake is calling type(func) instead of type(error), which would always name the function object rather than the failure.",
+      "zh": "因为所有内置异常都继承自 Exception，一个 except 就能统一捕获并分类；函数把类名作为字符串返回，而不是继续抛出。常见错误是写成 `type(func)` 而不是 `type(error)`，那样永远只会得到函数对象的名字，而不是失败的类型。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 14",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def exception_type(func):\n    # Write your code here\n    pass\n",
+    "solution": "def exception_type(func):\n    try:\n        func()\n    except Exception as error:\n        return type(error).__name__\n    return \"NoError\"\n",
+    "tests": "assert exception_type(lambda: 1 / 0) == \"ZeroDivisionError\"\nassert exception_type(lambda: int(\"twelve\")) == \"ValueError\"\nassert exception_type(lambda: [1, 2][5]) == \"IndexError\"\nassert exception_type(lambda: 1 + \"a\") == \"TypeError\"\nassert exception_type(lambda: 0) == \"NoError\"\nassert exception_type(lambda: []) == \"NoError\"\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers ZeroDivisionError, ValueError, IndexError and TypeError, plus two calls that raise nothing.",
+      "zh": "覆盖 ZeroDivisionError、ValueError、IndexError、TypeError，以及两次不抛异常的调用。"
+    }
+  },
+  {
+    "id": "L11-038",
+    "chapter": "lecture11",
+    "topic": "tracebacks",
+    "topicLabel": {
+      "en": "Reading tracebacks",
+      "zh": "读懂报错信息"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Parse the last traceback line",
+      "zh": "解析报错最后一行"
+    },
+    "prompt": {
+      "en": "Write `error_from_traceback(text) -> tuple`. Return `(exception_type, message)` taken from the last non-empty line of a traceback, split at the first colon, with surrounding whitespace stripped. If the last line has no colon, return `(line, \"\")`. If there is no non-empty line at all, return `(\"\", \"\")`.",
+      "zh": "编写 `error_from_traceback(text) -> tuple`：取 traceback 最后一个非空行，在第一个冒号处拆成 `(异常类型, 消息)` 并去掉两端空白。若该行没有冒号，返回 `(该行, \"\")`；若整段没有非空行，返回 `(\"\", \"\")`。"
+    },
+    "explanation": {
+      "en": "Tracebacks are read from the bottom, so the parser keeps the last non-empty line and splits it at the first colon only; splitting on every colon would break messages that contain a colon themselves. The empty-input branch matters because logs often end with blank lines, and a naive lines[-1] would raise IndexError while the function is supposed to explain errors, not produce one.",
+      "zh": "读 traceback 要从底部看，所以解析器取最后一个非空行，并且只在第一个冒号处切分；若按所有冒号切，消息本身含冒号时就会被切坏。空输入分支也不能少，因为日志末尾常有空行，天真的 `lines[-1]` 会抛 IndexError，而这个小工具本该解释错误、而不是制造错误。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 5",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def error_from_traceback(text):\n    # Write your code here\n    pass\n",
+    "solution": "def error_from_traceback(text):\n    lines = [line.strip() for line in text.splitlines() if line.strip()]\n    if not lines:\n        return (\"\", \"\")\n    last = lines[-1]\n    if \":\" not in last:\n        return (last, \"\")\n    exception_type, message = last.split(\":\", 1)\n    return (exception_type.strip(), message.strip())\n",
+    "tests": "traceback_text = \"\"\"Traceback (most recent call last):\n  File \"report.py\", line 2, in compute_vat\n    return price * rate / 100\nTypeError: unsupported operand type(s) for /: 'str' and 'int'\n\"\"\"\nassert error_from_traceback(traceback_text) == (\n    \"TypeError\", \"unsupported operand type(s) for /: 'str' and 'int'\")\nassert error_from_traceback(\"  \\nValueError: invalid literal for int() with base 10: 'twelve'\\n\") == (\n    \"ValueError\", \"invalid literal for int() with base 10: 'twelve'\")\nassert error_from_traceback(\"KeyboardInterrupt\") == (\"KeyboardInterrupt\", \"\")\nassert error_from_traceback(\"ZeroDivisionError: division by zero\\n\") == (\"ZeroDivisionError\", \"division by zero\")\nassert error_from_traceback(\"\") == (\"\", \"\")\nassert error_from_traceback(\"\\n   \\n\") == (\"\", \"\")\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a full traceback, a message that itself contains a colon, a line without a colon, an empty string and whitespace-only text.",
+      "zh": "覆盖完整 traceback、消息自身含冒号、不含冒号的行、空字符串和只有空白的文本。"
+    }
+  },
+  {
+    "id": "L11-039",
+    "chapter": "lecture11",
+    "topic": "try-except",
+    "topicLabel": {
+      "en": "try / except / else / finally",
+      "zh": "异常捕获与处理"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Int with a fallback",
+      "zh": "带兜底的整数转换"
+    },
+    "prompt": {
+      "en": "Write `safe_int(text, default=0)` that returns `int(text)`, or `default` when the conversion raises `ValueError`. Do not catch other exception types.",
+      "zh": "编写 `safe_int(text, default=0)`：返回 `int(text)`；若转换抛出 `ValueError` 则返回 `default`。不要捕获其他异常类型。"
+    },
+    "explanation": {
+      "en": "The conversion is the only statement that can fail in the expected way, so it is the only one inside the try, and the except names ValueError exactly. Catching Exception instead would also hide the TypeError raised for None, which is a programming mistake the caller should see immediately.",
+      "zh": "预期会失败的只有转换这一句，所以只把这一句放进 try，并且 except 只写 ValueError。若改成捕获 Exception，连传入 None 造成的 TypeError 也会被吞掉，而那正是调用者应当立刻看到的编程错误。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 11",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def safe_int(text, default=0):\n    # Write your code here\n    pass\n",
+    "solution": "def safe_int(text, default=0):\n    try:\n        return int(text)\n    except ValueError:\n        return default\n",
+    "tests": "assert safe_int(\"12\") == 12\nassert safe_int(\"twelve\") == 0\nassert safe_int(\"\", -1) == -1\nassert safe_int(\" 7 \") == 7\nassert safe_int(\"-3\") == -3\ntry:\n    safe_int(None)\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"TypeError should not be swallowed\")\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a valid number, a word, an empty string with a custom default, padded text, a negative number, and an unexpected None that must still raise TypeError.",
+      "zh": "覆盖正常数字、单词、带自定义默认值的空字符串、带空格的文本、负数，以及必须继续抛 TypeError 的 None。"
+    }
+  },
+  {
+    "id": "L11-040",
+    "chapter": "lecture11",
+    "topic": "try-except",
+    "topicLabel": {
+      "en": "try / except / else / finally",
+      "zh": "异常捕获与处理"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Separate valid entries",
+      "zh": "分开有效与无效条目"
+    },
+    "prompt": {
+      "en": "Write `split_quantities(raw_quantities)` returning `(valid, invalid)`. Convert each entry with `int`; put the converted integer in `valid`, and put the original entry in `invalid` when `int` raises `ValueError`. Both lists keep the original order, and empty input returns `([], [])`.",
+      "zh": "编写 `split_quantities(raw_quantities)`，返回 `(valid, invalid)`。用 `int` 转换每个条目：转换成功的整数放进 `valid`，`int` 抛出 `ValueError` 时把原条目放进 `invalid`。两个列表都保持原顺序；空输入返回 `([], [])`。"
+    },
+    "explanation": {
+      "en": "Handling each entry separately lets the program continue after a bad value instead of crashing on the first one, and the invalid list keeps the original text so it can be inspected later. Appending inside the matching branch is what keeps the two lists consistent with the success or failure of int.",
+      "zh": "逐条处理让程序遇到坏值时继续往下走，而不是在第一个坏值处崩溃；invalid 保留原始文本，方便事后检查。在不同分支里分别 append，才能保证两个列表与 int 的成败一一对应。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 13",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def split_quantities(raw_quantities):\n    # Write your code here\n    pass\n",
+    "solution": "def split_quantities(raw_quantities):\n    valid = []\n    invalid = []\n    for entry in raw_quantities:\n        try:\n            valid.append(int(entry))\n        except ValueError:\n            invalid.append(entry)\n    return valid, invalid\n",
+    "tests": "valid, invalid = split_quantities([\"12\", \"7\", \"twelve\", \"3\", \"\", \"5\"])\nassert valid == [12, 7, 3, 5]\nassert invalid == [\"twelve\", \"\"]\nassert split_quantities([]) == ([], [])\nassert split_quantities([\"a\", \"b\"]) == ([], [\"a\", \"b\"])\nassert split_quantities([\"1\", \"2\"]) == ([1, 2], [])\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a mixed list, an empty list, a list with only invalid entries and a list with only valid entries.",
+      "zh": "覆盖混合列表、空列表、全部无效以及全部有效的列表。"
+    }
+  },
+  {
+    "id": "L11-041",
+    "chapter": "lecture11",
+    "topic": "try-except",
+    "topicLabel": {
+      "en": "try / except / else / finally",
+      "zh": "异常捕获与处理"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Safe division",
+      "zh": "安全除法"
+    },
+    "prompt": {
+      "en": "Write `safe_divide(a, b, default=0.0)` that returns `a / b`, or `default` when the division raises `ZeroDivisionError`. Any other exception must still propagate to the caller.",
+      "zh": "编写 `safe_divide(a, b, default=0.0)`：返回 `a / b`；当除法抛出 `ZeroDivisionError` 时返回 `default`。其他任何异常都必须继续向调用者传播。"
+    },
+    "explanation": {
+      "en": "Only ZeroDivisionError is the expected failure that this helper can replace with a default, so the except clause names only that type; catching Exception would silently return a number for bugs such as passing a string. The successful path stays inside the try block, so the division is not written twice.",
+      "zh": "这个辅助函数只把 ZeroDivisionError 当作可以用默认值替代的预期失败，所以 except 只写这一种；若捕获 Exception，像传入字符串这样的 bug 也会被悄悄吞成数字。成功的路径留在 try 里，避免把除法写两遍。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 10",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def safe_divide(a, b, default=0.0):\n    # Write your code here\n    pass\n",
+    "solution": "def safe_divide(a, b, default=0.0):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return default\n",
+    "tests": "assert safe_divide(10, 2) == 5.0\nassert safe_divide(1, 0) == 0.0\nassert safe_divide(1, 0, -1) == -1\nassert safe_divide(-9, 3) == -3.0\ntry:\n    safe_divide(\"9\", 3)\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"TypeError should propagate\")\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a normal division, division by zero with the default, a custom default, a negative result, and a TypeError that must propagate.",
+      "zh": "覆盖正常除法、除零时用默认值、自定义默认值、负结果，以及必须继续传播的 TypeError。"
+    }
+  },
+  {
+    "id": "L11-042",
+    "chapter": "lecture11",
+    "topic": "try-except",
+    "topicLabel": {
+      "en": "try / except / else / finally",
+      "zh": "异常捕获与处理"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "First parseable value",
+      "zh": "第一个能解析的值"
+    },
+    "prompt": {
+      "en": "Write `first_valid_float(texts)` that returns the first entry converted to `float`, or `None` when no entry can be converted. Use `try`/`except` inside the loop, and return as soon as a value is found.",
+      "zh": "编写 `first_valid_float(texts)`：返回第一个能用 `float` 转换的条目，若没有任何条目可转换则返回 `None`。在循环里使用 `try`/`except`，一找到就立即返回。"
+    },
+    "explanation": {
+      "en": "Returning inside the try is safe here: float(text) either produces a value that is returned immediately or raises ValueError, in which case the except moves on to the next entry. The final return None sits after the loop, so it only runs when every entry failed, including for an empty list.",
+      "zh": "在 try 里直接 return 是安全的：`float(text)` 要么成功并立刻返回值，要么抛 ValueError，后者由 except 跳到下一条。最后的 `return None` 放在循环之后，只有全部条目都失败（包括空列表）时才会执行。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 13",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def first_valid_float(texts):\n    # Write your code here\n    pass\n",
+    "solution": "def first_valid_float(texts):\n    for text in texts:\n        try:\n            return float(text)\n        except ValueError:\n            continue\n    return None\n",
+    "tests": "assert first_valid_float([\"n/a\", \"3.5\", \"7\"]) == 3.5\nassert first_valid_float([\"0\"]) == 0.0\nassert first_valid_float([\"x\", \"y\"]) is None\nassert first_valid_float([]) is None\nassert first_valid_float([\"\", \" 2.5 \"]) == 2.5\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a mixed list, a single valid zero, a list with no valid entry, an empty list and an entry padded with spaces.",
+      "zh": "覆盖混合列表、单个合法的 0、全部无效的列表、空列表，以及带空格的有效条目。"
+    }
+  },
+  {
+    "id": "L11-043",
+    "chapter": "lecture11",
+    "topic": "raising",
+    "topicLabel": {
+      "en": "Raising & custom exceptions",
+      "zh": "主动抛出与自定义异常"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Reject zero orders",
+      "zh": "拒绝零订单"
+    },
+    "prompt": {
+      "en": "Write `average_order_value(revenue, number_of_orders)`. If `number_of_orders` is zero or negative, raise `ValueError` with a meaningful message; otherwise return `revenue / number_of_orders`.",
+      "zh": "编写 `average_order_value(revenue, number_of_orders)`：若 `number_of_orders` 为 0 或负数，抛出带明确消息的 `ValueError`；否则返回 `revenue / number_of_orders`。"
+    },
+    "explanation": {
+      "en": "Validating the divisor before dividing turns a future ZeroDivisionError, or a meaningless negative average, into an error at the call that supplied the bad value. Raising early keeps the message close to the cause, which is the \"fail early\" principle from the lecture.",
+      "zh": "在除法之前先检查除数，可以把以后才出现的 ZeroDivisionError（或毫无意义的负平均值）变成在传入坏值的那次调用处立刻报错。尽早抛出能让消息贴近病因，这正是讲义强调的 fail early 原则。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 16",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def average_order_value(revenue, number_of_orders):\n    # Write your code here\n    pass\n",
+    "solution": "def average_order_value(revenue, number_of_orders):\n    if number_of_orders <= 0:\n        raise ValueError(\"The number of orders has to be positive.\")\n    return revenue / number_of_orders\n",
+    "tests": "assert average_order_value(5000, 40) == 125.0\nassert average_order_value(0, 4) == 0.0\ntry:\n    average_order_value(5000, 0)\nexcept ValueError as error:\n    assert str(error).strip() != \"\"\nelse:\n    raise AssertionError(\"zero orders must be rejected\")\ntry:\n    average_order_value(5000, -2)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"negative orders must be rejected\")\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a normal average, a zero revenue, a zero order count that must raise ValueError with a message, and a negative order count.",
+      "zh": "覆盖正常平均值、零营收、必须抛出带消息 ValueError 的零订单数，以及负订单数。"
+    }
+  },
+  {
+    "id": "L11-044",
+    "chapter": "lecture11",
+    "topic": "raising",
+    "topicLabel": {
+      "en": "Raising & custom exceptions",
+      "zh": "主动抛出与自定义异常"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Custom invalid-order error",
+      "zh": "自定义订单异常"
+    },
+    "prompt": {
+      "en": "Define `InvalidOrderError(Exception)` with attributes `order_id` and `reason`, and a `__str__` that returns `\"Order <order_id> is invalid: <reason>\"`. Then write `order_value(order)` for a dict with keys `id`, `quantity` and `price`: raise `InvalidOrderError` when the quantity is not positive or the price is negative, otherwise return `quantity * price`.",
+      "zh": "定义 `InvalidOrderError(Exception)`，含属性 `order_id` 和 `reason`，`__str__` 返回 `\"Order <order_id> is invalid: <reason>\"`。再写 `order_value(order)`，参数是含 `id`、`quantity`、`price` 三个键的字典：数量不为正或价格为负时抛出 `InvalidOrderError`，否则返回 `quantity * price`。"
+    },
+    "explanation": {
+      "en": "The custom class carries the data the handler needs: which order failed and why, so a caller can report or repair individual orders instead of only reading a generic message. __str__ is what print(error) and the last traceback line show, and inheriting from Exception is what makes the instance raiseable.",
+      "zh": "自定义类把处理者需要的数据带了出来：哪张订单、为什么失败，调用者因此能逐条报告或修复订单，而不只是读到一句通用消息。`__str__` 决定 `print(error)` 和 traceback 最后一行的显示内容；继承 Exception 才让这个实例可以被 raise。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 29",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class InvalidOrderError(Exception):\n    # Write your code here\n    pass\n\n\ndef order_value(order):\n    # Write your code here\n    pass\n",
+    "solution": "class InvalidOrderError(Exception):\n    def __init__(self, order_id, reason):\n        self.order_id = order_id\n        self.reason = reason\n\n    def __str__(self):\n        return \"Order \" + str(self.order_id) + \" is invalid: \" + self.reason\n\n\ndef order_value(order):\n    if order[\"quantity\"] <= 0:\n        raise InvalidOrderError(order[\"id\"], \"the quantity has to be positive\")\n    if order[\"price\"] < 0:\n        raise InvalidOrderError(order[\"id\"], \"the price must not be negative\")\n    return order[\"quantity\"] * order[\"price\"]\n",
+    "tests": "assert order_value({\"id\": 1, \"quantity\": 2, \"price\": 10.0}) == 20.0\nassert order_value({\"id\": 4, \"quantity\": 5, \"price\": 4.0}) == 20.0\ntry:\n    order_value({\"id\": 2, \"quantity\": 0, \"price\": 5.0})\nexcept InvalidOrderError as error:\n    assert error.order_id == 2\n    assert \"quantity\" in error.reason\nelse:\n    raise AssertionError(\"zero quantity must raise InvalidOrderError\")\ntry:\n    order_value({\"id\": 3, \"quantity\": 1, \"price\": -3.0})\nexcept InvalidOrderError as error:\n    assert error.order_id == 3\n    assert \"price\" in error.reason\nelse:\n    raise AssertionError(\"negative price must raise InvalidOrderError\")\nmessage = str(InvalidOrderError(7, \"bad input\"))\nassert \"7\" in message\nassert \"bad input\" in message\nassert isinstance(InvalidOrderError(7, \"x\"), Exception)\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers valid orders, a zero quantity, a negative price, the exception attributes and its string form.",
+      "zh": "覆盖有效订单、零数量、负价格、异常属性以及它的字符串形式。"
+    }
+  },
+  {
+    "id": "L11-045",
+    "chapter": "lecture11",
+    "topic": "raising",
+    "topicLabel": {
+      "en": "Raising & custom exceptions",
+      "zh": "主动抛出与自定义异常"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Overdraft protection",
+      "zh": "账户透支保护"
+    },
+    "prompt": {
+      "en": "Define `AccountException(Exception)` with attributes `balance` and `amount` and a `__str__` that returns \"Can't draw <amount> from account with balance <balance>\". Define `Account(balance)` with `get_balance()` and `draw_money(amount)`: raise `AccountException` when `amount > balance`, otherwise subtract the amount. Drawing exactly the balance must succeed.",
+      "zh": "定义 `AccountException(Exception)`，含 `balance` 和 `amount` 属性，`__str__` 返回 \"Can't draw <amount> from account with balance <balance>\"。定义 `Account(balance)`，含 `get_balance()` 和 `draw_money(amount)`：当 `amount > balance` 时抛出 `AccountException`，否则扣除金额。恰好取出全部余额必须成功。"
+    },
+    "explanation": {
+      "en": "The exception is raised only after the check, so the balance is never changed on a failed withdrawal; passing the current balance and the requested amount into the exception lets the handler compute the missing amount. The comparison uses > so that draining the account to exactly zero is still valid.",
+      "zh": "先检查再抛异常，所以失败的取款不会改动余额；把当前余额与请求金额一起传给异常，处理者就能算出还差多少钱。比较用 `>`，因此恰好取到 0 余额的操作用仍然合法。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 23",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class AccountException(Exception):\n    # Write your code here\n    pass\n\n\nclass Account:\n    def __init__(self, balance):\n        # Write your code here\n        pass\n\n    def get_balance(self):\n        # Write your code here\n        pass\n\n    def draw_money(self, amount):\n        # Write your code here\n        pass\n",
+    "solution": "class AccountException(Exception):\n    def __init__(self, balance, amount):\n        self.balance = balance\n        self.amount = amount\n\n    def __str__(self):\n        return (\"Can't draw \" + str(self.amount)\n                + \" from account with balance \" + str(self.balance))\n\n\nclass Account:\n    def __init__(self, balance):\n        self.__balance = balance\n\n    def get_balance(self):\n        return self.__balance\n\n    def draw_money(self, amount):\n        if amount > self.__balance:\n            raise AccountException(self.__balance, amount)\n        self.__balance = self.__balance - amount\n",
+    "tests": "account = Account(1000)\naccount.draw_money(500)\nassert account.get_balance() == 500\naccount.draw_money(500)\nassert account.get_balance() == 0\ntry:\n    account.draw_money(1)\nexcept AccountException as error:\n    assert error.balance == 0\n    assert error.amount == 1\nelse:\n    raise AssertionError(\"overdraft must raise AccountException\")\nassert \"Can't draw\" in str(AccountException(100, 250))\nassert \"250\" in str(AccountException(100, 250))\nassert isinstance(AccountException(0, 5), Exception)\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers two successful withdrawals including the exact-balance boundary, an overdraft with the exception attributes, and the string form.",
+      "zh": "覆盖两次成功取款（含恰好取完余额的边界）、一次透支及异常属性，以及字符串形式。"
+    }
+  },
+  {
+    "id": "L11-046",
+    "chapter": "lecture11",
+    "topic": "raising",
+    "topicLabel": {
+      "en": "Raising & custom exceptions",
+      "zh": "主动抛出与自定义异常"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Rewrite the error message",
+      "zh": "重写报错消息"
+    },
+    "prompt": {
+      "en": "Write `parse_quantity(text)` that returns `int(text)`. If `int` raises `ValueError`, raise a new `ValueError` whose message is exactly `Invalid quantity: <text>`; the original message must not be kept. Successful conversions return normally.",
+      "zh": "编写 `parse_quantity(text)`，返回 `int(text)`。若 `int` 抛出 `ValueError`，就抛出新的 `ValueError`，消息恰好是 `Invalid quantity: <text>`，不要保留原消息。转换成功时正常返回。"
+    },
+    "explanation": {
+      "en": "Raising a new ValueError with a domain-specific message adapts a low-level error to the caller's vocabulary, and \"from None\" suppresses the \"During handling...\" chain so the log shows one clean message. A common mistake is printing and returning, which loses the failure, or re-raising the original error, which keeps the technical int() text.",
+      "zh": "抛出带业务语言的新 ValueError，可以把底层错误翻译成调用者看得懂的表述；加上 `from None` 会抑制 \"During handling...\" 的异常链，日志里只留一条干净消息。常见错误是用 print 后返回，那等于丢掉了失败；或者直接重抛原错误，保留了 int() 的技术性文本。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 17",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def parse_quantity(text):\n    # Write your code here\n    pass\n",
+    "solution": "def parse_quantity(text):\n    try:\n        return int(text)\n    except ValueError:\n        raise ValueError(f\"Invalid quantity: {text}\") from None\n",
+    "tests": "assert parse_quantity(\"12\") == 12\nassert parse_quantity(\"-3\") == -3\ntry:\n    parse_quantity(\"twelve\")\nexcept ValueError as error:\n    assert str(error) == \"Invalid quantity: twelve\"\nelse:\n    raise AssertionError(\"invalid text must raise ValueError\")\ntry:\n    parse_quantity(\"\")\nexcept ValueError as error:\n    assert str(error) == \"Invalid quantity: \"\nelse:\n    raise AssertionError(\"empty text must raise ValueError\")\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers successful conversions of positive and negative text, invalid text, and the empty string boundary.",
+      "zh": "覆盖正负文本的成功转换、无效文本，以及空字符串边界。"
+    }
+  },
+  {
+    "id": "L11-047",
+    "chapter": "lecture11",
+    "topic": "assertions",
+    "topicLabel": {
+      "en": "Assertions for debugging",
+      "zh": "断言调试"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Assert the discount range",
+      "zh": "断言折扣范围"
+    },
+    "prompt": {
+      "en": "Write `apply_discount(price, discount)` that returns `price * (1 - discount)`. Use an `assert` to check that `discount` is between 0 and 1 (inclusive) and give the assertion a message; a discount outside that range must raise `AssertionError`.",
+      "zh": "编写 `apply_discount(price, discount)`，返回 `price * (1 - discount)`。用 `assert` 检查 `discount` 在 0 到 1 之间（含端点）并给断言一个消息；超出范围时必须抛出 `AssertionError`。"
+    },
+    "explanation": {
+      "en": "The chained comparison 0 <= discount <= 1 checks both ends at once, and the assertion documents the assumption that a discount arrives as a fraction. The endpoints 0 and 1 are valid, so the check must not use strict inequality; catching the mistake here is much better than returning -1900 for a discount of 20.",
+      "zh": "链式比较 `0 <= discount <= 1` 一次检查两端，断言同时记录了\"折扣以小数形式传入\"这个假设。端点 0 和 1 都合法，所以不能用严格不等号；在这里拦下错误，远好过在折扣为 20 时返回 -1900。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 39",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def apply_discount(price, discount):\n    # Write your code here\n    pass\n",
+    "solution": "def apply_discount(price, discount):\n    assert 0 <= discount <= 1, \"The discount has to be a fraction between 0 and 1\"\n    return price * (1 - discount)\n",
+    "tests": "assert abs(apply_discount(100, 0.2) - 80.0) < 1e-9\nassert apply_discount(100, 0) == 100\nassert apply_discount(100, 1) == 0\ntry:\n    apply_discount(100, 20)\nexcept AssertionError:\n    pass\nelse:\n    raise AssertionError(\"percent instead of fraction must fail\")\ntry:\n    apply_discount(100, -0.1)\nexcept AssertionError:\n    pass\nelse:\n    raise AssertionError(\"negative discount must fail\")\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a normal discount, both endpoints 0 and 1, a discount given in percent and a negative discount, both of which must raise AssertionError.",
+      "zh": "覆盖正常折扣、端点 0 和 1、按百分数传入的折扣和负折扣，后两者必须抛 AssertionError。"
+    }
+  },
+  {
+    "id": "L11-048",
+    "chapter": "lecture11",
+    "topic": "assertions",
+    "topicLabel": {
+      "en": "Assertions for debugging",
+      "zh": "断言调试"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Break-even with checks",
+      "zh": "带检查的盈亏平衡"
+    },
+    "prompt": {
+      "en": "Write `break_even_quantity(fixed_costs, price, variable_costs)` returning `math.ceil(fixed_costs / (price - variable_costs))`. Use assertions to check the assumptions `fixed_costs >= 0`, `variable_costs >= 0` and `price > variable_costs`. A fixed cost of 0 must return 0.",
+      "zh": "编写 `break_even_quantity(fixed_costs, price, variable_costs)`，返回 `math.ceil(fixed_costs / (price - variable_costs))`。用断言检查假设：`fixed_costs >= 0`、`variable_costs >= 0`、`price > variable_costs`。固定成本为 0 时返回 0。"
+    },
+    "explanation": {
+      "en": "The denominator must stay positive, otherwise the break-even idea itself is meaningless, so the assertion checks price > variable_costs before any division happens. math.ceil rounds partial units up, because selling 909.09 units is impossible: the 910th unit has to cover the costs.",
+      "zh": "分母必须为正，否则盈亏平衡本身就没有意义，所以断言在除法之前检查 `price > variable_costs`。`math.ceil` 把不足一单位的部分向上取整，因为不可能卖出 909.09 件：必须卖到第 910 件才覆盖成本。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 61",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "import math\n\n\ndef break_even_quantity(fixed_costs, price, variable_costs):\n    # Write your code here\n    pass\n",
+    "solution": "import math\n\n\ndef break_even_quantity(fixed_costs, price, variable_costs):\n    assert fixed_costs >= 0, \"The fixed costs must not be negative\"\n    assert variable_costs >= 0, \"The variable costs must not be negative\"\n    assert price > variable_costs, \"The price has to be larger than the variable costs per unit\"\n    return math.ceil(fixed_costs / (price - variable_costs))\n",
+    "tests": "assert break_even_quantity(10000, 25, 15) == 1000\nassert break_even_quantity(10000, 26, 15) == 910\nassert break_even_quantity(0, 25, 15) == 0\ntry:\n    break_even_quantity(10000, 15, 15)\nexcept AssertionError:\n    pass\nelse:\n    raise AssertionError(\"price equal to variable costs must fail\")\ntry:\n    break_even_quantity(-1, 25, 15)\nexcept AssertionError:\n    pass\nelse:\n    raise AssertionError(\"negative fixed costs must fail\")\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a round division, a division that needs rounding up, the zero fixed-cost boundary, price equal to variable costs and negative fixed costs.",
+      "zh": "覆盖整除、需要向上取整的除法、固定成本为 0 的边界、价格等于变动成本，以及负的固定成本。"
+    }
+  },
+  {
+    "id": "L11-049",
+    "chapter": "lecture11",
+    "topic": "assertions",
+    "topicLabel": {
+      "en": "Assertions for debugging",
+      "zh": "断言调试"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Weights that add to one",
+      "zh": "归一化权重"
+    },
+    "prompt": {
+      "en": "Write `normalize_weights(weights)` returning a new list whose entries sum to 1. Assert that the list is not empty and that every weight is non-negative; if the total is 0, return a list of zeros with the same length.",
+      "zh": "编写 `normalize_weights(weights)`，返回一个总和为 1 的新列表。用断言检查列表非空且每个权重非负；若总和为 0，返回等长的全 0 列表。"
+    },
+    "explanation": {
+      "en": "The assertions run before the division, so an empty list or a negative weight is reported as a programming error instead of producing a ZeroDivisionError later or a nonsensical negative share. The total-zero branch is a real data boundary: with all weights 0 there is no meaningful share at all.",
+      "zh": "断言在除法之前执行，因此空列表或负权重会立刻作为编程错误被报告，而不是稍后变成 ZeroDivisionError 或荒谬的负占比。总和为 0 是一条真实的数据边界：全为 0 时根本不存在有意义的占比。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 38",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def normalize_weights(weights):\n    # Write your code here\n    pass\n",
+    "solution": "def normalize_weights(weights):\n    assert len(weights) > 0, \"The weight list must not be empty\"\n    assert all(weight >= 0 for weight in weights), \"Weights must not be negative\"\n    total = sum(weights)\n    if total == 0:\n        return [0.0] * len(weights)\n    return [weight / total for weight in weights]\n",
+    "tests": "assert normalize_weights([1, 1, 2]) == [0.25, 0.25, 0.5]\nassert normalize_weights([5]) == [1.0]\nassert normalize_weights([0, 0]) == [0, 0]\ntry:\n    normalize_weights([])\nexcept AssertionError:\n    pass\nelse:\n    raise AssertionError(\"empty list must fail\")\ntry:\n    normalize_weights([1, -2])\nexcept AssertionError:\n    pass\nelse:\n    raise AssertionError(\"negative weight must fail\")\nassert abs(sum(normalize_weights([2, 3, 5])) - 1.0) < 1e-9\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a normal split, a single weight, the all-zero boundary, an empty list and a negative weight, both of which must raise AssertionError.",
+      "zh": "覆盖正常分配、单个权重、全 0 边界，以及必须抛 AssertionError 的空列表和负权重。"
+    }
+  },
+  {
+    "id": "L11-050",
+    "chapter": "lecture11",
+    "topic": "debug-techniques",
+    "topicLabel": {
+      "en": "Debugging techniques",
+      "zh": "调试技巧"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "The data behind the prints",
+      "zh": "打印背后的数据"
+    },
+    "prompt": {
+      "en": "Write `growth_rate_steps(revenues)` returning a list of tuples `(index, previous, current, growth)` for each consecutive pair, where `growth = (current - previous) / previous`. This is exactly the information the print-debugging version of the lecture displays. Fewer than two values must give an empty list.",
+      "zh": "编写 `growth_rate_steps(revenues)`，对每一对相邻值返回元组 `(index, previous, current, growth)`，其中 `growth = (current - previous) / previous`。这正是讲义中用 print 调试时显示的信息。少于两个值时返回空列表。"
+    },
+    "explanation": {
+      "en": "Keeping each step as data instead of printing it makes the debug information testable and lets a caller format it however needed. The loop starts at index 1 because a growth rate needs the previous value; dividing by previous rather than by current is the fix the lecture discovers through the print output.",
+      "zh": "把每一步保留成数据而不是直接打印，可以让调试信息可测试，也把格式化交给调用者。循环从下标 1 开始，因为增长率需要前一个值；除数用 `previous` 而不是 `current`，正是讲义通过 print 输出发现的那个修复。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 35",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def growth_rate_steps(revenues):\n    # Write your code here\n    pass\n",
+    "solution": "def growth_rate_steps(revenues):\n    steps = []\n    for i in range(1, len(revenues)):\n        previous = revenues[i - 1]\n        current = revenues[i]\n        steps.append((i, previous, current, (current - previous) / previous))\n    return steps\n",
+    "tests": "assert growth_rate_steps([]) == []\nassert growth_rate_steps([100]) == []\nsteps = growth_rate_steps([100, 110, 121])\nassert len(steps) == 2\nassert steps[0][0] == 1\nassert steps[0][1] == 100\nassert steps[0][2] == 110\nassert abs(steps[0][3] - 0.1) < 1e-9\nassert abs(steps[1][3] - 0.1) < 1e-9\nassert len(growth_rate_steps([5, 4, 6])) == 2\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the empty and single-value boundaries, the index and value fields, and the growth values for a series that grows by exactly 10 percent.",
+      "zh": "覆盖空列表与单值边界、下标与取值字段，以及每期恰好增长 10% 的等比序列的增长率。"
+    }
+  },
+  {
+    "id": "L11-051",
+    "chapter": "lecture11",
+    "topic": "debug-techniques",
+    "topicLabel": {
+      "en": "Debugging techniques",
+      "zh": "调试技巧"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Where results diverge",
+      "zh": "结果从哪里分岔"
+    },
+    "prompt": {
+      "en": "Write `first_mismatch(expected, actual)` returning the smallest index where the two lists differ, or -1 when they are equal. A missing element counts as a difference: comparing `[1]` with `[1, 2]` must return 1.",
+      "zh": "编写 `first_mismatch(expected, actual)`：返回两个列表第一次不同的最小下标，若完全相同则返回 -1。缺少元素也算不同：`[1]` 与 `[1, 2]` 比较应返回 1。"
+    },
+    "explanation": {
+      "en": "The loop compares only positions that exist in both lists, then a separate length check reports the first position where one list has no element. This is the \"locate and narrow down\" step in practice: the first differing index tells you exactly where actual behaviour started to diverge from expectation.",
+      "zh": "循环只比较两个列表都存在的下标，然后用单独的长度检查报告\"一方已经用完\"的第一个位置。这正是\"定位并缩小范围\"的实操：第一个不同的下标精确告诉你实际行为从哪儿开始偏离预期。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 4",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def first_mismatch(expected, actual):\n    # Write your code here\n    pass\n",
+    "solution": "def first_mismatch(expected, actual):\n    for index in range(min(len(expected), len(actual))):\n        if expected[index] != actual[index]:\n            return index\n    if len(expected) != len(actual):\n        return min(len(expected), len(actual))\n    return -1\n",
+    "tests": "assert first_mismatch([1, 2, 3], [1, 2, 3]) == -1\nassert first_mismatch([1, 2, 3], [1, 9, 3]) == 1\nassert first_mismatch([1], [1, 2]) == 1\nassert first_mismatch([1, 2], [1]) == 1\nassert first_mismatch([], []) == -1\nassert first_mismatch([\"a\"], [\"b\"]) == 0\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers equal lists, a mismatch in the middle, lists of different lengths in both directions, two empty lists and a mismatch at index 0.",
+      "zh": "覆盖完全相同、中间不匹配、两个方向的长度不同、两个空列表，以及下标 0 就不匹配的情况。"
+    }
+  },
+  {
+    "id": "L11-052",
+    "chapter": "lecture11",
+    "topic": "common-bugs",
+    "topicLabel": {
+      "en": "Common Python bugs",
+      "zh": "常见 bug"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Fix the runaway return",
+      "zh": "修好跑偏的 return"
+    },
+    "prompt": {
+      "en": "The starter returns only the first value instead of the total sum of the positive values. Fix it with `sum_positive([3, -1, 4, 5]) == 12`. Empty lists must return 0.",
+      "zh": "starter 只返回了第一个值，而不是所有正数之和。请修好它，使得 `sum_positive([3, -1, 4, 5]) == 12`；空列表必须返回 0。"
+    },
+    "explanation": {
+      "en": "The return is indented inside the loop, so the function stops after the first iteration and never sees later values. Moving it one level left, to the same indentation as the for loop, lets the loop finish before the total is returned.",
+      "zh": "`return` 缩进在循环内部，函数在第一次迭代后就返回，后面的值根本没被看到。把它向左移一级、与 for 循环对齐，循环才会完整跑完后再返回总和。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 43",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def sum_positive(values):\n    total = 0\n    for value in values:\n        if value > 0:\n            total += value\n        return total\n",
+    "solution": "def sum_positive(values):\n    total = 0\n    for value in values:\n        if value > 0:\n            total += value\n    return total\n",
+    "tests": "assert sum_positive([3, -1, 4, 5]) == 12\nassert sum_positive([]) == 0\nassert sum_positive([-1, -2]) == 0\nassert sum_positive([5]) == 5\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the lecture example, an empty list, a list with no positive values and a single positive value.",
+      "zh": "覆盖讲义示例、空列表、没有正数的列表，以及只有一个正数的列表。"
+    }
+  },
+  {
+    "id": "L11-053",
+    "chapter": "lecture11",
+    "topic": "common-bugs",
+    "topicLabel": {
+      "en": "Common Python bugs",
+      "zh": "常见 bug"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "One list per customer",
+      "zh": "每位客户一个列表"
+    },
+    "prompt": {
+      "en": "The starter shares one default list between all calls. Fix it so that `add_order(\"Laptop\")` returns `[\"Laptop\"]` and a later `add_order(\"Phone\")` returns `[\"Phone\"]`, while passing an explicit list still appends to that list.",
+      "zh": "starter 的所有调用共享同一个默认列表。请修好它：`add_order(\"Laptop\")` 返回 `[\"Laptop\"]`，之后的 `add_order(\"Phone\")` 返回 `[\"Phone\"]`；同时显式传入列表时仍要往那个列表里追加。"
+    },
+    "explanation": {
+      "en": "Default arguments are evaluated once, at definition time, so a mutable default such as [] is created a single time and reused by every call. Using None as the default and creating a new list inside the function gives each call without an argument its own list.",
+      "zh": "默认参数只在函数定义时求值一次，所以 `[]` 这样的可变默认值只创建一次，之后每次调用都复用同一个。用 `None` 作默认值、在函数内部新建列表，每个不传参数的调用才会得到自己的列表。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 49",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def add_order(order, order_list=[]):\n    order_list.append(order)\n    return order_list\n",
+    "solution": "def add_order(order, order_list=None):\n    if order_list is None:\n        order_list = []\n    order_list.append(order)\n    return order_list\n",
+    "tests": "assert add_order(\"Laptop\") == [\"Laptop\"]\nassert add_order(\"Phone\") == [\"Phone\"]\nshared = [\"Mouse\"]\nassert add_order(\"Keyboard\", shared) == [\"Mouse\", \"Keyboard\"]\nassert shared == [\"Mouse\", \"Keyboard\"]\nassert add_order(\"Pen\") == [\"Pen\"]\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers two independent calls without a list, one call with an explicit shared list (which must be modified) and a later call without a list again.",
+      "zh": "覆盖两次不传列表的独立调用、一次显式传入共享列表的调用（应被修改），以及之后再不带列表的调用。"
+    }
+  },
+  {
+    "id": "L11-054",
+    "chapter": "lecture11",
+    "topic": "common-bugs",
+    "topicLabel": {
+      "en": "Common Python bugs",
+      "zh": "常见 bug"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Keep the cheap prices",
+      "zh": "筛掉高价商品"
+    },
+    "prompt": {
+      "en": "The starter removes items while iterating and therefore skips some prices. Rewrite `remove_large_prices(prices, limit=100)` so it returns a new list of the prices that are `<= limit` and leaves the input list unchanged.",
+      "zh": "starter 边遍历边删除，因此会跳过一些价格。重写 `remove_large_prices(prices, limit=100)`：返回一个只含 `<= limit` 的价格的新列表，并且不修改输入列表。"
+    },
+    "explanation": {
+      "en": "Removing from the list while iterating shifts the following elements left, so the loop index skips the element right after each removal. Building a new list with a comprehension never moves the elements being inspected, and it also avoids mutating the caller's list.",
+      "zh": "边遍历边删除会让后面的元素整体左移，循环下标于是跳过了每次删除后的下一个元素。用推导式构造新列表，被检查的元素不会被移动，同时也避免了改动调用者的列表。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 52",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def remove_large_prices(prices, limit=100):\n    for price in prices:\n        if price > limit:\n            prices.remove(price)\n    return prices\n",
+    "solution": "def remove_large_prices(prices, limit=100):\n    return [price for price in prices if price <= limit]\n",
+    "tests": "original = [5, 120, 130, 40, 300]\nassert remove_large_prices(original) == [5, 40]\nassert original == [5, 120, 130, 40, 300]\nassert remove_large_prices([]) == []\nassert remove_large_prices([200, 300]) == []\nassert remove_large_prices([100, 101], 100) == [100]\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the lecture example, an empty list, a list with only large prices, the limit boundary and the requirement that the input stays unchanged.",
+      "zh": "覆盖讲义示例、空列表、全部超过阈值的列表、阈值边界，以及输入列表必须保持不变的要求。"
+    }
+  },
+  {
+    "id": "L11-055",
+    "chapter": "lecture11",
+    "topic": "common-bugs",
+    "topicLabel": {
+      "en": "Common Python bugs",
+      "zh": "常见 bug"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Divide by last year",
+      "zh": "除以上一年"
+    },
+    "prompt": {
+      "en": "The starter implements `average_growth_rate(revenues)`, which should return the average yearly growth rate, but for `[100, 110, 121]` it returns about 0.0909 instead of 0.1. Fix the formula. Fewer than two revenues must return 0.0.",
+      "zh": "starter 实现了 `average_growth_rate(revenues)`，本应返回年均增长率，但对 `[100, 110, 121]` 返回约 0.0909 而不是 0.1。请修正公式。少于两个营收数据时必须返回 0.0。"
+    },
+    "explanation": {
+      "en": "Growth is measured against the revenue of the previous year, so the denominator must be revenues[i-1]; dividing by the current year gives 100/110 = 0.0909 instead of 10/100. The guard is needed because averaging zero growth rates would divide by zero, which is exactly why the lecture runs the debugger before trusting the number.",
+      "zh": "增长要以上一年的营收为基准，所以分母必须是 `revenues[i-1]`；除以当年会得到 100/110 = 0.0909 而不是 10/100。空列表时没有任何增长率可平均，必须提前返回 0.0，否则会除零——这正是讲义先调试再相信数字的原因。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 34",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def average_growth_rate(revenues):\n    growth_rates = []\n    for i in range(1, len(revenues)):\n        growth = (revenues[i] - revenues[i-1]) / revenues[i]\n        growth_rates.append(growth)\n    return sum(growth_rates) / len(growth_rates)\n",
+    "solution": "def average_growth_rate(revenues):\n    growth_rates = []\n    for i in range(1, len(revenues)):\n        growth = (revenues[i] - revenues[i - 1]) / revenues[i - 1]\n        growth_rates.append(growth)\n    if not growth_rates:\n        return 0.0\n    return sum(growth_rates) / len(growth_rates)\n",
+    "tests": "assert abs(average_growth_rate([100, 110, 121]) - 0.1) < 1e-9\nassert abs(average_growth_rate([100, 110]) - 0.1) < 1e-9\nassert average_growth_rate([]) == 0.0\nassert average_growth_rate([100]) == 0.0\nassert abs(average_growth_rate([100, 90]) + 0.1) < 1e-9\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the lecture example, a single step, the empty and one-value boundaries, and a negative growth series.",
+      "zh": "覆盖讲义示例、只有一步的序列、空列表与单值边界，以及负增长序列。"
+    }
+  },
+  {
+    "id": "L11-056",
+    "chapter": "lecture11",
+    "topic": "common-bugs",
+    "topicLabel": {
+      "en": "Common Python bugs",
+      "zh": "常见 bug"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Both ends included",
+      "zh": "两端都要包含"
+    },
+    "prompt": {
+      "en": "The starter is off by one. Write `inclusive_numbers(start, stop)` returning a list of every integer from `start` to `stop`, including both ends; if `start > stop`, return an empty list.",
+      "zh": "starter 差了一个。编写 `inclusive_numbers(start, stop)`，返回从 `start` 到 `stop`（两端都包含）的所有整数列表；若 `start > stop`，返回空列表。"
+    },
+    "explanation": {
+      "en": "range(start, stop) stops one before stop, which is the classic off-by-one error; range(start, stop + 1) includes it. When start > stop the range is already empty, so no extra branch is needed, and a single-element range is still correct because only the stop exclusive bound changes.",
+      "zh": "`range(start, stop)` 在 `stop` 之前就停下，这是经典的差一错误；改成 `range(start, stop + 1)` 就能包含终点。当 `start > stop` 时 range 本身已经是空的，所以不需要额外分支；单元素区间也仍然正确，因为只改变了不含的终点边界。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 42",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def inclusive_numbers(start, stop):\n    return list(range(start, stop))\n",
+    "solution": "def inclusive_numbers(start, stop):\n    return list(range(start, stop + 1))\n",
+    "tests": "assert inclusive_numbers(1, 5) == [1, 2, 3, 4, 5]\nassert inclusive_numbers(3, 3) == [3]\nassert inclusive_numbers(0, 0) == [0]\nassert inclusive_numbers(5, 1) == []\nassert inclusive_numbers(-2, 1) == [-2, -1, 0, 1]\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a normal range, the single-element boundary, two equal values, a reversed range and a range that crosses zero.",
+      "zh": "覆盖普通区间、单元素边界、两个相等的值、反向区间，以及跨过 0 的区间。"
+    }
+  },
+  {
+    "id": "L11-057",
+    "chapter": "lecture11",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated debugging",
+      "zh": "综合调试"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Fix the customer totals",
+      "zh": "修好客户统计"
+    },
+    "prompt": {
+      "en": "The starter implements `customer_totals(orders)`, which should return `{\"Albert Heijn\": 400, \"Jumbo\": 180}` for orders that use the keys \"customer\" and \"amount\", but it fails. Fix both bugs: the dictionary key and the branch logic.",
+      "zh": "starter 实现了 `customer_totals(orders)`，本应对使用 \"customer\" 和 \"amount\" 两个键的订单返回 `{\"Albert Heijn\": 400, \"Jumbo\": 180}`，但它会失败。请修好两处 bug：字典键和分支逻辑。"
+    },
+    "explanation": {
+      "en": "Two independent bugs produce two different symptoms: the capitalised key raises KeyError before any counting happens, and after fixing it the swapped branches add to a key that does not exist yet or overwrite the running total. The in check must come first, with += for existing customers and = for the first order of a customer.",
+      "zh": "两个独立 bug 带来两种不同症状：大写键在任何统计发生之前就抛 KeyError；修好它之后，写反的分支会给尚不存在的键做累加，或把已有累计覆盖掉。必须先做 in 判断，已有客户用 +=，某位客户的第一单用 =。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 57",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def customer_totals(orders):\n    totals = {}\n    for order in orders:\n        customer = order[\"Customer\"]\n        if customer in totals:\n            totals[customer] = order[\"amount\"]\n        else:\n            totals[customer] += order[\"amount\"]\n    return totals\n",
+    "solution": "def customer_totals(orders):\n    totals = {}\n    for order in orders:\n        customer = order[\"customer\"]\n        if customer in totals:\n            totals[customer] += order[\"amount\"]\n        else:\n            totals[customer] = order[\"amount\"]\n    return totals\n",
+    "tests": "orders = [{\"customer\": \"Albert Heijn\", \"amount\": 250},\n          {\"customer\": \"Jumbo\", \"amount\": 180},\n          {\"customer\": \"Albert Heijn\", \"amount\": 150}]\nassert customer_totals(orders) == {\"Albert Heijn\": 400, \"Jumbo\": 180}\nassert customer_totals([]) == {}\nassert customer_totals([{\"customer\": \"A\", \"amount\": 5}]) == {\"A\": 5}\nassert customer_totals([{\"customer\": \"A\", \"amount\": 1},\n                        {\"customer\": \"A\", \"amount\": 2},\n                        {\"customer\": \"A\", \"amount\": 3}]) == {\"A\": 6}\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the lecture example, an empty order list, a single order and three orders for the same customer.",
+      "zh": "覆盖讲义示例、空订单列表、单笔订单，以及同一客户的三笔订单。"
+    }
+  },
+  {
+    "id": "L11-058",
+    "chapter": "lecture11",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated debugging",
+      "zh": "综合调试"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Stop hiding the typo",
+      "zh": "不要藏起拼写错误"
+    },
+    "prompt": {
+      "en": "The starter silently returns 0 for `total_revenue([10, 20], [3, 4])`; the correct total is 110. Fix it so the result is correct and programming errors are no longer hidden by the exception handler.",
+      "zh": "starter 对 `total_revenue([10, 20], [3, 4])` 悄悄返回 0；正确总和是 110。请修好它，让结果正确，并且不再被异常处理逻辑隐藏的编程错误。"
+    },
+    "explanation": {
+      "en": "The bare except catches the NameError caused by the typo \"quantitites\" and turns it into a fallback 0, so the real bug never appears, and the function looks like it works for every input. Removing the try/except and fixing the name lets Python point straight at the wrong line; the IndexError test confirms that mismatched inputs are now visible.",
+      "zh": "裸 `except:` 把 `quantitites` 拼写错误造成的 NameError 也一并吞掉，悄悄返回 0，真正的 bug 就永远不露面，函数看起来对任何输入都\"能跑\"。删掉 try/except 并改对名字，Python 才能直接指向出错的行；测试中的 IndexError 确认了长度不匹配现在会暴露出来。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 19",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def total_revenue(prices, quantities):\n    try:\n        total = 0\n        for i in range(len(prices)):\n            total += prices[i] * quantitites[i]\n        return total\n    except:\n        return 0\n",
+    "solution": "def total_revenue(prices, quantities):\n    total = 0\n    for i in range(len(prices)):\n        total += prices[i] * quantities[i]\n    return total\n",
+    "tests": "assert total_revenue([10, 20], [3, 4]) == 110\nassert total_revenue([5], [2]) == 10\nassert total_revenue([], []) == 0\ntry:\n    total_revenue([10, 20], [3])\nexcept IndexError:\n    pass\nelse:\n    raise AssertionError(\"mismatched lengths must not be hidden\")\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the lecture example, a single price, an empty input, and mismatched lengths that must raise IndexError instead of being swallowed.",
+      "zh": "覆盖讲义示例、单一价格、空输入，以及必须抛出 IndexError 而不是被吞掉的长度不匹配。"
+    }
+  },
+  {
+    "id": "L11-059",
+    "chapter": "lecture11",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated debugging",
+      "zh": "综合调试"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Sum only valid orders",
+      "zh": "只统计有效订单"
+    },
+    "prompt": {
+      "en": "The setup defines `InvalidOrderError` and `order_value(order)`, which raises it for a non-positive quantity or a negative price. Write `total_valid_orders(orders)` that returns the sum of the values of all valid orders and skips invalid ones instead of stopping. An empty list returns 0.",
+      "zh": "setup 中已定义 `InvalidOrderError` 和 `order_value(order)`：数量不为正或价格为负时会抛出该异常。编写 `total_valid_orders(orders)`，返回所有有效订单的金额总和，遇到无效订单时跳过而不是中止。空列表返回 0。"
+    },
+    "explanation": {
+      "en": "The try wraps only the call whose failure is expected, so a valid value is added and an InvalidOrderError is skipped without aborting the loop. Catching the specific custom exception is what makes this safe: a KeyError or TypeError from a malformed dictionary would still stop the program and point at the real bug.",
+      "zh": "try 只包住那个预期会失败的调用：有效值正常累加，InvalidOrderError 被跳过且不会中止循环。正因为只捕获特定的自定义异常，这个写法才安全：来自格式错误字典的 KeyError 或 TypeError 仍会终止程序并指向真正的 bug。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 30",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def total_valid_orders(orders):\n    # Write your code here\n    pass\n",
+    "solution": "def total_valid_orders(orders):\n    total = 0\n    for order in orders:\n        try:\n            total += order_value(order)\n        except InvalidOrderError:\n            pass\n    return total\n",
+    "tests": "orders = [{\"id\": 1, \"quantity\": 2, \"price\": 10.0},\n          {\"id\": 2, \"quantity\": 0, \"price\": 5.0},\n          {\"id\": 3, \"quantity\": 1, \"price\": -3.0},\n          {\"id\": 4, \"quantity\": 5, \"price\": 4.0}]\nassert total_valid_orders(orders) == 40\nassert total_valid_orders([]) == 0\nassert total_valid_orders([{\"id\": 5, \"quantity\": 3, \"price\": 2.5}]) == 7.5\nassert total_valid_orders([{\"id\": 6, \"quantity\": -1, \"price\": 2.0}]) == 0\n",
+    "setup": "class InvalidOrderError(Exception):\n    def __init__(self, order_id, reason):\n        self.order_id = order_id\n        self.reason = reason\n\n    def __str__(self):\n        return \"Order \" + str(self.order_id) + \" is invalid: \" + self.reason\n\n\ndef order_value(order):\n    if order[\"quantity\"] <= 0:\n        raise InvalidOrderError(order[\"id\"], \"the quantity has to be positive\")\n    if order[\"price\"] < 0:\n        raise InvalidOrderError(order[\"id\"], \"the price must not be negative\")\n    return order[\"quantity\"] * order[\"price\"]\n",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a mixed list where exactly the valid orders count, the empty boundary, a fully valid list and a list with only invalid orders.",
+      "zh": "覆盖混合列表（只累加有效订单）、空列表边界、全部有效的列表，以及全部无效的列表。"
+    }
+  },
+  {
+    "id": "L11-060",
+    "chapter": "lecture11",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated debugging",
+      "zh": "综合调试"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Totals with bad amounts",
+      "zh": "带坏金额的汇总"
+    },
+    "prompt": {
+      "en": "Write `net_revenue(orders)` returning `(total, skipped)`. Each order is a dict with `amount` (a string) and `refunded` (a bool). Ignore refunded orders completely. For the others, convert `amount` with `float` and add it to the total; if the conversion raises `ValueError`, count the order in `skipped` instead. Start both values at 0 and keep them numeric even for an empty list.",
+      "zh": "编写 `net_revenue(orders)`，返回 `(total, skipped)`。每个订单是含 `amount`（字符串）和 `refunded`（布尔）的字典。已退款的订单完全忽略；其余订单用 `float` 转换 `amount` 并累加；若转换抛出 `ValueError`，就把该订单计入 `skipped`。两个值都从 0 开始，空列表也要返回数值类型。"
+    },
+    "explanation": {
+      "en": "The refund check comes first, so a refunded order is ignored even when its amount is garbage; only non-refunded orders can be classified as skipped. Catching ValueError around a single float call keeps the counter accurate, and starting with 0.0 guarantees the tuple has numeric types for an empty list.",
+      "zh": "先判断退款，所以已退款订单即使金额是乱码也会被完全忽略，只有未退款订单才可能被计入 skipped。把 ValueError 的捕获范围收紧到单独一次 `float` 调用，计数才准确；total 初始化为 0.0 则保证空列表返回的也是数值类型。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 11 · 11_Debugging_filled.ipynb · cell 57",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def net_revenue(orders):\n    # Write your code here\n    pass\n",
+    "solution": "def net_revenue(orders):\n    total = 0.0\n    skipped = 0\n    for order in orders:\n        if order[\"refunded\"]:\n            continue\n        try:\n            total += float(order[\"amount\"])\n        except ValueError:\n            skipped += 1\n    return (total, skipped)\n",
+    "tests": "orders = [\n    {\"amount\": \"10.5\", \"refunded\": False},\n    {\"amount\": \"oops\", \"refunded\": False},\n    {\"amount\": \"99.0\", \"refunded\": True},\n    {\"amount\": \"4.5\", \"refunded\": False},\n]\nassert net_revenue(orders) == (15.0, 1)\nassert net_revenue([]) == (0.0, 0)\nassert net_revenue([{\"amount\": \"0\", \"refunded\": False}]) == (0.0, 0)\nassert net_revenue([{\"amount\": \"x\", \"refunded\": False}]) == (0.0, 1)\nassert net_revenue([{\"amount\": \"bad\", \"refunded\": True}]) == (0.0, 0)\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a mixed list with one bad amount and one refunded order, the empty list, a zero amount, an invalid non-refunded order and an invalid refunded order that must be ignored.",
+      "zh": "覆盖含一个坏金额和一个退款订单的混合列表、空列表、金额为 0、无效的未退款订单，以及必须被忽略的无效退款订单。"
+    }
+  }
+]

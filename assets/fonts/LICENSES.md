@@ -30,7 +30,7 @@
 
 中文字体子集合计约 2.9 MB。
 
-另有 `chiron-supplement.woff2`：从「昭源环方 Chiron GoRound TC 400R」子集化，仅含新增 Lecture 6–10 的中文用字（638 字），作为 17 款中文字体的补字回退；来源与许可见上方「昭源环方」一行（SIL OFL 1.1）。
+另有 `chiron-supplement.woff2`：从「昭源环方 Chiron GoRound TC 400R」子集化，仅含新增 Lecture 6–13 与 Tutorial 5 的中文用字（831 字），作为 17 款中文字体的补字回退；来源与许可见上方「昭源环方」一行（SIL OFL 1.1）。
 
 ## 英文字体（9 款）
 

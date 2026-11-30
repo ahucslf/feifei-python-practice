@@ -1,0 +1,2827 @@
+[
+  {
+    "id": "L13-001",
+    "chapter": "lecture13",
+    "topic": "computational-thinking",
+    "topicLabel": {
+      "en": "Computational thinking",
+      "zh": "计算思维"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "What computational thinking is",
+      "zh": "计算思维是什么"
+    },
+    "prompt": {
+      "en": "Which description best matches computational thinking as the lecture introduces it?",
+      "zh": "按照讲义的介绍，下面哪一种描述最符合“计算思维”？"
+    },
+    "explanation": {
+      "en": "Computational thinking is the thought process of formulating a problem and its solution so that the steps can be carried out by a computer or by a person following exact instructions. The lecture stresses that it does not require a computer and that coding is only the final translation step. The other options confuse it with a library set, a programming language or a routine that starts with code.",
+      "zh": "计算思维是把问题及其解法表述成精确步骤的思考过程，这些步骤既可以由计算机执行，也可以由人按部就班地执行。讲义强调它不需要电脑，编程只是最后的翻译步骤。其余选项把它误当成一组库、一种编程语言或“先敲代码”的流程。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 2",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "A thought process that formulates a problem and its solution as exact, repeatable steps.",
+        "zh": "一种把问题及其解法表述成精确、可重复步骤的思考过程。"
+      },
+      {
+        "en": "A family of Python libraries used for data analysis.",
+        "zh": "一组用于数据分析的Python库。"
+      },
+      {
+        "en": "A programming language designed for mathematical problems.",
+        "zh": "一种为解决数学问题而设计的编程语言。"
+      },
+      {
+        "en": "A fixed routine that always begins by typing code.",
+        "zh": "一套总是从敲代码开始的固定流程。"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "id": "L13-002",
+    "chapter": "lecture13",
+    "topic": "computational-thinking",
+    "topicLabel": {
+      "en": "Computational thinking",
+      "zh": "计算思维"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Four cornerstones",
+      "zh": "四个基石"
+    },
+    "prompt": {
+      "en": "The lecture lists four cornerstones of computational thinking. Which of these is NOT one of them?",
+      "zh": "讲义列出了计算思维的四个基石。下面哪一项不属于这四个基石？"
+    },
+    "explanation": {
+      "en": "The four cornerstones are decomposition, pattern recognition, algorithm design and abstraction. Unit testing belongs to the quality-assurance chapters: it checks a finished solution, but it is not one of the thinking cornerstones that shape the solution. Remembering the exact four is what the lecture table is for.",
+      "zh": "四个基石分别是问题分解、模式识别、算法设计和抽象。单元测试属于质量保证章节：它检查已经完成的解法，但并不是塑造解法思路的那四个基石之一。讲义中的表格正是用来看清这四个名字的。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 3",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "Algorithm design",
+        "zh": "算法设计"
+      },
+      {
+        "en": "Unit testing",
+        "zh": "单元测试"
+      },
+      {
+        "en": "Decomposition",
+        "zh": "问题分解"
+      },
+      {
+        "en": "Pattern recognition",
+        "zh": "模式识别"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "id": "L13-003",
+    "chapter": "lecture13",
+    "topic": "computational-thinking",
+    "topicLabel": {
+      "en": "Computational thinking",
+      "zh": "计算思维"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Abstraction's guiding question",
+      "zh": "抽象要回答的问题"
+    },
+    "prompt": {
+      "en": "Which guiding question belongs to the cornerstone 'abstraction' in the lecture's table?",
+      "zh": "在讲义的表格中，哪一个引导问题属于“抽象”这个基石？"
+    },
+    "explanation": {
+      "en": "Abstraction asks which details matter and how the problem should be represented, which is why the table links it to data types, functions and classes. Breaking the problem down is decomposition, spotting similarities is pattern recognition, and ordering the steps is algorithm design. Mixing up the guiding questions is the usual mistake because the cornerstones are related but answer different questions.",
+      "zh": "抽象关心的是哪些细节重要、问题应如何表示，所以表格把它与数据类型、函数和类联系起来。拆小问题是分解，找相似性是模式识别，安排步骤顺序是算法设计。常见错误是把这四个引导问题混淆，因为几个基石彼此相关，但回答的问题并不相同。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 3",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "Which parts are similar to each other or to earlier problems?",
+        "zh": "哪些部分彼此相似，或者和以前的问题相似？"
+      },
+      {
+        "en": "Which sequence of steps solves the problem?",
+        "zh": "哪一个步骤序列能解决这个问题？"
+      },
+      {
+        "en": "Which details are important and which can be ignored?",
+        "zh": "哪些细节重要、哪些细节可以忽略？"
+      },
+      {
+        "en": "How can I break the problem into smaller problems?",
+        "zh": "我怎样把问题拆成更小的问题？"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "id": "L13-004",
+    "chapter": "lecture13",
+    "topic": "computational-thinking",
+    "topicLabel": {
+      "en": "Computational thinking",
+      "zh": "计算思维"
+    },
+    "difficulty": 2,
+    "type": "mcq",
+    "title": {
+      "en": "Cornerstone and Python ideas",
+      "zh": "基石对应的Python概念"
+    },
+    "prompt": {
+      "en": "In the lecture's table, which Python concepts are linked to the cornerstone 'decomposition'?",
+      "zh": "在讲义的表格中，“问题分解”这个基石对应哪些Python概念？"
+    },
+    "explanation": {
+      "en": "The table pairs decomposition with functions, classes and modules because each sub-problem is turned into a function and related pieces are grouped into classes or modules. Loops and standard patterns belong to pattern recognition, while control structures and recursion belong to algorithm design. Note that 'functions' also appears in the abstraction row, because functions can hide details as well as split work.",
+      "zh": "表格把问题分解与函数、类、模块对应起来，因为每个子问题会变成一个函数，相关的部分再归入类或模块。循环和标准模式属于模式识别，控制结构和递归属于算法设计。注意“函数”也出现在抽象那一行，因为函数既能拆分工作，也能隐藏细节。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 3",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "Loops and standard patterns",
+        "zh": "循环和标准模式"
+      },
+      {
+        "en": "Control structures, recursion and efficiency",
+        "zh": "控制结构、递归和效率"
+      },
+      {
+        "en": "Data types, functions, classes and inheritance",
+        "zh": "数据类型、函数、类和继承"
+      },
+      {
+        "en": "Functions, classes and modules",
+        "zh": "函数、类和模块"
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "id": "L13-005",
+    "chapter": "lecture13",
+    "topic": "computational-thinking",
+    "topicLabel": {
+      "en": "Computational thinking",
+      "zh": "计算思维"
+    },
+    "difficulty": 2,
+    "type": "mcq",
+    "title": {
+      "en": "The cornerstones are iterative",
+      "zh": "基石不是一次性流程"
+    },
+    "prompt": {
+      "en": "Which statement about the four cornerstones is correct according to the lecture?",
+      "zh": "按照讲义，关于四个基石的哪种说法是正确的？"
+    },
+    "explanation": {
+      "en": "The lecture says the cornerstones are not a strict sequence and that you switch between them while working. A first abstraction may be revised after decomposing, and recognising a pattern may send you back to the decomposition. Treating the table as a fixed one-shot checklist is the misconception the lecture warns against.",
+      "zh": "讲义明确指出四个基石并不是严格的先后序列，而是解决问题的过程中不断切换的。初步抽象可能在做完分解后被修正，识别出一个模式也可能让你回到分解那一步。把表格当成一次性固定清单，正是讲义提醒要避免的误解。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 3",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "You move back and forth between them while working on a problem.",
+        "zh": "在解决一个问题的过程中，你会在这几个基石之间来回切换。"
+      },
+      {
+        "en": "They must be applied once, in the exact order of the table.",
+        "zh": "它们必须严格按照表格的顺序各用一次。"
+      },
+      {
+        "en": "Abstraction always comes last, after the code is finished.",
+        "zh": "抽象总是在最后，等代码写完才做。"
+      },
+      {
+        "en": "Only decomposition matters, because it already contains the others.",
+        "zh": "只有分解重要，因为它已经包含了其他基石。"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "id": "L13-006",
+    "chapter": "lecture13",
+    "topic": "computational-thinking",
+    "topicLabel": {
+      "en": "Computational thinking",
+      "zh": "计算思维"
+    },
+    "difficulty": 3,
+    "type": "mcq",
+    "title": {
+      "en": "The extra empty check",
+      "zh": "多出来的空列表检查"
+    },
+    "prompt": {
+      "en": "The lecture compares four ways to do the shopping. Approach 3 buys, in every store it visits, all list items that this store sells. Approach 4 does the same but adds one improvement. What is it?",
+      "zh": "讲义比较了四种购物方案。方案3每到一个商店，就买下该店出售的所有清单物品。方案4与方案3相同，但多加了一处改进。这处改进是什么？"
+    },
+    "explanation": {
+      "en": "Approach 4 is approach 3 plus a robustness check: after crossing off the items already at home, it asks whether to_buy is empty and, if so, does not go into town at all. The earlier approaches still work, but they make an unnecessary trip for an empty shopping list. The example shows that computational thinking also weighs efficiency and robustness, not only whether a goal is reached.",
+      "zh": "方案4是在方案3的基础上增加了健壮性检查：划掉家里已有的物品后，先判断待买列表是否为空，为空就根本不出门。前几种方案也能达到目的，但购物清单为空时仍会白跑一趟。这个例子说明计算思维不只看目标能否达成，还要权衡效率与健壮性。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 4",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "It never visits the store that sells the first item on the list.",
+        "zh": "它从不去卖清单第一件物品的那家商店。"
+      },
+      {
+        "en": "It first checks whether anything is left after crossing off items already at home, and skips the trip when nothing is left.",
+        "zh": "它先划掉家里已有的物品，再检查是否还有剩余；如果什么都不缺，就完全不出门。"
+      },
+      {
+        "en": "It visits every store twice, so the list is processed faster.",
+        "zh": "它把每个商店都逛两遍，所以清单处理得更快。"
+      },
+      {
+        "en": "It goes home after every single purchase so the bag never gets heavy.",
+        "zh": "它每买一样东西就回家一次，这样袋子不会变重。"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "id": "L13-007",
+    "chapter": "lecture13",
+    "topic": "computational-thinking",
+    "topicLabel": {
+      "en": "Computational thinking",
+      "zh": "计算思维"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Syntax is not enough",
+      "zh": "会语法不等于会解题"
+    },
+    "prompt": {
+      "en": "A student says: 'I know Python syntax, so I do not need computational thinking.' Which reply matches the lecture's comparison with language?",
+      "zh": "有同学说：“我懂 Python 语法，所以不需要计算思维。”下面哪种回应符合讲义中与自然语言的类比？"
+    },
+    "explanation": {
+      "en": "The lecture draws an explicit analogy: knowing vocabulary and grammar does not make you a good writer, just as knowing Python elements does not automatically enable you to solve a problem with a program. Computational thinking is the part that decides what to build and how; the language only expresses it. Assuming the language does the thinking is the trap.",
+      "zh": "讲义做了一个明确的类比：掌握词汇和语法并不会自动让你成为好作者，同样，掌握 Python 的各个元素也不会自动让你能用程序解决问题。计算思维决定“做什么、怎么做”，语言只是把它表达出来。以为语言会自动代替思考，正是需要警惕的误区。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 2",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "Computational thinking is only needed by people who cannot write code.",
+        "zh": "只有写不出代码的人才需要计算思维。"
+      },
+      {
+        "en": "Python automatically applies decomposition when a program gets long.",
+        "zh": "程序变长时 Python 会自动进行问题分解。"
+      },
+      {
+        "en": "Knowing the words and grammar of a language does not automatically make you a good writer, and knowing Python does not automatically let you solve problems.",
+        "zh": "认识一种语言的词汇和语法，并不自动让你成为好作者；懂 Python 也不自动让你会解决问题。"
+      },
+      {
+        "en": "Syntax is the only thing that matters; thinking is replaced by refactoring.",
+        "zh": "语法才是唯一重要的东西，思考可以被重构代替。"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "id": "L13-008",
+    "chapter": "lecture13",
+    "topic": "problem-process",
+    "topicLabel": {
+      "en": "Problem-solving process",
+      "zh": "问题解决流程"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "First step of the process",
+      "zh": "问题解决流程的第一步"
+    },
+    "prompt": {
+      "en": "You are asked to report the most frequent meaningful word in a list of reviews. According to the problem-solving process in the lecture, what should you do first?",
+      "zh": "任务要求报告一组顾客评论中出现次数最多的有意义单词。按照讲义的问题解决流程，第一步应该做什么？"
+    },
+    "explanation": {
+      "en": "The process starts with understanding the problem: what goes in, what must come out, which constraints exist, and what small examples look like. Only then does the lecture decompose the problem, recognise patterns and design the algorithm. Jumping straight to a helper function skips the requirements and often produces the wrong output.",
+      "zh": "流程从理解问题开始：输入是什么、必须输出什么、有哪些约束、小例子算出来是什么。之后讲义才进入分解、模式识别和算法设计。直接跳去写一个辅助函数会跳过需求澄清，往往做出错误的输出。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "Write clean_text() immediately and run it on the reviews.",
+        "zh": "马上写出 clean_text() 并在评论上运行。"
+      },
+      {
+        "en": "Replace the loop with a dictionary before reading the reviews.",
+        "zh": "先不看评论，直接把循环换成字典。"
+      },
+      {
+        "en": "Write the unit tests for the final program first.",
+        "zh": "先把最终程序的单元测试写好。"
+      },
+      {
+        "en": "Understand the problem: clarify input, output and constraints, and work through small examples by hand.",
+        "zh": "理解问题：明确输入、输出和约束，并手算几个小例子。"
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "id": "L13-009",
+    "chapter": "lecture13",
+    "topic": "problem-process",
+    "topicLabel": {
+      "en": "Problem-solving process",
+      "zh": "问题解决流程"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Think before typing",
+      "zh": "想清楚再动手"
+    },
+    "prompt": {
+      "en": "The lecture warns: 'Don't start typing code immediately!' What reason does it give for this warning?",
+      "zh": "讲义提醒：“不要立刻开始敲代码！”它给出的理由是什么？"
+    },
+    "explanation": {
+      "en": "The warning is about the cost of skipping the thinking stages: a short planning phase of roughly ten minutes can save hours of later debugging. It does not claim that slow typing or paper planning is a Python requirement. Writing tests is valuable, but the lecture puts understanding before both coding and testing.",
+      "zh": "这句提醒强调的是跳过思考阶段的代价：大约十分钟的规划，可能省下之后数小时的调试。它并不是说打字慢或必须在纸上规划 Python 才运行。写测试当然有价值，但讲义把理解问题放在编码和测试之前。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "Ten minutes of thinking can save hours of debugging.",
+        "zh": "十分钟的思考可以省下几小时的调试。"
+      },
+      {
+        "en": "Typing slowly prevents most syntax errors.",
+        "zh": "打字慢一点就能避免大部分语法错误。"
+      },
+      {
+        "en": "Python refuses to run code that was not planned on paper.",
+        "zh": "没有先在纸上规划过的代码，Python 会拒绝运行。"
+      },
+      {
+        "en": "Tests must always be written before the problem is understood.",
+        "zh": "测试必须在理解问题之前就写完。"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "id": "L13-010",
+    "chapter": "lecture13",
+    "topic": "problem-process",
+    "topicLabel": {
+      "en": "Problem-solving process",
+      "zh": "问题解决流程"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Clarify before cleaning",
+      "zh": "清洗前先澄清需求"
+    },
+    "prompt": {
+      "en": "Before cleaning the reviews, the lecture asks whether 'Great' and 'great' should count as the same word. Why is this decided at the understanding stage?",
+      "zh": "清洗评论之前，讲义先问：“Great”和“great”应该算同一个词吗？为什么这个问题要在理解阶段确定？"
+    },
+    "explanation": {
+      "en": "Whether capitalisation matters is a requirement of the task, not a detail of the code: it decides that clean_text must lower-case the text before counting. Python dictionaries treat \"Great\" and \"great\" as different keys, so without this decision the counts would be split. Requirements like this are settled while understanding the problem, before any function is written.",
+      "zh": "大小写是否重要属于任务需求，而不是代码细节：它决定了 clean_text 必须在计数前把文本转成小写。Python 字典会把 \"Great\" 和 \"great\" 当成不同的键，如果不先做这个决定，计数就会被拆开。这类需求要在理解问题阶段确定，而不是等写完函数再说。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 14",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "Python already treats upper-case and lower-case words as the same dictionary key.",
+        "zh": "Python 本来就把大写和小写单词当成同一个字典键。"
+      },
+      {
+        "en": "It is a requirement about the output: the text must be converted to lower case before counting.",
+        "zh": "这是关于输出的需求：计数前必须先把文本转成小写。"
+      },
+      {
+        "en": "It is a question about Python string quoting, so it belongs to the implementation stage.",
+        "zh": "这是 Python 字符串引号写法的问题，所以属于实现阶段。"
+      },
+      {
+        "en": "It only matters for printing the final word in upper case.",
+        "zh": "它只影响最后把单词打印成大写。"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "id": "L13-011",
+    "chapter": "lecture13",
+    "topic": "problem-process",
+    "topicLabel": {
+      "en": "Problem-solving process",
+      "zh": "问题解决流程"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Order of the stages",
+      "zh": "流程阶段的先后顺序"
+    },
+    "prompt": {
+      "en": "Which order matches the problem-solving process described in the lecture?",
+      "zh": "下面哪一个顺序符合讲义描述的问题解决流程？"
+    },
+    "explanation": {
+      "en": "The lecture orders the stages: understand the problem, decompose it, recognise patterns, abstract, design the algorithm, implement, then test and debug, and finally evaluate and improve. Implementing before understanding is the classic inversion that leads to code for the wrong problem. The process is also revisitable, but the broad direction starts with understanding.",
+      "zh": "讲义的阶段顺序是：理解问题、分解问题、识别模式、抽象、设计算法、实现、测试与调试，最后评估并改进。先实现再理解是典型的倒置，会导致写出解决错误问题的代码。这个流程可以回头迭代，但总体方向是从理解开始。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "Decompose → implement → understand → debug → design",
+        "zh": "分解 → 实现 → 理解 → 调试 → 设计"
+      },
+      {
+        "en": "Design → test → implement → understand → decompose",
+        "zh": "设计 → 测试 → 实现 → 理解 → 分解"
+      },
+      {
+        "en": "Understand → decompose → recognise patterns → design the algorithm → implement → test and debug",
+        "zh": "理解 → 分解 → 识别模式 → 设计算法 → 实现 → 测试与调试"
+      },
+      {
+        "en": "Implement → understand → test → decompose → design",
+        "zh": "实现 → 理解 → 测试 → 分解 → 设计"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "id": "L13-012",
+    "chapter": "lecture13",
+    "topic": "problem-process",
+    "topicLabel": {
+      "en": "Problem-solving process",
+      "zh": "问题解决流程"
+    },
+    "difficulty": 2,
+    "type": "mcq",
+    "title": {
+      "en": "Why work by hand",
+      "zh": "为什么要手算小例子"
+    },
+    "prompt": {
+      "en": "The lecture recommends working through a small example by hand before coding. What does this step mainly provide?",
+      "zh": "讲义建议在写代码之前先手算一个小例子。这一步主要带来什么？"
+    },
+    "explanation": {
+      "en": "Working a small example by hand gives you the expected output, shows how the data is transformed step by step and often exposes edge cases such as empty input or ties. It does not prove efficiency and it does not replace testing the real program. The whole point is to know what correct behaviour looks like before writing code.",
+      "zh": "手算一个小例子能得到预期输出，看清数据一步步如何变换，还常常暴露空输入、并列等边界情况。它既不能证明效率，也不能替代对真实程序的测试。这一步的意义在于：在写代码之前先知道“正确的行为”长什么样。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "A proof that the final program will be fast enough.",
+        "zh": "证明最终程序的速度足够快。"
+      },
+      {
+        "en": "A replacement for testing the finished program.",
+        "zh": "用它替代对完成程序的测试。"
+      },
+      {
+        "en": "A guarantee that no helper functions will be needed.",
+        "zh": "保证最终不需要任何辅助函数。"
+      },
+      {
+        "en": "A concrete expected output and the edge cases that the program must handle.",
+        "zh": "一个具体的预期输出，以及程序必须处理的边界情况。"
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "id": "L13-013",
+    "chapter": "lecture13",
+    "topic": "decomposition",
+    "topicLabel": {
+      "en": "Decomposition & contracts",
+      "zh": "问题分解与契约"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "What decomposition means",
+      "zh": "问题分解的含义"
+    },
+    "prompt": {
+      "en": "What does decomposition mean as a cornerstone of computational thinking?",
+      "zh": "作为计算思维的一个基石，“问题分解”指的是什么？"
+    },
+    "explanation": {
+      "en": "Decomposition is about the problem, not about the code layout: a complex problem is cut into sub-problems whose solutions are then combined. The lecture lists team division and reuse as advantages of the resulting functions, but they are consequences, not the definition. Removing unimportant details is abstraction, and splitting an expression does not create testable sub-problems.",
+      "zh": "问题分解针对的是问题本身，而不是代码排版：把复杂问题切成子问题，再把子问题的解组合起来。讲义把“便于团队分工”“可复用”列为函数化带来的好处，但它们是结果而不是定义。删掉不重要的细节是抽象，把表达式拆行也不会产生可独立测试的子问题。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 10",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "Breaking a complex problem into smaller sub-problems that are easier to understand, solve and test.",
+        "zh": "把复杂问题拆成更小的子问题，使它们更容易理解、求解和测试。"
+      },
+      {
+        "en": "Splitting one long expression over several lines of code.",
+        "zh": "把一条很长的表达式拆成多行代码。"
+      },
+      {
+        "en": "Distributing the work among team members before writing functions.",
+        "zh": "在写函数之前先把工作分给团队成员。"
+      },
+      {
+        "en": "Removing details that are not needed in the final program.",
+        "zh": "删掉最终程序里不需要的细节。"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "id": "L13-014",
+    "chapter": "lecture13",
+    "topic": "decomposition",
+    "topicLabel": {
+      "en": "Decomposition & contracts",
+      "zh": "问题分解与契约"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Sub-problems become functions",
+      "zh": "子问题变成函数"
+    },
+    "prompt": {
+      "en": "According to the lecture, each sub-problem of a decomposition usually becomes which Python construct?",
+      "zh": "按照讲义，分解出来的每个子问题通常会变成哪种 Python 结构？"
+    },
+    "explanation": {
+      "en": "Each sub-problem is turned into a function whose parameters are the input and whose return value is the output, so the steps can be connected like building blocks. Only related groups of functions are later collected into classes or modules; that is not required for every single step. Global variables are the opposite of a clear contract because they hide the data flow.",
+      "zh": "每个子问题会被写成一个函数：参数是输入、返回值是输出，各个步骤像积木一样连接起来。只有相关的函数组合才会进一步放入类或模块，并不是每一步都要单独成模块。全局变量恰好与清晰的契约相反，因为它把数据流动藏了起来。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 11",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "A class with at least one subclass.",
+        "zh": "一个至少带有一个子类的类。"
+      },
+      {
+        "en": "A function with a clearly defined input (parameters) and output (return value).",
+        "zh": "一个函数，具有明确定义的输入（参数）和输出（返回值）。"
+      },
+      {
+        "en": "A separate module in every case.",
+        "zh": "每种情况下都要变成一个独立的模块。"
+      },
+      {
+        "en": "A global variable shared by all steps.",
+        "zh": "一个被所有步骤共享的全局变量。"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "id": "L13-015",
+    "chapter": "lecture13",
+    "topic": "decomposition",
+    "topicLabel": {
+      "en": "Decomposition & contracts",
+      "zh": "问题分解与契约"
+    },
+    "difficulty": 2,
+    "type": "mcq",
+    "title": {
+      "en": "Dependent sub-problems",
+      "zh": "子问题之间的依赖"
+    },
+    "prompt": {
+      "en": "In the decomposition tree for organising a company event, choosing the catering needs the number of registrations. What does this show about decomposition?",
+      "zh": "在组织公司活动的分解树中，安排餐饮需要先知道报名人数。这说明问题分解具有什么特点？"
+    },
+    "explanation": {
+      "en": "The event tree shows that sub-problems are not independent: collecting registrations produces the number that catering needs, so there is a dependency and therefore an order. Following data dependencies is also how the invoice and word-count cases connect their functions. Ignoring dependencies leads to functions that need data which does not exist yet.",
+      "zh": "活动分解树说明子问题并不独立：收集报名信息产生的数字正是餐饮所需要的，因此存在依赖关系，也就有了先后顺序。发票和词频案例同样靠数据依赖把函数串起来。忽视依赖关系，就会写出“需要的数据还没产生”的函数。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 10",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "All sub-problems can be solved in any order without consequences.",
+        "zh": "所有子问题都可以任意顺序求解，互不影响。"
+      },
+      {
+        "en": "A decomposition tree may never have more than two levels.",
+        "zh": "分解树最多只能有两层。"
+      },
+      {
+        "en": "Sub-problems can depend on each other: the output of one problem becomes the input of another.",
+        "zh": "子问题之间可能互相依赖：一个子问题的输出会成为另一个子问题的输入。"
+      },
+      {
+        "en": "Catering must always be planned before the invitations are written.",
+        "zh": "餐饮必须总是在写邀请函之前安排好。"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "id": "L13-016",
+    "chapter": "lecture13",
+    "topic": "decomposition",
+    "topicLabel": {
+      "en": "Decomposition & contracts",
+      "zh": "问题分解与契约"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "The contract in a docstring",
+      "zh": "用文档字符串写契约"
+    },
+    "prompt": {
+      "en": "The lecture describes a function's contract and says to put it into a docstring. What does the contract state?",
+      "zh": "讲义讲了函数的“契约”，并建议写进文档字符串。这个契约说明什么？"
+    },
+    "explanation": {
+      "en": "A contract describes the precondition (what must be true for the function to work, such as the shape of the input) and the postcondition (what the function guarantees to return). In Python this is written in a docstring, and help(function_name) displays it. Author names, Python versions and global-variable lists are not part of the function contract.",
+      "zh": "契约描述前置条件（函数能正常工作的前提，比如输入是什么形式）和后置条件（函数保证返回什么）。在 Python 中它写在文档字符串里，help(函数名) 就能显示。作者姓名、Python 版本和全局变量清单都不属于函数契约。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 11",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "The name of the person who wrote the function.",
+        "zh": "编写这个函数的人的名字。"
+      },
+      {
+        "en": "The Python version and the execution time of the function.",
+        "zh": "函数需要的 Python 版本和它的执行时间。"
+      },
+      {
+        "en": "The list of global variables the function may change.",
+        "zh": "函数可能修改的全局变量清单。"
+      },
+      {
+        "en": "What the function needs (precondition) and what it delivers (postcondition).",
+        "zh": "函数需要什么（前置条件）以及它交付什么（后置条件）。"
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "id": "L13-017",
+    "chapter": "lecture13",
+    "topic": "decomposition",
+    "topicLabel": {
+      "en": "Decomposition & contracts",
+      "zh": "问题分解与契约"
+    },
+    "difficulty": 3,
+    "type": "mcq",
+    "title": {
+      "en": "The best split",
+      "zh": "选择最好的分解方案"
+    },
+    "prompt": {
+      "en": "Which decomposition of 'find the most frequent meaningful word in the reviews' follows the lecture's plan most closely?",
+      "zh": "对于“找出评论中出现次数最多的有意义单词”，下面哪种分解最贴近讲义的方案？"
+    },
+    "explanation": {
+      "en": "The lecture splits the job into four steps with clear contracts, reuses text.split() because splitting is already solved, and lets most_frequent_word read like a summary of the plan. The single long body mixes several tasks and is hard to test; the printing version cannot be reused by code that needs the value; and the mismatched-contract option gives one function a responsibility that belongs to another step.",
+      "zh": "讲义把任务拆成四个契约清晰的小步，直接复用 Python 已提供的 text.split()，并让 most_frequent_word 读起来像整个计划的摘要。单一长函数混合了多项任务，难以测试；只打印的版本无法被其他需要该值的代码复用；最后一种方案把函数契约错配到了别的步骤上。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 14",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "clean_text(reviews) → text.split() → count_words(words, stop_words) → most_frequent(counts), one function per step.",
+        "zh": "clean_text(reviews) → text.split() → count_words(words, stop_words) → most_frequent(counts)，每一步一个函数。"
+      },
+      {
+        "en": "One function that cleans, splits, counts, filters stop words and finds the maximum in a single long body.",
+        "zh": "用一个很长的函数一次性完成清洗、拆分、计数、过滤停用词和找最大值。"
+      },
+      {
+        "en": "A single function print_most_frequent_word() that prints the answer, and no other functions.",
+        "zh": "只写一个 print_most_frequent_word() 直接打印答案，不写其他函数。"
+      },
+      {
+        "en": "clean_text(reviews) returns the word counts, and most_frequent(counts) removes the punctuation first.",
+        "zh": "让 clean_text(reviews) 返回单词计数，再让 most_frequent(counts) 先去标点。"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "id": "L13-018",
+    "chapter": "lecture13",
+    "topic": "top-down",
+    "topicLabel": {
+      "en": "Top-down & stubs",
+      "zh": "自顶向下与桩函数"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "What a stub is",
+      "zh": "什么是桩函数"
+    },
+    "prompt": {
+      "en": "Top-down implementation starts with stubs. What is a stub?",
+      "zh": "自顶向下实现会先使用桩函数。什么是桩函数？"
+    },
+    "explanation": {
+      "en": "A stub keeps the real name, parameters and return shape but provides a dummy body such as return \"dummy text\". This lets the main function run end-to-end while the parts are still missing, and each stub is replaced one at a time. A stub is not a test, not a comment and not a deliberate crash; those alternatives would not let the pipeline run.",
+      "zh": "桩函数保留真实的函数名、参数和返回形式，但函数体只返回 \"dummy text\" 之类的假值。这样在细节还没写好时，主函数就能端到端跑起来，之后逐个替换桩。桩不是测试、不是注释、也不是故意报错；那几种做法都不能让流水线真正运行。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 16",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "A function that raises an error until its real body is written.",
+        "zh": "在真实函数体写完之前一直抛出错误的函数。"
+      },
+      {
+        "en": "A function with the final signature whose body returns a fixed dummy value so that the whole program can already run.",
+        "zh": "具有最终函数签名、函数体返回固定假值的函数，使整个程序可以提前跑起来。"
+      },
+      {
+        "en": "A unit test that is written before the function it tests.",
+        "zh": "在函数之前写好的单元测试。"
+      },
+      {
+        "en": "A comment that describes the algorithm of a function.",
+        "zh": "描述函数算法的注释。"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "id": "L13-019",
+    "chapter": "lecture13",
+    "topic": "top-down",
+    "topicLabel": {
+      "en": "Top-down & stubs",
+      "zh": "自顶向下与桩函数"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Running with stubs",
+      "zh": "带桩函数运行程序"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\ndef count_words(words):\n    return {\"dummy\": 1}\n\ndef most_frequent(counts):\n    return (\"dummy\", 1)\n\ndef most_frequent_word(text):\n    counts = count_words(text.split())\n    return most_frequent(counts)\n\nprint(most_frequent_word(\"great product\"))\n```",
+      "zh": "下面代码会输出什么？\n```python\ndef count_words(words):\n    return {\"dummy\": 1}\n\ndef most_frequent(counts):\n    return (\"dummy\", 1)\n\ndef most_frequent_word(text):\n    counts = count_words(text.split())\n    return most_frequent(counts)\n\nprint(most_frequent_word(\"great product\"))\n```"
+    },
+    "explanation": {
+      "en": "The stubs do not look at their arguments: count_words always returns {\"dummy\": 1} and most_frequent always returns the tuple (\"dummy\", 1). The main function only passes data through, so the printed result is (\"dummy\", 1) no matter which words were entered. This is exactly the point of top-down stubs: the structure runs first, the real data handling is filled in later.",
+      "zh": "桩函数根本不看参数：count_words 总是返回 {\"dummy\": 1}，most_frequent 总是返回元组 (\"dummy\", 1)。主函数只是把数据往下传，所以无论输入什么词，打印结果都是 (\"dummy\", 1)。这正是自顶向下桩函数的意义：先让结构跑通，再逐步补上真实的数据处理。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 16",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "{'dummy': 1}",
+        "zh": "{'dummy': 1}"
+      },
+      {
+        "en": "('dummy', 0)",
+        "zh": "('dummy', 0)"
+      },
+      {
+        "en": "('dummy', 1)",
+        "zh": "('dummy', 1)"
+      },
+      {
+        "en": "('great', 1)",
+        "zh": "('great', 1)"
+      }
+    ],
+    "answer": 2,
+    "verification": "import contextlib, io\nsource = 'def count_words(words):\\n    return {\"dummy\": 1}\\n\\ndef most_frequent(counts):\\n    return (\"dummy\", 1)\\n\\ndef most_frequent_word(text):\\n    counts = count_words(text.split())\\n    return most_frequent(counts)\\n\\nprint(most_frequent_word(\"great product\"))\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == \"('dummy', 1)\\n\"\n"
+  },
+  {
+    "id": "L13-020",
+    "chapter": "lecture13",
+    "topic": "top-down",
+    "topicLabel": {
+      "en": "Top-down & stubs",
+      "zh": "自顶向下与桩函数"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "When top-down pays off",
+      "zh": "何时用自顶向下"
+    },
+    "prompt": {
+      "en": "Top-down development is especially useful when…",
+      "zh": "自顶向下开发特别适用于什么情况？"
+    },
+    "explanation": {
+      "en": "Top-down is useful when you can already see the skeleton (main steps and their connections) but not yet the details, so you write stubs and refine them. When the building blocks are clear but their combination is not, the lecture recommends bottom-up instead. Having no sub-problems or too much output has nothing to do with the choice.",
+      "zh": "当你已经能看清骨架（主要步骤及其连接方式），但细节还没想清楚时，自顶向下很合适：先写桩，再逐个细化。反过来，如果积木本身很清楚、只是不知道如何组合，讲义建议用自底向上。有没有子问题、输出是否太多，都不是选择依据。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 23",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "every building block is already implemented and tested.",
+        "zh": "每个积木都已经实现并测试完毕。"
+      },
+      {
+        "en": "the problem has no sub-problems at all.",
+        "zh": "这个问题完全没有子问题。"
+      },
+      {
+        "en": "the program prints too much output.",
+        "zh": "程序打印了太多输出。"
+      },
+      {
+        "en": "the overall structure of the solution is clear, but the details of the sub-problems are not yet.",
+        "zh": "解法的整体结构已经清楚，但各个子问题的细节还不清楚。"
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "id": "L13-021",
+    "chapter": "lecture13",
+    "topic": "top-down",
+    "topicLabel": {
+      "en": "Top-down & stubs",
+      "zh": "自顶向下与桩函数"
+    },
+    "difficulty": 2,
+    "type": "mcq",
+    "title": {
+      "en": "Start from the blocks",
+      "zh": "从已有积木开始搭"
+    },
+    "prompt": {
+      "en": "You already know that you will need three helpers: one that removes punctuation, one that counts words and one that picks the maximum. You implement and test each helper first, and only then combine them into the main program. Which approach is this?",
+      "zh": "你已经知道自己需要三个辅助函数：一个去标点、一个数单词、一个选最大值。你先实现并测试每个辅助函数，然后再把它们组合成主程序。这属于哪种开发方式？"
+    },
+    "explanation": {
+      "en": "You started from building blocks whose behaviour was clear, tested each one, and combined them afterwards — that is bottom-up development. Top-down would start from the main function with stubs and refine downwards. In practice the lecture notes that both directions are usually combined, and no class is needed for plain functions.",
+      "zh": "你先从行为明确的小积木开始，逐个测试，再把它们组合起来——这就是自底向上开发。自顶向下则会从主函数出发、用桩往下细化。讲义也指出实践中两种方向常常结合使用；普通函数并不需要先有一个类。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 23",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "Bottom-up: build and test small blocks, then combine them into larger functions.",
+        "zh": "自底向上：先构建并测试小的积木，再把它们组合成更大的函数。"
+      },
+      {
+        "en": "Top-down: start with stubs for the main function and fill in the details later.",
+        "zh": "自顶向下：先给主函数写桩，之后才补细节。"
+      },
+      {
+        "en": "Neither: the lecture forbids combining functions.",
+        "zh": "都不是：讲义禁止组合函数。"
+      },
+      {
+        "en": "Both: a class is required before any helper can be used.",
+        "zh": "两者都是：必须先有一个类才能使用辅助函数。"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "id": "L13-022",
+    "chapter": "lecture13",
+    "topic": "function-size",
+    "topicLabel": {
+      "en": "Function size & focus",
+      "zh": "函数粒度与职责"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "A name with and",
+      "zh": "名字里带“和”"
+    },
+    "prompt": {
+      "en": "Which function name suggests that the function does too much, according to the lecture?",
+      "zh": "按照讲义，下面哪个函数名暗示这个函数做得太多了？"
+    },
+    "explanation": {
+      "en": "A name containing 'and' is a warning sign: the function solves several tasks at once, here computing and printing. The lecture lists this alongside a hard-to-name function, deep nesting and being hard to test. Names such as line_amount, is_large_order and discount_rate each describe one clear job, so they do not show the same problem.",
+      "zh": "名字里带“and（和）”是一个警示信号：这个函数同时做多件事，这里是既计算又打印。讲义还列出了其他征兆：难以命名、嵌套很深、难以测试。line_amount、is_large_order、discount_rate 这类名字各自只描述一个明确任务，因此没有同样的问题。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 24",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "discount_rate",
+        "zh": "discount_rate"
+      },
+      {
+        "en": "compute_and_print_report",
+        "zh": "compute_and_print_report"
+      },
+      {
+        "en": "line_amount",
+        "zh": "line_amount"
+      },
+      {
+        "en": "is_large_order",
+        "zh": "is_large_order"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "id": "L13-023",
+    "chapter": "lecture13",
+    "topic": "function-size",
+    "topicLabel": {
+      "en": "Function size & focus",
+      "zh": "函数粒度与职责"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "One-line helpers can help",
+      "zh": "一行函数也有价值"
+    },
+    "prompt": {
+      "en": "The lecture warns about functions that only rename a built-in operation. When is a one-line function still useful?",
+      "zh": "讲义提醒不要写只是给内置操作换个名字的函数。那么一行函数在什么情况下仍然有价值？"
+    },
+    "explanation": {
+      "en": "A one-line function is justified when the name expresses the problem meaning, like is_large_order(order), because readers no longer need to decode the comparison. Renaming text.split() to split_words adds no meaning, and an unused function or a hidden multi-purpose loop makes the code worse rather than clearer.",
+      "zh": "一行函数是否值得写，关键在于名字是否表达了问题含义，比如 is_large_order(order) 让读者不必再解读比较表达式。把 text.split() 改名成 split_words 并没有增加含义；从不调用的函数、或把多项职责藏进一个循环里的函数，只会让代码更难懂。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 24",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "When it is never called but still has a docstring.",
+        "zh": "当它从不被调用、但写着文档字符串时。"
+      },
+      {
+        "en": "When it hides a loop with more than one responsibility inside.",
+        "zh": "当它把承担多项职责的循环藏起来时。"
+      },
+      {
+        "en": "When its name adds meaning and makes the calling code easier to read, such as is_large_order(order).",
+        "zh": "当它的名字增加了含义、让调用处更容易读懂时，例如 is_large_order(order)。"
+      },
+      {
+        "en": "When it only renames a built-in, such as split_words(text) returning text.split().",
+        "zh": "当它只是重命名内置操作时，例如 split_words(text) 返回 text.split()。"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "id": "L13-024",
+    "chapter": "lecture13",
+    "topic": "function-size",
+    "topicLabel": {
+      "en": "Function size & focus",
+      "zh": "函数粒度与职责"
+    },
+    "difficulty": 2,
+    "type": "mcq",
+    "title": {
+      "en": "Sign of a too-big function",
+      "zh": "函数过大的征兆"
+    },
+    "prompt": {
+      "en": "Which symptom shows that a function does too much?",
+      "zh": "下面哪个症状说明一个函数做得太多了？"
+    },
+    "explanation": {
+      "en": "The lecture names several symptoms of a function that is too large: it solves several tasks, is hard to name, is long and deeply nested, or is hard to test because it prints instead of returning. A docstring, a list parameter or a numeric return value are all neutral or positive signs. Printing in particular couples the computation to the screen, so the value cannot be checked directly.",
+      "zh": "讲义列出的“函数过大”症状包括：同时解决多个任务、难以命名、又长又深、或者因为只打印而不返回导致难以测试。文档字符串、列表参数、返回数字都是中性甚至正面的特征。尤其是打印，它把计算和屏幕输出绑在一起，导致返回值无法直接被检查。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 24",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "It has a docstring describing its contract.",
+        "zh": "它带有描述契约的文档字符串。"
+      },
+      {
+        "en": "It receives a list as its only parameter.",
+        "zh": "它只接收一个列表作为参数。"
+      },
+      {
+        "en": "It returns a single number.",
+        "zh": "它返回一个数字。"
+      },
+      {
+        "en": "It prints its result instead of returning it, which makes it hard to test and reuse.",
+        "zh": "它直接打印结果而不是返回结果，导致难以测试和复用。"
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "id": "L13-025",
+    "chapter": "lecture13",
+    "topic": "function-size",
+    "topicLabel": {
+      "en": "Function size & focus",
+      "zh": "函数粒度与职责"
+    },
+    "difficulty": 3,
+    "type": "mcq",
+    "title": {
+      "en": "Refactor for testing",
+      "zh": "为了可测试性重构"
+    },
+    "prompt": {
+      "en": "A function computes the total, formats the amount and prints an invoice. Which refactor best follows the lecture's rule of thumb?",
+      "zh": "一个函数既计算总额、又格式化金额、还打印发票。哪种重构最符合讲义的“一个函数一个任务”原则？"
+    },
+    "explanation": {
+      "en": "The rule of thumb is one function, one task described in one sentence. Splitting computation from presentation gives a pure function whose return value can be tested and reused, while printing stays at the edge. More print statements, moving the same body into a class and renaming do not separate the responsibilities, so the testing problem remains.",
+      "zh": "原则是一个函数只做一件能用一个句子描述的事。把计算和展示拆开，就得到一个返回值可测试、可复用的纯函数，打印则留在最外层。增加打印语句、把同样的函数体搬进类里、或者只是改名，都没有分离职责，测试困难依然存在。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 24",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "Split it into one function that computes and returns the total, and another that formats and prints the result.",
+        "zh": "拆成一个负责计算并返回总额的函数，再加一个负责格式化并打印结果的函数。"
+      },
+      {
+        "en": "Add more print statements so that intermediate values are visible.",
+        "zh": "增加更多打印语句，让中间值可见。"
+      },
+      {
+        "en": "Move the whole function into a class without changing its body.",
+        "zh": "把整个函数原封不动地移进一个类里。"
+      },
+      {
+        "en": "Rename it to compute_and_format_invoice so that the name is honest.",
+        "zh": "把它改名为 compute_and_format_invoice，让名字“诚实”地承认它做多件事。"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "id": "L13-026",
+    "chapter": "lecture13",
+    "topic": "pattern-recognition",
+    "topicLabel": {
+      "en": "Algorithmic patterns",
+      "zh": "模式识别与算法模式"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Similarities to reuse",
+      "zh": "找出可复用的相似性"
+    },
+    "prompt": {
+      "en": "What does pattern recognition mean in computational thinking?",
+      "zh": "在计算思维中，“模式识别”指的是什么？"
+    },
+    "explanation": {
+      "en": "Pattern recognition looks for similarities: similar sub-problems within one problem can be solved by one parameterised function, and a problem similar to an earlier one can reuse the earlier approach. The lecture pairs it with loops and standard patterns such as summing, counting and filtering. Reading tracebacks belongs to debugging, and the other loop/refactor descriptions say nothing about similarity.",
+      "zh": "模式识别寻找的是相似性：同一问题中相似的子问题可以用一个带参数的函数解决，与以前相似的问题则可以复用以前的解法。讲义把它与循环以及求和、计数、过滤等标准模式对应起来。读懂 traceback 属于调试，而“换循环”“拆成一行一个函数”都没有涉及相似性。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 26",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "Splitting a program into one function per line.",
+        "zh": "把程序拆成每行一个函数。"
+      },
+      {
+        "en": "Finding similarities within a problem or between problems, so an already solved pattern can be reused.",
+        "zh": "在一个问题内部或不同问题之间找出相似之处，从而复用已经解决过的模式。"
+      },
+      {
+        "en": "Using a while loop instead of a for loop.",
+        "zh": "用 while 循环代替 for 循环。"
+      },
+      {
+        "en": "Reading error messages to recognise the type of bug.",
+        "zh": "阅读报错信息来识别 bug 的类型。"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "id": "L13-027",
+    "chapter": "lecture13",
+    "topic": "pattern-recognition",
+    "topicLabel": {
+      "en": "Algorithmic patterns",
+      "zh": "模式识别与算法模式"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Count above a limit",
+      "zh": "统计超过阈值的个数"
+    },
+    "prompt": {
+      "en": "Which standard algorithmic pattern answers the question 'How many orders are above 1000 €?'",
+      "zh": "哪个标准算法模式可以回答“有多少订单金额超过 1000 欧元？”"
+    },
+    "explanation": {
+      "en": "Counting starts with a counter at zero and adds one for every order where amount > 1000. Accumulating would add the order amounts instead of counting them, mapping would produce a new list of values, and finding the maximum would return the largest amount rather than a number of orders. In Python the count pattern can be written as sum(1 for order in orders if order > 1000).",
+      "zh": "计数的做法是把计数器初始化为 0，每遇到金额大于 1000 的订单就加 1。累加会把订单金额相加而不是数个数；映射会生成一个新的数值列表；求最大值会返回最大的金额而不是订单数量。在 Python 中，这个计数模式可以写成 sum(1 for order in orders if order > 1000)。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 26",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "Transform (map) each element",
+        "zh": "对每个元素做变换（map）"
+      },
+      {
+        "en": "Find the maximum",
+        "zh": "求最大值"
+      },
+      {
+        "en": "Count with a condition",
+        "zh": "带条件的计数"
+      },
+      {
+        "en": "Accumulate a total",
+        "zh": "累加求和"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "id": "L13-028",
+    "chapter": "lecture13",
+    "topic": "pattern-recognition",
+    "topicLabel": {
+      "en": "Algorithmic patterns",
+      "zh": "模式识别与算法模式"
+    },
+    "difficulty": 2,
+    "type": "mcq",
+    "title": {
+      "en": "Prices with VAT",
+      "zh": "计算含税价格"
+    },
+    "prompt": {
+      "en": "Which standard pattern answers the question 'What are the prices including VAT?'",
+      "zh": "哪个标准模式可以回答“含增值税的价格分别是多少？”"
+    },
+    "explanation": {
+      "en": "Applying VAT converts every price into a new price, so the natural pattern is transform/map: something like [round(price * 1.21, 2) for price in prices]. Filtering would drop elements, counting per category would group them, and a running total would produce intermediate sums. The lecture lists transform separately from filter because the number of elements stays the same.",
+      "zh": "计算增值税是把每个价格都变成一个新的价格，所以自然的模式是变换（map），例如 [round(price * 1.21, 2) for price in prices]。过滤会删掉元素，按类别计数会把它们分组，累计运行总额会产生中间和。讲义把变换与过滤分开，因为变换后元素个数保持不变。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 26",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "Filter: keep only the elements that satisfy a condition.",
+        "zh": "过滤：只保留满足条件的元素。"
+      },
+      {
+        "en": "Count per category.",
+        "zh": "按类别计数。"
+      },
+      {
+        "en": "Running total.",
+        "zh": "累计运行总额。"
+      },
+      {
+        "en": "Transform (map): apply a conversion to every element and collect the results.",
+        "zh": "变换（map）：对每个元素应用一个转换，并收集结果。"
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "id": "L13-029",
+    "chapter": "lecture13",
+    "topic": "pattern-recognition",
+    "topicLabel": {
+      "en": "Algorithmic patterns",
+      "zh": "模式识别与算法模式"
+    },
+    "difficulty": 2,
+    "type": "mcq",
+    "title": {
+      "en": "Balance after every trade",
+      "zh": "每笔交易后的余额"
+    },
+    "prompt": {
+      "en": "Which pattern answers 'What was the balance after each transaction?'",
+      "zh": "哪个模式可以回答“每笔交易之后的账户余额是多少？”"
+    },
+    "explanation": {
+      "en": "The balance after each transaction is a running total: the balance is updated with each amount and the intermediate balances are kept in a list. Plain accumulation only returns the final total and loses the history, while maximum and search answer different questions. This pattern is exactly what question (d) of the transactions exercise asks for.",
+      "zh": "每笔交易后的余额属于“累计运行总额”：每处理一笔就更新余额，并把每个中间余额存进列表。普通累加只返回最终总额，会丢掉历史；最大值和查找回答的是另外的问题。交易练习中的第 (d) 问要求的正是这个模式。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 26",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "Running total: accumulate and store every intermediate result.",
+        "zh": "累计运行总额：一边累加，一边保存每一个中间结果。"
+      },
+      {
+        "en": "Accumulate: add everything and keep only the final total.",
+        "zh": "累加：把所有值加起来，只保留最终总额。"
+      },
+      {
+        "en": "Maximum: remember the largest value seen so far.",
+        "zh": "最大值：记住目前为止看到的最大值。"
+      },
+      {
+        "en": "Search: stop at the first matching element.",
+        "zh": "查找：遇到第一个满足条件的元素就停止。"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "id": "L13-030",
+    "chapter": "lecture13",
+    "topic": "pattern-recognition",
+    "topicLabel": {
+      "en": "Algorithmic patterns",
+      "zh": "模式识别与算法模式"
+    },
+    "difficulty": 3,
+    "type": "mcq",
+    "title": {
+      "en": "One function, three questions",
+      "zh": "一个函数回答三个问题"
+    },
+    "prompt": {
+      "en": "The lecture's most_common(items) function is used for three different questions. Which set of questions matches it?",
+      "zh": "讲义的 most_common(items) 函数被用来回答三个不同的问题。下面哪一组问题与它匹配？"
+    },
+    "explanation": {
+      "en": "The word, product and customer questions are all the same pattern: count per category, then find the maximum, so one general function solves all of them. The other sets use filter-plus-accumulate, search, transform or running-total patterns instead. Recognising the shared pattern across problems is what lets us generalise most_common; recognising where the problems differ (stop words) is the next step.",
+      "zh": "第一组里的三个问题其实是同一个模式：先按类别计数，再找最大值，所以一个通用函数就能全部解决。其余几组分别用的是“过滤加累加”“查找”“变换”“累计运行总额”等模式。跨问题识别出共同模式，才有可能把 most_common 泛化出来；而识别它们的差异（比如停用词）则是下一步。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 28",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "What was the largest withdrawal; what was the balance after each transaction; how many transactions were there.",
+        "zh": "最大的一笔取款是多少；每笔交易后余额是多少；一共有多少笔交易。"
+      },
+      {
+        "en": "Which word occurs most often; which product was sold most often; which customer placed the most orders.",
+        "zh": "哪个单词出现最多；哪个产品卖得最多；哪个顾客下订单最多。"
+      },
+      {
+        "en": "What is the total of all deposits; how many withdrawals were made; when did the balance first become negative.",
+        "zh": "所有存款合计多少；做了几笔取款；余额第一次变成负数是什么时候。"
+      },
+      {
+        "en": "What are the prices including VAT; what is the net total; how large is the discount.",
+        "zh": "含税价格是多少；净额合计是多少；折扣有多大。"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "id": "L13-031",
+    "chapter": "lecture13",
+    "topic": "built-ins",
+    "topicLabel": {
+      "en": "Python built-ins",
+      "zh": "Python内置函数"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Count with sum",
+      "zh": "用sum统计条件计数"
+    },
+    "prompt": {
+      "en": "words = [\"alpha\", \"elephant\", \"giraffe\", \"be\"]. Which expression uses a built-in function to count how many words are longer than 5 characters?",
+      "zh": "words = [\"alpha\", \"elephant\", \"giraffe\", \"be\"]。哪个表达式用内置函数统计长度大于 5 的单词有多少个？"
+    },
+    "explanation": {
+      "en": "sum(1 for ... if condition) is the built-in version of the count-with-a-condition pattern: each matching word contributes 1 and the sum is the count, here 2. len(words) > 5 only compares the list length with 5, max returns the longest length, and summing the lengths returns total characters. Knowing the counting pattern is what tells you that sum can be reused for counting.",
+      "zh": "sum(1 for ... if 条件) 是“带条件计数”模式的内置版本：每个满足条件的单词贡献 1，相加就是个数，这里是 2。len(words) > 5 只是把列表长度和 5 比较，max 返回最长的长度，长度求和返回总字符数。只有认出计数模式，才会想到可以复用 sum 来完成计数。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 27",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "max(len(word) for word in words)",
+        "zh": "max(len(word) for word in words)"
+      },
+      {
+        "en": "sum(len(word) for word in words) > 5",
+        "zh": "sum(len(word) for word in words) > 5"
+      },
+      {
+        "en": "sum(1 for word in words if len(word) > 5)",
+        "zh": "sum(1 for word in words if len(word) > 5)"
+      },
+      {
+        "en": "len(words) > 5",
+        "zh": "len(words) > 5"
+      }
+    ],
+    "answer": 2,
+    "verification": "words = [\"alpha\", \"elephant\", \"giraffe\", \"be\"]\nassert sum(1 for word in words if len(word) > 5) == 2\nassert (len(words) > 5) is False\nassert max(len(word) for word in words) == 8\nassert sum(len(word) for word in words) == 22\n"
+  },
+  {
+    "id": "L13-032",
+    "chapter": "lecture13",
+    "topic": "built-ins",
+    "topicLabel": {
+      "en": "Python built-ins",
+      "zh": "Python内置函数"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "get with a default",
+      "zh": "带默认值的get"
+    },
+    "prompt": {
+      "en": "In the counting loop `counts[word] = counts.get(word, 0) + 1`, what does counts.get(word, 0) return when word has not been seen before?",
+      "zh": "在计数循环 `counts[word] = counts.get(word, 0) + 1` 中，当 word 之前没有出现过时，counts.get(word, 0) 返回什么？"
+    },
+    "explanation": {
+      "en": "dict.get(key, default) returns the default when the key is missing instead of raising KeyError, and it does not modify the dictionary. The expression then computes 0 + 1 = 1 and stores that under word on the left-hand side. Using counts[word] directly would raise KeyError on the first occurrence, which is why the get pattern appears in count_words.",
+      "zh": "dict.get(key, default) 在键不存在时返回给定的默认值，而不是抛出 KeyError，并且它不会修改字典。随后表达式算出 0 + 1 = 1，再通过左边的赋值把这个值存到 word 下。如果直接写 counts[word]，第一次遇到该词就会抛出 KeyError，这正是 count_words 使用 get 模式的原因。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 19",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "KeyError, because the key does not exist.",
+        "zh": "抛出 KeyError，因为这个键不存在。"
+      },
+      {
+        "en": "None, because dictionaries return None for missing keys.",
+        "zh": "返回 None，因为字典对缺失的键返回 None。"
+      },
+      {
+        "en": "1, because get starts every new count at one.",
+        "zh": "返回 1，因为 get 会把每个新计数从 1 开始。"
+      },
+      {
+        "en": "0, without raising an error and without adding the key yet.",
+        "zh": "返回 0，既不报错，也还没有把键加进字典。"
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "id": "L13-033",
+    "chapter": "lecture13",
+    "topic": "built-ins",
+    "topicLabel": {
+      "en": "Python built-ins",
+      "zh": "Python内置函数"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "The most negative amount",
+      "zh": "最负的那一笔"
+    },
+    "prompt": {
+      "en": "In the transactions list, positive amounts are deposits and negative amounts are withdrawals. Which built-in call gives the largest withdrawal as its real (negative) amount?",
+      "zh": "在交易列表中，正数是存款、负数是取款。哪个内置调用能给出“金额最大的一笔取款”的原始（负的）金额？"
+    },
+    "explanation": {
+      "en": "A large withdrawal has a large magnitude and is therefore the most negative number, so min returns it. max would return the largest deposit, sum returns the net change of the account, and abs(min(...)) turns the result into a positive amount, which is not the real signed amount any more. This is the \"find minimum\" pattern used for question (c) of the transactions exercise.",
+      "zh": "金额大的取款绝对值大，因此是最负的数，应该用 min 取到它。max 会返回最大的存款，sum 返回账户净变化，abs(min(...)) 则把结果变成正数，不再是原始带符号的金额。这正是交易练习第 (c) 问所用的“求最小值”模式。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 39",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "min(transactions)",
+        "zh": "min(transactions)"
+      },
+      {
+        "en": "max(transactions)",
+        "zh": "max(transactions)"
+      },
+      {
+        "en": "sum(transactions)",
+        "zh": "sum(transactions)"
+      },
+      {
+        "en": "abs(min(transactions))",
+        "zh": "abs(min(transactions))"
+      }
+    ],
+    "answer": 0,
+    "verification": "transactions = [2500, -800, -45.50, -1200, 300, -20, -950, 1500, -60]\nassert min(transactions) == -1200\nassert max(transactions) == 2500\nassert sum(transactions) == 1224.5\nassert abs(min(transactions)) == 1200\n"
+  },
+  {
+    "id": "L13-034",
+    "chapter": "lecture13",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated practice",
+      "zh": "综合应用"
+    },
+    "difficulty": 2,
+    "type": "mcq",
+    "title": {
+      "en": "The invoice total",
+      "zh": "发票总计"
+    },
+    "prompt": {
+      "en": "For the office-supply order in the lecture, the net total is 582 €. If the net total is above 500 €, a 5% discount is applied to the net total, and then VAT is computed per line on the discounted amounts (21% standard, 9% reduced). Which total does the invoice print?",
+      "zh": "对讲义中的办公用品订单，净额合计为 582 欧元。若净额大于 500 欧元，先对净额打 5% 折扣，然后按折后金额逐行计算增值税（标准税率 21%，优惠税率 9%）。发票打印的总计是多少？"
+    },
+    "explanation": {
+      "en": "The discounted net is 582 × 0.95 = 552.90. VAT is then computed on the discounted lines: (45 + 30 + 447) × 0.95 × 0.21 = 104.139 for standard goods and 60 × 0.95 × 0.09 = 5.13 for reduced goods, giving 109.27. The total is 552.90 + 109.27 = 662.17. 697.02 forgets the discount, 667.92 forgets it for VAT, and 552.90 stops before VAT.",
+      "zh": "折后净额是 582 × 0.95 = 552.90。随后按折后金额计算增值税：标准商品 (45 + 30 + 447) × 0.95 × 0.21 = 104.139，优惠商品 60 × 0.95 × 0.09 = 5.13，合计 109.27。总计为 552.90 + 109.27 = 662.17。697.02 是忘了折扣的结果，667.92 是只对净额打折、增值税没打折，552.90 则是停在增值税之前。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 32",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "552.90 €",
+        "zh": "552.90 €"
+      },
+      {
+        "en": "662.17 €",
+        "zh": "662.17 €"
+      },
+      {
+        "en": "697.02 €",
+        "zh": "697.02 €"
+      },
+      {
+        "en": "667.92 €",
+        "zh": "667.92 €"
+      }
+    ],
+    "answer": 1,
+    "verification": "products = {\"Paper\": (4.50, \"standard\"), \"Pen\": (1.20, \"standard\"),\n            \"Coffee\": (12.00, \"reduced\"), \"Desk chair\": (149.00, \"standard\")}\norder = {\"Paper\": 10, \"Pen\": 25, \"Coffee\": 5, \"Desk chair\": 3}\nrates = {\"standard\": 0.21, \"reduced\": 0.09}\nnet = sum(quantity * products[name][0] for name, quantity in order.items())\nassert round(net, 2) == 582.00\ndiscount = 0.05 if net > 500 else 0\nvat = sum(quantity * products[name][0] * (1 - discount) * rates[products[name][1]]\n          for name, quantity in order.items())\ntotal = net * (1 - discount) + vat\nassert round(net * discount, 2) == 29.10\nassert round(vat, 2) == 109.27\nassert round(total, 2) == 662.17\n"
+  },
+  {
+    "id": "L13-035",
+    "chapter": "lecture13",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated practice",
+      "zh": "综合应用"
+    },
+    "difficulty": 2,
+    "type": "mcq",
+    "title": {
+      "en": "Which question needs a search",
+      "zh": "哪个问题需要查找"
+    },
+    "prompt": {
+      "en": "The transactions list is processed with different patterns. Which question needs a search that can stop early, rather than a full accumulation?",
+      "zh": "交易列表可以用不同模式处理。哪个问题需要“可以提前停止的查找”，而不是完整累加一遍？"
+    },
+    "explanation": {
+      "en": "Finding the first negative balance requires walking through the transactions until the condition becomes true and then stopping, which is the search pattern with break. The deposit total and withdrawal count must inspect every transaction, and the running balance keeps all intermediate results instead of stopping early. The transactions exercise labels these as filter + accumulate, count and running total respectively.",
+      "zh": "要找“第一次出现负余额”，必须逐笔检查直到条件首次成立，然后停止，这正是带 break 的查找模式。存款总额和取款笔数都必须检查每一笔；而逐笔余额需要保留所有中间结果，也不会提前停止。交易练习分别把这几问标为“过滤加累加”“计数”和“累计运行总额”。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 37",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "How many withdrawals were made in total?",
+        "zh": "一共发生了多少笔取款？"
+      },
+      {
+        "en": "What was the balance after each transaction?",
+        "zh": "每笔交易之后的余额是多少？"
+      },
+      {
+        "en": "After which transaction did the balance become negative for the first time?",
+        "zh": "余额第一次变成负数是在第几笔交易之后？"
+      },
+      {
+        "en": "What is the total amount of all deposits?",
+        "zh": "所有存款的总额是多少？"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "id": "L13-036",
+    "chapter": "lecture13",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated practice",
+      "zh": "综合应用"
+    },
+    "difficulty": 3,
+    "type": "mcq",
+    "title": {
+      "en": "First negative balance",
+      "zh": "第一次出现负余额"
+    },
+    "prompt": {
+      "en": "For this list, after which transaction index (0-based) does the running balance become negative for the first time?\n```python\ntransactions = [2500, -800, -45.50, -1200, 300, -20, -950, 1500, -60]\n```",
+      "zh": "对于下面的列表，从 0 开始计数的交易下标中，运行余额第一次变成负数是在第几笔之后？\n```python\ntransactions = [2500, -800, -45.50, -1200, 300, -20, -950, 1500, -60]\n```"
+    },
+    "explanation": {
+      "en": "Starting from 0, the balances are 2500, 1700, 1654.5, 454.5, 754.5, 734.5 and then -215.5, so the first negative balance appears after the transaction with index 6 (the seventh transaction). Index 5 is still positive (734.5), which is the usual off-by-one trap, and index 7 is the first index after the sign has already changed. The search should break as soon as the condition holds.",
+      "zh": "从 0 开始依次累加，余额为 2500、1700、1654.5、454.5、754.5、734.5，然后是 -215.5，所以余额第一次为负出现在下标 6 的交易之后（第 7 笔）。下标 5 时还是正数 734.5，这是常见的差一错误；下标 7 则是符号已经改变之后的位置。查找应在条件成立时立即 break。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 39",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "5",
+        "zh": "5"
+      },
+      {
+        "en": "7",
+        "zh": "7"
+      },
+      {
+        "en": "It never becomes negative.",
+        "zh": "它从未变成负数。"
+      },
+      {
+        "en": "6",
+        "zh": "6"
+      }
+    ],
+    "answer": 3,
+    "verification": "transactions = [2500, -800, -45.50, -1200, 300, -20, -950, 1500, -60]\nbalance = 0\nfirst = None\nfor index, amount in enumerate(transactions):\n    balance += amount\n    if balance < 0:\n        first = index\n        break\nassert first == 6\nassert balance == -215.5\n"
+  },
+  {
+    "id": "L13-037",
+    "chapter": "lecture13",
+    "topic": "computational-thinking",
+    "topicLabel": {
+      "en": "Computational thinking",
+      "zh": "计算思维"
+    },
+    "difficulty": 1,
+    "type": "code",
+    "title": {
+      "en": "Items still to buy",
+      "zh": "还需要买的东西"
+    },
+    "prompt": {
+      "en": "Approach 4 in the lecture first crosses off the items that are already at home and only goes into town when something is left. Write items_to_buy(shopping_list, at_home) that returns the items from shopping_list which are not in at_home, keeping the original order. Do not print anything.",
+      "zh": "讲义中的方案4先划掉家里已有的物品，只有还有剩余时才进城。编写 items_to_buy(shopping_list, at_home)，返回 shopping_list 中不在 at_home 里的物品，并保持原顺序。不要打印任何内容。"
+    },
+    "explanation": {
+      "en": "The function is the filter pattern applied to the shopping example: walk through the list once and keep the items that are not in the set of things already at home. Building a new list keeps the original order and leaves the inputs unchanged. An empty result is meaningful here, because it is exactly the signal that the trip into town can be skipped.",
+      "zh": "这个函数把过滤模式用到了购物例子上：遍历一次列表，保留那些不在“家里已有”集合中的物品。构造新列表既能保持原顺序，也不会修改输入。返回空列表在这里是有意义的，因为它恰好表示可以省掉这趟出门。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def items_to_buy(shopping_list, at_home):\n    # Write your code here\n    pass\n",
+    "solution": "def items_to_buy(shopping_list, at_home):\n    return [item for item in shopping_list if item not in at_home]\n",
+    "tests": "assert items_to_buy([\"spaghetti\", \"pasta sauce\", \"cheese\"], [\"pasta sauce\"]) == [\"spaghetti\", \"cheese\"]\nassert items_to_buy([], []) == []\nassert items_to_buy([\"pen\", \"paper\"], [\"pen\", \"paper\"]) == []\nassert items_to_buy([\"milk\"], [\"bread\"]) == [\"milk\"]\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks a mixed list, two empty cases and the case where nothing is already at home.",
+      "zh": "检查混合清单、两种空情况，以及家里什么都没有的情况。"
+    }
+  },
+  {
+    "id": "L13-038",
+    "chapter": "lecture13",
+    "topic": "problem-process",
+    "topicLabel": {
+      "en": "Problem-solving process",
+      "zh": "问题解决流程"
+    },
+    "difficulty": 1,
+    "type": "code",
+    "title": {
+      "en": "Check required fields",
+      "zh": "检查必填字段"
+    },
+    "prompt": {
+      "en": "The first step of the problem-solving process is understanding the input. Write missing_fields(record, required) that receives a dictionary record and a list of required field names, and returns the required names that are absent from record, in the order given. Return an empty list when nothing is missing.",
+      "zh": "问题解决流程的第一步是理解输入。编写 missing_fields(record, required)，接收字典 record 和必填字段名列表 required，按给定顺序返回 record 中缺失的必填字段名；没有缺失时返回空列表。"
+    },
+    "explanation": {
+      "en": "Checking the requirements against the data is how 'understand the problem' becomes something the program can do: 'field not in record' looks at the keys of a dictionary. Returning the names in the order of required makes the resulting message predictable. A complete record and an empty required list are both boundary cases that must give an empty list.",
+      "zh": "把需求和实际数据对照检查，就是把“理解问题”变成程序能做的事：`field not in record` 检查的是字典的键。按 required 的顺序返回缺失名字，可以让提示信息可预测。字段齐全的记录和空的必填列表都是边界情况，都必须返回空列表。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def missing_fields(record, required):\n    # Write your code here\n    pass\n",
+    "solution": "def missing_fields(record, required):\n    return [field for field in required if field not in record]\n",
+    "tests": "assert missing_fields({\"name\": \"Ann\", \"age\": 3}, [\"name\", \"age\"]) == []\nassert missing_fields({}, [\"id\", \"name\"]) == [\"id\", \"name\"]\nassert missing_fields({\"name\": \"Ann\"}, [\"name\", \"email\"]) == [\"email\"]\nassert missing_fields({}, []) == []\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a complete record, an empty dictionary, one missing field and an empty required list.",
+      "zh": "覆盖字段齐全的记录、空字典、缺失一个字段，以及空的必填列表。"
+    }
+  },
+  {
+    "id": "L13-039",
+    "chapter": "lecture13",
+    "topic": "decomposition",
+    "topicLabel": {
+      "en": "Decomposition & contracts",
+      "zh": "问题分解与契约"
+    },
+    "difficulty": 1,
+    "type": "code",
+    "title": {
+      "en": "Amount of one line",
+      "zh": "单行金额"
+    },
+    "prompt": {
+      "en": "In the invoice decomposition, one sub-problem is the net amount of a single order line. Write line_amount(quantity, unit_price) that returns quantity multiplied by unit_price.",
+      "zh": "在发票的分解方案中，有一个子问题是计算单行净金额。编写 line_amount(quantity, unit_price)，返回 quantity 乘以 unit_price。"
+    },
+    "explanation": {
+      "en": "This is the smallest sub-problem of the invoice: it has exactly one job, and it does not round on its own so that the totals can add up the line amounts. Quantity zero is a valid boundary and simply yields 0. Functions such as net_total can call this helper instead of repeating the multiplication, which is the point of decomposition.",
+      "zh": "这是发票问题里最小的子问题：它只做一件事，而且自己不做四舍五入，好让合计时累加各行金额。数量为 0 是合法边界，直接得到 0。像 net_total 这样的函数可以调用这个辅助函数，而不必重复写乘法，这正是分解的意义。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 34",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def line_amount(quantity, unit_price):\n    # Write your code here\n    pass\n",
+    "solution": "def line_amount(quantity, unit_price):\n    return quantity * unit_price\n",
+    "tests": "assert line_amount(3, 149.00) == 447.00\nassert line_amount(0, 12.00) == 0\nassert line_amount(10, 4.50) == 45.00\nassert line_amount(25, 1.20) == 30.00\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers several normal lines, a quantity of zero and the lecture unit prices.",
+      "zh": "覆盖几个普通行、数量为 0，以及讲义中的单价。"
+    }
+  },
+  {
+    "id": "L13-040",
+    "chapter": "lecture13",
+    "topic": "decomposition",
+    "topicLabel": {
+      "en": "Decomposition & contracts",
+      "zh": "问题分解与契约"
+    },
+    "difficulty": 2,
+    "type": "code",
+    "title": {
+      "en": "Net total of an order",
+      "zh": "订单净额合计"
+    },
+    "prompt": {
+      "en": "The setup code defines products, which maps each product to (unit_price, vat_category), and the order dictionary. Write net_total(order, products) returning the net total of the order before VAT. An empty order has net total 0.",
+      "zh": "setup 中定义了 products（产品 → (单价, 税率类别)）和 order 字典。编写 net_total(order, products)，返回订单不含增值税的净额合计。空订单的净额为 0。"
+    },
+    "explanation": {
+      "en": "The function loops over the order lines and multiplies each quantity by the unit price stored in products, which is the \"line amounts + accumulate\" part of the invoice decomposition. An empty dictionary makes the loop body run zero times, so the total stays 0. Using the products lookup for the price keeps the order itself small and free of duplicated data.",
+      "zh": "这个函数遍历订单各行，用 products 里保存的单价乘以数量，正是发票分解中“逐行金额再累加”的部分。空字典会让循环体一次都不执行，合计自然为 0。价格从 products 中查询，可以让订单本身保持精简、不重复保存数据。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 34",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def net_total(order, products):\n    # Write your code here\n    pass\n",
+    "solution": "def net_total(order, products):\n    total = 0\n    for product, quantity in order.items():\n        total += quantity * products[product][0]\n    return total\n",
+    "tests": "assert net_total(order, products) == 582\nassert net_total({}, products) == 0\nassert net_total({\"Paper\": 2}, products) == 9.00\nassert net_total({\"Coffee\": 5, \"Pen\": 10}, products) == 72.00\n",
+    "setup": "products = {\"Paper\": (4.50, \"standard\"),\n            \"Pen\": (1.20, \"standard\"),\n            \"Coffee\": (12.00, \"reduced\"),\n            \"Desk chair\": (149.00, \"standard\")}\n\norder = {\"Paper\": 10, \"Pen\": 25, \"Coffee\": 5, \"Desk chair\": 3}\n",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the lecture order, an empty order and two smaller orders.",
+      "zh": "覆盖讲义中的订单、空订单，以及两个更小的订单。"
+    }
+  },
+  {
+    "id": "L13-041",
+    "chapter": "lecture13",
+    "topic": "top-down",
+    "topicLabel": {
+      "en": "Top-down & stubs",
+      "zh": "自顶向下与桩函数"
+    },
+    "difficulty": 1,
+    "type": "code",
+    "title": {
+      "en": "Discount rate rule",
+      "zh": "折扣率规则"
+    },
+    "prompt": {
+      "en": "In the top-down invoice, discount_rate(net) is a leaf function that can be implemented and tested first. Write it so that it returns 0.05 when the net total is more than 500, and 0 otherwise.",
+      "zh": "在自顶向下的发票程序里，discount_rate(net) 是一个可以先实现、单独测试的叶子函数。编写它：净额大于 500 时返回 0.05，否则返回 0。"
+    },
+    "explanation": {
+      "en": "The comparison is strictly greater than 500, so a net total of exactly 500 receives no discount; this boundary is the most common bug in this function. Returning a rate instead of the discount amount separates the decision from the arithmetic, so vat_amount and print_invoice can use it without duplicating the rule. That is also why it is implemented and tested first in the top-down order.",
+      "zh": "比较是严格大于 500，所以净额恰好为 500 时没有折扣；这个边界正是该函数最常见的 bug。返回“折扣率”而不是“折扣金额”，把判断和算术分开，vat_amount 与 print_invoice 可以直接使用它而不必重复规则。这也正是自顶向下时先实现并测试它的原因。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 34",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def discount_rate(net):\n    # Write your code here\n    pass\n",
+    "solution": "def discount_rate(net):\n    if net > 500:\n        return 0.05\n    return 0\n",
+    "tests": "assert discount_rate(582) == 0.05\nassert discount_rate(500) == 0\nassert discount_rate(500.01) == 0.05\nassert discount_rate(0) == 0\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a value above the limit, the exact boundary of 500 and a zero net total.",
+      "zh": "覆盖超过阈值、恰好 500 的边界，以及净额为 0 的情况。"
+    }
+  },
+  {
+    "id": "L13-042",
+    "chapter": "lecture13",
+    "topic": "top-down",
+    "topicLabel": {
+      "en": "Top-down & stubs",
+      "zh": "自顶向下与桩函数"
+    },
+    "difficulty": 2,
+    "type": "code",
+    "title": {
+      "en": "The main function",
+      "zh": "主函数组装"
+    },
+    "prompt": {
+      "en": "The setup code already provides clean_text(reviews), count_words(words, stop_words) and most_frequent(counts), each of which has been tested on its own. Write the main function most_frequent_word(reviews, stop_words) that combines them in the right order and returns the (word, count) tuple. For an empty list of reviews it should return (None, 0).",
+      "zh": "setup 中已提供 clean_text(reviews)、count_words(words, stop_words) 和 most_frequent(counts)，它们都已单独测试过。编写主函数 most_frequent_word(reviews, stop_words)，按正确顺序把它们组合起来并返回 (word, count) 元组；评论列表为空时返回 (None, 0)。"
+    },
+    "explanation": {
+      "en": "The main function should read like a summary of the decomposition: clean the text, split it with the built-in text.split(), count the words except the stop words, and then pick the maximum. The order matters because counting needs cleaned words and picking needs count results, so each step consumes the output of the previous one. Because every helper is already tested, the main function only has to connect the pieces.",
+      "zh": "主函数应该读起来像整个分解方案的摘要：清洗文本、用内置的 text.split() 拆分、统计除停用词外的单词、最后选出最大值。顺序很重要，因为计数需要清洗后的单词、选最大值需要计数结果，每一步都消费上一步的输出。由于每个辅助函数都已测过，主函数只需要把它们连接起来。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 22",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def most_frequent_word(reviews, stop_words):\n    # Write your code here\n    pass\n",
+    "solution": "def most_frequent_word(reviews, stop_words):\n    text = clean_text(reviews)\n    words = text.split()\n    counts = count_words(words, stop_words)\n    return most_frequent(counts)\n",
+    "tests": "reviews = [\"Great product, fast delivery!\", \"Great quality.\"]\nassert most_frequent_word(reviews, {\"the\"}) == (\"great\", 2)\nassert most_frequent_word([], set()) == (None, 0)\nassert most_frequent_word([\"one two\"], {\"one\"}) == (\"two\", 1)\nassert most_frequent_word([\"A a a\"], {\"a\"}) == (None, 0)\n",
+    "setup": "def clean_text(reviews):\n    text = \" \".join(reviews).lower()\n    for character in \".,!?;:\":\n        text = text.replace(character, \"\")\n    return text\n\ndef count_words(words, stop_words):\n    counts = {}\n    for word in words:\n        if word not in stop_words:\n            counts[word] = counts.get(word, 0) + 1\n    return counts\n\ndef most_frequent(counts):\n    best_word = None\n    best_count = 0\n    for word in counts:\n        if counts[word] > best_count:\n            best_word = word\n            best_count = counts[word]\n    return (best_word, best_count)\n",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a repeated word, an empty review list, a single review and a review that is all stop words.",
+      "zh": "覆盖重复出现的单词、空评论列表、单条评论，以及全部是停用词的评论。"
+    }
+  },
+  {
+    "id": "L13-043",
+    "chapter": "lecture13",
+    "topic": "top-down",
+    "topicLabel": {
+      "en": "Top-down & stubs",
+      "zh": "自顶向下与桩函数"
+    },
+    "difficulty": 3,
+    "type": "code",
+    "title": {
+      "en": "Three tested helpers",
+      "zh": "三个小函数"
+    },
+    "prompt": {
+      "en": "Implement the three helpers of the word-count decomposition, each with one clear task: clean_text(reviews) returns all reviews joined into one lower-case string without the punctuation characters \".,!?;:\"; count_words(words, stop_words) returns a dictionary word -> count, skipping stop words; most_frequent(counts) returns the tuple (word, count) of the most frequent word, or (None, 0) for an empty dictionary.",
+      "zh": "实现词频分解中的三个辅助函数，每个只做一件明确的事：clean_text(reviews) 把所有评论合并为一个小写字符串并去掉标点 \".,!?;:\"；count_words(words, stop_words) 返回“单词→次数”的字典并跳过停用词；most_frequent(counts) 返回出现次数最多的 (word, count) 元组，字典为空时返回 (None, 0)。"
+    },
+    "explanation": {
+      "en": "Each function has a one-sentence contract, so they can be tested one at a time. Joining first and lower-casing afterwards handles every review consistently, the get pattern counts without a KeyError, and starting best_count at 0 makes the empty dictionary fall through to (None, 0). Building the parts this way prepares the small composition done in the next step of the lecture.",
+      "zh": "每个函数都有一句话就能说清的契约，因此可以逐个测试。先合并再转小写，能让每条评论的处理方式一致；get 模式避免 KeyError；best_count 从 0 开始，使空字典自然返回 (None, 0)。这样把部件做好，就为讲义下一步的小组合打好了基础。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 18",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def clean_text(reviews):\n    # Write your code here\n    pass\n\n\ndef count_words(words, stop_words):\n    # Write your code here\n    pass\n\n\ndef most_frequent(counts):\n    # Write your code here\n    pass\n",
+    "solution": "def clean_text(reviews):\n    text = \" \".join(reviews).lower()\n    for character in \".,!?;:\":\n        text = text.replace(character, \"\")\n    return text\n\n\ndef count_words(words, stop_words):\n    counts = {}\n    for word in words:\n        if word not in stop_words:\n            counts[word] = counts.get(word, 0) + 1\n    return counts\n\n\ndef most_frequent(counts):\n    best_word = None\n    best_count = 0\n    for word in counts:\n        if counts[word] > best_count:\n            best_word = word\n            best_count = counts[word]\n    return (best_word, best_count)\n",
+    "tests": "assert clean_text([\"Hello, world!\", \"A test.\"]) == \"hello world a test\"\nassert clean_text([]) == \"\"\nassert count_words([\"a\", \"b\", \"a\", \"the\"], {\"the\"}) == {\"a\": 2, \"b\": 1}\nassert count_words([], set()) == {}\nassert most_frequent({\"x\": 2, \"y\": 3}) == (\"y\", 3)\nassert most_frequent({}) == (None, 0)\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers punctuation and case cleaning, an empty review list, stop words, an empty word list and an empty count dictionary.",
+      "zh": "覆盖标点与大小写清洗、空评论列表、停用词、空单词列表，以及空计数字典。"
+    }
+  },
+  {
+    "id": "L13-044",
+    "chapter": "lecture13",
+    "topic": "function-size",
+    "topicLabel": {
+      "en": "Function size & focus",
+      "zh": "函数粒度与职责"
+    },
+    "difficulty": 1,
+    "type": "code",
+    "title": {
+      "en": "A meaningful one-liner",
+      "zh": "有意义的一行函数"
+    },
+    "prompt": {
+      "en": "The lecture accepts a one-line function when its name adds meaning. Write is_large_order(amount) returning True when amount is strictly greater than 1000, and False otherwise.",
+      "zh": "讲义认为，只要名字增加了含义，一行函数也是有价值的。编写 is_large_order(amount)：amount 严格大于 1000 时返回 True，否则返回 False。"
+    },
+    "explanation": {
+      "en": "The name is_large_order states the business rule in words, so the comparison is no longer repeated in every calling place; that is exactly what makes the one-liner worthwhile rather than a pointless rename. The boundary is strict: an amount of 1000 itself is not a large order. Returning a boolean instead of printing lets the result be used directly in a condition or a test.",
+      "zh": "名字 is_large_order 用词语表达了业务规则，比较表达式不必在每个调用处重复，这正是这个一行函数有价值、而不是无意义改名的原因。边界是严格的：金额恰好 1000 不算大额订单。返回布尔值而不是打印，使结果能直接用于条件判断或测试。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 24",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def is_large_order(amount):\n    # Write your code here\n    pass\n",
+    "solution": "def is_large_order(amount):\n    return amount > 1000\n",
+    "tests": "assert is_large_order(1001) is True\nassert is_large_order(1000) is False\nassert is_large_order(0) is False\nassert is_large_order(999.99) is False\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a value just above the limit, the exact boundary of 1000 and a value below it.",
+      "zh": "覆盖刚超过阈值、恰好 1000 的边界，以及低于阈值的值。"
+    }
+  },
+  {
+    "id": "L13-045",
+    "chapter": "lecture13",
+    "topic": "function-size",
+    "topicLabel": {
+      "en": "Function size & focus",
+      "zh": "函数粒度与职责"
+    },
+    "difficulty": 2,
+    "type": "code",
+    "title": {
+      "en": "Remove the printing",
+      "zh": "去掉打印副作用"
+    },
+    "prompt": {
+      "en": "A previous version of order_total(orders) computed the total but also printed it, which made it hard to test. Write order_total(orders) so that it returns the sum of the amounts and prints nothing; the caller decides how to display the result.",
+      "zh": "之前版本的 order_total(orders) 计算了总额，却也把它打印出来，导致难以测试。重写 order_total(orders)，让它只返回各金额之和、不打印任何内容，由调用方决定如何展示结果。"
+    },
+    "explanation": {
+      "en": "Printing is a side effect that ties the computation to the screen: a test cannot easily compare a printed line with an expected number. Returning the total makes the function usable inside other calculations and checkable with one assert, which is the rule of thumb from the lecture. An empty list is the boundary case and returns 0 because the loop body never runs.",
+      "zh": "打印是一种把计算绑定到屏幕上的副作用：测试很难把打印出来的一行和期望的数字直接比较。返回总额能让函数嵌入其他计算，并且用一个 assert 就能检查，这正是讲义的“一个函数一个任务”原则。空列表是边界情况，因为循环体不执行，直接返回 0。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 24",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def order_total(orders):\n    # Write your code here\n    pass\n",
+    "solution": "def order_total(orders):\n    total = 0\n    for amount in orders:\n        total += amount\n    return total\n",
+    "tests": "import contextlib, io\nassert order_total([10, 20, 5]) == 35\nassert order_total([]) == 0\nassert order_total([-5, 5]) == 0\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    order_total([1, 2, 3])\nassert buffer.getvalue() == \"\"\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a normal list, an empty list, amounts that cancel out and checks that nothing is printed.",
+      "zh": "覆盖普通列表、空列表、相互抵消的金额，并检查没有打印任何内容。"
+    }
+  },
+  {
+    "id": "L13-046",
+    "chapter": "lecture13",
+    "topic": "pattern-recognition",
+    "topicLabel": {
+      "en": "Algorithmic patterns",
+      "zh": "模式识别与算法模式"
+    },
+    "difficulty": 1,
+    "type": "code",
+    "title": {
+      "en": "Count above a limit",
+      "zh": "统计超限订单"
+    },
+    "prompt": {
+      "en": "Write count_above(amounts, limit) returning how many values are strictly greater than limit. This is the count-with-a-condition pattern from the lecture.",
+      "zh": "编写 count_above(amounts, limit)，返回严格大于 limit 的金额有多少个，也就是讲义的“带条件计数”模式。"
+    },
+    "explanation": {
+      "en": "The count pattern starts a counter at 0 and adds one for every value that satisfies the condition, which is easier to read than building a filtered list first. The comparison is strict, so a value equal to the limit is not counted. An empty list immediately returns 0, and the same pattern can also be written with sum(1 for ...).",
+      "zh": "计数模式先把计数器初始化为 0，每遇到一个满足条件的值就加 1，这比先构造过滤后的列表更简单易读。比较是严格的，所以等于阈值的值不计入。空列表直接返回 0；同样的模式也可以写成 sum(1 for ...)。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 26",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def count_above(amounts, limit):\n    # Write your code here\n    pass\n",
+    "solution": "def count_above(amounts, limit):\n    count = 0\n    for amount in amounts:\n        if amount > limit:\n            count += 1\n    return count\n",
+    "tests": "assert count_above([1200, 800, 1100], 1000) == 2\nassert count_above([], 1000) == 0\nassert count_above([1000], 1000) == 0\nassert count_above([999, 1001], 1000) == 1\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a mixed list, an empty list and the exact-limit boundary.",
+      "zh": "覆盖混合列表、空列表，以及恰好等于阈值的边界。"
+    }
+  },
+  {
+    "id": "L13-047",
+    "chapter": "lecture13",
+    "topic": "pattern-recognition",
+    "topicLabel": {
+      "en": "Algorithmic patterns",
+      "zh": "模式识别与算法模式"
+    },
+    "difficulty": 1,
+    "type": "code",
+    "title": {
+      "en": "Total deposits only",
+      "zh": "只累加存款"
+    },
+    "prompt": {
+      "en": "Using the filter + accumulate pattern, write total_deposits(transactions) returning the sum of all positive amounts. Withdrawals are negative and must be skipped.",
+      "zh": "用“过滤 + 累加”模式编写 total_deposits(transactions)，返回所有正数金额之和。取款是负数，必须跳过。"
+    },
+    "explanation": {
+      "en": "The function combines two patterns from the lecture: filtering keeps only the deposits, then accumulation adds them. Checking amount > 0 before adding prevents withdrawals from silently reducing the total, which is the bug of adding everything and then wondering why the number is too small. A list containing only withdrawals returns 0, and 0 itself is not a deposit.",
+      "zh": "这个函数组合了讲义里的两个模式：先用过滤只留下存款，再累加求和。累加前判断 amount > 0，可以避免取款悄悄把总额拉低——那正是“全部相加”后疑惑结果偏小的 bug。只包含取款的列表返回 0，而 0 本身也不算存款。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 39",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def total_deposits(transactions):\n    # Write your code here\n    pass\n",
+    "solution": "def total_deposits(transactions):\n    total = 0\n    for amount in transactions:\n        if amount > 0:\n            total += amount\n    return total\n",
+    "tests": "assert total_deposits([2500, -800, -45.50, 300]) == 2800\nassert total_deposits([]) == 0\nassert total_deposits([-10, -20]) == 0\nassert total_deposits([100]) == 100\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers mixed transactions, an empty list, a list with no deposits and a single deposit.",
+      "zh": "覆盖混合交易、空列表、没有存款的列表，以及单笔存款。"
+    }
+  },
+  {
+    "id": "L13-048",
+    "chapter": "lecture13",
+    "topic": "pattern-recognition",
+    "topicLabel": {
+      "en": "Algorithmic patterns",
+      "zh": "模式识别与算法模式"
+    },
+    "difficulty": 2,
+    "type": "code",
+    "title": {
+      "en": "Balance after each trade",
+      "zh": "逐笔余额"
+    },
+    "prompt": {
+      "en": "Using the running-total pattern, write running_balances(transactions) returning a list with the balance after each transaction, starting from a balance of 0. Round every balance to 2 decimals.",
+      "zh": "用“累计运行总额”模式编写 running_balances(transactions)，返回每笔交易之后的余额列表，初始余额为 0。每个余额保留 2 位小数。"
+    },
+    "explanation": {
+      "en": "Running total updates a balance and stores every intermediate value, unlike plain accumulation which keeps only the final sum. Starting from 0 and appending after each update yields exactly one balance per transaction, so the output length always equals the input length. An empty list returns [], and rounding each stored value keeps money values readable.",
+      "zh": "累计运行总额会一边更新余额、一边保存每一个中间值，这与只保留最终总和的普通累加不同。从 0 开始、每次更新后追加，就能得到与交易一一对应的余额，输出长度始终等于输入长度。空列表返回 []，对每个保存的值做四舍五入则让金额更易读。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 39",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def running_balances(transactions):\n    # Write your code here\n    pass\n",
+    "solution": "def running_balances(transactions):\n    balance = 0\n    balances = []\n    for amount in transactions:\n        balance += amount\n        balances.append(round(balance, 2))\n    return balances\n",
+    "tests": "assert running_balances([]) == []\nassert running_balances([100, -30]) == [100, 70]\nassert running_balances([2500, -800, -45.50]) == [2500, 1700, 1654.5]\nassert running_balances([-50]) == [-50]\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers an empty list, a deposit followed by a withdrawal, a decimal amount and a first transaction that is already negative.",
+      "zh": "覆盖空列表、先存后取、带小数的金额，以及第一笔就是负数的交易。"
+    }
+  },
+  {
+    "id": "L13-049",
+    "chapter": "lecture13",
+    "topic": "pattern-recognition",
+    "topicLabel": {
+      "en": "Algorithmic patterns",
+      "zh": "模式识别与算法模式"
+    },
+    "difficulty": 2,
+    "type": "code",
+    "title": {
+      "en": "The general counter",
+      "zh": "通用计数函数"
+    },
+    "prompt": {
+      "en": "The lecture generalises three different questions into most_common(items). Write most_common(items) returning the tuple (item, count) for the item with the highest count, and (None, 0) for an empty list.",
+      "zh": "讲义把三个不同的问题泛化成了 most_common(items)。编写 most_common(items)，返回出现次数最多的 (item, count) 元组；列表为空时返回 (None, 0)。"
+    },
+    "explanation": {
+      "en": "The function first counts each item in a dictionary, then reuses the find-maximum pattern to pick the entry with the largest count. Returning (None, 0) for an empty list keeps the return shape stable instead of raising an error. This single function answers the most frequent word, best-selling product and most active customer questions because all three are count-per-category followed by maximum.",
+      "zh": "这个函数先用字典统计每个元素出现次数，再复用“求最大值”模式挑出计数最大的条目。空列表返回 (None, 0)，保持返回形式稳定而不是报错。同一个函数能回答“出现最多的单词”“卖得最好的产品”“下单最多的顾客”，因为这三个问题都是“按类别计数再取最大值”。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 29",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def most_common(items):\n    # Write your code here\n    pass\n",
+    "solution": "def most_common(items):\n    counts = {}\n    for item in items:\n        counts[item] = counts.get(item, 0) + 1\n    best_item = None\n    best_count = 0\n    for item in counts:\n        if counts[item] > best_count:\n            best_item = item\n            best_count = counts[item]\n    return (best_item, best_count)\n",
+    "tests": "assert most_common([\"a\", \"b\", \"a\"]) == (\"a\", 2)\nassert most_common([]) == (None, 0)\nassert most_common([\"x\"]) == (\"x\", 1)\nassert most_common([\"pen\", \"book\", \"pen\", \"book\", \"pen\"]) == (\"pen\", 3)\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a repeated item, an empty list, a single item and a list with two competing items.",
+      "zh": "覆盖重复元素、空列表、单个元素，以及两个元素相互竞争的情况。"
+    }
+  },
+  {
+    "id": "L13-050",
+    "chapter": "lecture13",
+    "topic": "pattern-recognition",
+    "topicLabel": {
+      "en": "Algorithmic patterns",
+      "zh": "模式识别与算法模式"
+    },
+    "difficulty": 3,
+    "type": "code",
+    "title": {
+      "en": "Top n with tie-break",
+      "zh": "排名前n并处理并列"
+    },
+    "prompt": {
+      "en": "Generalise the counting pattern: write top_n_counts(items, n) returning a list of (item, count) tuples ordered by count descending. Break ties by item ascending so that the output is deterministic. Return at most n tuples, and [] when n is 0.",
+      "zh": "把计数模式泛化：编写 top_n_counts(items, n)，返回按次数从大到小排序的 (item, count) 元组列表。次数相同时按元素升序排列，以保证输出确定。最多返回 n 个元组；n 为 0 时返回 []。"
+    },
+    "explanation": {
+      "en": "The dictionary counts each item, then sorted() with the key (-count, item) expresses \"count descending, then item ascending\" in a single comparison key. Slicing with [:n] handles n equal to zero and n larger than the number of distinct items without special cases. Sorting only by the raw count would leave ties in insertion order, which makes the result depend on the input order.",
+      "zh": "字典先统计每个元素的次数，再用 key=(-次数, 元素) 的 sorted() 一次性表达“次数降序、元素升序”。用 [:n] 切片可以自然处理 n 为 0 和 n 超过不同元素个数的情况，无需特判。如果只按次数排序，并列项会保持插入顺序，结果就会依赖输入顺序。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 28",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def top_n_counts(items, n):\n    # Write your code here\n    pass\n",
+    "solution": "def top_n_counts(items, n):\n    counts = {}\n    for item in items:\n        counts[item] = counts.get(item, 0) + 1\n    ordered = sorted(counts.items(), key=lambda entry: (-entry[1], entry[0]))\n    return ordered[:n]\n",
+    "tests": "assert top_n_counts([\"b\", \"a\", \"b\", \"c\", \"a\", \"b\"], 2) == [(\"b\", 3), (\"a\", 2)]\nassert top_n_counts([], 3) == []\nassert top_n_counts([\"x\", \"y\"], 0) == []\nassert top_n_counts([\"a\", \"b\", \"c\"], 5) == [(\"a\", 1), (\"b\", 1), (\"c\", 1)]\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a clear ranking, an empty list, n equal to zero and n larger than the number of distinct items.",
+      "zh": "覆盖明确的排名、空列表、n 为 0，以及 n 超过不同元素个数的情况。"
+    }
+  },
+  {
+    "id": "L13-051",
+    "chapter": "lecture13",
+    "topic": "built-ins",
+    "topicLabel": {
+      "en": "Python built-ins",
+      "zh": "Python内置函数"
+    },
+    "difficulty": 1,
+    "type": "code",
+    "title": {
+      "en": "Largest withdrawal",
+      "zh": "最大一笔取款"
+    },
+    "prompt": {
+      "en": "Write largest_withdrawal(transactions) returning the largest withdrawal as a positive amount. Use min() to find it, and return 0 when the list contains no withdrawals.",
+      "zh": "编写 largest_withdrawal(transactions)，返回金额最大的一笔取款（以正数表示）。用 min() 找到它；列表中没有取款时返回 0。"
+    },
+    "explanation": {
+      "en": "A withdrawal is stored as a negative number, so the most negative value is the largest withdrawal; min finds it and negating it turns it back into a positive amount. Filtering out the non-negative entries first prevents min from picking a deposit, which is the mistake to watch for. The no-withdrawal case returns 0 rather than calling min on an empty sequence, which would raise ValueError.",
+      "zh": "取款以负数保存，所以最负的数就是金额最大的一笔取款；min 找到它，再取相反数就变回正金额。先过滤掉非负数，可以避免 min 选中存款，这是要小心的错误。没有取款时返回 0，而不是对空序列调用 min，否则会抛出 ValueError。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 39",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def largest_withdrawal(transactions):\n    # Write your code here\n    pass\n",
+    "solution": "def largest_withdrawal(transactions):\n    withdrawals = [amount for amount in transactions if amount < 0]\n    if not withdrawals:\n        return 0\n    return -min(withdrawals)\n",
+    "tests": "assert largest_withdrawal([-10, -50, -3]) == 50\nassert largest_withdrawal([100, -20]) == 20\nassert largest_withdrawal([]) == 0\nassert largest_withdrawal([5, 10]) == 0\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers several withdrawals, a mixed list, an empty list and a list without any withdrawal.",
+      "zh": "覆盖多笔取款、混合列表、空列表，以及完全没有取款的列表。"
+    }
+  },
+  {
+    "id": "L13-052",
+    "chapter": "lecture13",
+    "topic": "built-ins",
+    "topicLabel": {
+      "en": "Python built-ins",
+      "zh": "Python内置函数"
+    },
+    "difficulty": 2,
+    "type": "code",
+    "title": {
+      "en": "Count occurrences with get",
+      "zh": "用get统计出现次数"
+    },
+    "prompt": {
+      "en": "Write count_occurrences(items) returning a dictionary that maps every item to its number of occurrences. Use counts.get(item, 0) + 1 so that a missing key does not raise KeyError.",
+      "zh": "编写 count_occurrences(items)，返回把每个元素映射到出现次数的字典。使用 counts.get(item, 0) + 1，使缺失的键不会引发 KeyError。"
+    },
+    "explanation": {
+      "en": "The get pattern supplies a default of 0 for a key that is not yet in the dictionary, so the very first occurrence can already be stored as 1. A dictionary is the natural structure for count-per-category, and its insertion order follows the order of first appearance. An empty list returns an empty dictionary, which is the boundary case that also proves no key was accidentally created.",
+      "zh": "get 模式为尚不存在的键提供默认值 0，所以元素第一次出现时就能直接存成 1。字典是“按类别计数”最自然的结构，它的插入顺序与首次出现的顺序一致。空列表返回空字典，这个边界情况也说明没有意外创建任何键。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 19",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def count_occurrences(items):\n    # Write your code here\n    pass\n",
+    "solution": "def count_occurrences(items):\n    counts = {}\n    for item in items:\n        counts[item] = counts.get(item, 0) + 1\n    return counts\n",
+    "tests": "assert count_occurrences([]) == {}\nassert count_occurrences([\"a\", \"b\", \"a\"]) == {\"a\": 2, \"b\": 1}\nassert count_occurrences([\"x\", \"x\", \"x\"]) == {\"x\": 3}\nassert count_occurrences([1, 2, 1]) == {1: 2, 2: 1}\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers an empty list, repeated string items, one item repeated three times and integer items.",
+      "zh": "覆盖空列表、重复的字符串元素、同一元素重复三次，以及整数元素。"
+    }
+  },
+  {
+    "id": "L13-053",
+    "chapter": "lecture13",
+    "topic": "built-ins",
+    "topicLabel": {
+      "en": "Python built-ins",
+      "zh": "Python内置函数"
+    },
+    "difficulty": 2,
+    "type": "code",
+    "title": {
+      "en": "Any large order",
+      "zh": "是否存在大额订单"
+    },
+    "prompt": {
+      "en": "orders is a list of dictionaries with an \"amount\" key. Write has_large_order(orders, limit) returning True when at least one amount is strictly greater than limit, using any().",
+      "zh": "orders 是一个字典列表，每个字典都有 \"amount\" 键。编写 has_large_order(orders, limit)，使用 any()，当至少有一个金额严格大于 limit 时返回 True。"
+    },
+    "explanation": {
+      "en": "This is the search pattern expressed with any(): the generator checks each order and stops as soon as one amount is above the limit, so no unnecessary work is done. The comparison is strict, so an amount equal to the limit does not count. An empty list has no large order, and any() correctly returns False without a separate special case.",
+      "zh": "这是用 any() 表达的查找模式：生成器逐个检查订单，一旦有金额超过阈值就立即停下，不做多余的工作。比较是严格的，所以金额恰好等于阈值不算。空列表没有大额订单，any() 会直接正确返回 False，不需要额外特判。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 27",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def has_large_order(orders, limit):\n    # Write your code here\n    pass\n",
+    "solution": "def has_large_order(orders, limit):\n    return any(order[\"amount\"] > limit for order in orders)\n",
+    "tests": "assert has_large_order([{\"amount\": 1200}], 1000) is True\nassert has_large_order([{\"amount\": 800}, {\"amount\": 450}], 1000) is False\nassert has_large_order([], 1000) is False\nassert has_large_order([{\"amount\": 1000}], 1000) is False\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a matching order, a list with no match, an empty list and the exact-limit boundary.",
+      "zh": "覆盖存在匹配订单、完全没有匹配、空列表，以及恰好等于阈值的边界。"
+    }
+  },
+  {
+    "id": "L13-054",
+    "chapter": "lecture13",
+    "topic": "built-ins",
+    "topicLabel": {
+      "en": "Python built-ins",
+      "zh": "Python内置函数"
+    },
+    "difficulty": 3,
+    "type": "code",
+    "title": {
+      "en": "Three largest values",
+      "zh": "最大的三个值"
+    },
+    "prompt": {
+      "en": "Write top_three(values) returning up to three largest values in descending order, using sorted(). Keep duplicates, return [] for an empty list, and return all values when there are fewer than three.",
+      "zh": "编写 top_three(values)，使用 sorted() 返回最多三个最大值，按从大到小排列。保留重复值；空列表返回 []；不足三个时返回全部值。"
+    },
+    "explanation": {
+      "en": "sorted(values, reverse=True)[:3] expresses \"largest first, then take at most three\": the slice automatically copes with an empty list and with lists that have fewer than three values. Duplicates must stay because each occurrence is a separate value, so converting to a set would silently drop information. The built-in sorted returns a new list, so the argument is not modified.",
+      "zh": "sorted(values, reverse=True)[:3] 表达了“先降序排列，再取至多三个”：切片自动处理空列表和不足三个值的情况。重复值必须保留，因为每次出现都是独立的数值，转成集合会悄悄丢掉信息。内置的 sorted 返回新列表，因此不会修改传入的参数。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 27",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def top_three(values):\n    # Write your code here\n    pass\n",
+    "solution": "def top_three(values):\n    return sorted(values, reverse=True)[:3]\n",
+    "tests": "assert top_three([]) == []\nassert top_three([1]) == [1]\nassert top_three([3, 9, 2, 7, 5]) == [9, 7, 5]\nassert top_three([5, 5, 3]) == [5, 5, 3]\nassert top_three([1, 2, 3, 4]) == [4, 3, 2]\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers an empty list, one value, a normal ranking, duplicates and more than three values.",
+      "zh": "覆盖空列表、单个值、普通排名、重复值，以及超过三个值的情况。"
+    }
+  },
+  {
+    "id": "L13-055",
+    "chapter": "lecture13",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated practice",
+      "zh": "综合应用"
+    },
+    "difficulty": 1,
+    "type": "code",
+    "title": {
+      "en": "Discount amount",
+      "zh": "折扣金额"
+    },
+    "prompt": {
+      "en": "The invoice gives a 5% discount on the net total when it is more than 500 €. Write discount_amount(net) returning the discount rounded to 2 decimals, or 0 when net is 500 or less.",
+      "zh": "当净额大于 500 欧元时，发票会给出 5% 的折扣。编写 discount_amount(net)，返回四舍五入到 2 位小数的折扣金额；净额小于等于 500 时返回 0。"
+    },
+    "explanation": {
+      "en": "The discount is a separate leaf function in the invoice decomposition, so it can be tested on its own: the rule is strictly more than 500, and the amount is net times 0.05 rounded to cents. A net total of exactly 500 must return 0, which is the boundary that a careless >= would break. The returned amount is used before VAT is computed, so keeping it separate also keeps the tax code readable.",
+      "zh": "折扣是发票分解中独立的叶子函数，可以单独测试：规则是严格大于 500，金额是净额乘以 0.05 再四舍五入到分。净额恰好 500 必须返回 0，这是粗心的 >= 会破坏的边界。折扣金额在计算增值税之前使用，把它独立出来也让税务部分的代码更清晰。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 34",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def discount_amount(net):\n    # Write your code here\n    pass\n",
+    "solution": "def discount_amount(net):\n    if net > 500:\n        return round(net * 0.05, 2)\n    return 0\n",
+    "tests": "assert discount_amount(582) == 29.1\nassert discount_amount(500) == 0\nassert discount_amount(1000) == 50.0\nassert discount_amount(499.99) == 0\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the lecture net total, the exact boundary of 500, a round number and a value just below the limit.",
+      "zh": "覆盖讲义中的净额、恰好 500 的边界、整数金额，以及略低于阈值的值。"
+    }
+  },
+  {
+    "id": "L13-056",
+    "chapter": "lecture13",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated practice",
+      "zh": "综合应用"
+    },
+    "difficulty": 2,
+    "type": "code",
+    "title": {
+      "en": "VAT of an order",
+      "zh": "订单增值税"
+    },
+    "prompt": {
+      "en": "Using the setup data, write order_vat(order, products) returning the total VAT of the order, rounded to 2 decimals. If the net total is above 500, the 5% discount applies first and the VAT is computed on the discounted line amounts; use the VAT_RATES dictionary from the setup. Return 0 for an empty order.",
+      "zh": "使用 setup 中的数据编写 order_vat(order, products)，返回订单的增值税总额，四舍五入到 2 位小数。若净额大于 500，先应用 5% 折扣，增值税按折后各行金额计算；税率使用 setup 中的 VAT_RATES。空订单返回 0。"
+    },
+    "explanation": {
+      "en": "The function composes three sub-problems: compute the net total to decide the discount, add quantity times unit price times (1 - discount) times the category rate for every line, and round to cents at the end. The discount must be applied before VAT, which is the rule most often reversed; applying it only to the net would overstate the tax. An empty order has no lines, so the loop adds nothing and the result is 0.",
+      "zh": "这个函数组合了三个子问题：先算净额以决定折扣，再对每一行累加“数量 × 单价 × (1-折扣) × 对应税率”，最后四舍五入到分。折扣必须在增值税之前应用，这条规则最常被弄反；只对净额打折会让税额偏高。空订单没有任何行，循环不加任何东西，结果就是 0。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 35",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def order_vat(order, products):\n    # Write your code here\n    pass\n",
+    "solution": "def order_vat(order, products):\n    net = 0\n    for product, quantity in order.items():\n        net += quantity * products[product][0]\n    discount = 0.05 if net > 500 else 0\n    vat = 0\n    for product, quantity in order.items():\n        unit_price, category = products[product]\n        vat += quantity * unit_price * (1 - discount) * VAT_RATES[category]\n    return round(vat, 2)\n",
+    "tests": "assert order_vat(order, products) == 109.27\nassert order_vat({}, products) == 0\nassert order_vat({\"Pen\": 10}, products) == 2.52\nassert order_vat({\"Coffee\": 5}, products) == 5.40\n",
+    "setup": "products = {\"Paper\": (4.50, \"standard\"),\n            \"Pen\": (1.20, \"standard\"),\n            \"Coffee\": (12.00, \"reduced\"),\n            \"Desk chair\": (149.00, \"standard\")}\n\norder = {\"Paper\": 10, \"Pen\": 25, \"Coffee\": 5, \"Desk chair\": 3}\n\nVAT_RATES = {\"reduced\": 0.09, \"standard\": 0.21}\n",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the lecture order above the discount limit, an empty order, a small standard-rate order and a reduced-rate order.",
+      "zh": "覆盖超过折扣线的讲义订单、空订单、小型标准税率订单，以及优惠税率订单。"
+    }
+  },
+  {
+    "id": "L13-057",
+    "chapter": "lecture13",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated practice",
+      "zh": "综合应用"
+    },
+    "difficulty": 2,
+    "type": "code",
+    "title": {
+      "en": "Invoice total",
+      "zh": "发票总计"
+    },
+    "prompt": {
+      "en": "Using the setup data, write invoice_total(order, products) returning the final amount the customer pays: the net total, reduced by the 5% discount when the net total is above 500, plus the VAT computed on the discounted lines. Round to 2 decimals and return 0 for an empty order.",
+      "zh": "使用 setup 中的数据编写 invoice_total(order, products)，返回顾客最终支付的金额：净额在大于 500 时先打 5% 折扣，再加上按折后各行金额计算的增值税。结果四舍五入到 2 位小数；空订单返回 0。"
+    },
+    "explanation": {
+      "en": "The final amount combines the two sub-problems of the invoice: the discounted net, which is net times (1 - discount), and the VAT, which is added on top of it. For the lecture order this reproduces 662.17, so the discount is applied once to the net and once inside each VAT line, never twice. Forgetting the discount on the VAT lines or adding the full VAT rate to the raw net are the usual errors; an empty order yields 0.",
+      "zh": "最终金额组合了发票的两个子问题：折后净额（净额 × (1-折扣)）与在其上追加的增值税。对讲义订单计算结果正是 662.17，说明折扣对净额应用了一次、也在每一行增值税里各应用了一次，但绝不重复两次。常见错误是增值税行忘了折扣，或对原始净额直接加税率；空订单结果为 0。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 32",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def invoice_total(order, products):\n    # Write your code here\n    pass\n",
+    "solution": "def invoice_total(order, products):\n    net = 0\n    for product, quantity in order.items():\n        net += quantity * products[product][0]\n    discount = 0.05 if net > 500 else 0\n    vat = 0\n    for product, quantity in order.items():\n        unit_price, category = products[product]\n        vat += quantity * unit_price * (1 - discount) * VAT_RATES[category]\n    return round(net * (1 - discount) + vat, 2)\n",
+    "tests": "assert invoice_total(order, products) == 662.17\nassert invoice_total({}, products) == 0\nassert invoice_total({\"Pen\": 10}, products) == 14.52\nassert invoice_total({\"Coffee\": 2}, products) == 26.16\n",
+    "setup": "products = {\"Paper\": (4.50, \"standard\"),\n            \"Pen\": (1.20, \"standard\"),\n            \"Coffee\": (12.00, \"reduced\"),\n            \"Desk chair\": (149.00, \"standard\")}\n\norder = {\"Paper\": 10, \"Pen\": 25, \"Coffee\": 5, \"Desk chair\": 3}\n\nVAT_RATES = {\"reduced\": 0.09, \"standard\": 0.21}\n",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the lecture total with discount, an empty order, a small standard-rate order and a reduced-rate order.",
+      "zh": "覆盖带折扣的讲义总计、空订单、小型标准税率订单，以及优惠税率订单。"
+    }
+  },
+  {
+    "id": "L13-058",
+    "chapter": "lecture13",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated practice",
+      "zh": "综合应用"
+    },
+    "difficulty": 2,
+    "type": "code",
+    "title": {
+      "en": "First negative index",
+      "zh": "首个负余额下标"
+    },
+    "prompt": {
+      "en": "Write first_negative_index(transactions) returning the index (0-based) of the transaction after which the running balance becomes negative for the first time. Return None when the balance never becomes negative. Start with a balance of 0.",
+      "zh": "编写 first_negative_index(transactions)，返回运行余额第一次变成负数时对应交易的下标（从 0 开始）。余额从未变成负数时返回 None。初始余额为 0。"
+    },
+    "explanation": {
+      "en": "The function combines the running-total and search patterns: it updates the balance transaction by transaction and returns the current index as soon as the balance drops below zero. Returning inside the loop stops the search early, which is the point of the search pattern; if the loop finishes, None signals that the balance stayed non-negative. An empty list therefore returns None, while a first transaction that is already negative returns 0.",
+      "zh": "这个函数结合了累计运行总额与查找两种模式：逐笔更新余额，一旦余额小于 0 就立即返回当前下标。在循环里 return 会提前结束查找，这正是查找模式的意义；如果循环正常结束，就用 None 表示余额从未为负。因此空列表返回 None，而第一笔就是负数时返回 0。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 39",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def first_negative_index(transactions):\n    # Write your code here\n    pass\n",
+    "solution": "def first_negative_index(transactions):\n    balance = 0\n    for index, amount in enumerate(transactions):\n        balance += amount\n        if balance < 0:\n            return index\n    return None\n",
+    "tests": "transactions = [2500, -800, -45.50, -1200, 300, -20, -950, 1500, -60]\nassert first_negative_index(transactions) == 6\nassert first_negative_index([]) is None\nassert first_negative_index([100, -150]) == 1\nassert first_negative_index([-1]) == 0\nassert first_negative_index([10, 20]) is None\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a long transaction list, an empty list, a negative index in the middle, a negative first transaction and a list that never goes negative.",
+      "zh": "覆盖较长交易列表、空列表、中间变为负、第一笔就是负，以及从未为负的列表。"
+    }
+  },
+  {
+    "id": "L13-059",
+    "chapter": "lecture13",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated practice",
+      "zh": "综合应用"
+    },
+    "difficulty": 3,
+    "type": "code",
+    "title": {
+      "en": "Transaction summary",
+      "zh": "交易汇总"
+    },
+    "prompt": {
+      "en": "Using the transactions list from the setup, write transaction_summary(transactions) returning a dictionary with five keys: \"deposits\" (sum of positive amounts), \"withdrawals\" (number of negative amounts), \"largest_withdrawal\" (largest withdrawal as a positive amount, 0 if none), \"balances\" (running balance after each transaction, rounded to 2 decimals) and \"first_negative\" (0-based index of the first negative balance, or None).",
+      "zh": "使用 setup 中的 transactions 列表编写 transaction_summary(transactions)，返回包含五个键的字典：\"deposits\"（正数金额之和）、\"withdrawals\"（负数金额的个数）、\"largest_withdrawal\"（最大取款的正数金额，没有取款时为 0）、\"balances\"（每笔交易后的运行余额，保留 2 位小数）、\"first_negative\"（首个负余额的下标，从 0 开始；没有则为 None）。"
+    },
+    "explanation": {
+      "en": "The summary shows that a bigger problem is just a combination of the lecture patterns: filter + accumulate for deposits, count for withdrawals, minimum for the largest withdrawal, running total for the balances and search for the first negative balance. Each part handles its own edge case, so a list without withdrawals gets 0 and an empty list gets empty balances and None. Keeping the same keys for every input makes the function easy to test and to reuse in a report.",
+      "zh": "这个汇总说明较大的问题不过是若干讲义模式的组合：存款用“过滤 + 累加”，取款数用计数，最大取款用求最小值，逐笔余额用累计运行总额，首个负余额用查找。每一步都处理自己的边界，所以没有取款时得到 0，空列表得到空余额列表和 None。无论输入如何都返回同一组键，让函数既好测试又便于在报表中复用。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 39",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def transaction_summary(transactions):\n    # Write your code here\n    pass\n",
+    "solution": "def transaction_summary(transactions):\n    deposits = 0\n    withdrawals = 0\n    largest_withdrawal = 0\n    balances = []\n    first_negative = None\n    balance = 0\n    for index, amount in enumerate(transactions):\n        if amount > 0:\n            deposits += amount\n        elif amount < 0:\n            withdrawals += 1\n            if largest_withdrawal == 0 or amount < largest_withdrawal:\n                largest_withdrawal = amount\n        balance += amount\n        balances.append(round(balance, 2))\n        if first_negative is None and balance < 0:\n            first_negative = index\n    return {\n        \"deposits\": deposits,\n        \"withdrawals\": withdrawals,\n        \"largest_withdrawal\": -largest_withdrawal,\n        \"balances\": balances,\n        \"first_negative\": first_negative,\n    }\n",
+    "tests": "summary = transaction_summary(transactions)\nassert summary[\"deposits\"] == 4300\nassert summary[\"withdrawals\"] == 6\nassert summary[\"largest_withdrawal\"] == 1200\nassert summary[\"balances\"] == [2500, 1700, 1654.5, 454.5, 754.5, 734.5, -215.5, 1284.5, 1224.5]\nassert summary[\"first_negative\"] == 6\nempty = transaction_summary([])\nassert empty == {\"deposits\": 0, \"withdrawals\": 0, \"largest_withdrawal\": 0, \"balances\": [], \"first_negative\": None}\n",
+    "setup": "transactions = [2500, -800, -45.50, -1200, 300, -20, -950, 1500, -60]\n",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the lecture transactions: deposit and withdrawal totals, the largest withdrawal, every running balance and the first negative index; the empty list checks all five keys at once.",
+      "zh": "覆盖讲义交易列表：存取款合计、最大取款、每一笔运行余额和首个负余额下标；空列表则一次性检查五个键。"
+    }
+  },
+  {
+    "id": "L13-060",
+    "chapter": "lecture13",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated practice",
+      "zh": "综合应用"
+    },
+    "difficulty": 3,
+    "type": "code",
+    "title": {
+      "en": "Word pipeline",
+      "zh": "词频统计流水线"
+    },
+    "prompt": {
+      "en": "Write the complete word-frequency program without setup code, as four functions with one task each: clean_text(reviews) joins the reviews into one lower-case string and removes the punctuation characters \".,!?;:\"; count_words(words, stop_words) returns word -> count while skipping stop words; most_frequent(counts) returns the most frequent (word, count) or (None, 0); most_frequent_word(reviews, stop_words) composes them and returns the (word, count) tuple.",
+      "zh": "不借助 setup，把完整的词频程序写成四个各司其职的函数：clean_text(reviews) 把评论合并为一个小写字符串并去掉标点 \".,!?;:\"；count_words(words, stop_words) 返回“单词→次数”并跳过停用词；most_frequent(counts) 返回出现最多的 (word, count)，空字典返回 (None, 0)；most_frequent_word(reviews, stop_words) 组合它们并返回 (word, count) 元组。"
+    },
+    "explanation": {
+      "en": "This capstone mirrors the lecture's decomposition: four functions, each with one sentence of responsibility, and a main function that simply passes outputs to inputs. Splitting the text with the built-in text.split() avoids writing a useless word-splitting function, and stop words are filtered during counting so the maximum only sees meaningful words. Testing the helpers separately first is what makes the composed main function almost trivially correct.",
+      "zh": "这道综合题完整重现了讲义的分解方案：四个函数各有一句话的职责，主函数只负责把输出接到输入上。用内置的 text.split() 拆分文本，避免写一个没有意义的“拆词函数”；停用词在计数阶段就被过滤掉，因此求最大值时只会看到有意义的词。先把辅助函数分别测好，组合出来的主函数几乎自然正确。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 16",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def clean_text(reviews):\n    # Write your code here\n    pass\n\n\ndef count_words(words, stop_words):\n    # Write your code here\n    pass\n\n\ndef most_frequent(counts):\n    # Write your code here\n    pass\n\n\ndef most_frequent_word(reviews, stop_words):\n    # Write your code here\n    pass\n",
+    "solution": "def clean_text(reviews):\n    text = \" \".join(reviews).lower()\n    for character in \".,!?;:\":\n        text = text.replace(character, \"\")\n    return text\n\n\ndef count_words(words, stop_words):\n    counts = {}\n    for word in words:\n        if word not in stop_words:\n            counts[word] = counts.get(word, 0) + 1\n    return counts\n\n\ndef most_frequent(counts):\n    best_word = None\n    best_count = 0\n    for word in counts:\n        if counts[word] > best_count:\n            best_word = word\n            best_count = counts[word]\n    return (best_word, best_count)\n\n\ndef most_frequent_word(reviews, stop_words):\n    text = clean_text(reviews)\n    words = text.split()\n    counts = count_words(words, stop_words)\n    return most_frequent(counts)\n",
+    "tests": "assert most_frequent_word([\"Great product, fast delivery!\", \"Great quality.\"], {\"the\"}) == (\"great\", 2)\nassert most_frequent_word([], set()) == (None, 0)\nassert most_frequent_word([\"one two\"], {\"one\"}) == (\"two\", 1)\nassert most_frequent_word([\"Delivery, delivery! Delivery?\"], set()) == (\"delivery\", 3)\nassert clean_text([\"A, b!\", \"C?\"]) == \"a b c\"\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a repeated word, an empty review list, one review, a word repeated three times with different punctuation, and case/punctuation cleaning.",
+      "zh": "覆盖重复单词、空评论列表、单条评论、带不同标点重复三次的单词，以及大小写与标点清洗。"
+    }
+  }
+]

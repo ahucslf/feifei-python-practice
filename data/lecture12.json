@@ -1,0 +1,2839 @@
+[
+  {
+    "id": "L12-001",
+    "chapter": "lecture12",
+    "topic": "why-testing",
+    "topicLabel": {
+      "en": "Why test at all",
+      "zh": "为什么测试"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Tests that run after every change",
+      "zh": "改完代码就跑的测试"
+    },
+    "prompt": {
+      "en": "A developer changes one function in a larger program. What is the main purpose of having automated tests run after every change?",
+      "zh": "开发者修改了程序中的一个函数。每次修改后自动运行测试，主要目的是什么？"
+    },
+    "explanation": {
+      "en": "Automated tests are code that checks other code, and running them after a change quickly reveals regressions, i.e. functionality that used to work and now fails. Passing tests only show that the tested behaviour still holds, not that no bug exists anywhere, and tests never replace reading the code or make the program faster.",
+      "zh": "自动化测试是检查其他代码的代码。每次修改后重新运行，能快速发现回归：原本正常的功能被改坏了。测试全部通过只说明这些用例覆盖的行为没出问题，并不能证明程序到处都没有 bug，也不能代替读代码，更不会让程序跑得更快。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 2",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "To catch regressions: unintended breakage of behaviour that used to work",
+        "zh": "抓住回归：原本正常的行为被意外改坏"
+      },
+      {
+        "en": "To prove that the program contains no bugs at all",
+        "zh": "证明程序完全没有任何 bug"
+      },
+      {
+        "en": "To replace the need to read and understand the code",
+        "zh": "替代阅读和理解代码的需要"
+      },
+      {
+        "en": "To make the program run faster by checking the code first",
+        "zh": "先检查代码来让程序运行得更快"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "id": "L12-002",
+    "chapter": "lecture12",
+    "topic": "why-testing",
+    "topicLabel": {
+      "en": "Why test at all",
+      "zh": "为什么测试"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Hand checking versus automated tests",
+      "zh": "手查与自动化测试"
+    },
+    "prompt": {
+      "en": "A programmer calls a function by hand in the shell and checks a few outputs after each edit. Why is this manual approach a problem compared with automated tests?",
+      "zh": "程序员每次改完代码，都在 shell 里手动调用函数、看几个输出。与自动化测试相比，这种做法的问题在哪？"
+    },
+    "explanation": {
+      "en": "Manual testing can still find bugs, but it is slow and has to be repeated after every change, so people skip it and regressions slip through unnoticed. Automated tests store the checks as code that runs in seconds. The shell is a perfectly valid place to call a function, and the number of arguments has nothing to do with it.",
+      "zh": "手动测试也能发现 bug，但它慢，而且每次改动后都要重做一遍，现实中很容易被跳过，回归问题就漏掉了。自动化测试把检查写成代码，几秒钟就能重跑。在 shell 里调用函数完全合法，参数有几个也毫无关系。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 2",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Manual checking stops working once a function takes more than one argument",
+        "zh": "函数参数超过一个时，手动检查就无法进行"
+      },
+      {
+        "en": "Repeating the same checks by hand is slow and easily forgotten, while tests rerun in seconds",
+        "zh": "同样的检查手工重复很慢、容易漏，而测试几秒就能重跑"
+      },
+      {
+        "en": "Manual checks produce different Python results from automated checks",
+        "zh": "手动检查得到的 Python 结果和自动检查不同"
+      },
+      {
+        "en": "A function cannot be called from the shell, so the manual checks never really run",
+        "zh": "函数无法在 shell 中调用，所以手动检查其实没执行"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "id": "L12-003",
+    "chapter": "lecture12",
+    "topic": "why-testing",
+    "topicLabel": {
+      "en": "Why test at all",
+      "zh": "为什么测试"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Classifying a unit test",
+      "zh": "判断单元测试"
+    },
+    "prompt": {
+      "en": "Which of the following is a unit test?",
+      "zh": "下面哪一项属于单元测试？"
+    },
+    "explanation": {
+      "en": "A unit test exercises the smallest unit — a single function or method — in isolation and compares the actual result with the expected one; checking that shipping_costs raises ValueError for -10 is exactly that. Whole-application user flows are system (end-to-end) tests, and combining file reading with report computation crosses several units, which makes it an integration test.",
+      "zh": "单元测试隔离地测试最小单位——单个函数或方法——并把实际结果与预期结果比较；检查 shipping_costs(-10) 是否抛出 ValueError 正是单元测试。站在用户角度走完整应用流程属于系统（端到端）测试；把读文件、算报表、写回组合在一起跨越多个单元，属于集成测试。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 3",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Reading a CSV file, computing a report and writing the report back, all in one test",
+        "zh": "在同一个测试里读取 CSV、计算报表再写回文件"
+      },
+      {
+        "en": "Starting the whole application and checking that the home page loads",
+        "zh": "启动整个应用并检查首页能否打开"
+      },
+      {
+        "en": "Calling shipping_costs(-10) and checking that it raises ValueError",
+        "zh": "调用 shipping_costs(-10)，并检查它是否抛出 ValueError"
+      },
+      {
+        "en": "Opening the shop website, adding an item and completing checkout as a user would",
+        "zh": "像用户一样打开购物网站、添加商品并完成结账"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "id": "L12-004",
+    "chapter": "lecture12",
+    "topic": "why-testing",
+    "topicLabel": {
+      "en": "Why test at all",
+      "zh": "为什么测试"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Tests double as documentation",
+      "zh": "测试也是文档"
+    },
+    "prompt": {
+      "en": "Besides finding bugs, what do tests provide for a function like gross_price(net_price, vat_rate=0.21)?",
+      "zh": "除了发现 bug，测试还能为 gross_price(net_price, vat_rate=0.21) 这样的函数提供什么？"
+    },
+    "explanation": {
+      "en": "A test pins down concrete inputs and expected outputs, so reading it shows the intended usage and contract of the function; that is why tests are called executable documentation. Tests do not replace clear signatures, they often do have to change when requirements change, and assertions living in a test file do not affect the speed of the function under test.",
+      "zh": "测试把具体输入和预期输出固定下来，读测试就能明白函数该怎么用、应该返回什么，因此被称为可执行的文档。测试不能替代清晰的函数签名；需求变化时测试常常也要跟着改；测试文件里的断言也不会让被测函数变快。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 2",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "They make the type hints in the function signature unnecessary",
+        "zh": "它们让函数签名里的类型标注变得多余"
+      },
+      {
+        "en": "They guarantee that new requirements can be added without changing any test",
+        "zh": "它们保证新增需求时完全不用修改测试"
+      },
+      {
+        "en": "They speed up the function because assertions run inside it",
+        "zh": "因为断言在函数内部运行，所以函数会变快"
+      },
+      {
+        "en": "They show how the function is meant to be called and what it should return, acting as executable documentation",
+        "zh": "展示函数应该怎样调用、应该返回什么，相当于可执行的文档"
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "id": "L12-005",
+    "chapter": "lecture12",
+    "topic": "why-testing",
+    "topicLabel": {
+      "en": "Why test at all",
+      "zh": "为什么测试"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Testing never proves correctness",
+      "zh": "测试无法证明完美"
+    },
+    "prompt": {
+      "en": "Dijkstra wrote that program testing can show the presence of bugs but never their absence. What follows for your own test suite?",
+      "zh": "Dijkstra 说过：程序测试能证明 bug 的存在，却永远不能证明 bug 不存在。这对你自己的测试套件意味着什么？"
+    },
+    "explanation": {
+      "en": "A test suite checks finitely many inputs, so it can expose bugs but cannot cover every possible input; passing tests therefore raise confidence rather than prove correctness. The quote argues for thoughtful test selection plus techniques such as code review, not that testing is useless or that tests only matter when exhaustive.",
+      "zh": "测试套件只能检查有限多个输入，能暴露 bug，却不可能覆盖所有输入，所以全部通过只是提高信心，而不是证明正确性。这句话是在强调要认真挑选用例并结合代码审查等手段，而不是说测试没有价值，也不是说必须穷尽才有意义。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 2",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Passing tests increase confidence but do not prove the code is correct for all inputs",
+        "zh": "测试通过会提高信心，但不能证明代码对所有输入都正确"
+      },
+      {
+        "en": "Once every test passes, the program is proven to be free of bugs",
+        "zh": "只要所有测试都通过，程序就被证明没有 bug"
+      },
+      {
+        "en": "Tests are only useful when they can be exhaustive",
+        "zh": "只有能够穷尽所有输入的测试才有用"
+      },
+      {
+        "en": "The quote means automated tests are worthless compared with manual review",
+        "zh": "这句话说明自动化测试比人工审查更没价值"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "id": "L12-006",
+    "chapter": "lecture12",
+    "topic": "test-cases",
+    "topicLabel": {
+      "en": "Choosing test cases",
+      "zh": "测试用例设计"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Arrange, act, assert",
+      "zh": "准备、执行、断言"
+    },
+    "prompt": {
+      "en": "A test follows the Arrange–Act–Assert structure:\n```python\ndef test_gross_price():\n    price = 100\n    result = gross_price(price)\n    assert result == 121.0\n```\nWhich line is the Act step?",
+      "zh": "一个测试遵循 Arrange–Act–Assert 结构：\n```python\ndef test_gross_price():\n    price = 100\n    result = gross_price(price)\n    assert result == 121.0\n```\n哪一行是 Act（执行）步骤？"
+    },
+    "explanation": {
+      "en": "Arrange prepares the input data (`price = 100`), Act calls the unit under test (`result = gross_price(price)`), and Assert checks the expected output (`assert result == 121.0`). A common mix-up is treating the assert as the Act step: the assertion does not call the function, it only inspects the value that the call returned.",
+      "zh": "Arrange 准备输入数据（price = 100），Act 调用被测单元（result = gross_price(price)），Assert 检查预期输出（assert result == 121.0）。常见误区是把 assert 当成 Act：断言并不调用函数，它只是检查调用返回的值。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 4",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "price = 100",
+        "zh": "price = 100"
+      },
+      {
+        "en": "result = gross_price(price)",
+        "zh": "result = gross_price(price)"
+      },
+      {
+        "en": "assert result == 121.0",
+        "zh": "assert result == 121.0"
+      },
+      {
+        "en": "def test_gross_price():",
+        "zh": "def test_gross_price():"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "id": "L12-007",
+    "chapter": "lecture12",
+    "topic": "test-cases",
+    "topicLabel": {
+      "en": "Choosing test cases",
+      "zh": "测试用例设计"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Where expected values come from",
+      "zh": "预期值从哪里来"
+    },
+    "prompt": {
+      "en": "When writing a unit test for a new function, where should the expected output come from?",
+      "zh": "为新函数编写单元测试时，预期结果应该从哪里来？"
+    },
+    "explanation": {
+      "en": "The expected value must be independent of the implementation; otherwise a wrong function defines its own correct answer and the test always passes. Copying the output makes the test circular, while a size limit or another generated version is neither a specification nor independent evidence.",
+      "zh": "预期值必须独立于实现，否则错误函数会自己定义“正确答案”，测试就永远通过。直接复制输出会让测试变成循环论证；最大返回值、另一份 LLM 生成的版本既不是规格说明，也不是独立证据。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 4",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "From the largest value the function is able to return",
+        "zh": "取自函数可能返回的最大值"
+      },
+      {
+        "en": "From a second LLM-generated version of the same function",
+        "zh": "取自同一函数的另一份 LLM 生成版本"
+      },
+      {
+        "en": "From the specification or a hand calculation, decided before looking at the result",
+        "zh": "来自规格说明或手工计算，并且在看函数结果之前就确定"
+      },
+      {
+        "en": "From running the function once and copying whatever it returned",
+        "zh": "运行一次函数，把它返回的内容直接复制过来"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "id": "L12-008",
+    "chapter": "lecture12",
+    "topic": "test-cases",
+    "topicLabel": {
+      "en": "Choosing test cases",
+      "zh": "测试用例设计"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Boundary cases for free shipping",
+      "zh": "包邮边界的测试值"
+    },
+    "prompt": {
+      "en": "An order ships for 4.95 EUR below 50 EUR and for free at 50 EUR or more. Which set of test values best covers the boundary between those two rules?",
+      "zh": "订单低于 50 欧元运费 4.95 欧，达到 50 欧元则包邮。哪组测试值最能覆盖这两条规则的边界？"
+    },
+    "explanation": {
+      "en": "A boundary lies where the condition changes, so the smallest value on each side — 49.99 and 50 — exposes an off-by-one such as `<` written instead of `<=`. Values such as 25 and 75 stay comfortably inside their equivalence classes and would not reveal that bug, and 50 with 120 exercises only the free-shipping side of the rule.",
+      "zh": "边界是条件发生改变的地方，所以应取两侧最小的代表值 49.99 和 50，才能暴露把 `<` 写成 `<=` 这类差一错误。25 和 75 都深在各自的等价类内部，发现不了这种 bug；50 和 120 只覆盖了包邮一侧，没有覆盖付费一侧的边界。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 7",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "25 and 75",
+        "zh": "25 与 75"
+      },
+      {
+        "en": "0 and 4.95",
+        "zh": "0 与 4.95"
+      },
+      {
+        "en": "50 and 120",
+        "zh": "50 与 120"
+      },
+      {
+        "en": "49.99 and 50",
+        "zh": "49.99 与 50"
+      }
+    ],
+    "answer": 3,
+    "verification": "def shipping_costs(order_value):\n    if order_value < 0:\n        raise ValueError(\"The order value must not be negative.\")\n    if order_value < 50:\n        return 4.95\n    return 0\nassert shipping_costs(49.99) == 4.95\nassert shipping_costs(50) == 0\n"
+  },
+  {
+    "id": "L12-009",
+    "chapter": "lecture12",
+    "topic": "test-cases",
+    "topicLabel": {
+      "en": "Choosing test cases",
+      "zh": "测试用例设计"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "A test for invalid input",
+      "zh": "错误输入的测试"
+    },
+    "prompt": {
+      "en": "A unittest test contains:\n```python\ndef test_negative_order_value_raises_error(self):\n    with self.assertRaises(ValueError):\n        shipping_costs(-10)\n```\nWhat does this test check?",
+      "zh": "一个 unittest 测试包含：\n```python\ndef test_negative_order_value_raises_error(self):\n    with self.assertRaises(ValueError):\n        shipping_costs(-10)\n```\n这个测试检查的是什么？"
+    },
+    "explanation": {
+      "en": "The assertRaises context passes only if the call inside the with block raises the expected exception; the return value is never inspected because the call must fail. Returning a value, silently returning 4.95, or only printing an error message would all make this test fail, because no ValueError would be raised.",
+      "zh": "assertRaises 上下文只有在 with 块内的调用抛出指定异常时才通过；调用必须失败，所以根本不会检查返回值。如果函数返回一个值、悄悄返回 4.95，或者只打印错误信息，都不会抛出 ValueError，这个测试就会失败。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 13",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "That shipping_costs raises ValueError instead of returning a value for a negative order",
+        "zh": "订单值为负时，shipping_costs 抛出 ValueError 而不是返回某个值"
+      },
+      {
+        "en": "That shipping_costs(-10) returns the value -10",
+        "zh": "shipping_costs(-10) 返回 -10"
+      },
+      {
+        "en": "That negative order values are ignored and 4.95 is returned",
+        "zh": "负数订单被忽略，函数返回 4.95"
+      },
+      {
+        "en": "That shipping_costs prints an error message for -10",
+        "zh": "shipping_costs 为 -10 打印一条错误信息"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "id": "L12-010",
+    "chapter": "lecture12",
+    "topic": "test-cases",
+    "topicLabel": {
+      "en": "Choosing test cases",
+      "zh": "测试用例设计"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Which test catches the mutation",
+      "zh": "哪个测试能抓住改动"
+    },
+    "prompt": {
+      "en": "shipping_costs returns 4.95 below 50 EUR and 0 at 50 EUR or more. Its test class contains:\n```python\nassert shipping_costs(25) == 4.95\nassert shipping_costs(49.99) == 4.95\nassert shipping_costs(50) == 0\nassert shipping_costs(120) == 0\n```\nSomeone changes the comparison to `<= 50`. Which assertion fails first?",
+      "zh": "shipping_costs 在低于 50 欧元时返回 4.95，达到 50 欧元时返回 0。它的测试类里有：\n```python\nassert shipping_costs(25) == 4.95\nassert shipping_costs(49.99) == 4.95\nassert shipping_costs(50) == 0\nassert shipping_costs(120) == 0\n```\n有人把比较条件改成了 `<= 50`。哪条断言会先失败？"
+    },
+    "explanation": {
+      "en": "The mutation changes the condition at exactly 50: with `<= 50`, an order value of 50 returns 4.95, so the boundary assertion fails while 25 and 49.99 still behave as before. Values above 50 are still greater than 50, so 120 is unchanged; that is why tests need boundary values and not only typical ones.",
+      "zh": "这个改动恰好改变了 50 处的判断：条件变成 `<= 50` 后，订单值 50 会返回 4.95，所以边界断言失败，而 25 和 49.99 的行为不变。大于 50 的值仍然大于 50，所以 120 也不受影响；这正是必须测边界、不能只测典型值的原因。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 15",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "None of them, because changing < to <= only affects values below 50",
+        "zh": "一条都不会失败，把 < 改成 <= 只影响小于 50 的值"
+      },
+      {
+        "en": "shipping_costs(50) == 0, because 50 now falls into the paid branch",
+        "zh": "shipping_costs(50) == 0，因为 50 现在落入了收费分支"
+      },
+      {
+        "en": "shipping_costs(25) == 4.95, because the whole function now always returns 4.95",
+        "zh": "shipping_costs(25) == 4.95，因为整个函数现在总是返回 4.95"
+      },
+      {
+        "en": "shipping_costs(120) == 0, because values above 50 also become paid",
+        "zh": "shipping_costs(120) == 0，因为大于 50 的值也变成收费了"
+      }
+    ],
+    "answer": 1,
+    "verification": "def shipping_costs(order_value):\n    if order_value < 0:\n        raise ValueError(\"The order value must not be negative.\")\n    if order_value <= 50:\n        return 4.95\n    return 0\nassert shipping_costs(25) == 4.95\nassert shipping_costs(49.99) == 4.95\nassert shipping_costs(50) == 4.95\nassert shipping_costs(120) == 0\n"
+  },
+  {
+    "id": "L12-011",
+    "chapter": "lecture12",
+    "topic": "assert-basics",
+    "topicLabel": {
+      "en": "Assertions & unit tests",
+      "zh": "断言与单元测试"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Assertions that pass stay silent",
+      "zh": "断言通过时不输出"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\ndef gross_price(net_price, vat_rate=0.21):\n    return round(net_price * (1 + vat_rate), 2)\n\nprint(\"checking\")\nassert gross_price(100) == 121.0\nassert gross_price(100, 0.09) == 109.0\nprint(\"done\")\n```",
+      "zh": "下面代码输出什么？\n```python\ndef gross_price(net_price, vat_rate=0.21):\n    return round(net_price * (1 + vat_rate), 2)\n\nprint(\"checking\")\nassert gross_price(100) == 121.0\nassert gross_price(100, 0.09) == 109.0\nprint(\"done\")\n```"
+    },
+    "explanation": {
+      "en": "A passing assert returns None and prints nothing; the function itself only returns numbers and the test never prints them. Only the two explicit print calls produce output, and no AssertionError is raised because both comparisons are true, so the failure branch is never entered.",
+      "zh": "通过的 assert 返回 None，不打印任何内容；函数本身也只返回数值，测试并没有把它们打印出来。所以输出里只有两处显式的 print；两个比较都为真，不会进入失败分支，因此也不会抛出 AssertionError。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "checking\ndone\nTrue",
+        "zh": "checking\ndone\nTrue"
+      },
+      {
+        "en": "checking\ndone\nAssertionError",
+        "zh": "checking\ndone\nAssertionError"
+      },
+      {
+        "en": "checking\ndone",
+        "zh": "checking\ndone"
+      },
+      {
+        "en": "checking\n121.0\n109.0\ndone",
+        "zh": "checking\n121.0\n109.0\ndone"
+      }
+    ],
+    "answer": 2,
+    "verification": "import contextlib, io\nsource = 'def gross_price(net_price, vat_rate=0.21):\\n    return round(net_price * (1 + vat_rate), 2)\\n\\nprint(\"checking\")\\nassert gross_price(100) == 121.0\\nassert gross_price(100, 0.09) == 109.0\\nprint(\"done\")\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == 'checking\\ndone\\n'\n"
+  },
+  {
+    "id": "L12-012",
+    "chapter": "lecture12",
+    "topic": "assert-basics",
+    "topicLabel": {
+      "en": "Assertions & unit tests",
+      "zh": "断言与单元测试"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "What a failed assert raises",
+      "zh": "断言失败抛什么"
+    },
+    "prompt": {
+      "en": "The statement `assert shipping_costs(0) == 4.95` is executed while shipping_costs(0) returns 0. What happens?",
+      "zh": "当 shipping_costs(0) 返回 0 时，执行语句 `assert shipping_costs(0) == 4.95` 会发生什么？"
+    },
+    "explanation": {
+      "en": "`assert` evaluates the condition and raises AssertionError when it is false; that exception ends the current test method, so the following statements do not execute. `assert` does not return a value and does not print; the test runner reports the failure afterwards.",
+      "zh": "`assert` 会计算条件，条件为假时抛出 AssertionError；这个异常结束当前测试方法，后面的语句不再执行。`assert` 不返回任何值、也不打印，失败信息由测试运行器之后统一报告。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 4",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "The program prints the wrong value and continues normally",
+        "zh": "程序打印出错误的值，然后正常继续"
+      },
+      {
+        "en": "A SyntaxError is raised when the file is loaded",
+        "zh": "文件加载时就抛出 SyntaxError"
+      },
+      {
+        "en": "The assert returns False and the following line still runs",
+        "zh": "assert 返回 False，后面的语句继续执行"
+      },
+      {
+        "en": "An AssertionError is raised and the current test stops",
+        "zh": "抛出 AssertionError，当前测试停止"
+      }
+    ],
+    "answer": 3,
+    "verification": "source = 'assert 0 == 4.95'\ntry:\n    exec(source, {})\nexcept AssertionError:\n    pass\nelse:\n    raise AssertionError(\"expected AssertionError\")\n"
+  },
+  {
+    "id": "L12-013",
+    "chapter": "lecture12",
+    "topic": "assert-basics",
+    "topicLabel": {
+      "en": "Assertions & unit tests",
+      "zh": "断言与单元测试"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Printing is not returning",
+      "zh": "打印不等于返回"
+    },
+    "prompt": {
+      "en": "What happens here, and why?\n```python\ndef gross_price(net_price, vat_rate=0.21):\n    print(round(net_price * (1 + vat_rate), 2))\n\nassert gross_price(100) == 121.0\n```",
+      "zh": "下面代码会发生什么？为什么？\n```python\ndef gross_price(net_price, vat_rate=0.21):\n    print(round(net_price * (1 + vat_rate), 2))\n\nassert gross_price(100) == 121.0\n```"
+    },
+    "explanation": {
+      "en": "`print` writes text to the screen and returns None, so the function has no return value and `gross_price(100)` is None, which is not equal to 121.0. A function can display the right number and still be unusable in a test; the value has to be returned to the caller.",
+      "zh": "`print` 把文字写到屏幕并返回 None，所以这个函数没有返回值，`gross_price(100)` 就是 None，不等于 121.0。函数可能打印出正确数字却仍然无法被测：必须用 return 把值交给调用者。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "The assert fails, because the function prints 121.0 but returns None",
+        "zh": "断言失败，因为函数打印了 121.0，却返回 None"
+      },
+      {
+        "en": "The assert passes, because 121.0 was printed",
+        "zh": "断言通过，因为 121.0 被打印出来了"
+      },
+      {
+        "en": "A TypeError is raised because print returns a string",
+        "zh": "因为 print 返回字符串，所以抛出 TypeError"
+      },
+      {
+        "en": "The assert passes, because Python compares the printed text",
+        "zh": "断言通过，因为 Python 会拿打印出来的文本做比较"
+      }
+    ],
+    "answer": 0,
+    "verification": "def gross_price(net_price, vat_rate=0.21):\n    print(round(net_price * (1 + vat_rate), 2))\nassert gross_price(100) is None\n"
+  },
+  {
+    "id": "L12-014",
+    "chapter": "lecture12",
+    "topic": "assert-basics",
+    "topicLabel": {
+      "en": "Assertions & unit tests",
+      "zh": "断言与单元测试"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "One failure hides later checks",
+      "zh": "一次失败遮住后面检查"
+    },
+    "prompt": {
+      "en": "A test function contains:\n```python\ndef test_shipping_costs():\n    assert shipping_costs(0) == 4.95\n    assert shipping_costs(50) == 0\n```\nIf shipping_costs(0) wrongly returns 0, which statement about this test is true?",
+      "zh": "一个测试函数包含：\n```python\ndef test_shipping_costs():\n    assert shipping_costs(0) == 4.95\n    assert shipping_costs(50) == 0\n```\n如果 shipping_costs(0) 错误地返回 0，关于这个测试哪种说法正确？"
+    },
+    "explanation": {
+      "en": "A failed assert raises AssertionError immediately, so the current test method stops and the second check never runs; that is why different behaviours deserve separate test methods. Python executes statements from top to bottom, so the sizes of the values 0 and 50 are irrelevant to the order.",
+      "zh": "assert 失败会立刻抛出 AssertionError，当前测试方法就此结束，第二条检查根本不会执行；所以不同行为应该拆到不同测试方法里。Python 按从上到下的顺序执行语句，0 和 50 谁大与执行顺序毫无关系。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 4",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "The test reports a failure but still runs the second assertion before stopping",
+        "zh": "测试报告失败，但在停止前仍会执行第二条断言"
+      },
+      {
+        "en": "The first assertion fails and the second is never executed, so only one failure is reported",
+        "zh": "第一条断言失败，第二条根本不执行，所以只报告一个失败"
+      },
+      {
+        "en": "Both assertions fail and the report lists two failures",
+        "zh": "两条断言都失败，报告里列出两个失败"
+      },
+      {
+        "en": "The second assertion is checked first because 50 is larger than 0",
+        "zh": "因为 50 比 0 大，所以先检查第二条断言"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "id": "L12-015",
+    "chapter": "lecture12",
+    "topic": "assert-basics",
+    "topicLabel": {
+      "en": "Assertions & unit tests",
+      "zh": "断言与单元测试"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "The message after the comma",
+      "zh": "assert 后面的消息"
+    },
+    "prompt": {
+      "en": "What is the role of the string in `assert gross_price(100) == 121.0, \"gross price mismatch\"`?",
+      "zh": "`assert gross_price(100) == 121.0, \"gross price mismatch\"` 中这个字符串的作用是什么？"
+    },
+    "explanation": {
+      "en": "The expression after the comma is evaluated only when the assertion fails, and it then becomes the text of the AssertionError, which makes failures easier to understand. It is not printed on success, it is never compared with anything, and a passing assert does not return a value.",
+      "zh": "逗号后面的表达式只在断言失败时才被求值，并成为 AssertionError 的文字，让失败信息更容易理解。断言通过时它不会打印，也不会参与任何比较；断言通过时更不会返回它。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "It is the expected value that the assert compares against",
+        "zh": "它是 assert 用来比较的预期值"
+      },
+      {
+        "en": "It is returned by the assert statement when the condition is true",
+        "zh": "条件为真时，assert 语句把它返回"
+      },
+      {
+        "en": "It is the message shown in the AssertionError when the condition is false",
+        "zh": "条件为假时，它成为 AssertionError 中显示的消息"
+      },
+      {
+        "en": "It is printed every time the assertion is evaluated",
+        "zh": "每次执行断言时都会打印它"
+      }
+    ],
+    "answer": 2,
+    "verification": "try:\n    assert 1 == 2, \"gross price mismatch\"\nexcept AssertionError as exc:\n    assert str(exc) == \"gross price mismatch\"\n"
+  },
+  {
+    "id": "L12-016",
+    "chapter": "lecture12",
+    "topic": "assert-basics",
+    "topicLabel": {
+      "en": "Assertions & unit tests",
+      "zh": "断言与单元测试"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Tests that share mutable state",
+      "zh": "共享状态的测试"
+    },
+    "prompt": {
+      "en": "Two test functions modify the same module-level list `prices = []`: the first appends 10, the second asserts that `prices == []`. Running only the second test passes, but running the whole class fails. What is the problem?",
+      "zh": "两个测试函数都修改同一个模块级列表 `prices = []`：第一个测试往里追加 10，第二个测试断言 `prices == []`。只运行第二个测试能通过，运行整个测试类却失败。问题出在哪里？"
+    },
+    "explanation": {
+      "en": "A good unit test is independent and deterministic; mutating module-level data leaks state between tests, so the outcome depends on execution order. Tests should create their own data (for example in setUp) so that each one starts from the same known state, which makes single runs and full-suite runs agree.",
+      "zh": "好的单元测试要相互独立、结果确定；修改模块级数据会让状态在测试之间泄漏，结果取决于执行顺序。测试应自己创建数据（例如在 setUp 中），让每个测试从相同的已知状态开始，这样单独运行和整套运行的结果才一致。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 4",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "The assertion in the second test is logically wrong in every situation",
+        "zh": "第二个测试里的断言在任何情况下都逻辑错误"
+      },
+      {
+        "en": "Python runs the alphabetically last test first, which breaks the list",
+        "zh": "Python 先运行字母序靠后的测试，于是破坏了列表"
+      },
+      {
+        "en": "Lists cannot be used in unit tests, only numbers and strings",
+        "zh": "单元测试里不能用列表，只能用数字和字符串"
+      },
+      {
+        "en": "The tests are not independent: the first one leaves state that the second one sees, so order matters",
+        "zh": "测试不独立：第一个测试留下的状态影响了第二个测试，结果取决于执行顺序"
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "id": "L12-017",
+    "chapter": "lecture12",
+    "topic": "unittest",
+    "topicLabel": {
+      "en": "unittest API & running tests",
+      "zh": "unittest 与测试运行"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Test classes inherit TestCase",
+      "zh": "测试类继承 TestCase"
+    },
+    "prompt": {
+      "en": "Which class definition correctly creates a unittest test class named TestShipping?",
+      "zh": "哪个类定义正确地创建了名为 TestShipping 的 unittest 测试类？"
+    },
+    "explanation": {
+      "en": "A unittest test class must inherit from unittest.TestCase, which provides the assertion methods such as assertEqual and the machinery the test loader looks for. A plain class has no assertEqual, TestSuite is a container for tests rather than a test class, and unittest.main is a function, not a base class.",
+      "zh": "unittest 的测试类必须继承 unittest.TestCase，它提供 assertEqual 等断言方法，以及测试加载器需要的机制。普通类没有 assertEqual；TestSuite 是装测试的容器，不是测试类；unittest.main 是函数，不能当作基类。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "class TestShipping(unittest.TestCase):",
+        "zh": "class TestShipping(unittest.TestCase):"
+      },
+      {
+        "en": "class TestShipping:",
+        "zh": "class TestShipping:"
+      },
+      {
+        "en": "class TestShipping(unittest.TestSuite):",
+        "zh": "class TestShipping(unittest.TestSuite):"
+      },
+      {
+        "en": "class TestShipping(unittest.main):",
+        "zh": "class TestShipping(unittest.main):"
+      }
+    ],
+    "answer": 0,
+    "verification": "import unittest\nclass TestShipping(unittest.TestCase):\n    pass\nassert issubclass(TestShipping, unittest.TestCase)\nassert hasattr(TestShipping, \"assertEqual\")\n"
+  },
+  {
+    "id": "L12-018",
+    "chapter": "lecture12",
+    "topic": "unittest",
+    "topicLabel": {
+      "en": "unittest API & running tests",
+      "zh": "unittest 与测试运行"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Names the runner discovers",
+      "zh": "运行器找得到的名字"
+    },
+    "prompt": {
+      "en": "A test class contains the methods `test_below_50`, `check_above_50` and `helper`. Which methods does the unittest loader run as tests?",
+      "zh": "一个测试类里有方法 `test_below_50`、`check_above_50` 和 `helper`。unittest 加载器会把哪些方法当作测试运行？"
+    },
+    "explanation": {
+      "en": "The loader collects methods whose names start with `test`, so `test_below_50` runs while `check_above_50` and `helper` are ignored and silently never execute. Forgetting the `test` prefix is a common reason a test suite seems to pass without actually checking anything.",
+      "zh": "加载器只收集名字以 `test` 开头的方法，因此 `test_below_50` 会运行，而 `check_above_50` 和 `helper` 被忽略、从未执行。忘记 `test` 前缀，是“测试套件看起来通过、其实什么也没检查”的常见原因。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "test_below_50 and check_above_50, but not helper",
+        "zh": "test_below_50 和 check_above_50，但不会运行 helper"
+      },
+      {
+        "en": "Only test_below_50",
+        "zh": "只有 test_below_50"
+      },
+      {
+        "en": "All three methods",
+        "zh": "三个方法都会"
+      },
+      {
+        "en": "Only check_above_50",
+        "zh": "只有 check_above_50"
+      }
+    ],
+    "answer": 1,
+    "verification": "import unittest\nclass Sample(unittest.TestCase):\n    def test_below_50(self):\n        pass\n    def check_above_50(self):\n        pass\n    def helper(self):\n        pass\nassert unittest.TestLoader().getTestCaseNames(Sample) == [\"test_below_50\"]\n"
+  },
+  {
+    "id": "L12-019",
+    "chapter": "lecture12",
+    "topic": "unittest",
+    "topicLabel": {
+      "en": "unittest API & running tests",
+      "zh": "unittest 与测试运行"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Choosing the assertion method",
+      "zh": "选择合适的断言方法"
+    },
+    "prompt": {
+      "en": "In a unittest test, which assertion should you use to check that shipping_costs(25) equals 4.95?",
+      "zh": "在 unittest 测试中，应该用哪个断言检查 shipping_costs(25) 等于 4.95？"
+    },
+    "explanation": {
+      "en": "assertEqual compares the two values with == and produces a helpful message containing both when they differ. assertTrue would pass for any non-zero result, assertIn would try to iterate over a float and fail with a TypeError, and assertIs compares object identity rather than numeric value.",
+      "zh": "assertEqual 用 == 比较两个值，不相等时会给出包含实际值和预期值的有用信息。assertTrue 对任何非零结果都会通过；assertIn 会试图迭代一个浮点数并抛出 TypeError；assertIs 比较的是对象身份，而不是数值。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "self.assertIn(4.95, shipping_costs(25))",
+        "zh": "self.assertIn(4.95, shipping_costs(25))"
+      },
+      {
+        "en": "self.assertIs(shipping_costs(25), 4.95)",
+        "zh": "self.assertIs(shipping_costs(25), 4.95)"
+      },
+      {
+        "en": "self.assertEqual(shipping_costs(25), 4.95)",
+        "zh": "self.assertEqual(shipping_costs(25), 4.95)"
+      },
+      {
+        "en": "self.assertTrue(shipping_costs(25))",
+        "zh": "self.assertTrue(shipping_costs(25))"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "id": "L12-020",
+    "chapter": "lecture12",
+    "topic": "unittest",
+    "topicLabel": {
+      "en": "unittest API & running tests",
+      "zh": "unittest 与测试运行"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "setUp runs before every test",
+      "zh": "setUp 每个测试都跑"
+    },
+    "prompt": {
+      "en": "TestInventory.setUp creates a fresh Inventory and adds 10 laptops. Its first test adds 5 more laptops to that object; its second test checks that the quantity is still 10. What does the second test see?",
+      "zh": "TestInventory.setUp 会创建新的 Inventory 并加入 10 台笔记本电脑。第一个测试往这个对象里又加了 5 台；第二个测试检查库存是否仍然是 10 台。第二个测试看到的是什么？"
+    },
+    "explanation": {
+      "en": "unittest calls setUp before each test method, giving every test a fresh object, which is exactly how test independence is achieved. If setUp ran only once, the 5 laptops added in the first test would leak into the second one, and the result would depend on execution order.",
+      "zh": "unittest 在每个测试方法前都会调用 setUp，让每个测试都拿到全新的对象，这正是保证测试独立的方式。如果 setUp 只运行一次，第一个测试多加的 5 台就会泄漏到第二个测试里，结果就取决于执行顺序。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 19",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "15, because setUp runs only once and both tests share one object",
+        "zh": "15，因为 setUp 只运行一次，两个测试共享同一个对象"
+      },
+      {
+        "en": "0, because setUp resets the quantity to zero without adding anything",
+        "zh": "0，因为 setUp 把数量重置为 0，且没有添加任何东西"
+      },
+      {
+        "en": "It cannot run, because a test class may contain only one test that uses setUp",
+        "zh": "它无法运行，因为一个测试类里只能有一个使用 setUp 的测试"
+      },
+      {
+        "en": "10, because setUp runs again before the second test and creates a new Inventory",
+        "zh": "10，因为第二个测试前 setUp 会再次运行，创建一个新的 Inventory"
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "id": "L12-021",
+    "chapter": "lecture12",
+    "topic": "unittest",
+    "topicLabel": {
+      "en": "unittest API & running tests",
+      "zh": "unittest 与测试运行"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "The correct assertRaises form",
+      "zh": "异常断言的正确写法"
+    },
+    "prompt": {
+      "en": "Which code correctly checks that shipping_costs(-10) raises a ValueError?",
+      "zh": "哪段代码正确地检查了 shipping_costs(-10) 会抛出 ValueError？"
+    },
+    "explanation": {
+      "en": "The recommended form is a with block: the call inside it must raise, and the test fails if it does not. In the second option `shipping_costs(-10)` is evaluated before assertRaises is entered, so the ValueError escapes and the test is reported as an ERROR instead of passing.",
+      "zh": "推荐写法是 with 块：块内的调用必须抛出指定异常，否则测试失败。第二个选项把 `shipping_costs(-10)` 当作参数先求值，函数在进入 assertRaises 之前就执行了，ValueError 会直接冒出去，测试被报告为 ERROR 而不是通过。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 13",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "with self.assertRaises(ValueError):\n    shipping_costs(-10)",
+        "zh": "with self.assertRaises(ValueError):\n    shipping_costs(-10)"
+      },
+      {
+        "en": "self.assertRaises(ValueError, shipping_costs(-10))",
+        "zh": "self.assertRaises(ValueError, shipping_costs(-10))"
+      },
+      {
+        "en": "with self.assertRaises(ValueError):\n    self.assertEqual(shipping_costs(-10), 0)",
+        "zh": "with self.assertRaises(ValueError):\n    self.assertEqual(shipping_costs(-10), 0)"
+      },
+      {
+        "en": "self.assertRaises(ValueError) == shipping_costs(-10)",
+        "zh": "self.assertRaises(ValueError) == shipping_costs(-10)"
+      }
+    ],
+    "answer": 0,
+    "verification": "import unittest\ndef shipping_costs(order_value):\n    if order_value < 0:\n        raise ValueError(\"The order value must not be negative.\")\n    return 4.95 if order_value < 50 else 0\nclass T(unittest.TestCase):\n    def runTest(self):\n        with self.assertRaises(ValueError):\n            shipping_costs(-10)\nT().runTest()\n"
+  },
+  {
+    "id": "L12-022",
+    "chapter": "lecture12",
+    "topic": "unittest",
+    "topicLabel": {
+      "en": "unittest API & running tests",
+      "zh": "unittest 与测试运行"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "FAIL versus ERROR",
+      "zh": "失败与错误的标记"
+    },
+    "prompt": {
+      "en": "While running a test class, one test fails on `self.assertEqual(4.95, 0)` and another test raises `TypeError` because it calls a method that does not exist. How does unittest label these results?",
+      "zh": "运行测试类时，一个测试在 `self.assertEqual(4.95, 0)` 处失败，另一个测试因为调用不存在的方法而抛出 `TypeError`。unittest 如何标记这两种结果？"
+    },
+    "explanation": {
+      "en": "unittest distinguishes an assertion failure, reported as FAIL, from an unexpected exception such as TypeError, reported as ERROR. A test that calls a missing method is itself broken and says nothing about the function under test, so the two labels point the reader to different causes: wrong behaviour versus a broken test.",
+      "zh": "unittest 区分断言失败（FAIL）与意外异常（ERROR）：断言不成立报告为 FAIL，而 TypeError 这类意料之外的异常报告为 ERROR。调用不存在的方法说明测试本身写坏了，不能说明被测函数有问题；两种标签让读者区分“行为不对”和“测试坏了”。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 9",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Both are ERRORs, because in both cases an exception is raised",
+        "zh": "两个都是 ERROR，因为两种情况都抛出了异常"
+      },
+      {
+        "en": "The first is a FAIL (an assertion failed); the second is an ERROR (an unexpected exception)",
+        "zh": "第一个是 FAIL（断言失败）；第二个是 ERROR（意外异常）"
+      },
+      {
+        "en": "Both are FAILs, because any wrong result counts as a failure",
+        "zh": "两个都是 FAIL，因为任何错误结果都算失败"
+      },
+      {
+        "en": "The first is an ERROR (wrong value); the second is a FAIL (exception raised)",
+        "zh": "第一个是 ERROR（值错误）；第二个是 FAIL（抛出了异常）"
+      }
+    ],
+    "answer": 1,
+    "verification": "import io, unittest\nclass Sample(unittest.TestCase):\n    def test_fail(self):\n        self.assertEqual(4.95, 0)\n    def test_error(self):\n        self.missing_method()\nbuffer = io.StringIO()\nresult = unittest.TextTestRunner(stream=buffer, verbosity=0).run(\n    unittest.TestLoader().loadTestsFromTestCase(Sample))\nassert len(result.failures) == 1\nassert len(result.errors) == 1\nassert \"FAILED\" in buffer.getvalue()\n"
+  },
+  {
+    "id": "L12-023",
+    "chapter": "lecture12",
+    "topic": "floats",
+    "topicLabel": {
+      "en": "Comparing floats",
+      "zh": "浮点数比较"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Float equality in Python",
+      "zh": "浮点数相等比较"
+    },
+    "prompt": {
+      "en": "What is printed by this code?\n```python\nprint(0.1 + 0.2 == 0.3)\nprint(0.1 + 0.2)\n```",
+      "zh": "下面代码输出什么？\n```python\nprint(0.1 + 0.2 == 0.3)\nprint(0.1 + 0.2)\n```"
+    },
+    "explanation": {
+      "en": "Binary floating point cannot represent 0.1, 0.2 and 0.3 exactly, so their sum is 0.30000000000000004 and the equality is False. This is not a Python bug but exactly why tests compare floats with a tolerance such as assertAlmostEqual instead of ==.",
+      "zh": "二进制浮点无法精确表示 0.1、0.2 和 0.3，所以它们的和是 0.30000000000000004，相等比较为 False。这不是 Python 的 bug，而正是测试浮点数要用 assertAlmostEqual 这类带容差比较、而不是 == 的原因。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 17",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "False\n0.3",
+        "zh": "False\n0.3"
+      },
+      {
+        "en": "True\n0.30000000000000004",
+        "zh": "True\n0.30000000000000004"
+      },
+      {
+        "en": "False\n0.30000000000000004",
+        "zh": "False\n0.30000000000000004"
+      },
+      {
+        "en": "True\n0.3",
+        "zh": "True\n0.3"
+      }
+    ],
+    "answer": 2,
+    "verification": "import contextlib, io\nsource = 'print(0.1 + 0.2 == 0.3)\\nprint(0.1 + 0.2)\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == 'False\\n0.30000000000000004\\n'\n"
+  },
+  {
+    "id": "L12-024",
+    "chapter": "lecture12",
+    "topic": "floats",
+    "topicLabel": {
+      "en": "Comparing floats",
+      "zh": "浮点数比较"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Average of decimal numbers",
+      "zh": "小数平均值比较"
+    },
+    "prompt": {
+      "en": "average([0.1, 0.2, 0.3]) returns 0.20000000000000004. What happens with `self.assertEqual(average([0.1, 0.2, 0.3]), 0.2)`?",
+      "zh": "average([0.1, 0.2, 0.3]) 返回 0.20000000000000004。执行 `self.assertEqual(average([0.1, 0.2, 0.3]), 0.2)` 会怎样？"
+    },
+    "explanation": {
+      "en": "assertEqual compares with ==, and 0.20000000000000004 is not equal to 0.2, so the test fails. Printing hides the difference by rounding the display to a short form; assertAlmostEqual exists precisely for this situation and would make the test pass.",
+      "zh": "assertEqual 用 == 比较，0.20000000000000004 不等于 0.2，所以测试失败。打印显示会把数字四舍五入成短形式，从而掩盖差异；assertAlmostEqual 正是为这种场景设计的，它能让测试通过。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 17",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "The test passes, because assertEqual rounds floats to 2 decimals before comparing",
+        "zh": "测试通过，因为 assertEqual 比较前会把浮点数四舍五入到 2 位小数"
+      },
+      {
+        "en": "The test passes, because both printed values look like 0.2",
+        "zh": "测试通过，因为两者打印出来都像 0.2"
+      },
+      {
+        "en": "The test raises a TypeError, because assertEqual does not accept floats",
+        "zh": "测试抛出 TypeError，因为 assertEqual 不接受浮点数"
+      },
+      {
+        "en": "The test fails, because the two floats differ even though the difference is tiny",
+        "zh": "测试失败，因为两个浮点数不相等，尽管差异极小"
+      }
+    ],
+    "answer": 3,
+    "verification": "def average(values):\n    return sum(values) / len(values)\nassert average([0.1, 0.2, 0.3]) != 0.2\nassert round(average([0.1, 0.2, 0.3]), 7) == 0.2\n"
+  },
+  {
+    "id": "L12-025",
+    "chapter": "lecture12",
+    "topic": "floats",
+    "topicLabel": {
+      "en": "Comparing floats",
+      "zh": "浮点数比较"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "The right float assertion",
+      "zh": "浮点该用哪个断言"
+    },
+    "prompt": {
+      "en": "Which assertion should a unittest test use to check that average([0.1, 0.2, 0.3]) is approximately 0.2?",
+      "zh": "unittest 测试应该用哪个断言来检查 average([0.1, 0.2, 0.3]) 约等于 0.2？"
+    },
+    "explanation": {
+      "en": "assertAlmostEqual rounds the difference to a number of decimal places (7 by default), so tiny floating-point errors are tolerated. assertEqual requires exact equality and assertIs requires the same object, so both would fail here, while assertIn expects a container to search in, not a float.",
+      "zh": "assertAlmostEqual 会把差值四舍五入到指定小数位（默认 7 位），从而容忍微小的浮点误差。assertEqual 要求精确相等，assertIs 要求是同一个对象，在这里都会失败；assertIn 需要的是一个可查找的容器，而不是浮点数。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "self.assertAlmostEqual(average([0.1, 0.2, 0.3]), 0.2)",
+        "zh": "self.assertAlmostEqual(average([0.1, 0.2, 0.3]), 0.2)"
+      },
+      {
+        "en": "self.assertEqual(average([0.1, 0.2, 0.3]), 0.2)",
+        "zh": "self.assertEqual(average([0.1, 0.2, 0.3]), 0.2)"
+      },
+      {
+        "en": "self.assertIs(average([0.1, 0.2, 0.3]), 0.2)",
+        "zh": "self.assertIs(average([0.1, 0.2, 0.3]), 0.2)"
+      },
+      {
+        "en": "self.assertIn(0.2, average([0.1, 0.2, 0.3]))",
+        "zh": "self.assertIn(0.2, average([0.1, 0.2, 0.3]))"
+      }
+    ],
+    "answer": 0,
+    "verification": "import unittest\ncase = unittest.TestCase()\ncase.assertAlmostEqual((0.1 + 0.2 + 0.3) / 3, 0.2)\n"
+  },
+  {
+    "id": "L12-026",
+    "chapter": "lecture12",
+    "topic": "floats",
+    "topicLabel": {
+      "en": "Comparing floats",
+      "zh": "浮点数比较"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "How places works",
+      "zh": "places 参数的比较方式"
+    },
+    "prompt": {
+      "en": "How does unittest's assertAlmostEqual(a, b, places=7) decide whether two floats are close enough?",
+      "zh": "unittest 的 assertAlmostEqual(a, b, places=7) 是根据什么判断两个浮点数足够接近的？"
+    },
+    "explanation": {
+      "en": "The default implementation rounds the difference to `places` decimal places and checks that the result is zero, which is an absolute tolerance near 0.5 * 10**-places. That is different from seven significant digits, from a fixed tolerance of 0.5, and from comparing the printed representation; with small `places` values, even large numbers must still be very close.",
+      "zh": "默认实现把差值四舍五入到 `places` 位小数并检查结果是否为 0，也就是约 0.5 * 10**-places 的绝对容差。这和“7 位有效数字”、固定 0.5 的容差、以及比较打印结果都不同；当 `places` 很小时，即使数值很大也必须非常接近才行。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "It compares how a and b are printed with 7 decimal places",
+        "zh": "它比较 a 和 b 打印成 7 位小数后是否相同"
+      },
+      {
+        "en": "It checks round(a - b, 7) == 0, so differences below about 5e-8 are accepted",
+        "zh": "它检查 round(a - b, 7) == 0，因此小于约 5e-8 的差异会被接受"
+      },
+      {
+        "en": "It rounds a and b to 7 significant digits, so large numbers may differ a lot",
+        "zh": "它把 a 和 b 四舍五入到 7 位有效数字，所以大数之间可以差很多"
+      },
+      {
+        "en": "It checks abs(a - b) < 0.5, so any difference below one half is accepted",
+        "zh": "它检查 abs(a - b) < 0.5，因此小于 0.5 的差异都会被接受"
+      }
+    ],
+    "answer": 1,
+    "verification": "import unittest\ncase = unittest.TestCase()\ncase.assertAlmostEqual(1.0, 1.00000001)\nassert round(1.00000001 - 1.0, 7) == 0\ntry:\n    case.assertAlmostEqual(1.0, 1.1)\nexcept AssertionError:\n    pass\nelse:\n    raise AssertionError(\"expected a failure for 1.0 vs 1.1\")\n"
+  },
+  {
+    "id": "L12-027",
+    "chapter": "lecture12",
+    "topic": "testing-classes",
+    "topicLabel": {
+      "en": "Testing classes & state",
+      "zh": "类的状态测试"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "What class tests check",
+      "zh": "类测试检查什么"
+    },
+    "prompt": {
+      "en": "When writing unit tests for the Inventory class, what should the tests focus on?",
+      "zh": "为 Inventory 类编写单元测试时，测试应该重点关注什么？"
+    },
+    "explanation": {
+      "en": "Tests should check public behaviour and the resulting state, for example that adding 5 to a stock of 10 gives 15, rather than tying tests to private implementation details. Testing only construction or counting lines says nothing about whether the methods work, and the private internals may change safely while behaviour stays the same.",
+      "zh": "测试应检查公开行为和由此产生的状态，例如库存 10 再加 5 后应为 15，而不是绑定私有实现细节。只测能否创建对象、或者数方法行数，都说明不了方法是否工作；只要行为不变，私有内部结构是可以安全改变的。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 19",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Only whether the class can be instantiated without an error",
+        "zh": "只检查这个类能否被成功创建实例"
+      },
+      {
+        "en": "The number of lines in each method",
+        "zh": "每个方法有多少行代码"
+      },
+      {
+        "en": "The behaviour of add, remove and get_quantity, including how the object state changes",
+        "zh": "add、remove 和 get_quantity 的行为，包括对象状态如何变化"
+      },
+      {
+        "en": "That the private attribute __stock is a dict with exactly the expected internals",
+        "zh": "私有属性 __stock 是不是一个内部结构完全符合预期的 dict"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "id": "L12-028",
+    "chapter": "lecture12",
+    "topic": "testing-classes",
+    "topicLabel": {
+      "en": "Testing classes & state",
+      "zh": "类的状态测试"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Fresh inventory in each test",
+      "zh": "每个测试都是新库存"
+    },
+    "prompt": {
+      "en": "TestInventory.setUp creates `self.inventory = Inventory()` and adds 10 laptops. test_add_existing_product adds 5 laptops and asserts 15. test_remove then removes 3 laptops and asserts 7. Why is 7 the correct expected quantity in the second test?",
+      "zh": "TestInventory.setUp 创建 `self.inventory = Inventory()` 并加入 10 台笔记本电脑。test_add_existing_product 加 5 台后断言 15。test_remove 之后移除 3 台并断言 7。为什么第二个测试的预期库存 7 是正确的？"
+    },
+    "explanation": {
+      "en": "setUp runs before every test method, so test_remove starts from a fresh object with 10 laptops instead of the 15 left by the previous test. unittest never undoes changes and assertions do not reset anything; independence comes from the fresh object that setUp creates.",
+      "zh": "setUp 在每个测试方法前都会执行，因此 test_remove 从只有 10 台笔记本的新对象开始，而不是上一个测试留下的 15。unittest 不会撤销修改，断言也不会重置任何东西；测试的独立性来自 setUp 创建的新对象。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 21",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Because remove automatically undoes the 5 laptops added by the previous test",
+        "zh": "因为 remove 会自动撤销上一个测试添加的 5 台"
+      },
+      {
+        "en": "Because assertEqual resets the inventory after each test",
+        "zh": "因为 assertEqual 在每个测试后会把库存重置"
+      },
+      {
+        "en": "Because tests run in reverse order, so test_remove is executed before test_add_existing_product",
+        "zh": "因为测试按相反顺序运行，test_remove 在 test_add_existing_product 之前执行"
+      },
+      {
+        "en": "Because setUp ran again and created a new Inventory with 10 laptops before the second test",
+        "zh": "因为第二个测试前 setUp 再次运行，创建了含 10 台笔记本的新 Inventory"
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "id": "L12-029",
+    "chapter": "lecture12",
+    "topic": "testing-classes",
+    "topicLabel": {
+      "en": "Testing classes & state",
+      "zh": "类的状态测试"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "State after removing items",
+      "zh": "移除后的库存状态"
+    },
+    "prompt": {
+      "en": "An Inventory contains 10 laptops. `inventory.remove(\"Laptop\", 3)` is called. Which assertion correctly checks the resulting state?",
+      "zh": "一个 Inventory 里有 10 台笔记本电脑。调用 `inventory.remove(\"Laptop\", 3)` 后，哪条断言正确地检查了结果状态？"
+    },
+    "explanation": {
+      "en": "remove takes 3 units away from 10, so the quantity that remains is 7, and the test should read that state back through the public getter. Option B confuses the removed quantity with the remaining one, and option D computes 7 - 3 == 7 on correct code yet would pass if remove did nothing — a test must compare the resulting state directly.",
+      "zh": "remove 从 10 台里拿走 3 台，剩下 7 台，测试应通过公开的 getter 把状态读回来比较。B 选项把“拿走的数量”当成了“剩余数量”；D 选项在正确实现下算的是 7 - 3 == 7，而当 remove 什么都没做时反而会通过——测试必须直接比较结果状态。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 21",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "self.assertEqual(inventory.get_quantity(\"Laptop\"), 7)",
+        "zh": "self.assertEqual(inventory.get_quantity(\"Laptop\"), 7)"
+      },
+      {
+        "en": "self.assertEqual(inventory.get_quantity(\"Laptop\"), 3)",
+        "zh": "self.assertEqual(inventory.get_quantity(\"Laptop\"), 3)"
+      },
+      {
+        "en": "self.assertEqual(inventory.get_quantity(\"Laptop\"), 10)",
+        "zh": "self.assertEqual(inventory.get_quantity(\"Laptop\"), 10)"
+      },
+      {
+        "en": "self.assertEqual(inventory.get_quantity(\"Laptop\") - 3, 7)",
+        "zh": "self.assertEqual(inventory.get_quantity(\"Laptop\") - 3, 7)"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "id": "L12-030",
+    "chapter": "lecture12",
+    "topic": "testing-classes",
+    "topicLabel": {
+      "en": "Testing classes & state",
+      "zh": "类的状态测试"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Removing more than in stock",
+      "zh": "移除数量超过库存"
+    },
+    "prompt": {
+      "en": "The Inventory has 10 laptops. Which test correctly documents the rule that removing 100 laptops must raise a ValueError?",
+      "zh": "Inventory 里有 10 台笔记本电脑。哪条测试正确地表达了“移除 100 台必须抛出 ValueError”这条规则？"
+    },
+    "explanation": {
+      "en": "The rule says the call must fail with ValueError, so the test wraps the call in assertRaises and would fail if remove quietly returned a value or changed the stock instead. Checking that the stock becomes 0 would accept a silent, wrong implementation, and an attempt to remove too many items is a rule violation rather than an IndexError.",
+      "zh": "规则要求这次调用必须以 ValueError 失败，所以用 assertRaises 包住调用；如果 remove 悄悄返回值或修改库存，测试就会失败。只检查库存变成 0 会接受一个静默的错误实现；移除超量属于业务规则违规，而不是 IndexError。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 21",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "self.assertEqual(inventory.get_quantity(\"Laptop\"), 0)",
+        "zh": "self.assertEqual(inventory.get_quantity(\"Laptop\"), 0)"
+      },
+      {
+        "en": "with self.assertRaises(ValueError):\n    inventory.remove(\"Laptop\", 100)",
+        "zh": "with self.assertRaises(ValueError):\n    inventory.remove(\"Laptop\", 100)"
+      },
+      {
+        "en": "self.assertEqual(inventory.remove(\"Laptop\", 100), -90)",
+        "zh": "self.assertEqual(inventory.remove(\"Laptop\", 100), -90)"
+      },
+      {
+        "en": "with self.assertRaises(IndexError):\n    inventory.remove(\"Laptop\", 100)",
+        "zh": "with self.assertRaises(IndexError):\n    inventory.remove(\"Laptop\", 100)"
+      }
+    ],
+    "answer": 1,
+    "verification": "class Inventory:\n    def __init__(self):\n        self.__stock = {}\n    def add(self, product, quantity):\n        if quantity <= 0:\n            raise ValueError(\"The quantity must be positive.\")\n        self.__stock[product] = self.__stock.get(product, 0) + quantity\n    def remove(self, product, quantity):\n        if quantity <= 0:\n            raise ValueError(\"The quantity must be positive.\")\n        if self.get_quantity(product) < quantity:\n            raise ValueError(\"Not enough items of \" + product + \" in stock.\")\n        self.__stock[product] -= quantity\n    def get_quantity(self, product):\n        return self.__stock.get(product, 0)\ninventory = Inventory()\ninventory.add(\"Laptop\", 10)\ntry:\n    inventory.remove(\"Laptop\", 100)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"expected ValueError\")\nassert inventory.get_quantity(\"Laptop\") == 10\n"
+  },
+  {
+    "id": "L12-031",
+    "chapter": "lecture12",
+    "topic": "llm-code",
+    "topicLabel": {
+      "en": "Auditing LLM-generated code",
+      "zh": "LLM 代码审计"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Responsibility for generated code",
+      "zh": "生成代码的责任"
+    },
+    "prompt": {
+      "en": "An LLM produces a clean-looking function with a helpful docstring, and you copy it into your project. Who is responsible for whether that code is correct?",
+      "zh": "LLM 生成了一段看起来干净、还带 docstring 的函数，你把它复制进项目。这段代码是否正确，责任在谁？"
+    },
+    "explanation": {
+      "en": "Generated code looks plausible and confident, but plausible is not correct; the person who uses the line is responsible for understanding and testing it. A docstring is not evidence of correctness, and Python raises errors only for illegal operations, not for logic that silently computes a wrong value.",
+      "zh": "生成的代码看起来合理、自信，但合理不等于正确；使用这一行代码的人有责任理解并测试它。docstring 不是正确性的证据；Python 只对非法操作报错，对悄悄算错值的逻辑错误不会报错。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 28",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Nobody, because generated code is always tested before release",
+        "zh": "没有谁，因为生成的代码在发布前总会被测试过"
+      },
+      {
+        "en": "The Python interpreter, because it raises an error if the logic is wrong",
+        "zh": "在 Python 解释器，因为逻辑错了它会报错"
+      },
+      {
+        "en": "You are, because the code must be understood, reviewed and tested before use",
+        "zh": "在你，因为使用前必须理解、审查并测试这段代码"
+      },
+      {
+        "en": "The LLM provider, because they trained the model",
+        "zh": "在 LLM 提供方，因为模型是他们训练的"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "id": "L12-032",
+    "chapter": "lecture12",
+    "topic": "llm-code",
+    "topicLabel": {
+      "en": "Auditing LLM-generated code",
+      "zh": "LLM 代码审计"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "A removed pandas method",
+      "zh": "被移除的 pandas 方法"
+    },
+    "prompt": {
+      "en": "An LLM suggests `df.append(row)` for adding a row to a pandas DataFrame, but pandas 2.0 removed DataFrame.append. Which category of LLM-code problem is this?",
+      "zh": "LLM 建议用 `df.append(row)` 给 pandas DataFrame 添加一行，但 pandas 2.0 已移除 DataFrame.append。这属于哪一类 LLM 代码问题？"
+    },
+    "explanation": {
+      "en": "The code is syntactically valid and was correct in older pandas versions, but the method was removed in pandas 2.0, so the attempt fails at runtime. This is different from edge cases or precedence errors; part of auditing generated code is checking the documentation of the installed version.",
+      "zh": "这段代码语法合法，在旧版 pandas 中曾经正确，但 DataFrame.append 在 pandas 2.0 被移除，运行时会失败。这类问题和边界条件、运算优先级错误不同；审计生成代码的一部分工作，就是核对当前安装版本的文档。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 29",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "A hallucinated parameter name inside a method that still works",
+        "zh": "仍然可用的方法里用了编造的参数名"
+      },
+      {
+        "en": "A missing edge case for empty input",
+        "zh": "缺少空输入的边界处理"
+      },
+      {
+        "en": "An operator precedence error",
+        "zh": "运算符优先级错误"
+      },
+      {
+        "en": "An outdated API that no longer exists in the installed library version",
+        "zh": "过时的 API：当前安装的库版本里已经没有它"
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "id": "L12-033",
+    "chapter": "lecture12",
+    "topic": "llm-code",
+    "topicLabel": {
+      "en": "Auditing LLM-generated code",
+      "zh": "LLM 代码审计"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "The precedence bug in cagr",
+      "zh": "cagr 的优先级 bug"
+    },
+    "prompt": {
+      "en": "An LLM writes this CAGR function:\n```python\ndef cagr(start_value, end_value, years):\n    return ((end_value / start_value) ** 1/years - 1) * 100\n```\nWhat does `cagr(100, 121, 2)` return?",
+      "zh": "LLM 写了一个 CAGR 函数：\n```python\ndef cagr(start_value, end_value, years):\n    return ((end_value / start_value) ** 1/years - 1) * 100\n```\n`cagr(100, 121, 2)` 返回什么？"
+    },
+    "explanation": {
+      "en": "`**` binds more tightly than `/`, so `x ** 1/years` is evaluated as `(x ** 1) / years`, not as `x ** (1 / years)`. With x = 1.21 and years = 2 the value 0.605 is produced, giving (0.605 - 1) * 100 = -39.5 instead of the correct 10 percent. The bug even passes a one-year test, which is why several test cases are needed.",
+      "zh": "`**` 的优先级高于 `/`，所以 `x ** 1/years` 实际算的是 `(x ** 1)/years`，而不是 `x ** (1 / years)`。当 x = 1.21、years = 2 时得到 0.605，于是 (0.605 - 1)*100 = -39.5，而正确答案是 10%。只测一年时这个 bug 甚至看不出来，所以需要多个测试用例。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 33",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "-39.5",
+        "zh": "-39.5"
+      },
+      {
+        "en": "10.0",
+        "zh": "10.0"
+      },
+      {
+        "en": "0.105",
+        "zh": "0.105"
+      },
+      {
+        "en": "39.5",
+        "zh": "39.5"
+      }
+    ],
+    "answer": 0,
+    "verification": "import contextlib, io\nsource = 'def cagr(start_value, end_value, years):\\n    return ((end_value / start_value) ** 1/years - 1) * 100\\n\\nprint(cagr(100, 121, 2))\\n'\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    exec(source, {})\nassert buffer.getvalue() == '-39.5\\n'\n"
+  },
+  {
+    "id": "L12-034",
+    "chapter": "lecture12",
+    "topic": "llm-code",
+    "topicLabel": {
+      "en": "Auditing LLM-generated code",
+      "zh": "LLM 代码审计"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Tests come before the code",
+      "zh": "先写测试再看代码"
+    },
+    "prompt": {
+      "en": "You want an LLM to implement a function from a specification. According to the workflow in the lecture, what should you do before prompting for the code?",
+      "zh": "你想让 LLM 根据规格说明实现一个函数。按照讲义中的流程，在提交提示词之前应该先做什么？"
+    },
+    "explanation": {
+      "en": "Writing tests from the specification first keeps the expected behaviour independent of the implementation, which is the core of test-driven development. Writing tests after seeing the code easily encodes the code's bugs as \"expected\", and letting the LLM generate both lets the same misunderstanding appear in code and tests at once.",
+      "zh": "先根据规格写测试，才能让预期行为独立于实现，这是测试驱动开发的核心。看过代码再写测试，容易把代码里的 bug 一起写成“预期”；让 LLM 同时生成代码和测试，则同一个误解会同时出现在两边。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 30",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Run the prompt several times and keep the shortest answer",
+        "zh": "多次运行提示词，保留最短的答案"
+      },
+      {
+        "en": "Write tests from the specification, without letting the LLM see them",
+        "zh": "根据规格说明写好测试，并且不让 LLM 看到这些测试"
+      },
+      {
+        "en": "Read the generated code carefully, then write tests that confirm what it does",
+        "zh": "先仔细阅读生成的代码，再写测试确认它的行为"
+      },
+      {
+        "en": "Ask the LLM to generate the tests as well, so code and tests agree",
+        "zh": "让 LLM 连测试一起生成，这样代码和测试自然一致"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "id": "L12-035",
+    "chapter": "lecture12",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated test design",
+      "zh": "综合测试设计"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "The most informative first test",
+      "zh": "最有价值的第一条测试"
+    },
+    "prompt": {
+      "en": "You must test a new function `discount(order_value)` that returns 0 for orders below 100 and 10 for orders of 100 or more. Which single test is most useful to write first?",
+      "zh": "你要测试新函数 `discount(order_value)`：订单低于 100 返回 0，达到 100 返回 10。先写哪一条测试最有用？"
+    },
+    "explanation": {
+      "en": "The rule changes exactly at 100, so the boundary pair catches off-by-one comparisons such as `<` versus `<=`, which is where such functions usually break. Large or far-apart values stay inside one equivalence class and can miss the bug; the return-type check is useful later but says nothing about the discount logic.",
+      "zh": "规则恰好在 100 处发生变化，因此边界对（99.99 与 100）能抓住 `<` 写成 `<=` 这类差一错误，这正是这类函数最常出问题的地方。取很大的值或相距很远的两个点都落在同一个等价类内部，可能漏掉 bug；检查返回类型以后有用，但说明不了折扣逻辑是否正确。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 7",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Checking that discount returns an int instead of a string",
+        "zh": "检查 discount 返回 int 而不是字符串"
+      },
+      {
+        "en": "Checking only discount(0) == 0 and discount(1000) == 10",
+        "zh": "只检查 discount(0) == 0 和 discount(1000) == 10"
+      },
+      {
+        "en": "Checking the boundary pair: discount(99.99) == 0 and discount(100) == 10",
+        "zh": "检查边界对：discount(99.99) == 0 与 discount(100) == 10"
+      },
+      {
+        "en": "Checking only discount(500) == 10, because large orders are common",
+        "zh": "只检查 discount(500) == 10，因为大额订单很常见"
+      }
+    ],
+    "answer": 2,
+    "verification": "def discount(order_value):\n    return 0 if order_value < 100 else 10\nassert discount(99.99) == 0\nassert discount(100) == 10\n"
+  },
+  {
+    "id": "L12-036",
+    "chapter": "lecture12",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated test design",
+      "zh": "综合测试设计"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "A test set for loyalty discounts",
+      "zh": "忠诚度折扣的测试组合"
+    },
+    "prompt": {
+      "en": "loyalty_discount(order_value, years) pays 0% for 0 years, 5% for 1–2 years, 10% for 3–4 years and 15% from 5 years, and raises ValueError for a negative order value or years. Which test set covers the specification best?",
+      "zh": "loyalty_discount(order_value, years) 在 0 年时折扣 0%，1–2 年 5%，3–4 年 10%，5 年及以上 15%；订单值或年限为负时抛出 ValueError。哪组测试最能覆盖规格说明？"
+    },
+    "explanation": {
+      "en": "Good cases cover every equivalence class and each internal boundary: 0, 2/3 and 4/5 are where the rate changes, and 20 confirms the open-ended class. Each invalid parameter must be tested on its own, because a negative order value with 0 years and a normal order value with -1 years expose different mistakes, such as using `and` instead of `or` in the validation.",
+      "zh": "好的用例要覆盖每个等价类和内部边界：0、2/3、4/5 是费率变化处，20 验证开放式区间；两个非法参数还必须分开测，因为“订单为负、年限为 0”和“订单正常、年限为 -1”会暴露不同错误，例如校验里把 `or` 写成了 `and`。只测 1 和 5 会漏掉边界，不测错误输入则漏掉异常契约。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 23",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "years = 1 and 5 only, with order_value = 100",
+        "zh": "只测 years = 1 和 5，order_value = 100"
+      },
+      {
+        "en": "years = 0, 1, 2, 3, 4, 5 with order_value = 100, and no error cases",
+        "zh": "years = 0, 1, 2, 3, 4, 5，order_value 都为 100，不测错误情况"
+      },
+      {
+        "en": "years = -1 with order_value = -5 only, because invalid inputs are the main risk",
+        "zh": "只测 years = -1、order_value = -5，因为主要风险是非法输入"
+      },
+      {
+        "en": "years = 0, 2, 3, 5, 20; a negative order value with years = 0; a normal order value with years = -1",
+        "zh": "years = 0, 2, 3, 5, 20；订单为负且 years = 0；订单正常且 years = -1"
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "id": "L12-037",
+    "chapter": "lecture12",
+    "topic": "why-testing",
+    "topicLabel": {
+      "en": "Why test at all",
+      "zh": "为什么测试"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "The function behind the first test",
+      "zh": "第一条测试背后的函数"
+    },
+    "prompt": {
+      "en": "The lecture opens with a test for a VAT helper. Complete `gross_price(net_price, vat_rate=0.21)` so that it returns the gross price rounded to 2 decimals; the default VAT rate is 21%. Return the value instead of printing it.",
+      "zh": "讲义一开始就为增值税辅助函数写了测试。补全 `gross_price(net_price, vat_rate=0.21)`：返回含税总价并四舍五入到 2 位小数，默认增值税率为 21%。要返回值，不要打印。"
+    },
+    "explanation": {
+      "en": "The gross price is the net price multiplied by 1 + vat_rate, and round(..., 2) keeps the result at two decimals, matching the expected values in the lecture test. Returning a float rather than printing it is what lets the test compare the value; a function that prints cannot be checked with assert gross_price(...) == 121.0.",
+      "zh": "含税总价等于净价乘以 1 + vat_rate，再用 round(..., 2) 保留两位小数，正好对上讲义测试里的预期值。必须返回浮点数而不是打印：打印的函数无法用 assert gross_price(...) == 121.0 来检查。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def gross_price(net_price, vat_rate=0.21):\n    # Write your code here\n    pass\n",
+    "solution": "def gross_price(net_price, vat_rate=0.21):\n    return round(net_price * (1 + vat_rate), 2)\n",
+    "tests": "assert gross_price(100) == 121.0\nassert gross_price(100, 0.09) == 109.0\nassert gross_price(0) == 0\nassert gross_price(19.99) == 24.19\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Default VAT, a custom 9% rate, a zero price and a price whose rounding matters.",
+      "zh": "默认税率、自定义 9% 税率、价格为 0，以及需要四舍五入的价格。"
+    }
+  },
+  {
+    "id": "L12-038",
+    "chapter": "lecture12",
+    "topic": "why-testing",
+    "topicLabel": {
+      "en": "Why test at all",
+      "zh": "为什么测试"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Turning test results into words",
+      "zh": "把测试结果变成文字"
+    },
+    "prompt": {
+      "en": "Running a test produces one of three results. Complete `describe_outcome(outcome)` for a report: return `\"passed\"` for `\"ok\"`, `\"assertion failed\"` for `\"FAIL\"` and `\"unexpected exception\"` for `\"ERROR\"`. Any other string must raise `ValueError`; do not ignore unknown results silently.",
+      "zh": "运行测试会得到三种结果之一。补全 `describe_outcome(outcome)`，用于生成报告：`\"ok\"` 返回 `\"passed\"`，`\"FAIL\"` 返回 `\"assertion failed\"`，`\"ERROR\"` 返回 `\"unexpected exception\"`。其他任何字符串都必须抛出 `ValueError`，不能悄悄忽略未知结果。"
+    },
+    "explanation": {
+      "en": "The three strings carry different meanings: ok means the test passed, FAIL means an assertion was false, and ERROR means an unexpected exception happened inside the test. Mapping unknown text to a default label would hide typos in the report, so the function rejects everything it does not know with ValueError.",
+      "zh": "这三个字符串含义不同：ok 表示测试通过，FAIL 表示断言不成立，ERROR 表示测试里发生了意外异常。如果给未知文本一个默认标签，就会掩盖报告里的拼写错误；所以函数用 ValueError 拒绝所有不认识的结果。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 9",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def describe_outcome(outcome):\n    # Write your code here\n    pass\n",
+    "solution": "def describe_outcome(outcome):\n    if outcome == \"ok\":\n        return \"passed\"\n    if outcome == \"FAIL\":\n        return \"assertion failed\"\n    if outcome == \"ERROR\":\n        return \"unexpected exception\"\n    raise ValueError(\"Unknown test outcome: \" + str(outcome))\n",
+    "tests": "assert describe_outcome(\"ok\") == \"passed\"\nassert describe_outcome(\"FAIL\") == \"assertion failed\"\nassert describe_outcome(\"ERROR\") == \"unexpected exception\"\ntry:\n    describe_outcome(\"skipped\")\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"unknown outcome should raise ValueError\")\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "All three known outcomes plus an unknown value that must raise ValueError.",
+      "zh": "三种已知结果，以及一个必须抛出 ValueError 的未知值。"
+    }
+  },
+  {
+    "id": "L12-039",
+    "chapter": "lecture12",
+    "topic": "test-cases",
+    "topicLabel": {
+      "en": "Choosing test cases",
+      "zh": "测试用例设计"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Shipping costs with a boundary",
+      "zh": "带边界的运费规则"
+    },
+    "prompt": {
+      "en": "Complete `shipping_costs(order_value)`: raise `ValueError` when the order value is negative, return `4.95` for values below 50 and `0` from 50 on. The difference between 49.99 and 50 is the boundary that tests must cover.",
+      "zh": "补全 `shipping_costs(order_value)`：订单值为负时抛出 `ValueError`，低于 50 返回 `4.95`，从 50 起返回 `0`。49.99 和 50 之间的差别正是测试必须覆盖的边界。"
+    },
+    "explanation": {
+      "en": "Checking the negative case first keeps invalid input from being treated as a cheap order, and the comparison must be `< 50` so that exactly 50 is already free; writing `<= 50` is the classic off-by-one bug. The tests read the boundary pair 49.99 and 50 precisely because that is where the two rules meet.",
+      "zh": "先检查负数，避免非法输入被当成低价订单；比较必须是 `< 50`，这样 50 本身就已经包邮，写成 `<= 50` 就是经典的差一错误。测试特意读取 49.99 和 50 这对边界值，因为两条规则正是在这里交接。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 12",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def shipping_costs(order_value):\n    # Write your code here\n    pass\n",
+    "solution": "def shipping_costs(order_value):\n    if order_value < 0:\n        raise ValueError(\"The order value must not be negative.\")\n    if order_value < 50:\n        return 4.95\n    return 0\n",
+    "tests": "assert shipping_costs(0) == 4.95\nassert shipping_costs(49.99) == 4.95\nassert shipping_costs(50) == 0\nassert shipping_costs(120) == 0\ntry:\n    shipping_costs(-10)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"negative order value should raise ValueError\")\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Zero, the 49.99/50 boundary, a large order and a negative value that must raise ValueError.",
+      "zh": "零、49.99/50 边界、大额订单，以及必须抛出 ValueError 的负值。"
+    }
+  },
+  {
+    "id": "L12-040",
+    "chapter": "lecture12",
+    "topic": "test-cases",
+    "topicLabel": {
+      "en": "Choosing test cases",
+      "zh": "测试用例设计"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Loyalty discount boundaries",
+      "zh": "忠诚度折扣的边界"
+    },
+    "prompt": {
+      "en": "Complete `loyalty_discount(order_value, years)`: the discount rate is 0% for 0 years, 5% for 1–2 years, 10% for 3–4 years and 15% from 5 years. Return the discount in euros rounded to 2 decimals, and raise `ValueError` if the order value or the number of years is negative — each of the two parameters must be validated on its own.",
+      "zh": "补全 `loyalty_discount(order_value, years)`：0 年折扣率 0%，1–2 年 5%，3–4 年 10%，5 年及以上 15%。返回以欧元计的折扣并四舍五入到 2 位小数；订单值或年限为负时抛出 `ValueError`——两个参数必须各自独立校验。"
+    },
+    "explanation": {
+      "en": "The rate changes at 0, 2, 3 and 4 years, so the branches must use `<= 2` and `<= 4`, while year 0 is a class of its own. The two error tests are deliberately separate: checking only `order_value < 0 and years < 0` would miss the case of a negative order value with zero years, which is the `and`-instead-of-`or` bug in the lecture.",
+      "zh": "折扣率在 0、2、3、4 年处变化，因此分支必须写成 `<= 2` 和 `<= 4`，而 0 年是单独的等价类。两个错误测试故意分开：如果只写 `order_value < 0 and years < 0`，就会漏掉“订单为负、年限为 0”的情况——这正是讲义里把 `or` 写成 `and` 的 bug。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 23",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def loyalty_discount(order_value, years):\n    # Write your code here\n    pass\n",
+    "solution": "def loyalty_discount(order_value, years):\n    if order_value < 0 or years < 0:\n        raise ValueError(\"The order value and the number of years must not be negative.\")\n    if years == 0:\n        rate = 0\n    elif years <= 2:\n        rate = 0.05\n    elif years <= 4:\n        rate = 0.10\n    else:\n        rate = 0.15\n    return round(order_value * rate, 2)\n",
+    "tests": "assert loyalty_discount(100, 0) == 0\nassert loyalty_discount(100, 2) == 5.0\nassert loyalty_discount(100, 3) == 10.0\nassert loyalty_discount(100, 4) == 10.0\nassert loyalty_discount(100, 5) == 15.0\nassert loyalty_discount(100, 20) == 15.0\nassert loyalty_discount(33.33, 2) == 1.67\ntry:\n    loyalty_discount(-5, 0)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"negative order value should raise ValueError\")\ntry:\n    loyalty_discount(100, -1)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"negative years should raise ValueError\")\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Every rate boundary (0, 2/3, 4/5), a rounding case and both invalid parameters separately.",
+      "zh": "每个费率边界（0、2/3、4/5）、一个四舍五入用例，以及两个非法参数分别单独测试。"
+    }
+  },
+  {
+    "id": "L12-041",
+    "chapter": "lecture12",
+    "topic": "assert-basics",
+    "topicLabel": {
+      "en": "Assertions & unit tests",
+      "zh": "断言与单元测试"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "A readable equality helper",
+      "zh": "可读的相等断言辅助函数"
+    },
+    "prompt": {
+      "en": "Small assertion helpers make test failures readable. Complete `expect_equal(actual, expected)`: return `None` when the two values are equal, otherwise raise `AssertionError` whose message is `expected <expected>, got <actual>`, using `repr` for both values (for example `expected 3, got 2`).",
+      "zh": "小的断言辅助函数能让测试失败信息更易读。补全 `expect_equal(actual, expected)`：两个值相等时返回 `None`，否则抛出 `AssertionError`，消息为 `expected <expected>, got <actual>`，两个值都用 `repr` 形式（例如 `expected 3, got 2`）。"
+    },
+    "explanation": {
+      "en": "The helper returns silently when the values are equal and fails loudly with both values otherwise, so a failing test tells you what was expected and what actually happened. Using repr keeps strings and numbers distinguishable, and the last test shows that plain == still treats floating-point results as unequal.",
+      "zh": "值相等时辅助函数静默返回，不相等时带着两个值大声失败，让失败的测试能告诉你预期什么、实际发生了什么。使用 repr 可以区分字符串和数字；最后一个测试还说明，普通的 == 依然会把浮点计算结果判为不相等。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def expect_equal(actual, expected):\n    # Write your code here\n    pass\n",
+    "solution": "def expect_equal(actual, expected):\n    if actual == expected:\n        return None\n    raise AssertionError(f\"expected {expected!r}, got {actual!r}\")\n",
+    "tests": "assert expect_equal(121.0, 121.0) is None\nassert expect_equal(\"ok\", \"ok\") is None\ntry:\n    expect_equal(2, 3)\nexcept AssertionError as exc:\n    assert str(exc) == \"expected 3, got 2\"\nelse:\n    raise AssertionError(\"unequal values should raise AssertionError\")\ntry:\n    expect_equal(0.1 + 0.2, 0.3)\nexcept AssertionError:\n    pass\nelse:\n    raise AssertionError(\"0.1 + 0.2 is not exactly 0.3\")\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Equal numbers and strings, an unequal pair with the exact message, and a float trap.",
+      "zh": "相等的数字和字符串、不相等时精确的消息，以及一个浮点陷阱。"
+    }
+  },
+  {
+    "id": "L12-042",
+    "chapter": "lecture12",
+    "topic": "assert-basics",
+    "topicLabel": {
+      "en": "Assertions & unit tests",
+      "zh": "断言与单元测试"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Expecting an exception",
+      "zh": "期待一个异常"
+    },
+    "prompt": {
+      "en": "Complete `expect_raises(func, error_type)`: call `func` and return the raised exception when it is an instance of `error_type`. If another exception type is raised, raise `AssertionError` mentioning the type name; if no exception is raised, raise `AssertionError` saying so.",
+      "zh": "补全 `expect_raises(func, error_type)`：调用 `func`，若抛出的异常是 `error_type` 的实例，就返回该异常对象；若抛出的是别的类型，则抛出 `AssertionError` 并提到类型名；若没有抛出任何异常，也同样抛出 `AssertionError` 说明这一点。"
+    },
+    "explanation": {
+      "en": "The helper must distinguish three outcomes: the expected exception (success, return it), a different exception, and no exception. Catching every exception and declaring success would make a broken caller look tested, which is the mistake this helper prevents; the returned exception lets the test check the message too.",
+      "zh": "这个辅助函数要区分三种结果：抛出了预期异常（成功并返回它）、抛出了别的异常、以及没有抛异常。如果捕获所有异常都算成功，一个坏掉的调用者就会被误认为测过了——这正是该辅助函数要防止的错误；返回异常对象还能让测试顺便检查消息。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 13",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def expect_raises(func, error_type):\n    # Write your code here\n    pass\n",
+    "solution": "def expect_raises(func, error_type):\n    try:\n        func()\n    except error_type as exc:\n        return exc\n    except Exception as exc:\n        raise AssertionError(\n            f\"expected {error_type.__name__}, got {type(exc).__name__}\"\n        )\n    raise AssertionError(\n        f\"expected {error_type.__name__}, but no exception was raised\"\n    )\n",
+    "tests": "def boom():\n    raise ValueError(\"bad value\")\n\ncaught = expect_raises(boom, ValueError)\nassert isinstance(caught, ValueError)\nassert str(caught) == \"bad value\"\ntry:\n    expect_raises(lambda: int(\"x\"), KeyError)\nexcept AssertionError as exc:\n    assert \"ValueError\" in str(exc)\nelse:\n    raise AssertionError(\"wrong exception type should fail\")\ntry:\n    expect_raises(lambda: 1 + 1, ValueError)\nexcept AssertionError:\n    pass\nelse:\n    raise AssertionError(\"a missing exception should fail\")\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "The expected exception and its message, a wrong exception type, and no exception at all.",
+      "zh": "预期异常及其消息、错误的异常类型，以及完全不抛异常的情况。"
+    }
+  },
+  {
+    "id": "L12-043",
+    "chapter": "lecture12",
+    "topic": "unittest",
+    "topicLabel": {
+      "en": "unittest API & running tests",
+      "zh": "unittest 与测试运行"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Which methods will run",
+      "zh": "哪些方法会被运行"
+    },
+    "prompt": {
+      "en": "Before a unittest class runs, the loader decides which methods are tests. Complete `test_method_names(test_class)`: return the sorted list of names of all callable attributes whose name starts with `test`. Methods inherited from a base class count as well.",
+      "zh": "unittest 运行测试类之前，加载器要先决定哪些方法是测试。补全 `test_method_names(test_class)`：返回所有可调用、且名字以 `test` 开头的属性名组成的排序列表。从基类继承来的方法也算。"
+    },
+    "explanation": {
+      "en": "unittest only collects callable methods whose names start with test, which is why a helper called `check_above_50` silently never runs as a test. Looking at dir() also includes methods inherited from a TestCase base class, so the helper mirrors real discovery instead of guessing from the source of one class.",
+      "zh": "unittest 只收集名字以 test 开头且可调用的方法，所以叫 `check_above_50` 的辅助方法永远不会作为测试运行。用 dir() 还能看到从 TestCase 基类继承来的方法，因此这个辅助函数反映的是真实发现机制，而不是只猜某个类的源码。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def test_method_names(test_class):\n    # Write your code here\n    pass\n",
+    "solution": "def test_method_names(test_class):\n    names = []\n    for name in dir(test_class):\n        attribute = getattr(test_class, name, None)\n        if name.startswith(\"test\") and callable(attribute):\n            names.append(name)\n    return sorted(names)\n",
+    "tests": "class Empty:\n    pass\n\nclass OnlyHelpers:\n    def helper(self):\n        pass\n\nclass SampleTests:\n    def test_zeta(self):\n        pass\n\n    def test_alpha(self):\n        pass\n\n    def helper(self):\n        pass\n\nclass ChildTests(SampleTests):\n    def test_child(self):\n        pass\n\nassert test_method_names(Empty) == []\nassert test_method_names(OnlyHelpers) == []\nassert test_method_names(SampleTests) == [\"test_alpha\", \"test_zeta\"]\nassert test_method_names(ChildTests) == [\"test_alpha\", \"test_child\", \"test_zeta\"]\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "An empty class, a class with only helpers, test-prefixed names sorted, and an inherited test.",
+      "zh": "空类、只有辅助方法的类、需要排序的 test 前缀方法，以及一个继承来的测试。"
+    }
+  },
+  {
+    "id": "L12-044",
+    "chapter": "lecture12",
+    "topic": "unittest",
+    "topicLabel": {
+      "en": "unittest API & running tests",
+      "zh": "unittest 与测试运行"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Counting ok, FAIL and ERROR",
+      "zh": "统计测试结果"
+    },
+    "prompt": {
+      "en": "A test report contains a list of outcomes such as `[\"ok\", \"ok\", \"FAIL\", \"ERROR\"]`. Complete `summarize_outcomes(outcomes)` so that it returns a dict with the keys `\"ok\"`, `\"FAIL\"` and `\"ERROR\"` and the count of each. Raise `ValueError` if the list contains any other string.",
+      "zh": "测试报告里有一串结果，例如 `[\"ok\", \"ok\", \"FAIL\", \"ERROR\"]`。补全 `summarize_outcomes(outcomes)`，返回一个字典，键为 `\"ok\"`、`\"FAIL\"`、`\"ERROR\"`，值为各自出现的次数。如果列表里出现其他字符串，则抛出 `ValueError`。"
+    },
+    "explanation": {
+      "en": "Starting from a full dict with zeros keeps the result shape stable, even when the list is empty or one status never appears; callers can then read all three keys safely. Rejecting unknown strings matters because a typo like `\"skipped\"` would otherwise be counted nowhere and the totals would not add up.",
+      "zh": "先建一个三种键都为 0 的字典，可以让结果结构保持稳定，即使列表为空或某种状态从没出现，调用方也能安全读取三个键。拒绝未知字符串很重要：像 `\"skipped\"` 这样的拼写错误否则不会被计入任何一类，总数就对不上了。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 9",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def summarize_outcomes(outcomes):\n    # Write your code here\n    pass\n",
+    "solution": "def summarize_outcomes(outcomes):\n    summary = {\"ok\": 0, \"FAIL\": 0, \"ERROR\": 0}\n    for outcome in outcomes:\n        if outcome not in summary:\n            raise ValueError(\"Unknown test outcome: \" + str(outcome))\n        summary[outcome] += 1\n    return summary\n",
+    "tests": "assert summarize_outcomes([]) == {\"ok\": 0, \"FAIL\": 0, \"ERROR\": 0}\nassert summarize_outcomes([\"ok\", \"ok\", \"FAIL\"]) == {\"ok\": 2, \"FAIL\": 1, \"ERROR\": 0}\nassert summarize_outcomes([\"ERROR\"]) == {\"ok\": 0, \"FAIL\": 0, \"ERROR\": 1}\ntry:\n    summarize_outcomes([\"ok\", \"skipped\"])\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"unknown outcome should raise ValueError\")\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "An empty list, a mixed list, a single ERROR entry and an unknown status.",
+      "zh": "空列表、混合列表、只有一个 ERROR，以及一个未知状态。"
+    }
+  },
+  {
+    "id": "L12-045",
+    "chapter": "lecture12",
+    "topic": "unittest",
+    "topicLabel": {
+      "en": "unittest API & running tests",
+      "zh": "unittest 与测试运行"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "A tiny test runner",
+      "zh": "迷你测试运行器"
+    },
+    "prompt": {
+      "en": "The lecture uses a helper that loads a TestCase class and runs it. Build a small version yourself: complete `run_test_methods(test_class)`. For every method whose name starts with `test` and is callable, create a fresh instance with `test_class(name)`, call `setUp()` on it and then call the test method. Return a dict mapping each test name to `\"ok\"` when it passes, `\"FAIL\"` when it raises AssertionError and `\"ERROR\"` for any other exception.",
+      "zh": "讲义里用了一个辅助函数来加载并运行 TestCase 类。现在自己写一个简化版：补全 `run_test_methods(test_class)`。对每个名字以 `test` 开头且可调用的方法，用 `test_class(name)` 创建新实例，先调用 `setUp()`，再调用该测试方法。返回字典，把每个测试名映射到结果：通过为 `\"ok\"`，抛出 AssertionError 为 `\"FAIL\"`，其他异常为 `\"ERROR\"`。"
+    },
+    "explanation": {
+      "en": "Catching AssertionError separately from Exception is what turns a failed check into FAIL while a broken test becomes ERROR. Calling setUp for each fresh instance before the method reproduces the independence that unittest guarantees, which the FreshCase part of the tests verifies: the list appended in test_first is unseen in test_second.",
+      "zh": "把 AssertionError 和其他 Exception 分开捕获，才能让失败的检查变成 FAIL、而写坏的测试变成 ERROR。在每个新实例上先调用 setUp，复现了 unittest 保证的测试独立性；测试里的 FreshCase 正好验证了这一点：test_first 追加的元素在 test_second 里看不到。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 10",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def run_test_methods(test_class):\n    # Write your code here\n    pass\n",
+    "solution": "def run_test_methods(test_class):\n    results = {}\n    for name in sorted(dir(test_class)):\n        attribute = getattr(test_class, name, None)\n        if not name.startswith(\"test\") or not callable(attribute):\n            continue\n        case = test_class(name)\n        try:\n            case.setUp()\n            getattr(case, name)()\n        except AssertionError:\n            results[name] = \"FAIL\"\n        except Exception:\n            results[name] = \"ERROR\"\n        else:\n            results[name] = \"ok\"\n    return results\n",
+    "tests": "import unittest\n\nclass SampleCase(unittest.TestCase):\n    def setUp(self):\n        self.values = [1, 2]\n\n    def test_ok(self):\n        self.assertEqual(self.values, [1, 2])\n\n    def test_fail(self):\n        self.assertEqual(self.values, [9])\n\n    def test_error(self):\n        raise RuntimeError(\"boom\")\n\nclass FreshCase(unittest.TestCase):\n    def setUp(self):\n        self.items = []\n\n    def test_first(self):\n        self.items.append(1)\n        self.assertEqual(self.items, [1])\n\n    def test_second(self):\n        self.assertEqual(self.items, [])\n\nresults = run_test_methods(SampleCase)\nassert results[\"test_ok\"] == \"ok\"\nassert results[\"test_fail\"] == \"FAIL\"\nassert results[\"test_error\"] == \"ERROR\"\nassert set(results) == {\"test_ok\", \"test_fail\", \"test_error\"}\nassert run_test_methods(FreshCase) == {\"test_first\": \"ok\", \"test_second\": \"ok\"}\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "ok/FAIL/ERROR classification, full result keys, and setUp giving each test a fresh object.",
+      "zh": "ok/FAIL/ERROR 分类、结果键完整，以及 setUp 让每个测试拿到全新对象。"
+    }
+  },
+  {
+    "id": "L12-046",
+    "chapter": "lecture12",
+    "topic": "floats",
+    "topicLabel": {
+      "en": "Comparing floats",
+      "zh": "浮点数比较"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Average and its float result",
+      "zh": "平均值与浮点结果"
+    },
+    "prompt": {
+      "en": "The lecture tests `average(values)`. Complete it so that it returns the arithmetic mean of a non-empty list. Do not add special handling: the tests document that `average([])` raises `ZeroDivisionError`, which is the natural result of dividing by the list length.",
+      "zh": "讲义为 `average(values)` 写了测试。补全它：返回非空列表的算术平均值。不要额外加特殊处理：测试约定 `average([])` 会抛出 `ZeroDivisionError`，这正是除以列表长度 0 的自然结果。"
+    },
+    "explanation": {
+      "en": "The implementation is a single expression because sum and len already exist, and the empty list then raises ZeroDivisionError naturally instead of returning a made-up value. The tests compare the decimal average with a tolerance rather than ==, because 0.20000000000000004 is not exactly 0.2.",
+      "zh": "实现就是一个表达式，因为 sum 和 len 已经存在；空列表于是自然抛出 ZeroDivisionError，而不是返回一个编造的值。测试用小容差比较小数平均值而不是 ==，因为 0.20000000000000004 并不精确等于 0.2。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 18",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def average(values):\n    # Write your code here\n    pass\n",
+    "solution": "def average(values):\n    return sum(values) / len(values)\n",
+    "tests": "assert average([5]) == 5\nassert abs(average([0.1, 0.2, 0.3]) - 0.2) < 1e-9\nassert average([-2, 2]) == 0\nassert average([1.5, 2.5]) == 2.0\ntry:\n    average([])\nexcept ZeroDivisionError:\n    pass\nelse:\n    raise AssertionError(\"an empty list should raise ZeroDivisionError\")\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "A single value, a decimal average compared with tolerance, negatives, and the empty list.",
+      "zh": "单个值、用容差比较的小数平均值、负数，以及空列表。"
+    }
+  },
+  {
+    "id": "L12-047",
+    "chapter": "lecture12",
+    "topic": "floats",
+    "topicLabel": {
+      "en": "Comparing floats",
+      "zh": "浮点数比较"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Moving averages of a list",
+      "zh": "列表的滑动平均"
+    },
+    "prompt": {
+      "en": "Complete `moving_average(values, window)`: raise `ValueError` when window is not positive, return `[]` when the window is larger than the list, and otherwise return the averages of every consecutive window of that size. For `[1, 2, 3, 4, 5]` with window 3 the result is `[2.0, 3.0, 4.0]`.",
+      "zh": "补全 `moving_average(values, window)`：window 不是正数时抛出 `ValueError`；window 大于列表长度时返回 `[]`；否则返回每个长度为 window 的连续窗口的平均值。`[1, 2, 3, 4, 5]` 在 window 为 3 时结果是 `[2.0, 3.0, 4.0]`。"
+    },
+    "explanation": {
+      "en": "The number of windows is len(values) - window + 1, which is easy to get wrong by one; the empty slice boundary and the window-equals-length case (`[2, 4, 6]` gives exactly `[4.0]`) check that. Dividing by window can produce floats, so window 1 returns 4.0 and 4.0 == 4 already makes the third assertion pass.",
+      "zh": "窗口个数是 len(values) - window + 1，很容易差一；空列表边界和窗口等于长度的情况（`[2, 4, 6]` 恰好得到 `[4.0]`）正好检查这一点。除以 window 可能得到浮点数，所以 window 为 1 时返回 4.0，而 4.0 == 4 已经能让第三条断言通过。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 40",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def moving_average(values, window):\n    # Write your code here\n    pass\n",
+    "solution": "def moving_average(values, window):\n    if window <= 0:\n        raise ValueError(\"window must be a positive integer\")\n    if window > len(values):\n        return []\n    return [\n        sum(values[index:index + window]) / window\n        for index in range(len(values) - window + 1)\n    ]\n",
+    "tests": "assert moving_average([1, 2, 3, 4, 5], 3) == [2.0, 3.0, 4.0]\nassert moving_average([4, 7, 1], 1) == [4, 7, 1]\nassert moving_average([2, 4, 6], 3) == [4.0]\nassert moving_average([2, 4], 3) == []\nassert moving_average([], 1) == []\ntry:\n    moving_average([1, 2, 3], 0)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"window 0 should raise ValueError\")\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Example window, window 1, window equal to the length, window too large, empty list and window 0.",
+      "zh": "示例窗口、window 为 1、window 等于长度、window 过大、空列表以及 window 为 0。"
+    }
+  },
+  {
+    "id": "L12-048",
+    "chapter": "lecture12",
+    "topic": "testing-classes",
+    "topicLabel": {
+      "en": "Testing classes & state",
+      "zh": "类的状态测试"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "An inventory to test",
+      "zh": "可测试的库存类"
+    },
+    "prompt": {
+      "en": "Implement the `Inventory` class from the lecture so that it can be tested: `add(product, quantity)` raises `ValueError` for a non-positive quantity and adds to the existing stock; `remove(product, quantity)` raises `ValueError` when the quantity is not positive or when there is not enough stock; `get_quantity(product)` returns 0 for an unknown product.",
+      "zh": "实现讲义里的 `Inventory` 类，使它可被测试：`add(product, quantity)` 在数量非正时抛出 `ValueError`，否则累加到已有库存；`remove(product, quantity)` 在数量非正或库存不足时抛出 `ValueError`；`get_quantity(product)` 对未知商品返回 0。"
+    },
+    "explanation": {
+      "en": "The dictionary stores quantities per product and `get` with a default of 0 makes an unknown product behave like an empty stock, which keeps add simple. The order of the checks matters: validate the quantity first, then compare it with the available stock, so that both failure modes raise ValueError and leave the stock unchanged.",
+      "zh": "字典按商品保存数量，`get` 的默认值 0 让未知商品表现得像空库存，从而让 add 保持简单。检查顺序很重要：先校验数量，再与现有库存比较，这样两种失败情况都会抛出 ValueError，而且不改变库存。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 20",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "class Inventory:\n    def __init__(self):\n        # Write your code here\n        pass\n\n    def add(self, product, quantity):\n        # Write your code here\n        pass\n\n    def remove(self, product, quantity):\n        # Write your code here\n        pass\n\n    def get_quantity(self, product):\n        # Write your code here\n        pass\n",
+    "solution": "class Inventory:\n    def __init__(self):\n        self.__stock = {}\n\n    def add(self, product, quantity):\n        if quantity <= 0:\n            raise ValueError(\"The quantity must be positive.\")\n        self.__stock[product] = self.__stock.get(product, 0) + quantity\n\n    def remove(self, product, quantity):\n        if quantity <= 0:\n            raise ValueError(\"The quantity must be positive.\")\n        if self.get_quantity(product) < quantity:\n            raise ValueError(\"Not enough items of \" + product + \" in stock.\")\n        self.__stock[product] -= quantity\n\n    def get_quantity(self, product):\n        return self.__stock.get(product, 0)\n",
+    "tests": "inventory = Inventory()\nassert inventory.get_quantity(\"Laptop\") == 0\ninventory.add(\"Laptop\", 10)\nassert inventory.get_quantity(\"Laptop\") == 10\ninventory.add(\"Laptop\", 5)\nassert inventory.get_quantity(\"Laptop\") == 15\ninventory.remove(\"Laptop\", 3)\nassert inventory.get_quantity(\"Laptop\") == 12\ntry:\n    inventory.add(\"Mouse\", 0)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"adding a non-positive quantity should raise ValueError\")\ntry:\n    inventory.remove(\"Laptop\", 100)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"removing too many items should raise ValueError\")\nassert inventory.get_quantity(\"Laptop\") == 12\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Unknown product, adding twice, removing, a zero quantity and removing more than available.",
+      "zh": "未知商品、两次添加、移除、数量为 0，以及移除超过库存。"
+    }
+  },
+  {
+    "id": "L12-049",
+    "chapter": "lecture12",
+    "topic": "testing-classes",
+    "topicLabel": {
+      "en": "Testing classes & state",
+      "zh": "类的状态测试"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "A fresh inventory factory",
+      "zh": "创建新库存的工厂函数"
+    },
+    "prompt": {
+      "en": "Test classes create their shared object in `setUp`. Write a small factory that such a setUp could use: complete `make_inventory()` so that every call returns a brand-new `Inventory` containing 10 laptops and 5 mice. Two calls must produce independent objects, not the same one twice.",
+      "zh": "测试类会在 `setUp` 里创建共享对象。请写一个小工厂函数供 setUp 使用：补全 `make_inventory()`，让每次调用都返回一个全新的 `Inventory`，其中包含 10 台笔记本电脑和 5 只鼠标。两次调用必须得到相互独立的对象，而不是同一个对象。"
+    },
+    "explanation": {
+      "en": "Creating the object inside the function means every call gets a new dictionary-backed Inventory, which is exactly the freshness that setUp provides before each test. Building the object once outside and returning the same one would let one test's removals leak into the next, which the last assertions check with `first is not second`.",
+      "zh": "在函数内部创建对象，意味着每次调用都会得到一个新的、由字典保存状态的 Inventory，这正是 setUp 在每个测试前提供的“新鲜感”。如果在函数外只创建一次并反复返回同一个对象，一个测试的移除就会泄漏到下一个测试；最后几条断言用 `first is not second` 检查了这一点。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 21",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def make_inventory():\n    # Write your code here\n    pass\n",
+    "solution": "def make_inventory():\n    inventory = Inventory()\n    inventory.add(\"Laptop\", 10)\n    inventory.add(\"Mouse\", 5)\n    return inventory\n",
+    "tests": "first = make_inventory()\nsecond = make_inventory()\nassert first.get_quantity(\"Laptop\") == 10\nassert first.get_quantity(\"Mouse\") == 5\nassert second.get_quantity(\"Laptop\") == 10\nassert first is not second\nfirst.remove(\"Laptop\", 10)\nassert second.get_quantity(\"Laptop\") == 10\n",
+    "setup": "class Inventory:\n    def __init__(self):\n        self.__stock = {}\n\n    def add(self, product, quantity):\n        if quantity <= 0:\n            raise ValueError(\"The quantity must be positive.\")\n        self.__stock[product] = self.__stock.get(product, 0) + quantity\n\n    def remove(self, product, quantity):\n        if quantity <= 0:\n            raise ValueError(\"The quantity must be positive.\")\n        if self.get_quantity(product) < quantity:\n            raise ValueError(\"Not enough items of \" + product + \" in stock.\")\n        self.__stock[product] -= quantity\n\n    def get_quantity(self, product):\n        return self.__stock.get(product, 0)\n",
+    "packages": [],
+    "testHint": {
+      "en": "Both products present, two independent objects, and mutations not leaking between them.",
+      "zh": "两种商品都存在、两个相互独立的对象，以及修改不会在两者之间泄漏。"
+    }
+  },
+  {
+    "id": "L12-050",
+    "chapter": "lecture12",
+    "topic": "testing-classes",
+    "topicLabel": {
+      "en": "Testing classes & state",
+      "zh": "类的状态测试"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Asserting a quantity with context",
+      "zh": "带上下文的库存断言"
+    },
+    "prompt": {
+      "en": "Tests of Inventory repeatedly check quantities. Complete `assert_quantity(inventory, product, expected)`: return `None` when the quantity matches, otherwise raise `AssertionError` with the message `<product>: expected <expected>, got <actual>` (for example `Laptop: expected 10, got 7`).",
+      "zh": "Inventory 的测试会反复检查数量。补全 `assert_quantity(inventory, product, expected)`：数量相符时返回 `None`，否则抛出 `AssertionError`，消息为 `<product>: expected <expected>, got <actual>`（例如 `Laptop: expected 10, got 7`）。"
+    },
+    "explanation": {
+      "en": "Putting the product name and both numbers in the message turns an anonymous \"7 != 10\" into a failure you can read at a glance, which matters once a test class checks several products. Returning normally on a match keeps the helper usable as a plain statement inside a longer test without wrapping every check.",
+      "zh": "把商品名和两个数字写进消息，能把匿名的“7 != 10”变成一眼能读懂的失败信息，当一个测试类检查多个商品时尤其重要。匹配时正常返回，让这个辅助函数可以像普通语句一样用在较长的测试里，不必给每次检查都套上包装。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 21",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def assert_quantity(inventory, product, expected):\n    # Write your code here\n    pass\n",
+    "solution": "def assert_quantity(inventory, product, expected):\n    actual = inventory.get_quantity(product)\n    if actual == expected:\n        return None\n    raise AssertionError(f\"{product}: expected {expected}, got {actual}\")\n",
+    "tests": "inventory = Inventory()\ninventory.add(\"Laptop\", 10)\nassert assert_quantity(inventory, \"Laptop\", 10) is None\nassert assert_quantity(inventory, \"Mouse\", 0) is None\ninventory.remove(\"Laptop\", 3)\ntry:\n    assert_quantity(inventory, \"Laptop\", 10)\nexcept AssertionError as exc:\n    assert str(exc) == \"Laptop: expected 10, got 7\"\nelse:\n    raise AssertionError(\"a mismatched quantity must raise AssertionError\")\n",
+    "setup": "class Inventory:\n    def __init__(self):\n        self.__stock = {}\n\n    def add(self, product, quantity):\n        if quantity <= 0:\n            raise ValueError(\"The quantity must be positive.\")\n        self.__stock[product] = self.__stock.get(product, 0) + quantity\n\n    def remove(self, product, quantity):\n        if quantity <= 0:\n            raise ValueError(\"The quantity must be positive.\")\n        if self.get_quantity(product) < quantity:\n            raise ValueError(\"Not enough items of \" + product + \" in stock.\")\n        self.__stock[product] -= quantity\n\n    def get_quantity(self, product):\n        return self.__stock.get(product, 0)\n",
+    "packages": [],
+    "testHint": {
+      "en": "Matching quantities for a known and an unknown product, plus the exact mismatch message.",
+      "zh": "已知商品和未知商品的数量匹配，以及不匹配时的精确消息。"
+    }
+  },
+  {
+    "id": "L12-051",
+    "chapter": "lecture12",
+    "topic": "llm-code",
+    "topicLabel": {
+      "en": "Auditing LLM-generated code",
+      "zh": "LLM 代码审计"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Fixing the CAGR precedence bug",
+      "zh": "修好 CAGR 优先级"
+    },
+    "prompt": {
+      "en": "An LLM version of the compound annual growth rate is wrong because of operator precedence. Complete `cagr(start_value, end_value, years)` correctly: the result in percent is `((end_value / start_value) ** (1 / years) - 1) * 100`. Raise `ValueError` if start_value or years is not positive. Return the float without rounding.",
+      "zh": "LLM 写出的复合年增长率版本因为运算符优先级而出错。补全 `cagr(start_value, end_value, years)`：以百分比表示的结果为 `((end_value / start_value) ** (1 / years) - 1) * 100`。start_value 或 years 不为正时抛出 `ValueError`。返回浮点数，不做四舍五入。"
+    },
+    "explanation": {
+      "en": "Because `**` binds tighter than `/`, `x ** 1/years` would compute `(x ** 1) / years`; the parentheses around `1 / years` are what make the root correct. The one-year case looks fine even in the buggy version, so the two-year and shrinking cases are the ones that reveal it, and the two ValueError tests pin down the invalid inputs the LLM forgot.",
+      "zh": "由于 `**` 的优先级高于 `/`，`x ** 1/years` 会算成 `(x ** 1) / years`；只有给 `1 / years` 加上括号才能得到正确的开方效果。一年期的用例在错误版本里看着也正常，所以要靠两年期和缩水用例来暴露问题；两个 ValueError 测试则固定了 LLM 忘记处理的非法输入。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 33",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def cagr(start_value, end_value, years):\n    # Write your code here\n    pass\n",
+    "solution": "def cagr(start_value, end_value, years):\n    if start_value <= 0 or years <= 0:\n        raise ValueError(\"The start value and the number of years have to be positive.\")\n    return ((end_value / start_value) ** (1 / years) - 1) * 100\n",
+    "tests": "assert abs(cagr(100, 121, 2) - 10.0) < 1e-9\nassert abs(cagr(100, 100, 5) - 0.0) < 1e-9\nassert abs(cagr(100, 150, 1) - 50.0) < 1e-9\nassert abs(cagr(100, 81, 2) - (-10.0)) < 1e-9\ntry:\n    cagr(0, 100, 2)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"start value 0 should raise ValueError\")\ntry:\n    cagr(100, 121, 0)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"years 0 should raise ValueError\")\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Growth, no growth, one year, shrinking value, and both invalid parameters.",
+      "zh": "增长、无增长、一年、缩水情形，以及两个非法参数。"
+    }
+  },
+  {
+    "id": "L12-052",
+    "chapter": "lecture12",
+    "topic": "llm-code",
+    "topicLabel": {
+      "en": "Auditing LLM-generated code",
+      "zh": "LLM 代码审计"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Percent versus fraction",
+      "zh": "百分比还是小数"
+    },
+    "prompt": {
+      "en": "An LLM misread an interest rate of 5 percent as the number 0.05. Complete `apply_interest(balance, rate_percent)` where `rate_percent` is a percentage (5 means 5%): return the new balance rounded to 2 decimals. Raise `ValueError` if balance or rate_percent is negative.",
+      "zh": "LLM 把 5% 的利率误解成了数字 0.05。补全 `apply_interest(balance, rate_percent)`，其中 `rate_percent` 是以百分数表示的利率（5 表示 5%）：返回新的余额并四舍五入到 2 位小数。balance 或 rate_percent 为负时抛出 `ValueError`。"
+    },
+    "explanation": {
+      "en": "A percentage has to be divided by 100 before it can be used as a factor, otherwise 5 would multiply the balance by 6; dividing by 100 is exactly where the ambiguous prompt caused the bug. Rounding happens at the end and the two invalid parameters raise ValueError before any calculation, so a negative rate cannot silently shrink the balance.",
+      "zh": "百分数必须先除以 100 才能当作乘数，否则 5 会把余额乘以 6；这个除法正是含糊提示词引发 bug 的地方。四舍五入放在最后；两个非法参数在计算前就抛出 ValueError，因此负利率不会悄悄让余额变小。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 29",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def apply_interest(balance, rate_percent):\n    # Write your code here\n    pass\n",
+    "solution": "def apply_interest(balance, rate_percent):\n    if balance < 0 or rate_percent < 0:\n        raise ValueError(\"balance and rate_percent must not be negative\")\n    return round(balance * (1 + rate_percent / 100), 2)\n",
+    "tests": "assert apply_interest(100, 5) == 105.0\nassert apply_interest(100, 0) == 100.0\nassert apply_interest(200, 2.5) == 205.0\nassert apply_interest(0, 5) == 0\ntry:\n    apply_interest(-1, 5)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"negative balance should raise ValueError\")\ntry:\n    apply_interest(100, -5)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"negative rate should raise ValueError\")\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "A whole percentage, zero rate, decimal rate, zero balance and both negative inputs.",
+      "zh": "整数百分比、0 利率、小数利率、余额为 0，以及两个负数输入。"
+    }
+  },
+  {
+    "id": "L12-053",
+    "chapter": "lecture12",
+    "topic": "llm-code",
+    "topicLabel": {
+      "en": "Auditing LLM-generated code",
+      "zh": "LLM 代码审计"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Counting words and empty input",
+      "zh": "数单词与空输入"
+    },
+    "prompt": {
+      "en": "LLMs often forget empty input. Complete `count_words(text)` so that it returns the number of whitespace-separated words. An empty string or a string containing only spaces must return 0, not raise or return 1.",
+      "zh": "LLM 经常忘记处理空输入。补全 `count_words(text)`：返回按空白分隔的单词数量。空字符串或只含空格的字符串必须返回 0，既不能报错，也不能返回 1。"
+    },
+    "explanation": {
+      "en": "`str.split()` with no argument splits on any amount of whitespace and, crucially, returns an empty list for an empty or blank string, so `len` gives 0 without a special case. A common wrong answer is `text.count(\" \") + 1`, which returns 1 for an empty string and also miscounts multiple spaces.",
+      "zh": "`str.split()` 不带参数时按任意长度的空白分割，而且关键是：空字符串或纯空白字符串会返回空列表，因此 `len` 直接得到 0，无需特殊判断。常见的错误答案是 `text.count(\" \") + 1`，它在空字符串上返回 1，也会在连续空格上数错。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 29",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def count_words(text):\n    # Write your code here\n    pass\n",
+    "solution": "def count_words(text):\n    return len(text.split())\n",
+    "tests": "assert count_words(\"hello world\") == 2\nassert count_words(\"\") == 0\nassert count_words(\"   \") == 0\nassert count_words(\"one\") == 1\nassert count_words(\"  a   b  c \") == 3\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Two words, empty string, blank string, one word and irregular spacing.",
+      "zh": "两个单词、空字符串、纯空白字符串、一个单词，以及不规则空格。"
+    }
+  },
+  {
+    "id": "L12-054",
+    "chapter": "lecture12",
+    "topic": "llm-code",
+    "topicLabel": {
+      "en": "Auditing LLM-generated code",
+      "zh": "LLM 代码审计"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Percentage change with a zero guard",
+      "zh": "带零值保护的百分比变化"
+    },
+    "prompt": {
+      "en": "An LLM wrote a percentage-change helper that divides by the old value without checking it. Complete `percentage_change(old, new)`: return `(new - old) / old * 100` rounded to 2 decimals, and raise `ValueError` when old is 0 instead of letting a division by zero escape.",
+      "zh": "LLM 写了一个百分比变化辅助函数，却没有检查旧值就直接相除。补全 `percentage_change(old, new)`：返回 `(new - old) / old * 100` 并四舍五入到 2 位小数；当 old 为 0 时抛出 `ValueError`，而不是让除零错误直接冒出去。"
+    },
+    "explanation": {
+      "en": "The guard turns a vague ZeroDivisionError into a deliberate contract that callers and tests can rely on, which is the missing edge case in the generated version. The rounding is applied to the percentage value at the end, and the shrinking example keeps the sign: a drop from 100 to 81 is minus 19 percent, not plus 19.",
+      "zh": "这个保护把含糊的 ZeroDivisionError 变成调用方和测试都能依赖的明确契约，这正是生成代码缺失的边界处理。四舍五入作用在最后的百分比数值上；缩水的例子保留了符号：从 100 降到 81 是负 19%，而不是正 19。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 36",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def percentage_change(old, new):\n    # Write your code here\n    pass\n",
+    "solution": "def percentage_change(old, new):\n    if old == 0:\n        raise ValueError(\"old value must not be zero\")\n    return round((new - old) / old * 100, 2)\n",
+    "tests": "assert percentage_change(100, 121) == 21.0\nassert percentage_change(100, 100) == 0.0\nassert percentage_change(100, 81) == -19.0\nassert percentage_change(200, 100) == -50.0\ntry:\n    percentage_change(0, 5)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"old value 0 should raise ValueError\")\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Growth, no change, a drop, a halving and a zero old value that must raise ValueError.",
+      "zh": "增长、无变化、下降、减半，以及必须抛出 ValueError 的零旧值。"
+    }
+  },
+  {
+    "id": "L12-055",
+    "chapter": "lecture12",
+    "topic": "llm-code",
+    "topicLabel": {
+      "en": "Auditing LLM-generated code",
+      "zh": "LLM 代码审计"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Grades at the boundaries",
+      "zh": "成绩等级与边界"
+    },
+    "prompt": {
+      "en": "An LLM version of `grade(score)` has off-by-one bugs at the grade boundaries. Complete it: score must be between 0 and 100 (raise `ValueError` otherwise), and return `\"A\"` for at least 90, `\"B\"` for at least 80, `\"C\"` for at least 70, `\"D\"` for at least 60 and `\"F\"` below 60.",
+      "zh": "LLM 写的 `grade(score)` 在等级边界上有差一错误。补全它：分数必须在 0 到 100 之间（否则抛出 `ValueError`），90 及以上返回 `\"A\"`，80 及以上返回 `\"B\"`，70 及以上返回 `\"C\"`，60 及以上返回 `\"D\"`，低于 60 返回 `\"F\"`。"
+    },
+    "explanation": {
+      "en": "Each threshold is a boundary, so the tests use the exact cut-off and just below it: 90 is an A while 89.9 is a B, and 60 is a D while 59.9 is an F. Writing `>` instead of `>=`, or forgetting the upper bound, are the two classic generated-code bugs the tests catch.",
+      "zh": "每个阈值都是一个边界，所以测试同时使用恰好等于和刚好低于的值：90 是 A 而 89.9 是 B，60 是 D 而 59.9 是 F。把 `>=` 写成 `>`，或者忘记上限检查，正是测试要抓的两个典型生成代码 bug。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 31",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def grade(score):\n    # Write your code here\n    pass\n",
+    "solution": "def grade(score):\n    if score < 0 or score > 100:\n        raise ValueError(\"score must be between 0 and 100\")\n    if score >= 90:\n        return \"A\"\n    if score >= 80:\n        return \"B\"\n    if score >= 70:\n        return \"C\"\n    if score >= 60:\n        return \"D\"\n    return \"F\"\n",
+    "tests": "assert grade(90) == \"A\"\nassert grade(89.9) == \"B\"\nassert grade(60) == \"D\"\nassert grade(59.9) == \"F\"\nassert grade(100) == \"A\"\ntry:\n    grade(-1)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"negative score should raise ValueError\")\ntry:\n    grade(101)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"score above 100 should raise ValueError\")\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Exact boundaries and values just below them, plus scores below 0 and above 100.",
+      "zh": "恰好边界的分数和略低于边界的分数，以及小于 0 和大于 100 的分数。"
+    }
+  },
+  {
+    "id": "L12-056",
+    "chapter": "lecture12",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated test design",
+      "zh": "综合测试设计"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Designing the shipping test table",
+      "zh": "设计运费测试表"
+    },
+    "prompt": {
+      "en": "Write `test_cases_for_shipping()`: return a list of `(order_value, expected_cost)` tuples that a test for the fee rule could use. The order values must be exactly `0, 25, 49.99, 50, 120`, and the expected cost is `4.95` below 50 and `0` from 50 on.",
+      "zh": "编写 `test_cases_for_shipping()`：返回一份 `(order_value, expected_cost)` 元组列表，供运费规则的测试使用。order_value 必须正好是 `0, 25, 49.99, 50, 120`，预期运费在低于 50 时为 `4.95`，从 50 起为 `0`。"
+    },
+    "explanation": {
+      "en": "A table of cases keeps the expected values next to the inputs, so the same data can feed a loop or be read as documentation. The list deliberately mixes a typical cheap order, the two boundary values around 50 and a clearly free order, which is the normal/boundary coverage the lecture asks for instead of only easy values.",
+      "zh": "把用例写成表格，能让预期值紧挨着输入，同一份数据既可以在循环里使用，也能当作文档来读。列表特意混入了典型低价订单、50 附近的两个边界值，以及一个明确包邮的订单，这正是讲义要求的正常/边界覆盖，而不是只挑容易的值。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 7",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def test_cases_for_shipping():\n    # Write your code here\n    pass\n",
+    "solution": "def test_cases_for_shipping():\n    return [\n        (0, 4.95),\n        (25, 4.95),\n        (49.99, 4.95),\n        (50, 0),\n        (120, 0),\n    ]\n",
+    "tests": "cases = test_cases_for_shipping()\nassert isinstance(cases, list)\nassert [value for value, _ in cases] == [0, 25, 49.99, 50, 120]\nassert (49.99, 4.95) in cases\nassert (50, 0) in cases\nassert all(cost == (4.95 if value < 50 else 0) for value, cost in cases)\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Exact input list, membership of the two boundary pairs, and expected cost for every case.",
+      "zh": "精确的输入列表、两个边界对的成员关系，以及每个用例的预期运费。"
+    }
+  },
+  {
+    "id": "L12-057",
+    "chapter": "lecture12",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated test design",
+      "zh": "综合测试设计"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Comparing actuals with expecteds",
+      "zh": "比较实际值与预期值"
+    },
+    "prompt": {
+      "en": "Complete `run_checks(actuals, expecteds)`: compare two parallel lists and return a list of messages for the positions where the values differ, formatted as `case <index>: expected <expected>, got <actual>` using `repr` (for example `case 1: expected 5, got 2`). Raise `ValueError` if the lists have different lengths.",
+      "zh": "补全 `run_checks(actuals, expecteds)`：比较两个平行列表，对不相等的下标返回消息列表，格式为 `case <index>: expected <expected>, got <actual>`，两个值都用 `repr` 形式（例如 `case 1: expected 5, got 2`）。两个列表长度不同时抛出 `ValueError`。"
+    },
+    "explanation": {
+      "en": "Comparing length first prevents zip from silently stopping at the shorter list and hiding missing cases, which is a real risk in table-driven tests. Reporting every mismatch with its index and both repr values means one run shows all problems, instead of stopping at the first failing assert the way a single test function would.",
+      "zh": "先比较长度，可以避免 zip 悄悄在较短的列表处停下、把缺失的用例藏起来——这是表驱动测试里的真实风险。把每个不匹配连同下标和两个 repr 值都报告出来，一次运行就能看到所有问题，而不会像单个测试函数那样在第一条失败断言处停下。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 9",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def run_checks(actuals, expecteds):\n    # Write your code here\n    pass\n",
+    "solution": "def run_checks(actuals, expecteds):\n    if len(actuals) != len(expecteds):\n        raise ValueError(\"actuals and expecteds must have the same length\")\n    failures = []\n    for index, (actual, expected) in enumerate(zip(actuals, expecteds)):\n        if actual != expected:\n            failures.append(f\"case {index}: expected {expected!r}, got {actual!r}\")\n    return failures\n",
+    "tests": "assert run_checks([4.95, 0], [4.95, 0]) == []\nassert run_checks([0.0], [4.95]) == [\"case 0: expected 4.95, got 0.0\"]\nassert run_checks([1, 2, 3], [1, 5, 3]) == [\"case 1: expected 5, got 2\"]\ntry:\n    run_checks([1], [1, 2])\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"different lengths should raise ValueError\")\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "All passing, one float mismatch, a middle mismatch and lists of different lengths.",
+      "zh": "全部匹配、一个浮点不匹配、中间位置不匹配，以及长度不同的两个列表。"
+    }
+  },
+  {
+    "id": "L12-058",
+    "chapter": "lecture12",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated test design",
+      "zh": "综合测试设计"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Formatting an amount as euros",
+      "zh": "把金额格式化成欧元"
+    },
+    "prompt": {
+      "en": "Complete `format_euros(amount)`: return the amount with exactly two decimals followed by a space and `EUR`, for example `format_euros(4.95)` returns `\"4.95 EUR\"` and `format_euros(0)` returns `\"0.00 EUR\"`. This is the kind of value a shipping-cost test asserts on.",
+      "zh": "补全 `format_euros(amount)`：返回金额的字符串，保留恰好两位小数，后面加一个空格和 `EUR`。例如 `format_euros(4.95)` 返回 `\"4.95 EUR\"`，`format_euros(0)` 返回 `\"0.00 EUR\"`。运费测试断言的就是这种值。"
+    },
+    "explanation": {
+      "en": "The format spec `.2f` fixes two decimals and pads with a zero when needed, so 10.5 becomes \"10.50\" instead of \"10.5\"; plain str() would drop the trailing zero and break comparisons in a test. Formatting is separated from the shipping calculation so the rule and its presentation can be tested independently.",
+      "zh": "格式说明符 `.2f` 固定两位小数，需要时补零，所以 10.5 会变成 \"10.50\" 而不是 \"10.5\"；直接 str() 会丢掉末尾的零，让测试里的比较失败。把格式化和运费计算分开，可以让规则本身和它的显示方式分别接受测试。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 12",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def format_euros(amount):\n    # Write your code here\n    pass\n",
+    "solution": "def format_euros(amount):\n    return f\"{amount:.2f} EUR\"\n",
+    "tests": "assert format_euros(4.95) == \"4.95 EUR\"\nassert format_euros(0) == \"0.00 EUR\"\nassert format_euros(10.5) == \"10.50 EUR\"\nassert format_euros(1234.5) == \"1234.50 EUR\"\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "A two-decimal value, zero, one trailing zero and a large amount.",
+      "zh": "两位小数值、零、需要补零的值，以及一个大额数值。"
+    }
+  },
+  {
+    "id": "L12-059",
+    "chapter": "lecture12",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated test design",
+      "zh": "综合测试设计"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Summary statistics with an empty guard",
+      "zh": "带空输入保护的统计摘要"
+    },
+    "prompt": {
+      "en": "Complete `summary_stats(values)` for a non-empty list of numbers: return a dict with the keys `\"count\"`, `\"total\"`, `\"average\"`, `\"min\"` and `\"max\"`. An empty list must raise `ValueError`, because a summary of nothing is not meaningful.",
+      "zh": "补全 `summary_stats(values)`，处理非空数字列表：返回字典，键为 `\"count\"`、`\"total\"`、`\"average\"`、`\"min\"` 和 `\"max\"`。空列表必须抛出 `ValueError`，因为“什么都没有”的摘要没有意义。"
+    },
+    "explanation": {
+      "en": "A single total is computed once and reused for both total and average, which keeps the numbers consistent. The empty check prevents the natural ZeroDivisionError and turns it into a documented ValueError; the decimal example is checked with a tolerance for the average but exactly for min and max, which are copied values rather than computed ones.",
+      "zh": "总和只计算一次，同时用于 total 和 average，保证两个数字一致。空输入检查拦下了自然的 ZeroDivisionError，并把它变成文档化的 ValueError；小数例子里平均值用容差比较，而 min 和 max 直接比较，因为它们是被取出来的值而不是计算出来的。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 18",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def summary_stats(values):\n    # Write your code here\n    pass\n",
+    "solution": "def summary_stats(values):\n    if not values:\n        raise ValueError(\"values must not be empty\")\n    total = sum(values)\n    return {\n        \"count\": len(values),\n        \"total\": total,\n        \"average\": total / len(values),\n        \"min\": min(values),\n        \"max\": max(values),\n    }\n",
+    "tests": "assert summary_stats([5]) == {\"count\": 1, \"total\": 5, \"average\": 5.0, \"min\": 5, \"max\": 5}\nassert summary_stats([1, 2, 3]) == {\"count\": 3, \"total\": 6, \"average\": 2.0, \"min\": 1, \"max\": 3}\nstats = summary_stats([0.1, 0.2, 0.3])\nassert stats[\"count\"] == 3\nassert abs(stats[\"average\"] - 0.2) < 1e-9\nassert stats[\"min\"] == 0.1 and stats[\"max\"] == 0.3\ntry:\n    summary_stats([])\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"an empty list should raise ValueError\")\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "A single value, several integers, a decimal list with a tolerance, and an empty list.",
+      "zh": "单个值、多个整数、需要容差的小数列表，以及空列表。"
+    }
+  },
+  {
+    "id": "L12-060",
+    "chapter": "lecture12",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated test design",
+      "zh": "综合测试设计"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Running a table of test cases",
+      "zh": "运行测试用例表"
+    },
+    "prompt": {
+      "en": "Complete `run_function_cases(func, cases)`: `cases` is a list of `(args_tuple, expected_value)` pairs. Call `func(*args)` for each case and return a sorted list of the 0-based indices whose actual result does not equal the expected value. An empty case list returns `[]`.",
+      "zh": "补全 `run_function_cases(func, cases)`：`cases` 是 `(args_tuple, expected_value)` 对的列表。对每个用例调用 `func(*args)`，返回结果不等于预期值的用例下标（从 0 开始）组成的排序列表。用例列表为空时返回 `[]`。"
+    },
+    "explanation": {
+      "en": "Unpacking the arguments with `func(*args)` lets one loop test any function, which is how table-driven tests avoid repeating the same call ten times. Returning the indices instead of raising at the first mismatch shows every failing case in one run, and the empty list case makes sure the function does not assume there is always something to check.",
+      "zh": "用 `func(*args)` 解包参数，让同一个循环可以测试任意函数，这正是表驱动测试避免重复写十遍调用的方式。返回下标而不是在第一个不匹配处抛出异常，可以一次看到所有失败用例；空列表用例则确认函数不会假设“总有东西可检查”。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 12 · 12_Unit_Testing_filled.ipynb · cell 30",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def run_function_cases(func, cases):\n    # Write your code here\n    pass\n",
+    "solution": "def run_function_cases(func, cases):\n    failed = []\n    for index, (args, expected) in enumerate(cases):\n        if func(*args) != expected:\n            failed.append(index)\n    return failed\n",
+    "tests": "def add(a, b):\n    return a + b\n\ndef broken_add(a, b):\n    return a - b\n\nassert run_function_cases(add, [((1, 2), 3), ((0, 0), 0)]) == []\nassert run_function_cases(broken_add, [((1, 2), 3), ((5, 5), 0), ((2, 3), 5)]) == [0, 2]\nassert run_function_cases(add, []) == []\nassert run_function_cases(add, [((1, 1), 3)]) == [0]\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "All cases passing, a broken function failing positions 0 and 2, no cases, and one failing case.",
+      "zh": "全部通过、坏函数在下标 0 和 2 失败、空用例列表，以及单个失败用例。"
+    }
+  }
+]
