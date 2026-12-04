@@ -156,6 +156,7 @@ function fsHeader() {
       <span class="fs-pill">${fsT('全部章节', 'All chapters')}</span>
       <span class="fs-pill" id="fsTimer">${timer}</span>
       <span id="fsProgress">${fsT('已答', 'Answered')} 0 / ${fsQuestionCount()}</span>
+      <button type="button" class="fs-rebuild" id="fsRebuild" title="${fsT('重新组卷 / Rebuild paper', 'Rebuild paper / 重新组卷')}">↻ ${fsT('重新组卷', 'Rebuild')}</button>
       <span class="fs-language" role="group" aria-label="${fsT('题目语言', 'Question language')}">
         <button type="button" class="fs-lang-btn ${!fsZh() ? 'active' : ''}" data-fs-lang="en" aria-pressed="${!fsZh()}">EN</button>
         <button type="button" class="fs-lang-btn ${fsZh() ? 'active' : ''}" data-fs-lang="zh" aria-pressed="${fsZh()}">中文</button>
@@ -169,8 +170,8 @@ function fsIntro() {
   return `<div class="fs-intro">
     <b>${fsT('最终模拟', 'Final simulation')}</b> ·
     ${fsT(
-      '15 组判断 + 2 道编程，共 17 题 / 100 分。题库池覆盖全部 18 章，每次随机抽 15 组判断；判断题每组 4 分，编程题每题 20 分；编程题来自 Exercise 11 与 Exercise 12，提交后自动运行测试。',
-      '15 true/false groups + 2 coding questions · 17 questions / 100 pts. The pool covers all 18 chapters; each attempt draws 15 groups. Each true/false group is 4 pts and each coding question is 20 pts. Coding questions come from Exercise 11 and Exercise 12 and are auto-checked on submit.'
+      '15 组判断 + 2 道编程，共 17 题 / 100 分。题库池覆盖全部 18 章；每次打开、刷新或点「重新组卷」都会重新随机抽 15 组判断。判断题每组 4 分，编程题每题 20 分；编程题来自 Exercise 11 与 Exercise 12，提交后自动运行测试。',
+      '15 true/false groups + 2 coding questions · 17 questions / 100 pts. The pool covers all 18 chapters; every open, refresh or Rebuild draws a fresh set of 15 groups. Each true/false group is 4 pts and each coding question is 20 pts. Coding questions come from Exercise 11 and Exercise 12 and are auto-checked on submit.'
     )}
   </div>`;
 }
@@ -518,22 +519,39 @@ function fsClose(force = false) {
     if (fsLastFocus?.focus) fsLastFocus.focus();
     return;
   }
-  if (fsAnsweredCount() > 0 && !confirm(fsT('退出后本次作答将不会保存，确定退出吗？', 'Your answers for this attempt will be discarded. Leave anyway?'))) return;
+  if (fsHasAnyInput() && !confirm(fsT('退出后本次作答将不会保存，确定退出吗？', 'Your answers for this attempt will be discarded. Leave anyway?'))) return;
   fs$('finalSimOverlay').hidden = true;
   document.body.classList.remove('final-sim-open');
   fsStopTimer();
   if (fsLastFocus?.focus) fsLastFocus.focus();
 }
 
-function fsRetake() {
-  if (fsRunning) return;
+function fsHasAnyInput() {
+  if (!fsAttempt) return false;
+  if (Object.values(fsAttempt.answers.jstmt || {}).some((answers) =>
+    answers && Object.values(answers).some((value) => value === 'true' || value === 'false'))) return true;
+  if (Object.values(fsAttempt.codeTouched || {}).some(Boolean)) return true;
+  return false;
+}
+
+function fsRebuildPaper() {
+  if (fsRunning || fsLoading) return;
+  if (fsAttempt && !fsAttempt.submitted && fsHasAnyInput() &&
+      !confirm(fsT('重新组卷会清空当前作答，确定重新组卷吗？', 'Rebuilding the paper discards your current answers. Rebuild anyway?'))) return;
   try {
     fsBuildPaper();
     fsRenderAll();
     fsStartTimer();
+    const overlay = fs$('finalSimOverlay');
+    if (overlay) overlay.scrollTop = 0;
+    if (typeof toast === 'function') toast(fsT('已重新组卷，题目已重新抽取。', 'New paper generated.'));
   } catch (err) {
     if (typeof toast === 'function') toast(err?.message || String(err));
   }
+}
+
+function fsRetake() {
+  fsRebuildPaper();
 }
 
 /* ------------------------------------------------------------------ *
@@ -795,6 +813,10 @@ function fsHandleClick(event) {
     fsClose();
     return;
   }
+  if (target.id === 'fsRebuild') {
+    fsRebuildPaper();
+    return;
+  }
   if (target.id === 'fsSubmit') {
     fsSubmit();
     return;
@@ -836,3 +858,17 @@ function fsInit() {
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fsInit);
 else fsInit();
+
+// If a browser restores the page from back/forward cache while the simulation is open,
+// discard the restored paper so a refresh/back always opens a freshly drawn one.
+window.addEventListener('pageshow', (event) => {
+  if (!event.persisted) return;
+  const overlay = fs$('finalSimOverlay');
+  if (!overlay || overlay.hidden || fsRunning) return;
+  try {
+    fsBuildPaper();
+    fsRenderAll();
+    fsStartTimer();
+    overlay.scrollTop = 0;
+  } catch {}
+});
