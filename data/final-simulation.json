@@ -5,12 +5,14 @@
     "zh": "最终模拟"
   },
   "description": {
-    "en": "Draws from all 18 chapters: 5 multiple-choice, 5 Canvas-style true/false groups and 2 coding questions from Exercise 11 and Exercise 12. 12 questions, 100 points.",
-    "zh": "从全部 18 章抽取：5 道选择、5 组 Canvas 风格判断、2 道 Exercise 11/12 编程题。共 12 题，100 分。"
+    "en": "Draws from all 18 chapters: 15 Canvas-style true/false groups (4 points each) and 2 coding questions from Exercise 11 and Exercise 12 (20 points each). 17 questions, 100 points.",
+    "zh": "从全部 18 章抽取：15 组 Canvas 风格判断题（每组 4 分）与 2 道 Exercise 11/12 编程题（每题 20 分）。共 17 题，100 分。"
   },
-  "shortPoints": 5,
-  "codingPoints": 25,
+  "shortPoints": 4,
+  "codingPoints": 20,
   "totalPoints": 100,
+  "judgmentCount": 15,
+  "codingCount": 2,
   "judgments": [
     {
       "id": "FS-J01",
@@ -1138,10 +1140,10 @@
       },
       "chapter": "exercise11",
       "filename": "Exercise11.ipynb",
-      "points": 25,
+      "points": 20,
       "prompt": {
-        "en": "**Exercise 11a (10 points)**\n\nGiven the mathematical series:\n\n1/(1·2) − 1/(2·3) + 1/(3·4) − … + (−1)^(n+1) / (n(n+1))\n\nWrite a function `series(n)` that returns the value of this sum for the given integer `n`.\n\n**Exercise 11b (15 points)**\n\nWrite a function `validSummary(summary, buzzwords)`. The summary can have at most 100 words. None of the special characters `$` and `%` may appear in it. Every buzzword in `buzzwords` must be contained in the summary, ignoring upper and lower case. If `buzzwords` is empty, that criterion is always met. Return `True` if all criteria are met, otherwise `False`.\n\n**Hint:** use `.split()` and `.lower()`.",
-        "zh": "**Exercise 11a（10 分）**\n\n给定数学级数：\n\n1/(1·2) − 1/(2·3) + 1/(3·4) − … + (−1)^(n+1) / (n(n+1))\n\n编写函数 `series(n)`，返回给定整数 `n` 对应的级数和。\n\n**Exercise 11b（15 分）**\n\n编写函数 `validSummary(summary, buzzwords)`。摘要最多 100 个单词；不能出现特殊字符 `$` 和 `%`；`buzzwords` 中的每个词都必须出现在摘要中，忽略大小写；若 `buzzwords` 为空，该条件总是满足。全部满足返回 `True`，否则返回 `False`。\n\n**提示：** 可以使用 `.split()` 和 `.lower()`。"
+        "en": "**Exercise 11a**\n\nGiven the mathematical series:\n\n1/(1·2) − 1/(2·3) + 1/(3·4) − … + (−1)^(n+1) / (n(n+1))\n\nWrite a function `series(n)` that returns the value of this sum for the given integer `n`.\n\n**Exercise 11b**\n\nWrite a function `validSummary(summary, buzzwords)`. The summary can have at most 100 words. None of the special characters `$` and `%` may appear in it. Every buzzword in `buzzwords` must be contained in the summary, ignoring upper and lower case. If `buzzwords` is empty, that criterion is always met. Return `True` if all criteria are met, otherwise `False`.\n\n**Hint:** use `.split()` and `.lower()`.",
+        "zh": "**Exercise 11a**\n\n给定数学级数：\n\n1/(1·2) − 1/(2·3) + 1/(3·4) − … + (−1)^(n+1) / (n(n+1))\n\n编写函数 `series(n)`，返回给定整数 `n` 对应的级数和。\n\n**Exercise 11b**\n\n编写函数 `validSummary(summary, buzzwords)`。摘要最多 100 个单词；不能出现特殊字符 `$` 和 `%`；`buzzwords` 中的每个词都必须出现在摘要中，忽略大小写；若 `buzzwords` 为空，该条件总是满足。全部满足返回 `True`，否则返回 `False`。\n\n**提示：** 可以使用 `.split()` 和 `.lower()`。"
       },
       "starter": "# Exercise 11a\ndef series(n):\n    pass\n\n\n# Exercise 11b\ndef validSummary(summary, buzzwords):\n    pass\n",
       "solution": "def series(n):\n    total = 0.0\n    for k in range(1, n + 1):\n        term = 1 / (k * (k + 1))\n        total += term if k % 2 == 1 else -term\n    return total\n\n\ndef validSummary(summary, buzzwords):\n    if len(summary.split()) > 100:\n        return False\n    if '$' in summary or '%' in summary:\n        return False\n    lowered = summary.lower()\n    return all(word.lower() in lowered for word in buzzwords)\n",
@@ -1151,20 +1153,20 @@
         {
           "id": "series",
           "label": {
-            "en": "11a · series(n) — 10 pts",
-            "zh": "11a · series(n) — 10 分"
+            "en": "11a · series(n) — 8 pts",
+            "zh": "11a · series(n) — 8 分"
           },
-          "points": 10,
+          "points": 8,
           "setup": "",
           "tests": "import math as m\nassert m.isclose(series(109), 0.3863356817266888)\nassert m.isclose(series(15), 0.38824370074370074)\nassert m.isclose(series(4), 0.3666666666666667)\nprint(\"series tests passed\")\n"
         },
         {
           "id": "summary",
           "label": {
-            "en": "11b · validSummary — 15 pts",
-            "zh": "11b · validSummary — 15 分"
+            "en": "11b · validSummary — 12 pts",
+            "zh": "11b · validSummary — 12 分"
           },
-          "points": 15,
+          "points": 12,
           "setup": "",
           "tests": "assert validSummary(\" \".join([\"word\"] * 100), [\"word\"]) == True\nassert validSummary(\" \".join([\"word\"] * 101), [\"word\"]) == False\nassert validSummary(\"This is a novel about the amount of $ earned with Python.\", [\"Python\"]) == False\nassert validSummary(\"How many % of the population drink enough water each day?\", [\"water\"]) == False\nassert validSummary(\"This is a novel about Amsterdam!\", [\"novel\", \"Amsterdam\"]) == True\nassert validSummary(\"This is a novel about Amsterdam!\", [\"novel\", \"Rotterdam\"]) == False\nassert validSummary(\"This is a novel about Amsterdam!\", [\"NOVEL\", \"amsterdam\"]) == True\nassert validSummary(\"This is a novel about Amsterdam!\", []) == True\nprint(\"summary tests passed\")\n"
         }
@@ -1191,7 +1193,7 @@
       },
       "chapter": "exercise12",
       "filename": "Exercise12.ipynb",
-      "points": 25,
+      "points": 20,
       "prompt": {
         "en": "You are creating a movie database where users can rate movies from 1 (lowest) to 10 (highest). Write a class `Movie` with the following attributes:\n\n- `title` (public): a string containing the title of the movie.\n- `length` (public): a float with the length of the movie in minutes. Ensure that the provided length is converted into an integer.\n- `actors` (public): a list of strings with the names of the actors.\n- `ratings` (private): a list containing all ratings for this movie.\n\nWrite a constructor that receives values for all attributes, plus these methods:\n\n- `addRating(rating)`: receives a new rating (an integer between 1 and 10) and adds it to the ratings list.\n- `getAverageRating()`: returns the average rating over all ratings in the list.\n- `__len__()`: returns the length of the movie in minutes.",
         "zh": "你要创建一个电影数据库，用户可以给电影打 1（最低）到 10（最高）分。编写类 `Movie`，包含以下属性：\n\n- `title`（公开）：字符串，电影标题。\n- `length`（公开）：浮点数，电影时长（分钟）；确保把传入的长度转换为整数。\n- `actors`（公开）：字符串列表，演员名字。\n- `ratings`（私有）：列表，保存这部电影的所有评分。\n\n编写接收全部属性的构造函数，以及以下方法：\n\n- `addRating(rating)`：接收一个新的评分（1 到 10 的整数），加入评分列表。\n- `getAverageRating()`：返回评分列表中所有评分的平均值。\n- `__len__()`：返回电影时长（分钟）。"
@@ -1204,10 +1206,10 @@
         {
           "id": "movie",
           "label": {
-            "en": "Movie class — 25 pts",
-            "zh": "Movie 类 — 25 分"
+            "en": "Movie class — 20 pts",
+            "zh": "Movie 类 — 20 分"
           },
-          "points": 25,
+          "points": 20,
           "setup": "",
           "tests": "import math as m\nmovie1 = Movie(\"Inception\", 148, [\"Leonardo DiCaprio\", \"Marion Cotillard\"], [])\nmovie2 = Movie(\"Pulp Fiction\", 154, [\"John Travolta\", \"Uma Thurman\", \"Samuel L. Jackson\"], [])\nassert len(movie1) == 148\nassert len(movie2) == 154\nassert movie1.title == \"Inception\"\nassert movie2.title == \"Pulp Fiction\"\nmovie1.addRating(10)\nmovie1.addRating(8)\nmovie1.addRating(9)\nassert m.isclose(movie1.getAverageRating(), 9.0)\nprint(\"Movie tests passed\")\n"
         }

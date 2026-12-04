@@ -93,11 +93,10 @@ function fsBuildPaper() {
   if (typeof questions === 'undefined' || !Array.isArray(questions) || !questions.length) {
     throw new Error('练习题库尚未载入，请刷新页面后重试。');
   }
-  const judgments = fsShuffle(Array.isArray(fsData.judgments) ? fsData.judgments : []).slice(0, 5);
+  const judgments = fsShuffle(Array.isArray(fsData.judgments) ? fsData.judgments : []).slice(0, 15);
   const coding = Array.isArray(fsData.coding) ? fsData.coding : [];
-  const mcqs = fsPickMcqs(5);
-  if (mcqs.length < 5) throw new Error('当前题库中的选择题不足，无法生成最终模拟。');
-  if (judgments.length < 5) throw new Error('最终模拟判断题池不足，请重新载入页面。');
+  const mcqs = [];
+  if (judgments.length < 15) throw new Error('最终模拟判断题池不足，请重新载入页面。');
   if (coding.length < 2) throw new Error('最终模拟编程题数据不完整。');
   fsAttempt = {
     mcqs,
@@ -151,7 +150,7 @@ function fsHeader() {
   return `<header class="fs-topbar">
     <div class="fs-brand">
       <span class="fs-mark" aria-hidden="true">▣</span>
-      <div><strong>${fsT('最终模拟', 'Final Simulation')}</strong><small>Canvas style · 12 questions · 100 pts</small></div>
+      <div><strong>${fsT('最终模拟', 'Final Simulation')}</strong><small>Canvas style · ${fsQuestionCount()} questions · 100 pts</small></div>
     </div>
     <div class="fs-top-meta">
       <span class="fs-pill">${fsT('全部章节', 'All chapters')}</span>
@@ -170,8 +169,8 @@ function fsIntro() {
   return `<div class="fs-intro">
     <b>${fsT('最终模拟', 'Final simulation')}</b> ·
     ${fsT(
-      '5 道选择 + 5 组判断 + 2 道编程，共 12 题 / 100 分。题库池覆盖全部 18 章，每次随机抽题；编程题来自 Exercise 11 与 Exercise 12，提交后自动运行测试。',
-      '5 multiple-choice + 5 true/false groups + 2 coding questions · 12 questions / 100 pts. The pool covers all 18 chapters and is redrawn each attempt. Coding questions come from Exercise 11 and Exercise 12 and are auto-checked on submit.'
+      '15 组判断 + 2 道编程，共 17 题 / 100 分。题库池覆盖全部 18 章，每次随机抽 15 组判断；判断题每组 4 分，编程题每题 20 分；编程题来自 Exercise 11 与 Exercise 12，提交后自动运行测试。',
+      '15 true/false groups + 2 coding questions · 17 questions / 100 pts. The pool covers all 18 chapters; each attempt draws 15 groups. Each true/false group is 4 pts and each coding question is 20 pts. Coding questions come from Exercise 11 and Exercise 12 and are auto-checked on submit.'
     )}
   </div>`;
 }
@@ -184,9 +183,8 @@ function fsSummary() {
     <h2>${fsT('本次最终模拟得分', 'Final simulation score')}</h2>
     <div class="fs-score-big"><b>${fsFmt(percent)}</b><span>/ 100</span><em>${fsFmt(r.percent)}%</em></div>
     <div class="fs-score-breakdown">
-      <span>${fsT('选择题', 'Multiple choice')} <b>${fsFmt(r.mcqPoints)} / 25</b></span>
-      <span>${fsT('判断题', 'True / false')} <b>${fsFmt(r.judgmentPoints)} / 25</b></span>
-      <span>${fsT('编程题', 'Coding')} <b>${fsFmt(r.codePoints)} / 50</b></span>
+      <span>${fsT('判断题', 'True / false')} <b>${fsFmt(r.judgmentPoints)} / 60</b></span>
+      <span>${fsT('编程题', 'Coding')} <b>${fsFmt(r.codePoints)} / 40</b></span>
     </div>
     <div class="fs-result-actions">
       <button type="button" class="fs-primary" id="fsRetake">${fsT('再抽一套', 'New attempt')}</button>
@@ -215,7 +213,7 @@ function fsSubmitArea() {
     </div>`;
   }
   return `<div class="fs-submit-area">
-    <span class="fs-submit-note" id="fsSubmitNote">${fsT('选择题与判断题各 5 分，编程题 25 分。交卷后会运行编程测试并自动评分。', '5 pts for each short question, 25 pts for each coding question. Coding tests run automatically when you submit.')}</span>
+    <span class="fs-submit-note" id="fsSubmitNote">${fsT('判断题每组 4 分（每条陈述 1 分），编程题每题 20 分。交卷后会运行编程测试并自动评分。', '4 pts per true/false group (1 pt per statement), 20 pts per coding question. Coding tests run automatically when you submit.')}</span>
     <button type="button" class="fs-primary" id="fsSubmit">${fsT('交卷并评分', 'Submit and grade')}</button>
   </div>`;
 }
@@ -294,7 +292,7 @@ function fsStatementAnswer(groupIndex, statementIndex) {
 }
 
 function fsJudgmentCard(group, index) {
-  const number = 6 + index;
+  const number = 1 + index;
   const answers = fsAttempt.answers.jstmt[index] || {};
   const result = fsAttempt.results?.judgments?.[index];
   const statements = group.statements.map((statement, si) => {
@@ -322,11 +320,11 @@ function fsJudgmentCard(group, index) {
     </li>`;
   }).join('');
   const feedback = fsAttempt.submitted
-    ? `<div class="fs-points-line"><span>${fsT('本组得分', 'Points for this group')}</span><strong>${fsFmt(result?.points || 0)} / 5 pts</strong></div>
-       <div class="fs-question-feedback"><div class="markdown">${fsT('每答对一条陈述得 1.25 分。', 'Each correct statement is worth 1.25 pts.')}</div></div>`
+    ? `<div class="fs-points-line"><span>${fsT('本组得分', 'Points for this group')}</span><strong>${fsFmt(result?.points || 0)} / 4 pts</strong></div>
+       <div class="fs-question-feedback"><div class="markdown">${fsT('每答对一条陈述得 1 分。', 'Each correct statement is worth 1 pt.')}</div></div>`
     : '';
   return `<section class="fs-card${fsResultClass(result)}" id="fs-q-${number}" data-fs-card="judgment-${index}">
-    ${fsQuestionHeader(number, 5)}
+    ${fsQuestionHeader(number, 4)}
     <div class="fs-card-body">
       <div class="fs-type">${fsTypeLabel('judgment')} · ${fsEsc(fsChapterLabelPair(group.chapter))}</div>
       <div class="fs-prompt markdown">${fsMd(fsBi(group.prompt))}</div>
@@ -344,12 +342,12 @@ function fsCodeResultMarkup(codeIndex) {
 }
 
 function fsCodeCard(question, index) {
-  const number = 11 + index;
+  const number = 16 + index;
   const result = fsAttempt.results?.code?.[index];
   const value = fsAttempt.answers.code[index] ?? question.starter ?? '';
   const parts = (question.parts || []).map((p) => fsEsc(fsBi(p.label))).join(' · ');
   return `<section class="fs-card${fsResultClass(result)}" id="fs-q-${number}" data-fs-card="code-${index}">
-    ${fsQuestionHeader(number, 25)}
+    ${fsQuestionHeader(number, 20)}
     <div class="fs-card-body">
       <div class="fs-type">${fsTypeLabel('code')} · ${fsEsc(fsBi(question.title))}</div>
       <div class="fs-prompt markdown">${fsMd(fsBi(question.prompt))}</div>
@@ -388,10 +386,7 @@ function fsNavClass(number, cardKind, index) {
   if (!fsAttempt) return cls;
   if (fsAttempt.submitted) {
     let state = '';
-    if (cardKind === 'mcq') {
-      const r = fsAttempt.results?.mcq?.[index];
-      state = r ? r.kind : 'wrong';
-    } else if (cardKind === 'judgment') {
+    if (cardKind === 'judgment') {
       const r = fsAttempt.results?.judgments?.[index];
       state = r ? r.kind : 'wrong';
     } else {
@@ -409,13 +404,11 @@ function fsNavClass(number, cardKind, index) {
 
 function fsIsQuestionAnswered(flatIndex) {
   if (!fsAttempt) return false;
-  if (flatIndex < 5) return fsAttempt.answers.mcq[flatIndex] !== undefined;
-  if (flatIndex < 10) {
-    const gi = flatIndex - 5;
-    const a = fsAttempt.answers.jstmt[gi] || {};
-    return fsAttempt.judgments[gi].statements.every((_, si) => a[si] === 'true' || a[si] === 'false');
+  if (flatIndex < 15) {
+    const a = fsAttempt.answers.jstmt[flatIndex] || {};
+    return fsAttempt.judgments[flatIndex].statements.every((_, si) => a[si] === 'true' || a[si] === 'false');
   }
-  return fsAttempt.codeTouched?.[flatIndex - 10] === true;
+  return fsAttempt.codeTouched?.[flatIndex - 15] === true;
 }
 
 function fsRenderNav() {
@@ -425,8 +418,8 @@ function fsRenderNav() {
   const entries = [];
   for (let n = 1; n <= total; n++) {
     const flat = n - 1;
-    const kind = flat < 5 ? 'mcq' : flat < 10 ? 'judgment' : 'code';
-    const idx = flat < 5 ? flat : flat < 10 ? flat - 5 : flat - 10;
+    const kind = flat < 15 ? 'judgment' : 'code';
+    const idx = flat < 15 ? flat : flat - 15;
     entries.push(`<button type="button" class="${fsNavClass(n, kind, idx)}" data-fs-jump="${n}" aria-label="Question ${n}">${n}</button>`);
   }
   nav.innerHTML = entries.join('');
@@ -681,11 +674,6 @@ async function fsGradeCoding() {
  * Grading / results
  * ------------------------------------------------------------------ */
 function fsComputeResults(codeResults) {
-  const mcqResults = fsAttempt.mcqs.map((q, i) => {
-    const chosen = fsAttempt.answers.mcq[i];
-    const ok = chosen === q.answer;
-    return { kind: ok ? 'correct' : 'wrong', points: ok ? 5 : 0 };
-  });
   const judgmentResults = fsAttempt.judgments.map((group, i) => {
     const answers = fsAttempt.answers.jstmt[i] || {};
     let correct = 0;
@@ -696,7 +684,7 @@ function fsComputeResults(codeResults) {
       kind: correct === group.statements.length ? 'correct' : correct === 0 ? 'wrong' : 'partial',
       correct,
       total: group.statements.length,
-      points: fsRound((correct / group.statements.length) * 5),
+      points: correct,
     };
   });
   const code = fsAttempt.coding.map((question, i) => {
@@ -706,15 +694,12 @@ function fsComputeResults(codeResults) {
     const full = (question.parts || []).reduce((sum, p) => sum + (Number(p.points) || 0), 0);
     return { kind: points >= full ? 'correct' : points > 0 ? 'partial' : 'wrong', points, full, parts };
   });
-  const mcqPoints = mcqResults.reduce((s, r) => s + r.points, 0);
   const judgmentPoints = judgmentResults.reduce((s, r) => s + r.points, 0);
   const codePoints = code.reduce((s, r) => s + r.points, 0);
-  const total = fsRound(mcqPoints + judgmentPoints + codePoints);
+  const total = fsRound(judgmentPoints + codePoints);
   return {
-    mcq: mcqResults,
     judgments: judgmentResults,
     code,
-    mcqPoints,
     judgmentPoints,
     codePoints,
     total,
