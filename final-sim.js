@@ -10,10 +10,12 @@ let fsTimer = null;
 let fsRunning = false;
 let fsLoading = false;
 let fsLastFocus = null;
+let fsLangOverride = null;
 
 const fs$ = (id) => document.getElementById(id);
+const fsCurrentLang = () => fsLangOverride || (typeof language !== 'undefined' ? language : 'en');
 const fsEsc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const fsZh = () => (typeof language !== 'undefined' && language === 'zh');
+const fsZh = () => fsCurrentLang() === 'zh';
 const fsT = (zh, en) => (fsZh() ? zh : en);
 const fsShuffle = (arr) => {
   const a = arr.slice();
@@ -31,13 +33,14 @@ const fsFmt = (n) => {
 const fsBi = (value) => {
   if (value == null) return '';
   if (typeof value === 'string') return value;
-  return value[language] ?? value.en ?? value.zh ?? '';
+  const lang = fsCurrentLang();
+  return value[lang] ?? value.en ?? value.zh ?? '';
 };
 const fsMd = (text) => (typeof md === 'function' ? md(text) : fsEsc(text));
 const fsChapterLabel = (id) => {
   const chapter = meta?.chapters?.find((c) => c.id === id);
   if (!chapter) return id || '';
-  return chapter.name?.[language] || chapter.name?.zh || chapter.name?.en || id;
+  return chapter.name?.[fsCurrentLang()] || chapter.name?.zh || chapter.name?.en || id;
 };
 const fsChapterLabelPair = (id) => {
   const chapter = meta?.chapters?.find((c) => c.id === id);
@@ -154,6 +157,10 @@ function fsHeader() {
       <span class="fs-pill">${fsT('全部章节', 'All chapters')}</span>
       <span class="fs-pill" id="fsTimer">${timer}</span>
       <span id="fsProgress">${fsT('已答', 'Answered')} 0 / ${fsQuestionCount()}</span>
+      <span class="fs-language" role="group" aria-label="${fsT('题目语言', 'Question language')}">
+        <button type="button" class="fs-lang-btn ${!fsZh() ? 'active' : ''}" data-fs-lang="en" aria-pressed="${!fsZh()}">EN</button>
+        <button type="button" class="fs-lang-btn ${fsZh() ? 'active' : ''}" data-fs-lang="zh" aria-pressed="${fsZh()}">中文</button>
+      </span>
       <button type="button" class="fs-close" id="fsClose" aria-label="${fsT('关闭最终模拟', 'Close final simulation')}">✕</button>
     </div>
   </header>`;
@@ -307,9 +314,9 @@ function fsJudgmentCard(group, index) {
     return `<li class="fs-stmt">
       <div class="fs-stmt-main"><span class="fs-stmt-num"></span><div class="fs-stmt-text">${fsMd(fsBi(statement.text))}</div></div>
       <select class="fs-select" data-fs-jstmt="${index}" data-fs-stmt="${si}" aria-label="${fsT('第', 'Question')} ${number} ${si + 1}" ${show ? 'disabled' : ''}>
-        <option value="" ${selected === '' ? 'selected' : ''}>[Select]</option>
-        <option value="true" ${selected === 'true' ? 'selected' : ''}>Correct</option>
-        <option value="false" ${selected === 'false' ? 'selected' : ''}>Incorrect</option>
+        <option value="" ${selected === '' ? 'selected' : ''}>${fsT('[请选择]', '[Select]')}</option>
+        <option value="true" ${selected === 'true' ? 'selected' : ''}>${fsT('正确', 'Correct')}</option>
+        <option value="false" ${selected === 'false' ? 'selected' : ''}>${fsT('错误', 'Incorrect')}</option>
       </select>
       ${resultLine}
     </li>`;
@@ -469,6 +476,7 @@ async function fsOpen() {
   if (fsLoading) return;
   const overlay = fs$('finalSimOverlay');
   if (!overlay) return;
+  if (overlay.hidden) fsLangOverride = (typeof language !== 'undefined' ? language : 'en');
   fsLastFocus = document.activeElement;
   if (!fsData) {
     fsLoading = true;
@@ -782,9 +790,22 @@ function fsHandleInput(event) {
   }
 }
 
+function fsSetLanguage(lang) {
+  if (lang !== 'en' && lang !== 'zh') return;
+  fsLangOverride = lang;
+  const overlay = fs$('finalSimOverlay');
+  const scroll = overlay ? overlay.scrollTop : 0;
+  fsRenderAll();
+  if (overlay) overlay.scrollTop = scroll;
+}
+
 function fsHandleClick(event) {
   const target = event.target.closest('button, [data-fs-jump]');
   if (!target) return;
+  if (target.dataset.fsLang) {
+    fsSetLanguage(target.dataset.fsLang);
+    return;
+  }
   if (target.id === 'fsClose' || target.id === 'fsCloseResult' || target.id === 'fsCloseBottom') {
     fsClose();
     return;

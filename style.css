@@ -863,3 +863,9 @@ body.final-sim-open{overflow:hidden}
   .fs-prompt pre{white-space:pre-wrap;word-break:break-word;overflow-x:hidden}
   .fs-code-toolbar span{white-space:normal}
 }
+.fs-language{display:inline-flex;align-items:center;border:1px solid #C9C9C9;border-radius:3px;overflow:hidden;background:#fff}
+.fs-lang-btn{height:30px;padding:0 10px;border:0;border-right:1px solid #D8D8D8;background:#fff;color:#40515C;font:700 11px/1 "Lato","Helvetica Neue",Arial,"PingFang SC",sans-serif;cursor:pointer;letter-spacing:.02em}
+.fs-lang-btn:last-child{border-right:0}
+.fs-lang-btn:hover{background:#F2F8FC;color:#0374B5}
+.fs-lang-btn.active{background:#0374B5;color:#fff}
+.fs-lang-btn:focus-visible{outline:2px solid #0374B5;outline-offset:-2px}
