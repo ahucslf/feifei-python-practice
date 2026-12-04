@@ -11,6 +11,8 @@ let fsRunning = false;
 let fsLoading = false;
 let fsLastFocus = null;
 let fsLangOverride = null;
+let fsCurrentQuestion = 1;
+let fsScrollFrame = null;
 
 const fs$ = (id) => document.getElementById(id);
 const fsCurrentLang = () => fsLangOverride || (typeof language !== 'undefined' ? language : 'en');
@@ -98,6 +100,7 @@ function fsBuildPaper() {
   const mcqs = [];
   if (judgments.length < 15) throw new Error('最终模拟判断题池不足，请重新载入页面。');
   if (coding.length < 2) throw new Error('最终模拟编程题数据不完整。');
+  fsCurrentQuestion = 1;
   fsAttempt = {
     mcqs,
     judgments,
@@ -379,11 +382,12 @@ function fsRenderQuestions() {
   container.innerHTML = html;
   fsRenderNav();
   fsUpdateProgress();
+  fsSetCurrentQuestion(fsCurrentQuestion);
 }
 
 function fsNavClass(number, cardKind, index) {
   let cls = 'fs-nav-btn';
-  if (number === 1) cls += ' fs-current';
+  if (number === fsCurrentQuestion) cls += ' fs-current';
   if (!fsAttempt) return cls;
   if (fsAttempt.submitted) {
     let state = '';
@@ -412,6 +416,43 @@ function fsIsQuestionAnswered(flatIndex) {
   return fsAttempt.codeTouched?.[flatIndex - 15] === true;
 }
 
+function fsSetCurrentQuestion(number, options = {}) {
+  if (!fsAttempt) return;
+  const total = fsQuestionCount();
+  const value = Math.max(1, Math.min(total, Number(number) || 1));
+  fsCurrentQuestion = value;
+  document.querySelectorAll('.fs-nav-btn').forEach((button) => {
+    const active = Number(button.dataset.fsJump) === value;
+    button.classList.toggle('fs-current', active);
+    if (active) button.setAttribute('aria-current', 'step');
+    else button.removeAttribute('aria-current');
+  });
+  if (options.scroll) fs$('fs-q-' + value)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function fsUpdateCurrentFromScroll() {
+  if (!fsAttempt || fs$('finalSimOverlay')?.hidden) return;
+  const cards = [...document.querySelectorAll('#fsQuestions .fs-card')];
+  if (!cards.length) return;
+  const header = document.querySelector('.fs-topbar');
+  const line = (header ? header.getBoundingClientRect().bottom : 72) + 30;
+  let active = 1;
+  for (const card of cards) {
+    const number = Number(card.id.replace('fs-q-', ''));
+    if (card.getBoundingClientRect().top <= line) active = number;
+    else break;
+  }
+  fsSetCurrentQuestion(active);
+}
+
+function fsScheduleCurrentFromScroll() {
+  if (fsScrollFrame) return;
+  fsScrollFrame = requestAnimationFrame(() => {
+    fsScrollFrame = null;
+    fsUpdateCurrentFromScroll();
+  });
+}
+
 function fsRenderNav() {
   const nav = fs$('fsNav');
   if (!nav || !fsAttempt) return;
@@ -424,6 +465,7 @@ function fsRenderNav() {
     entries.push(`<button type="button" class="${fsNavClass(n, kind, idx)}" data-fs-jump="${n}" aria-label="Question ${n}">${n}</button>`);
   }
   nav.innerHTML = entries.join('');
+  fsSetCurrentQuestion(fsCurrentQuestion);
 }
 
 function fsUpdateProgress() {
@@ -760,6 +802,10 @@ async function fsSubmit() {
  * ------------------------------------------------------------------ */
 function fsHandleChange(event) {
   const target = event.target;
+  const card = target.closest('.fs-card');
+  if (card && card.id.startsWith('fs-q-')) {
+    fsSetCurrentQuestion(Number(card.id.replace('fs-q-', '')));
+  }
   if (target.matches('[data-fs-mcq]')) {
     const index = Number(target.dataset.fsMcq);
     fsAttempt.answers.mcq[index] = Number(target.value);
@@ -784,6 +830,10 @@ function fsHandleChange(event) {
 
 function fsHandleInput(event) {
   const target = event.target;
+  const card = target.closest('.fs-card');
+  if (card && card.id.startsWith('fs-q-')) {
+    fsSetCurrentQuestion(Number(card.id.replace('fs-q-', '')));
+  }
   if (target.matches('[data-fs-code]')) {
     const index = Number(target.dataset.fsCode);
     fsAttempt.answers.code[index] = target.value;
@@ -803,6 +853,10 @@ function fsSetLanguage(lang) {
 }
 
 function fsHandleClick(event) {
+  const card = event.target.closest('.fs-card');
+  if (card && card.id.startsWith('fs-q-')) {
+    fsSetCurrentQuestion(Number(card.id.replace('fs-q-', '')));
+  }
   const target = event.target.closest('button, [data-fs-jump]');
   if (!target) return;
   if (target.dataset.fsLang) {
@@ -830,13 +884,7 @@ function fsHandleClick(event) {
     return;
   }
   if (target.dataset.fsJump !== undefined) {
-    const n = Number(target.dataset.fsJump);
-    const card = fs$('fs-q-' + n);
-    if (card) {
-      document.querySelectorAll('.fs-nav-btn').forEach((b) => b.classList.remove('fs-current'));
-      target.classList.add('fs-current');
-      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    fsSetCurrentQuestion(Number(target.dataset.fsJump), { scroll: true });
   }
 }
 
@@ -848,6 +896,11 @@ function fsInit() {
     overlay.addEventListener('click', fsHandleClick);
     overlay.addEventListener('change', fsHandleChange);
     overlay.addEventListener('input', fsHandleInput);
+    overlay.addEventListener('scroll', fsScheduleCurrentFromScroll, { passive: true });
+    overlay.addEventListener('focusin', (event) => {
+      const card = event.target.closest('.fs-card');
+      if (card && card.id.startsWith('fs-q-')) fsSetCurrentQuestion(Number(card.id.replace('fs-q-', '')));
+    });
   }
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
