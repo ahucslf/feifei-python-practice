@@ -5,8 +5,8 @@
     "zh": "最终模拟"
   },
   "description": {
-    "en": "Draws from all 18 chapters: 15 Canvas-style true/false groups (4 points each) and 2 coding questions from Exercise 11 and Exercise 12 (20 points each). 17 questions, 100 points.",
-    "zh": "从全部 18 章抽取：15 组 Canvas 风格判断题（每组 4 分）与 2 道 Exercise 11/12 编程题（每题 20 分）。共 17 题，100 分。"
+    "en": "Draws from a 20-chapter pool aligned with the Exercise 11/12 difficulty: 15 Canvas-style true/false groups (4 points each) and 2 coding questions from Exercise 11 and Exercise 12 (20 points each). 17 questions, 100 points.",
+    "zh": "从覆盖 20 章的题库池抽取，难度对齐 Exercise 11/12：15 组 Canvas 风格判断题（每组 4 分）与 2 道 Exercise 11/12 编程题（每题 20 分）。共 17 题，100 分。"
   },
   "shortPoints": 4,
   "codingPoints": 20,
@@ -15,1117 +15,1241 @@
   "codingCount": 2,
   "judgments": [
     {
-      "id": "FS-J01",
+      "id": "FS-H01",
       "chapter": "lecture1",
       "topicLabel": {
-        "en": "Program basics",
-        "zh": "程序基础"
+        "en": "Types, conversion and evaluation order",
+        "zh": "类型转换与表达式求值"
       },
       "prompt": {
-        "en": "A single Jupyter notebook cell contains the following code:\n\n```python\nname = \"Ada\"\nname = 42\nprint(\"Total:\", name)\n```\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
-        "zh": "一个 Jupyter Notebook 单元格中包含下面的代码：\n\n```python\nname = \"Ada\"\nname = 42\nprint(\"Total:\", name)\n```\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
+        "en": "A Jupyter cell contains the following code:\n\n```python\nx = \"12\"\ny = int(x) + 3 * 2\nprint(y + 1)\nprint(\"y=\" + y)\n```\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
+        "zh": "某个 Jupyter 单元格中包含下面的代码：\n\n```python\nx = \"12\"\ny = int(x) + 3 * 2\nprint(y + 1)\nprint(\"y=\" + y)\n```\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
       },
       "statements": [
         {
-          "id": "FS-J01-S1",
+          "id": "FS-H01-S1",
           "text": {
-            "en": "When the cell runs, it prints `Total: 42`.",
-            "zh": "运行这个单元格时，会输出 `Total: 42`。"
+            "en": "The first `print` call outputs `19`.",
+            "zh": "第一个 `print` 调用的输出是 `19`。"
           },
           "correct": true,
           "explanation": {
-            "en": "`print` receives two comma-separated arguments, inserts one space between them, and prints the integer without quotes. Since `name` was rebound to 42 on the previous line, the output is `Total: 42`.",
-            "zh": "`print` 收到两个用逗号分隔的参数，会在它们之间插入一个空格，并直接打印整数而不带引号。上一行已经把 `name` 重新绑定为 42，所以输出是 `Total: 42`。"
+            "en": "`int(x)` converts the string `\"12\"` into the integer 12, and multiplication is applied before addition, so `3 * 2` is 6. The value of `y` is 12 + 6 = 18, and `y + 1` prints 19 before the last line raises an error.",
+            "zh": "`int(x)` 把字符串 `\"12\"` 转换成整数 12；乘法先于加法计算，所以 `3 * 2` 等于 6。`y` 的值为 12 + 6 = 18，最后一行报错之前，`y + 1` 会先打印出 19。"
           }
         },
         {
-          "id": "FS-J01-S2",
+          "id": "FS-H01-S2",
           "text": {
-            "en": "The line `name = 42` raises an error, because a variable that once held a string cannot later hold a number.",
-            "zh": "第二行 `name = 42` 会报错，因为一个变量一旦保存过字符串，就不能再保存数字。"
+            "en": "In `int(x) + 3 * 2`, Python first adds `int(x)` and 3 because `+` is written before `*`, so `y` becomes 30.",
+            "zh": "在 `int(x) + 3 * 2` 中，Python 会先把 `int(x)` 与 3 相加，因为 `+` 写在 `*` 前面，所以 `y` 是 30。"
           },
           "correct": false,
           "explanation": {
-            "en": "A Python variable is a name bound to an object, not a fixed-type container. Reassigning `name` from the string `\"Ada\"` to the integer 42 is legal, and the latest assignment determines the value that later lines use.",
-            "zh": "Python 变量只是绑定到对象的名称，并不是带固定类型的容器。把 `name` 从字符串 `\"Ada\"` 重新赋值为整数 42 完全合法，之后使用的是最后一次赋的值。"
+            "en": "Operator precedence, not the left-to-right reading order, decides how the expression is grouped: `*` binds tighter than `+`, so it is evaluated as `int(x) + (3 * 2)` = 12 + 6 = 18. Getting 30 would require writing `(int(x) + 3) * 2`.",
+            "zh": "决定表达式分组的是运算符优先级，而不是从左到右的阅读顺序：`*` 的优先级高于 `+`，所以实际计算的是 `int(x) + (3 * 2)` = 12 + 6 = 18。要得到 30 必须显式写成 `(int(x) + 3) * 2`。"
           }
         },
         {
-          "id": "FS-J01-S3",
+          "id": "FS-H01-S3",
           "text": {
-            "en": "After the cell runs, the expression `print(\"Total: \" + name)` would work, because `name` now holds a number.",
-            "zh": "单元格运行后，表达式 `print(\"Total: \" + name)` 可以正常工作，因为此时 `name` 保存的是数字。"
-          },
-          "correct": false,
-          "explanation": {
-            "en": "`+` concatenates two strings but cannot mix `str` and `int`, and `print` does not convert types automatically. With `name` equal to the integer 42, that expression raises `TypeError`; use a comma or `str(name)` instead.",
-            "zh": "`+` 用来拼接两个字符串，不能把 `str` 和 `int` 混在一起，`print` 也不会自动做类型转换。此时 `name` 是整数 42，这个表达式会抛出 `TypeError`；应改用逗号分隔或 `str(name)`。"
-          }
-        },
-        {
-          "id": "FS-J01-S4",
-          "text": {
-            "en": "Running the same cell again in the same kernel produces the same output, `Total: 42`.",
-            "zh": "在同一个内核里再次运行这个单元格，输出仍然是 `Total: 42`。"
+            "en": "If `x` were the string `\"3.7\"` instead of `\"12\"`, the call `int(x)` would raise a `ValueError` rather than return 3.",
+            "zh": "如果 `x` 是字符串 `\"3.7\"` 而不是 `\"12\"`，那么调用 `int(x)` 会抛出 `ValueError`，而不会返回 3。"
           },
           "correct": true,
           "explanation": {
-            "en": "Re-running the cell starts again from its first line, so `name` is set back to `\"Ada\"` and then reassigned to 42 before the print. The value left over from the previous run is overwritten, so the output is unchanged.",
-            "zh": "重新运行会从单元格的第一行开始，`name` 先被设回字符串 `\"Ada\"`，随后再赋值为 42，最后才打印。上一次运行残留的值会被覆盖，因此输出保持不变。"
+            "en": "When `int()` receives a string, the text must be a valid integer literal. `\"3.7\"` contains a decimal point, so the conversion fails with `ValueError: invalid literal for int() with base 10`. Truncating the fractional part happens for a float such as `int(3.7)`, not for its text form.",
+            "zh": "当 `int()` 收到字符串时，文本必须能写成合法的整数。`\"3.7\"` 含小数点，转换会失败并抛出 `ValueError: invalid literal for int() with base 10`。去掉小数部分只发生在浮点数上，例如 `int(3.7)`，不会发生在文本形式上。"
+          }
+        },
+        {
+          "id": "FS-H01-S4",
+          "text": {
+            "en": "After `y = int(x) + 3 * 2` runs, `x` has been converted into the integer 12, so `type(x)` is `int`.",
+            "zh": "执行 `y = int(x) + 3 * 2` 之后，`x` 已被转换成整数 12，所以 `type(x)` 是 `int`。"
+          },
+          "correct": false,
+          "explanation": {
+            "en": "`int(x)` returns a new integer object; it does not rewrite the string that `x` refers to. Unless `x` is reassigned, it is still the string `\"12\"`, so `type(x)` remains `str`. Conversions in Python produce values, they do not change the original variable in place.",
+            "zh": "`int(x)` 返回一个新的整数对象，不会改写 `x` 所引用的字符串。除非重新给 `x` 赋值，它仍然是字符串 `\"12\"`，所以 `type(x)` 保持为 `str`。Python 的类型转换只产生新值，不会原地改变原变量。"
           }
         }
       ]
     },
     {
-      "id": "FS-J02",
+      "id": "FS-H02",
       "chapter": "lecture2",
       "topicLabel": {
-        "en": "Lists, aliasing & NumPy arrays",
-        "zh": "列表、别名与 NumPy 数组"
+        "en": "Slicing and aliasing",
+        "zh": "切片与别名"
       },
       "prompt": {
-        "en": "Consider the following code:\n\n```python\nimport numpy as np\n\nvalues = [0, 1, 2, 3, 4]\npart = values[1:4]\nalias = values\nalias[0] = 9\n\na = np.array([1, 2, 3])\nscaled = a * 2\n```\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
-        "zh": "阅读下面的代码：\n\n```python\nimport numpy as np\n\nvalues = [0, 1, 2, 3, 4]\npart = values[1:4]\nalias = values\nalias[0] = 9\n\na = np.array([1, 2, 3])\nscaled = a * 2\n```\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
+        "en": "Consider the following code:\n\n```python\nimport numpy as np\n\nvalues = [10, 20, 30, 40, 50]\npart = values[1:4]\nalias = values\nalias[0] = 99\npart[0] = 0\n\na = np.array([1, 2, 3, 4])\nb = a[1:3]\nb[0] = 20\n```\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
+        "zh": "阅读下面的代码：\n\n```python\nimport numpy as np\n\nvalues = [10, 20, 30, 40, 50]\npart = values[1:4]\nalias = values\nalias[0] = 99\npart[0] = 0\n\na = np.array([1, 2, 3, 4])\nb = a[1:3]\nb[0] = 20\n```\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
       },
       "statements": [
         {
-          "id": "FS-J02-S1",
+          "id": "FS-H02-S1",
           "text": {
-            "en": "`part` is a view of `values`, so `part` would change if an element of `values` were replaced later.",
-            "zh": "`part` 是 `values` 的视图，所以如果之后替换 `values` 中的某个元素，`part` 会跟着改变。"
-          },
-          "correct": false,
-          "explanation": {
-            "en": "A slice of a Python list creates a new list holding copies of the element references; it is not a view. Replacing an element of `values` later therefore leaves `part` equal to `[1, 2, 3]`. NumPy array slices behave differently, but this is a plain list.",
-            "zh": "Python 列表的切片会新建一个列表，并复制各元素的引用，而不是原列表的视图。因此之后替换 `values` 的元素不会改变 `part`，它仍然是 `[1, 2, 3]`；NumPy 数组的切片才是视图，但这里用的是普通列表。"
-          }
-        },
-        {
-          "id": "FS-J02-S2",
-          "text": {
-            "en": "When the code finishes, `part` is `[1, 2, 3]`.",
-            "zh": "代码结束时，`part` 的值是 `[1, 2, 3]`。"
+            "en": "After the code runs, `values` is `[99, 20, 30, 40, 50]` and `part` is `[0, 30, 40]`.",
+            "zh": "代码运行后，`values` 是 `[99, 20, 30, 40, 50]`，`part` 是 `[0, 30, 40]`。"
           },
           "correct": true,
           "explanation": {
-            "en": "The slice `values[1:4]` includes index 1 and excludes index 4, so it copies positions 1, 2 and 3. The result stored in `part` is exactly `[1, 2, 3]`.",
-            "zh": "切片 `values[1:4]` 包含下标 1、不包含下标 4，因此复制的是位置 1、2、3。保存到 `part` 的结果正好是 `[1, 2, 3]`。"
+            "en": "`alias` and `values` name the same list, so `alias[0] = 99` changes `values[0]` to 99. The slice `values[1:4]` had already copied `[20, 30, 40]`, so `part[0] = 0` changes only that copy and leaves `values[1]` equal to 20.",
+            "zh": "`alias` 与 `values` 指向同一个列表，所以 `alias[0] = 99` 会把 `values[0]` 改成 99。切片 `values[1:4]` 早已复制出 `[20, 30, 40]`，因此 `part[0] = 0` 只改这个副本，`values[1]` 仍为 20，不会跟着变成 0。"
           }
         },
         {
-          "id": "FS-J02-S3",
+          "id": "FS-H02-S2",
           "text": {
-            "en": "`scaled` is `array([1, 2, 3, 1, 2, 3])`, because multiplying a NumPy array by 2 repeats its elements just as `[1, 2, 3] * 2` does.",
-            "zh": "`scaled` 的值是 `array([1, 2, 3, 1, 2, 3])`，因为 NumPy 数组乘 2 会像 `[1, 2, 3] * 2` 那样重复元素。"
-          },
-          "correct": false,
-          "explanation": {
-            "en": "Arithmetic on a NumPy array is element-wise, so `a * 2` gives `array([2, 4, 6])`; it does not repeat the array. Repeating elements with `* 2` is how a Python list behaves, not how an ndarray behaves.",
-            "zh": "NumPy 数组的算术运算逐元素进行，所以 `a * 2` 得到 `array([2, 4, 6])`，不会重复整个数组；用 `* 2` 重复元素是 Python 列表的行为，而不是 ndarray 的行为。"
-          }
-        },
-        {
-          "id": "FS-J02-S4",
-          "text": {
-            "en": "When the code finishes, `values` is `[9, 1, 2, 3, 4]`, because `alias` refers to the same list object as `values`.",
-            "zh": "代码结束时，`values` 是 `[9, 1, 2, 3, 4]`，因为 `alias` 与 `values` 指向同一个列表对象。"
+            "en": "After the code runs, `a` is `array([1, 20, 3, 4])`, because the NumPy slice `a[1:3]` is a view of `a`.",
+            "zh": "代码运行后，`a` 是 `array([1, 20, 3, 4])`，因为 NumPy 切片 `a[1:3]` 是 `a` 的视图。"
           },
           "correct": true,
           "explanation": {
-            "en": "`alias = values` adds a second reference to the same list object, so `alias[0] = 9` updates that shared object. Reading it through `values` shows `[9, 1, 2, 3, 4]`.",
-            "zh": "`alias = values` 只是给同一个列表对象增加了一个引用，因此 `alias[0] = 9` 修改的是二者共享的对象。通过 `values` 读取时得到 `[9, 1, 2, 3, 4]`。"
+            "en": "Basic NumPy slicing returns a view that shares the same buffer, so `b[0] = 20` writes into the original array at position 1. The array therefore changes from `[1, 2, 3, 4]` to `[1, 20, 3, 4]`; only the two positions covered by the slice can be modified through `b`.",
+            "zh": "基本的 NumPy 切片返回共享同一缓冲区的视图，所以 `b[0] = 20` 会写回原数组的位置 1。数组因此从 `[1, 2, 3, 4]` 变成 `[1, 20, 3, 4]`；通过 `b` 只能修改切片覆盖的那两个位置。"
+          }
+        },
+        {
+          "id": "FS-H02-S3",
+          "text": {
+            "en": "`part` is a view of `values`, so setting `part[0] = 0` also changes `values[1]` to 0.",
+            "zh": "`part` 是 `values` 的视图，所以执行 `part[0] = 0` 也会把 `values[1]` 改成 0。"
+          },
+          "correct": false,
+          "explanation": {
+            "en": "A slice of a Python list creates a new list containing copies of the element references; it is not a view like a NumPy slice. Changing `part` therefore leaves the original list `values` untouched, and `values[1]` stays 20. Only shares of the same nested objects would still be connected.",
+            "zh": "Python 列表的切片会新建一个列表，并复制各元素的引用，并不像 NumPy 切片那样是视图。因此修改 `part` 不会影响原列表 `values`，`values[1]` 仍是 20。只有切片里共享的同一嵌套对象才会保持关联。"
+          }
+        },
+        {
+          "id": "FS-H02-S4",
+          "text": {
+            "en": "`b = a[1:3]` creates a separate array, so `b[0] = 20` leaves `a[1]` equal to 2.",
+            "zh": "`b = a[1:3]` 创建了一个独立的数组，所以 `b[0] = 20` 之后 `a[1]` 仍等于 2。"
+          },
+          "correct": false,
+          "explanation": {
+            "en": "`b` is a view of `a`, not an independent copy, so the assignment writes through to the original buffer and `a[1]` becomes 20. To keep `a` unchanged you would have to copy explicitly, for example `b = a[1:3].copy()`. This is the opposite behaviour of a plain Python list slice.",
+            "zh": "`b` 是 `a` 的视图而不是独立副本，赋值会写回原缓冲区，`a[1]` 变成 20。若要保持 `a` 不变，必须显式复制，例如 `b = a[1:3].copy()`。这与普通 Python 列表切片的行为正好相反。"
           }
         }
       ]
     },
     {
-      "id": "FS-J03",
+      "id": "FS-H03",
       "chapter": "lecture3",
       "topicLabel": {
-        "en": "Branches & loop control",
-        "zh": "分支与循环控制"
+        "en": "Loop boundaries",
+        "zh": "循环边界"
       },
       "prompt": {
-        "en": "Consider the following program:\n\n```python\nscore = 85\nif score >= 50:\n    result = \"pass\"\nelif score >= 80:\n    result = \"high\"\nelse:\n    result = \"retry\"\n\ntotal = 0\nfor x in [3, 4, 0, 8]:\n    if x == 0:\n        break\n    total += x\n```\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
-        "zh": "阅读下面的程序：\n\n```python\nscore = 85\nif score >= 50:\n    result = \"pass\"\nelif score >= 80:\n    result = \"high\"\nelse:\n    result = \"retry\"\n\ntotal = 0\nfor x in [3, 4, 0, 8]:\n    if x == 0:\n        break\n    total += x\n```\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
+        "en": "Consider the following program:\n\n```python\ntotal = 0\nfor i in range(1, 6):\n    total += i\n\ncount = 0\nn = 8\nwhile n > 1:\n    n //= 2\n    count += 1\n\nprint(total, count)\n```\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
+        "zh": "阅读下面的程序：\n\n```python\ntotal = 0\nfor i in range(1, 6):\n    total += i\n\ncount = 0\nn = 8\nwhile n > 1:\n    n //= 2\n    count += 1\n\nprint(total, count)\n```\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
       },
       "statements": [
         {
-          "id": "FS-J03-S1",
+          "id": "FS-H03-S1",
           "text": {
-            "en": "After the code runs, `result` is `\"pass\"`, because an `elif` is only checked when the preceding condition is false.",
-            "zh": "代码运行后，`result` 是 `\"pass\"`，因为只有前面的条件为假时才会检查 `elif`。"
+            "en": "The program prints `15 3`.",
+            "zh": "程序会输出 `15 3`。"
           },
           "correct": true,
           "explanation": {
-            "en": "Python checks an `if`/`elif` chain from top to bottom and stops at the first true condition: the matching block runs and every later branch is skipped. Since `score >= 50` is true, `result` becomes `\"pass\"`.",
-            "zh": "Python 从上到下检查 `if`/`elif` 链，遇到第一个为真的条件就停止：执行对应代码块，并跳过后面所有分支。`score >= 50` 为真，所以 `result` 被设为 `\"pass\"`。"
+            "en": "`range(1, 6)` visits 1, 2, 3, 4 and 5, and their sum is 15. In the `while` loop, n goes 8 -> 4 -> 2 -> 1, so the body runs three times and `count` is 3. `print` shows the two values separated by one space.",
+            "zh": "`range(1, 6)` 依次访问 1、2、3、4、5，合计为 15。`while` 循环里 n 依次变成 8 -> 4 -> 2 -> 1，循环体执行三次，`count` 为 3。`print` 用空格把两个值分开输出，因此结果是 `15 3`。"
           }
         },
         {
-          "id": "FS-J03-S2",
+          "id": "FS-H03-S2",
           "text": {
-            "en": "The `elif score >= 80` block is also evaluated, because 85 also satisfies `score >= 80`, so `result` could be overwritten with `\"high\"`.",
-            "zh": "`elif score >= 80` 代码块也会被执行，因为 85 也满足 `score >= 80`，所以 `result` 可能被覆盖成 `\"high\"`。"
-          },
-          "correct": false,
-          "explanation": {
-            "en": "The `elif` is only evaluated when the preceding `if` condition is false. Here the first condition already matches, so the `elif` block is skipped entirely and `result` is never overwritten with `\"high\"`.",
-            "zh": "只有前面的 `if` 条件为假时，`elif` 才会被检查。这里第一个条件已经成立，整个 `elif` 块被跳过，`result` 不会被改成 `\"high\"`。"
-          }
-        },
-        {
-          "id": "FS-J03-S3",
-          "text": {
-            "en": "After the code runs, `total` is 7, because `break` leaves the loop before 0 is added and 8 is never visited.",
-            "zh": "代码运行后，`total` 是 7，因为 `break` 在累加 0 之前就跳出循环，而 8 从未被访问。"
+            "en": "If the condition `n > 1` were changed to `n >= 1`, `count` would become 4.",
+            "zh": "如果把条件 `n > 1` 改成 `n >= 1`，`count` 会变成 4。"
           },
           "correct": true,
           "explanation": {
-            "en": "The loop adds 3 and 4, then meets 0. Because `break` comes before `total += x`, the zero is not added and the loop ends immediately, so the later value 8 is never visited; `total` is 7.",
-            "zh": "循环先累加 3 和 4，然后遇到 0。由于 `break` 写在 `total += x` 之前，0 没有被累加，循环立刻结束，后面的 8 也不会被访问，所以 `total` 是 7。"
+            "en": "With `n >= 1` the loop also runs the iteration that starts at n = 1: the body computes `1 // 2`, which is 0, and `count` becomes 4, then the condition fails. With `n > 1` that last iteration is skipped, so the count stops at 3. This is a typical off-by-one boundary.",
+            "zh": "改成 `n >= 1` 后，从 n = 1 开始的那一轮也会执行：循环体计算 `1 // 2` 得到 0，`count` 变成 4，随后条件不成立。原来的 `n > 1` 会跳过这一轮，所以计数停在 3。这是典型的差一（off-by-one）边界。"
           }
         },
         {
-          "id": "FS-J03-S4",
+          "id": "FS-H03-S3",
           "text": {
-            "en": "A `while` loop always executes its body at least once, because its condition is checked at the end of each iteration.",
-            "zh": "`while` 循环至少会执行一次循环体，因为它的条件是在每轮迭代结束时才检查的。"
+            "en": "Because `range(1, 6)` includes its stop value 6, `total` is 21.",
+            "zh": "因为 `range(1, 6)` 包含结束值 6，所以 `total` 是 21。"
           },
           "correct": false,
           "explanation": {
-            "en": "A Python `while` loop tests its condition before the first iteration, so `while False:` runs its body zero times. The guarantee of running at least once belongs to a do-while style loop, not to Python `while`.",
-            "zh": "Python 的 `while` 在第一次迭代前就检查条件，所以 `while False:` 的循环体一次也不会执行。“至少执行一次”是 do-while 类循环的特点，不是 Python `while` 的规则。"
+            "en": "`range(start, stop)` is right-open: it stops before the stop value, so `range(1, 6)` is 1, 2, 3, 4, 5 only. The sum is 15. Adding 6 as well would give 21, and for that you would need `range(1, 7)`.",
+            "zh": "`range(start, stop)` 是左闭右开的：到结束值之前就停止，所以 `range(1, 6)` 只包含 1、2、3、4、5，合计为 15。把 6 也算进去才会得到 21，那要写成 `range(1, 7)`。"
+          }
+        },
+        {
+          "id": "FS-H03-S4",
+          "text": {
+            "en": "The `while` loop body runs four times, because the iteration in which `n` becomes 1 is not counted.",
+            "zh": "`while` 循环体执行了四次，因为使 `n` 变成 1 的那一次迭代没有被计入。"
+          },
+          "correct": false,
+          "explanation": {
+            "en": "The body runs exactly three times: n = 8 becomes 4, then 2, then 1, and each of those iterations increments `count`. The iteration that produces n = 1 is counted, and the loop only stops afterwards when the condition `1 > 1` is checked and found false.",
+            "zh": "循环体正好执行三次：n 从 8 变成 4，再变成 2，再变成 1，每一次都会让 `count` 加一。使 n 变成 1 的那一轮是被计入的，之后重新检查条件 `1 > 1` 为假，循环才停止。"
           }
         }
       ]
     },
     {
-      "id": "FS-J04",
+      "id": "FS-H04",
       "chapter": "lecture4",
       "topicLabel": {
-        "en": "Functions, defaults & scope",
-        "zh": "函数、默认值与作用域"
+        "en": "Mutable default arguments and scope",
+        "zh": "可变默认参数与作用域"
       },
       "prompt": {
-        "en": "Consider the following function and the calls after it:\n\n```python\ncounter = 0\n\ndef add_score(points, bonus=5):\n    global counter\n    counter = counter + 1\n    return points + bonus\n\nprint(add_score(10), add_score(10, bonus=1))\nprint(counter)\n```\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
-        "zh": "阅读下面的函数及其后面的调用：\n\n```python\ncounter = 0\n\ndef add_score(points, bonus=5):\n    global counter\n    counter = counter + 1\n    return points + bonus\n\nprint(add_score(10), add_score(10, bonus=1))\nprint(counter)\n```\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
+        "en": "Consider the following program:\n\n```python\ncount = 0\n\ndef add(item, basket=[]):\n    global count\n    count += 1\n    basket.append(item)\n    return basket\n\ndef show():\n    count = 5\n    return count\n\nprint(add(\"a\"), add(\"b\"))\nprint(count, show())\n```\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
+        "zh": "阅读下面的程序：\n\n```python\ncount = 0\n\ndef add(item, basket=[]):\n    global count\n    count += 1\n    basket.append(item)\n    return basket\n\ndef show():\n    count = 5\n    return count\n\nprint(add(\"a\"), add(\"b\"))\nprint(count, show())\n```\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
       },
       "statements": [
         {
-          "id": "FS-J04-S1",
+          "id": "FS-H04-S1",
           "text": {
-            "en": "If the `global counter` line were removed, the function would still update the module-level `counter`, because the assignment would find the existing name in the enclosing scope.",
-            "zh": "如果删掉 `global counter` 这一行，函数仍然会更新模块级的 `counter`，因为赋值会到外层作用域找到已有的同名变量。"
-          },
-          "correct": false,
-          "explanation": {
-            "en": "Removing `global counter` makes the assignment `counter = counter + 1` treat `counter` as a local variable for the whole function. Reading it before assignment raises `UnboundLocalError`, and the module-level counter is never updated.",
-            "zh": "删掉 `global counter` 后，赋值 `counter = counter + 1` 会让 `counter` 在整个函数中都被当作局部变量。它在赋值前就被读取，会抛出 `UnboundLocalError`，模块级计数器也不会被更新。"
-          }
-        },
-        {
-          "id": "FS-J04-S2",
-          "text": {
-            "en": "`add_score(10, bonus=1)` is a valid call: the positional `10` fills `points` and the keyword argument fills `bonus`.",
-            "zh": "`add_score(10, bonus=1)` 是合法调用：位置实参 `10` 填入 `points`，关键字实参填入 `bonus`。"
+            "en": "The first `print` call outputs `['a', 'b'] ['a', 'b']`.",
+            "zh": "第一个 `print` 调用的输出是 `['a', 'b'] ['a', 'b']`。"
           },
           "correct": true,
           "explanation": {
-            "en": "Positional arguments fill parameters from left to right, while a keyword argument names its destination. `10` fills `points` and `bonus=1` fills `bonus`, so each parameter receives exactly one value and the call is valid.",
-            "zh": "位置实参按从左到右的顺序填入参数，关键字实参则按名字指定目标。`10` 填入 `points`，`bonus=1` 填入 `bonus`，每个参数恰好收到一个值，所以这次调用合法。"
+            "en": "The default list is created once, when `def add` is executed, and both calls receive that same list object. `add(\"a\")` appends `\"a\"`, then `add(\"b\")` appends `\"b\"` to the same list; by the time `print` displays the two returned references, both show `['a', 'b']`.",
+            "zh": "默认列表只在执行 `def add` 时创建一次，两次调用拿到的是同一个列表对象。`add(\"a\")` 追加 `\"a\"`，接着 `add(\"b\")` 又往同一个列表追加 `\"b\"`；等到 `print` 显示这两个返回的引用时，它们都已经是 `['a', 'b']`。"
           }
         },
         {
-          "id": "FS-J04-S3",
+          "id": "FS-H04-S2",
           "text": {
-            "en": "The code prints `15 11` on the first line and `2` on the second line.",
-            "zh": "代码第一行输出 `15 11`，第二行输出 `2`。"
-          },
-          "correct": true,
-          "explanation": {
-            "en": "The first call uses the default `bonus=5` and returns 15, while the second call overrides it with `bonus=1` and returns 11. Both results are printed on one line separated by a space, and `counter` is 2 after the two calls.",
-            "zh": "第一次调用使用默认值 `bonus=5` 返回 15，第二次用 `bonus=1` 覆盖默认值返回 11。两个结果在同一行用空格分隔打印；两次调用后 `counter` 为 2。"
-          }
-        },
-        {
-          "id": "FS-J04-S4",
-          "text": {
-            "en": "If `bonus` had no default value, then `add_score(10)` would still run and set `bonus` to `0`.",
-            "zh": "如果 `bonus` 没有默认值，那么 `add_score(10)` 仍然会运行，并把 `bonus` 设为 `0`。"
+            "en": "The second call `add(\"b\")` receives a fresh empty list, so the first argument printed is `['a']`.",
+            "zh": "第二次调用 `add(\"b\")` 会得到一个新的空列表，所以打印出来的第一个实参是 `['a']`。"
           },
           "correct": false,
           "explanation": {
-            "en": "A parameter without a default value is required. If `bonus` had no default, `add_score(10)` would raise `TypeError` for the missing argument; Python does not invent a value such as 0 or `None`.",
-            "zh": "没有默认值的参数是必填的。如果 `bonus` 没有默认值，`add_score(10)` 会因为缺少参数而抛出 `TypeError`；Python 不会自动补上 0 或 `None` 这类值。"
+            "en": "Default values are evaluated only once, at function definition time; the same list is shared by every call that omits `basket`. The second call appends to the list that already contains `\"a\"`, so neither printed argument is `['a']` — both are `['a', 'b']`.",
+            "zh": "默认值只在函数定义时求值一次，之后每次省略 `basket` 的调用都共享同一个列表。第二次调用是在已经含有 `\"a\"` 的列表上追加，所以两个打印出来的实参都不是 `['a']`，而是 `['a', 'b']`。"
+          }
+        },
+        {
+          "id": "FS-H04-S3",
+          "text": {
+            "en": "The second `print` call outputs `2 5`, because `show` uses a local `count` while the module-level `count` stays 2.",
+            "zh": "第二个 `print` 调用的输出是 `2 5`，因为 `show` 使用的是局部变量 `count`，而模块级 `count` 仍为 2。"
+          },
+          "correct": true,
+          "explanation": {
+            "en": "`add` runs twice and its `global count` declaration updates the module-level counter to 2. Inside `show`, the assignment `count = 5` creates a local variable that shadows the global name, so `show()` returns 5 and the line prints `2 5`.",
+            "zh": "`add` 执行两次，其中的 `global count` 声明把模块级计数器更新为 2。`show` 里的赋值 `count = 5` 创建的是局部变量，遮蔽了全局变量，因此 `show()` 返回 5，这一行输出 `2 5`。"
+          }
+        },
+        {
+          "id": "FS-H04-S4",
+          "text": {
+            "en": "Inside `show`, the line `count = 5` writes 5 into the module-level variable, so the global `count` also becomes 5.",
+            "zh": "在 `show` 中，`count = 5` 会把 5 写入模块级变量，所以全局 `count` 也会变成 5。"
+          },
+          "correct": false,
+          "explanation": {
+            "en": "Without a `global count` declaration, assigning to `count` inside `show` makes it a local name for the whole function, so the assignment never touches the global variable. The module-level counter stays 2, and only the local value 5 is returned; reading `count` after the call still gives 2.",
+            "zh": "没有 `global count` 声明时，在 `show` 里给 `count` 赋值会让它成为整个函数的局部名字，赋值不会触及全局变量。模块级计数器保持为 2，函数只返回局部的 5；调用结束后再读 `count` 仍然是 2。"
           }
         }
       ]
     },
     {
-      "id": "FS-J05",
+      "id": "FS-H05",
       "chapter": "lecture5",
       "topicLabel": {
-        "en": "Text files & pandas filtering",
-        "zh": "文本文件与 pandas 筛选"
+        "en": "Text files and pandas labels",
+        "zh": "文本文件与 pandas 标签"
       },
       "prompt": {
-        "en": "Consider the following code. The file `notes.txt` does not exist before it runs:\n\n```python\nimport pandas as pd\n\nwith open(\"notes.txt\", \"w\") as f:\n    f.write(\"first\")\n    f.write(\"second\")\n\ndf = pd.DataFrame({\"rain\": [2, 8, 5]}, index=[10, 20, 30])\nwarm = df[df[\"rain\"] > 4]\n```\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
-        "zh": "阅读下面的代码。运行之前文件 `notes.txt` 并不存在：\n\n```python\nimport pandas as pd\n\nwith open(\"notes.txt\", \"w\") as f:\n    f.write(\"first\")\n    f.write(\"second\")\n\ndf = pd.DataFrame({\"rain\": [2, 8, 5]}, index=[10, 20, 30])\nwarm = df[df[\"rain\"] > 4]\n```\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
+        "en": "Consider the following code:\n\n```python\nimport pandas as pd\n\nwith open(\"log.txt\", \"w\") as f:\n    f.write(\"a,b\\n\")\n    f.write(\"1,2\\n\")\n\ntable = pd.read_csv(\"log.txt\")\ndf = pd.DataFrame({\"rain\": [2, 8, 5]}, index=[10, 20, 30])\nwarm = df[df[\"rain\"] > 4]\nprint(table.shape, len(warm), df.loc[20, \"rain\"])\n```\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
+        "zh": "阅读下面的代码：\n\n```python\nimport pandas as pd\n\nwith open(\"log.txt\", \"w\") as f:\n    f.write(\"a,b\\n\")\n    f.write(\"1,2\\n\")\n\ntable = pd.read_csv(\"log.txt\")\ndf = pd.DataFrame({\"rain\": [2, 8, 5]}, index=[10, 20, 30])\nwarm = df[df[\"rain\"] > 4]\nprint(table.shape, len(warm), df.loc[20, \"rain\"])\n```\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
       },
       "statements": [
         {
-          "id": "FS-J05-S1",
+          "id": "FS-H05-S1",
           "text": {
-            "en": "After the code runs, the file `notes.txt` contains `firstsecond` on one line, because `write` inserts no separator between the two calls.",
-            "zh": "代码运行后，文件 `notes.txt` 中只有一行内容 `firstsecond`，因为 `write` 不会在两次调用之间插入任何分隔符。"
+            "en": "The file `log.txt` ends up with two lines, so `table.shape` is `(1, 2)`.",
+            "zh": "文件 `log.txt` 最终有两行内容，所以 `table.shape` 是 `(1, 2)`。"
           },
           "correct": true,
           "explanation": {
-            "en": "Two separate `write` calls append exactly the text they receive, with no newline or space inserted between them. The file was opened once in `w` mode, so after both writes its content is `firstsecond`.",
-            "zh": "两次 `write` 只写入各自收到的文本，中间不会自动插入换行或空格。文件只以 `w` 模式打开了一次，所以两次写入后内容就是 `firstsecond`。"
+            "en": "Each `write` call ends with a `\\n`, so the file contains the lines `a,b` and `1,2`. `read_csv` treats the first line as the header and the only remaining line as data, which gives a table with 1 row and 2 columns, i.e. shape `(1, 2)`.",
+            "zh": "两次 `write` 写入的字符串都以 `\\n` 结尾，所以文件里是 `a,b` 和 `1,2` 两行。`read_csv` 把第一行当列名，剩下的一行当数据，因此表格有 1 行 2 列，即 shape 为 `(1, 2)`。"
           }
         },
         {
-          "id": "FS-J05-S2",
+          "id": "FS-H05-S2",
           "text": {
-            "en": "The second `f.write` overwrites the first one, so the file ends up containing only `second`.",
-            "zh": "第二次 `f.write` 会覆盖第一次写入的内容，所以文件最后只包含 `second`。"
-          },
-          "correct": false,
-          "explanation": {
-            "en": "Mode `w` truncates the file when `open` runs, not before every write. Both writes use the same already-open handle, so the second write continues after `first` instead of replacing it.",
-            "zh": "`w` 模式只在 `open` 执行时清空文件，而不是每次写入前都清空。两次写入使用同一个已经打开的文件对象，所以第二次写在 `first` 之后继续写，并不会覆盖它。"
-          }
-        },
-        {
-          "id": "FS-J05-S3",
-          "text": {
-            "en": "`df.loc[20]` returns the third row, because `loc` counts rows by position starting from 1.",
-            "zh": "`df.loc[20]` 返回第三行，因为 `loc` 从 1 开始按位置数行。"
-          },
-          "correct": false,
-          "explanation": {
-            "en": "`loc` looks up index labels, so `df.loc[20]` returns the row whose label is exactly 20, with `rain` equal to 8. Counting by position is the job of `iloc`: `df.iloc[2]` would return the third row.",
-            "zh": "`loc` 按索引标签查找，所以 `df.loc[20]` 返回标签正好为 20 的那一行，其 `rain` 为 8。按位置计数是 `iloc` 的职责，`df.iloc[2]` 才会返回第三行。"
-          }
-        },
-        {
-          "id": "FS-J05-S4",
-          "text": {
-            "en": "`warm` has exactly 2 rows, with `rain` values 8 and 5, because the mask keeps only values strictly greater than 4.",
-            "zh": "`warm` 恰好有 2 行，`rain` 值分别为 8 和 5，因为掩码只保留严格大于 4 的值。"
+            "en": "The `print` call outputs `(1, 2) 2 8`.",
+            "zh": "`print` 调用的输出是 `(1, 2) 2 8`。"
           },
           "correct": true,
           "explanation": {
-            "en": "`df[\"rain\"] > 4` builds a Boolean mask: rain 8 and rain 5 pass, rain 2 does not. The filtered DataFrame keeps exactly those two rows, so `len(warm)` is 2.",
-            "zh": "`df[\"rain\"] > 4` 生成布尔掩码：rain 为 8 和 5 的行通过，rain 为 2 的行不通过。筛选后的 DataFrame 恰好保留这两行，因此 `len(warm)` 为 2。"
+            "en": "`table.shape` is `(1, 2)`. The mask `df[\"rain\"] > 4` keeps only the rows with 8 and 5, so `len(warm)` is 2. `df.loc[20, \"rain\"]` looks up the index label 20 and returns 8. `print` puts one space between the three values.",
+            "zh": "`table.shape` 是 `(1, 2)`。掩码 `df[\"rain\"] > 4` 只保留 8 和 5 两行，因此 `len(warm)` 为 2。`df.loc[20, \"rain\"]` 按索引标签 20 查找并返回 8。`print` 用空格分隔这三个值，所以输出为 `(1, 2) 2 8`。"
+          }
+        },
+        {
+          "id": "FS-H05-S3",
+          "text": {
+            "en": "`df.loc[10:20]` returns only the row labelled 10, because pandas label slices exclude the end label just like Python list slices.",
+            "zh": "`df.loc[10:20]` 只返回标签为 10 的那一行，因为 pandas 的标签切片和 Python 列表切片一样不包含结束标签。"
+          },
+          "correct": false,
+          "explanation": {
+            "en": "For a sorted index, a `loc` slice includes both end points, so `df.loc[10:20]` keeps the labels 10 and 20 and returns 2 rows. Excluding the end point is how `iloc` position slices and ordinary Python list slices behave; `df.iloc[0:2]` would also keep two rows here, but for positional reasons.",
+            "zh": "当索引有序时，`loc` 切片两端都包含，所以 `df.loc[10:20]` 会保留标签 10 和 20，共 2 行。不包含结束位置的是 `iloc` 的位置切片和普通 Python 列表切片；这里 `df.iloc[0:2]` 也保留两行，但那是按位置计算的。"
+          }
+        },
+        {
+          "id": "FS-H05-S4",
+          "text": {
+            "en": "The filter could be shortened to `df[df[\"rain\"] > 4 & df[\"rain\"] < 9]`, because comparisons bind tighter than `&`, so the parentheses are unnecessary.",
+            "zh": "这个筛选可以简写成 `df[df[\"rain\"] > 4 & df[\"rain\"] < 9]`，因为比较运算比 `&` 绑定得更紧，所以括号可以省略。"
+          },
+          "correct": false,
+          "explanation": {
+            "en": "`&` binds tighter than comparison operators, so `4 & df[\"rain\"]` is evaluated first and the whole expression is read as a chained comparison. pandas then tries to take the truth value of a Series and raises `ValueError: The truth value of a Series is ambiguous`; each condition needs its own parentheses, as in `(df[\"rain\"] > 4) & (df[\"rain\"] < 9)`.",
+            "zh": "`&` 的优先级高于比较运算符，因此会先算 `4 & df[\"rain\"]`，整个表达式被解析成链式比较。pandas 随后要判断 Series 的真假值，会抛出 `ValueError: The truth value of a Series is ambiguous`；每个条件都必须各自加括号，即 `(df[\"rain\"] > 4) & (df[\"rain\"] < 9)`。"
           }
         }
       ]
     },
     {
-      "id": "FS-J06",
+      "id": "FS-H06",
       "chapter": "lecture6",
       "topicLabel": {
-        "en": "Classes, attributes & class variables",
-        "zh": "类、属性与类变量"
+        "en": "Class variables & instances",
+        "zh": "类变量与实例变量"
       },
       "prompt": {
-        "en": "Consider the following class and the code after it:\n\n```python\nclass Ticket:\n    sold = 0\n\n    def __init__(self, price):\n        self.price = price\n        Ticket.sold = Ticket.sold + 1\n\n    def total(self, quantity):\n        return self.price * quantity\n\na = Ticket(10)\nb = Ticket(20)\nprint(Ticket.sold, a.total(3))\n```\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
-        "zh": "阅读下面的类及其后面的代码：\n\n```python\nclass Ticket:\n    sold = 0\n\n    def __init__(self, price):\n        self.price = price\n        Ticket.sold = Ticket.sold + 1\n\n    def total(self, quantity):\n        return self.price * quantity\n\na = Ticket(10)\nb = Ticket(20)\nprint(Ticket.sold, a.total(3))\n```\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
+        "en": "Consider the following class and the code that uses it:\n\n```python\nclass Wallet:\n    count = 0\n\n    def __init__(self, owner, amount):\n        self.owner = owner\n        self.amount = amount\n        Wallet.count = Wallet.count + 1\n\n    def withdraw(self, value):\n        self.amount = self.amount - value\n        return self.amount\n\n    def copy(self):\n        return Wallet(self.owner, self.amount)\n\n\na = Wallet(\"A\", 50)\nb = a\nc = a.copy()\nc.withdraw(20)\nb.withdraw(5)\nprint(Wallet.count, a.amount, c.amount)\n```\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
+        "zh": "阅读下面的类以及使用它的代码：\n\n```python\nclass Wallet:\n    count = 0\n\n    def __init__(self, owner, amount):\n        self.owner = owner\n        self.amount = amount\n        Wallet.count = Wallet.count + 1\n\n    def withdraw(self, value):\n        self.amount = self.amount - value\n        return self.amount\n\n    def copy(self):\n        return Wallet(self.owner, self.amount)\n\n\na = Wallet(\"A\", 50)\nb = a\nc = a.copy()\nc.withdraw(20)\nb.withdraw(5)\nprint(Wallet.count, a.amount, c.amount)\n```\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
       },
       "statements": [
         {
-          "id": "FS-J06-S1",
+          "id": "FS-H06-S1",
           "text": {
-            "en": "After the code runs, `Ticket.sold` is still 0, because the constructor only sets instance attributes.",
-            "zh": "代码运行后，`Ticket.sold` 仍然是 0，因为构造函数只设置了实例属性。"
-          },
-          "correct": false,
-          "explanation": {
-            "en": "`Ticket.sold = Ticket.sold + 1` assigns through the class name, so it updates the class variable itself. After two objects are created `Ticket.sold` is 2; the class variable would stay 0 only if the constructor assigned `self.sold` instead.",
-            "zh": "`Ticket.sold = Ticket.sold + 1` 通过类名赋值，更新的是类变量本身。创建两个对象后 `Ticket.sold` 为 2；只有当构造函数改用 `self.sold` 赋值时，类变量才会保持 0。"
-          }
-        },
-        {
-          "id": "FS-J06-S2",
-          "text": {
-            "en": "`a.price` is 10 and `b.price` is 20, because every instance stores its own attribute values.",
-            "zh": "`a.price` 是 10，`b.price` 是 20，因为每个实例都保存自己的属性值。"
+            "en": "The final line prints `2 45 30`.",
+            "zh": "最后一行打印 `2 45 30`。"
           },
           "correct": true,
           "explanation": {
-            "en": "The constructor stores its argument on the new object, so `a` and `b` each have their own `price` attribute. Rebinding `a.price` later changes only the object `a` refers to and leaves `b.price` untouched.",
-            "zh": "构造函数把参数保存到各自的新对象上，所以 `a` 和 `b` 各有独立的 `price` 属性。之后修改 `a.price` 只影响 `a` 指向的对象，不会改动 `b.price`。"
+            "en": "`a` and `c` are both built by the constructor, so `Wallet.count` becomes 2. Also, `b = a` only creates another reference, so `b.withdraw(5)` lowers `a.amount` to 45, while `c.withdraw(20)` changes only the independent copy to 30.",
+            "zh": "`a` 和 `c` 都经过构造函数，所以 `Wallet.count` 变成 2。另外，`b = a` 只是多了一个引用，因此 `b.withdraw(5)` 也会把 `a.amount` 降到 45，而 `c.withdraw(20)` 只改变独立副本，得到 30。"
           }
         },
         {
-          "id": "FS-J06-S3",
+          "id": "FS-H06-S2",
           "text": {
-            "en": "If `__init__` ended with `return self.price`, the object would still be created normally and the price would be returned to the caller.",
-            "zh": "如果 `__init__` 以 `return self.price` 结尾，对象仍会被正常创建，并且价格会返回给调用者。"
+            "en": "If the constructor used `self.count = self.count + 1` instead of `Wallet.count = Wallet.count + 1`, then after `a` and `c` are created `Wallet.count` would still be `2`.",
+            "zh": "如果构造函数把 `Wallet.count = Wallet.count + 1` 写成 `self.count = self.count + 1`，那么创建 `a` 和 `c` 之后 `Wallet.count` 仍然是 `2`。"
           },
           "correct": false,
           "explanation": {
-            "en": "`__init__` must return `None`; returning `self.price` makes `Ticket(10)` raise `TypeError`, so that call does not successfully create an object. A constructor initialises an existing object rather than returning it.",
-            "zh": "`__init__` 必须返回 `None`；如果返回 `self.price`，执行 `Ticket(10)` 会抛出 `TypeError`，这次调用不会成功创建对象。构造函数负责初始化已创建的对象，而不是返回它。"
+            "en": "Assigning through `self` creates an instance attribute: each object reads the class value 0 and then stores its own `count = 1`, so the class variable is never updated and `Wallet.count` stays 0.",
+            "zh": "通过 `self` 赋值会创建实例属性：每个对象先读到类变量 0，再把自己的 `count` 存成 1，类变量从未被更新，因此 `Wallet.count` 仍然是 0。"
           }
         },
         {
-          "id": "FS-J06-S4",
+          "id": "FS-H06-S3",
           "text": {
-            "en": "The `print` call outputs `2 30`.",
-            "zh": "`print` 调用的输出是 `2 30`。"
+            "en": "`a.copy() is a` evaluates to `False`, because `copy` creates a new `Wallet` object with the same owner and amount.",
+            "zh": "`a.copy() is a` 的结果是 `False`，因为 `copy` 会创建一个 owner 和 amount 相同的新 `Wallet` 对象。"
           },
           "correct": true,
           "explanation": {
-            "en": "Two tickets are created, so the class counter reaches 2, and `a.total(3)` computes `10 * 3`, which is 30. `print` shows both results on one line separated by a space, giving `2 30`.",
-            "zh": "代码创建了两个对象，类计数器变成 2；`a.total(3)` 计算 `10 * 3` 等于 30。`print` 把两个结果在同一行用空格分隔输出，即 `2 30`。"
+            "en": "`is` compares object identity, and `copy` returns a different object made by calling the constructor again. Equal attribute values do not make the two objects identical.",
+            "zh": "`is` 比较的是对象身份，而 `copy` 重新调用构造函数返回了另一个对象。属性值相同并不代表两个对象是同一个。"
+          }
+        },
+        {
+          "id": "FS-H06-S4",
+          "text": {
+            "en": "After running `c.count = 99`, reading `a.count` also returns `99`, because `count` is a class variable shared by all wallets.",
+            "zh": "执行 `c.count = 99` 之后，读取 `a.count` 也会得到 `99`，因为 `count` 是被所有钱包共享的类变量。"
+          },
+          "correct": false,
+          "explanation": {
+            "en": "`c.count = 99` creates an instance attribute on `c` only. `a` still has no own `count`, so `a.count` looks up the class variable and returns 2, and `Wallet.count` also stays 2.",
+            "zh": "`c.count = 99` 只在 `c` 上创建了实例属性，并不会修改类变量。`a` 自己没有 `count` 属性，读取 `a.count` 时会沿类查找找到类变量并返回 2，`Wallet.count` 也仍然是 2。"
           }
         }
       ]
     },
     {
-      "id": "FS-J07",
+      "id": "FS-H07",
       "chapter": "lecture7",
       "topicLabel": {
-        "en": "Dunder methods",
-        "zh": "特殊方法"
+        "en": "Dunder methods: equality & hashing",
+        "zh": "特殊方法：相等与哈希"
       },
       "prompt": {
-        "en": "Consider the following class definition:\n\n```python\nclass Temperature:\n    def __init__(self, celsius):\n        self.celsius = celsius\n\n    def __str__(self):\n        return f\"{self.celsius}C\"\n\n    def __repr__(self):\n        return f\"Temperature({self.celsius})\"\n\n    def __eq__(self, other):\n        return isinstance(other, Temperature) and self.celsius == other.celsius\n\n    def __add__(self, other):\n        return Temperature(self.celsius + other.celsius)\n\n    def __radd__(self, other):\n        return Temperature(other + self.celsius)\n```\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
-        "zh": "阅读下面的类定义：\n\n```python\nclass Temperature:\n    def __init__(self, celsius):\n        self.celsius = celsius\n\n    def __str__(self):\n        return f\"{self.celsius}C\"\n\n    def __repr__(self):\n        return f\"Temperature({self.celsius})\"\n\n    def __eq__(self, other):\n        return isinstance(other, Temperature) and self.celsius == other.celsius\n\n    def __add__(self, other):\n        return Temperature(self.celsius + other.celsius)\n\n    def __radd__(self, other):\n        return Temperature(other + self.celsius)\n```\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
+        "en": "Consider the following class definition:\n\n```python\nclass Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __eq__(self, other):\n        return self.x == other.x and self.y == other.y\n\n    def __hash__(self):\n        return hash(self.x)\n\n\np1 = Point(1, 2)\np2 = Point(1, 2)\nprint(p1 == p2, p1 is p2)\n```\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
+        "zh": "阅读下面的类定义：\n\n```python\nclass Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __eq__(self, other):\n        return self.x == other.x and self.y == other.y\n\n    def __hash__(self):\n        return hash(self.x)\n\n\np1 = Point(1, 2)\np2 = Point(1, 2)\nprint(p1 == p2, p1 is p2)\n```\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
       },
       "statements": [
         {
-          "id": "FS-J07-S1",
+          "id": "FS-H07-S1",
           "text": {
-            "en": "`print(Temperature(25))` outputs `25C`, because `print` converts its argument with `str()` and the class defines `__str__`.",
-            "zh": "`print(Temperature(25))` 输出 `25C`，因为 `print` 会用 `str()` 转换参数，而类定义了 `__str__`。"
+            "en": "The printed line is `True False`.",
+            "zh": "打印出来的一行是 `True False`。"
           },
           "correct": true,
           "explanation": {
-            "en": "`print` calls `str()` on its argument; because `__str__` is defined, the readable form `25C` is used instead of the `__repr__` form. Without `__str__`, `print` would fall back to `__repr__`.",
-            "zh": "`print` 会对参数调用 `str()`；类定义了 `__str__`，所以使用可读形式 `25C`，而不是 `__repr__` 的形式。若没有 `__str__`，`print` 才会退回使用 `__repr__`。"
+            "en": "`__eq__` compares the coordinates, so `p1 == p2` is True. `is` compares object identity, and the two constructor calls produced different objects, so `p1 is p2` is False.",
+            "zh": "`__eq__` 比较两个点的坐标，所以 `p1 == p2` 为 True。而 `is` 比较的是对象身份，两次构造产生了两个不同的对象，所以 `p1 is p2` 为 False。"
           }
         },
         {
-          "id": "FS-J07-S2",
+          "id": "FS-H07-S2",
           "text": {
-            "en": "The expression `5 + Temperature(20)` raises `TypeError`, because Python only tries `__add__` on the left operand and never falls back to `__radd__` on the right operand.",
-            "zh": "表达式 `5 + Temperature(20)` 会抛出 `TypeError`，因为 Python 只尝试左操作数的 `__add__`，永远不会退回到右操作数的 `__radd__`。"
+            "en": "`len({p1, p2})` is `2`, because the two points are stored at different memory addresses and a set compares object identity.",
+            "zh": "`len({p1, p2})` 是 `2`，因为这两个点存放在不同的内存地址，而集合是按对象身份比较的。"
           },
           "correct": false,
           "explanation": {
-            "en": "`int.__add__` cannot combine an int with a Temperature, so it returns `NotImplemented`; Python then calls `Temperature.__radd__(20)` and the expression evaluates to `Temperature(25)`. Reflected methods exist exactly for this fallback.",
-            "zh": "`int.__add__` 无法把整数和 `Temperature` 相加，于是返回 `NotImplemented`；Python 随后调用 `Temperature.__radd__(20)`，结果是 `Temperature(25)`。反射方法就是为这种回退而存在的。"
+            "en": "The two points are equal and `__hash__` hashes the same x value, so they land in the same bucket, are found equal, and the set keeps only one. `len({p1, p2})` is 1.",
+            "zh": "两个点相等，且 `__hash__` 用相同的 x 值算出一致的哈希，因此它们落在同一个桶里、被判定为相等，集合只保留一个。`len({p1, p2})` 是 1。"
           }
         },
         {
-          "id": "FS-J07-S3",
+          "id": "FS-H07-S3",
           "text": {
-            "en": "Calling `hash(Temperature(25))` raises `TypeError`, because defining `__eq__` without also defining `__hash__` makes the instances unhashable.",
-            "zh": "调用 `hash(Temperature(25))` 会抛出 `TypeError`，因为只定义了 `__eq__` 而没有同时定义 `__hash__`，实例因此不可哈希。"
+            "en": "`{p1: \"a\"}[p2]` returns `\"a\"`, because `p2` equals `p1` and produces the same hash value.",
+            "zh": "`{p1: \"a\"}[p2]` 返回 `\"a\"`，因为 `p2` 与 `p1` 相等，并且产生相同的哈希值。"
           },
           "correct": true,
           "explanation": {
-            "en": "When a class defines `__eq__` and leaves out `__hash__`, Python sets `__hash__` to `None`, so hashing fails. Such objects cannot be dictionary keys or set members unless the class defines both methods consistently.",
-            "zh": "类定义了 `__eq__` 却未定义 `__hash__` 时，Python 会把 `__hash__` 置为 `None`，哈希操作因此失败。除非两个方法一起定义并保持一致，否则这类对象不能作为字典键或集合元素。"
+            "en": "A dictionary first uses the hash to find the key's bucket, then checks equality. Since `p2` has the same hash and compares equal to `p1`, it is treated as the same key and the stored value is returned.",
+            "zh": "字典先用哈希找到键所在的桶，再检查是否相等。`p2` 的哈希与 `p1` 相同且比较相等，因此被当成同一个键，返回已存的值。"
           }
         },
         {
-          "id": "FS-J07-S4",
+          "id": "FS-H07-S4",
           "text": {
-            "en": "`print([Temperature(25)])` outputs `[25C]`, because a list displays each of its elements with `str()`.",
-            "zh": "`print([Temperature(25)])` 输出 `[25C]`，因为列表会用 `str()` 显示它的每个元素。"
+            "en": "`p1 == 5` returns `False` instead of raising an exception, because Python falls back to a safe identity check when the two objects have different types.",
+            "zh": "`p1 == 5` 会返回 `False` 而不会抛出异常，因为当两个对象类型不同时，Python 会退回到安全的身份检查。"
           },
           "correct": false,
           "explanation": {
-            "en": "Containers use `repr`, not `str`, when they display their elements, so the list shows `[Temperature(25)]`. The readable `25C` text appears only through `print(obj)`, which calls `str` on the object itself.",
-            "zh": "容器显示元素时使用 `repr` 而不是 `str`，所以列表显示的是 `[Temperature(25)]`。可读的 `25C` 只会通过 `print(obj)` 出现，因为那是对对象本身调用 `str`。"
+            "en": "`Point.__eq__` reads `other.x`, so comparing with the integer 5 raises `AttributeError` ('int' object has no attribute 'x'). Python only tries other comparison paths when the method returns `NotImplemented`.",
+            "zh": "`Point.__eq__` 会读取 `other.x`，所以和整数 5 比较会抛出 `AttributeError`（'int' 对象没有属性 'x'）。只有当方法返回 `NotImplemented` 时，Python 才会尝试其他比较路径。"
           }
         }
       ]
     },
     {
-      "id": "FS-J08",
+      "id": "FS-H08",
       "chapter": "lecture8",
       "topicLabel": {
-        "en": "Iterators & generators",
-        "zh": "迭代器与生成器"
+        "en": "Generators & exhaustion",
+        "zh": "生成器与耗尽"
       },
       "prompt": {
-        "en": "Consider the following generator code:\n\n```python\ndef countdown(n):\n    while n > 0:\n        yield n\n        n -= 1\n\n\ngen = countdown(3)\nprint(next(gen))\nprint(next(gen))\nprint(list(gen))\n```\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
-        "zh": "阅读下面的生成器代码：\n\n```python\ndef countdown(n):\n    while n > 0:\n        yield n\n        n -= 1\n\n\ngen = countdown(3)\nprint(next(gen))\nprint(next(gen))\nprint(list(gen))\n```\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
+        "en": "Consider the following code:\n\n```python\ndef evens(n):\n    for i in range(n):\n        if i % 2 == 0:\n            yield i\n\n\ngen = evens(6)\nprint(list(gen))\nprint(list(gen))\n\nnumbers = range(6, 0, -2)\nprint(len(numbers), numbers[1], 5 in numbers)\n```\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
+        "zh": "阅读下面的代码：\n\n```python\ndef evens(n):\n    for i in range(n):\n        if i % 2 == 0:\n            yield i\n\n\ngen = evens(6)\nprint(list(gen))\nprint(list(gen))\n\nnumbers = range(6, 0, -2)\nprint(len(numbers), numbers[1], 5 in numbers)\n```\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
       },
       "statements": [
         {
-          "id": "FS-J08-S1",
+          "id": "FS-H08-S1",
           "text": {
-            "en": "Calling `countdown(3)` immediately runs the body of the function, so the value `3` is produced and stored before the first `next(gen)` call.",
-            "zh": "调用 `countdown(3)` 会立即执行函数体，因此第一个 `next(gen)` 之前就已经产生并保存了数值 `3`。"
-          },
-          "correct": false,
-          "explanation": {
-            "en": "A function containing `yield` is a generator function: calling it only creates a generator object and runs none of the body. The body starts on the first `next()`, which is why nothing is yielded before that call.",
-            "zh": "包含 `yield` 的函数是生成器函数：调用它只创建生成器对象，函数体一行也不会执行。函数体在第一次 `next()` 时才开始运行，所以此前不会产出任何值。"
-          }
-        },
-        {
-          "id": "FS-J08-S2",
-          "text": {
-            "en": "The code prints `3` and `2`, and then `list(gen)` returns `[1]`, because the generator resumes from the position it reached.",
-            "zh": "代码先打印 `3` 和 `2`，然后 `list(gen)` 返回 `[1]`，因为生成器从上次停下的位置继续运行。"
+            "en": "The first two printed lines are `[0, 2, 4]` and `[]`.",
+            "zh": "前两行分别打印 `[0, 2, 4]` 和 `[]`。"
           },
           "correct": true,
           "explanation": {
-            "en": "The generator remembers its position between `next` calls: the first two calls yield 3 and 2, and `list(gen)` collects only the remaining value 1. This is why the last printed line is `[1]`, not `[3, 2, 1]`.",
-            "zh": "生成器在两次 `next` 之间记住自己的位置：前两次产出 3 和 2，`list(gen)` 只收集剩下的 1。因此最后一行打印 `[1]`，而不是 `[3, 2, 1]`。"
+            "en": "The first `list` consumes the generator and collects the even numbers 0, 2 and 4. The generator is then exhausted, so the second `list` collects nothing and prints the empty list.",
+            "zh": "第一个 `list` 会消费生成器并收集偶数 0、2、4。此时生成器已耗尽，第二个 `list` 什么也收不到，打印空列表。"
           }
         },
         {
-          "id": "FS-J08-S3",
+          "id": "FS-H08-S2",
           "text": {
-            "en": "After the code runs, calling `next(gen)` once more returns `None` instead of raising an exception.",
-            "zh": "代码运行结束后，再调用一次 `next(gen)` 会返回 `None`，而不会抛出异常。"
+            "en": "The second `list(gen)` prints `[0, 2, 4]` again, because `list()` starts by calling `iter(gen)`, which resets the generator to the beginning.",
+            "zh": "第二个 `list(gen)` 会再次打印 `[0, 2, 4]`，因为 `list()` 会先调用 `iter(gen)`，从而把生成器重置到开头。"
           },
           "correct": false,
           "explanation": {
-            "en": "A generator that has produced all its values raises `StopIteration` on the next call; it never returns `None` as a normal value. That exception is exactly the signal a `for` loop catches to stop iterating.",
-            "zh": "生成器产出所有值后再被调用，会抛出 `StopIteration`，而不会把 `None` 当作正常值返回。这个异常正是 `for` 循环用来结束遍历的信号。"
+            "en": "A generator is its own iterator: `iter(gen)` returns the same object without resetting anything. Once exhausted it keeps signalling `StopIteration`, so the second list stays empty.",
+            "zh": "生成器自己就是迭代器：`iter(gen)` 只是返回同一个对象，并不会重置。耗尽之后它一直发出 `StopIteration` 信号，所以第二个列表仍为空。"
           }
         },
         {
-          "id": "FS-J08-S4",
+          "id": "FS-H08-S3",
           "text": {
-            "en": "`len(gen)` raises `TypeError`, because a generator produces values on demand and cannot report a length in advance.",
-            "zh": "`len(gen)` 会抛出 `TypeError`，因为生成器按需产出值，无法预先给出长度。"
+            "en": "`print(sum(evens(6)))` prints `6`.",
+            "zh": "`print(sum(evens(6)))` 打印 `6`。"
           },
           "correct": true,
           "explanation": {
-            "en": "A generator may be infinite and its remaining length is not part of the protocol, so `len()` is unsupported and raises `TypeError`. To count the values you must consume them, for example with `list(gen)`, which also exhausts the generator.",
-            "zh": "生成器可能是无限的，剩余长度也不属于迭代协议，因此不支持 `len()`，调用会抛出 `TypeError`。要统计数量只能把值消费掉，例如用 `list(gen)`，但这也会耗尽生成器。"
+            "en": "For n = 6 the loop visits i = 0, 1, 2, 3, 4, 5, and only 0, 2 and 4 are even, so the yielded values add up to 0 + 2 + 4 = 6.",
+            "zh": "函数 `evens(6)` 会依次产出 0、2、4 三个偶数，因为循环从 0 到 5，其中只有 0、2、4 满足偶数条件；把它们相加得到 6，所以 `sum(evens(6))` 打印 6。"
+          }
+        },
+        {
+          "id": "FS-H08-S4",
+          "text": {
+            "en": "The last line prints `2 4 False`, because the value `2` is the stop value of the range and is therefore not included.",
+            "zh": "最后一行打印 `2 4 False`，因为数值 `2` 是 range 的 stop 值，因此不会被包含。"
+          },
+          "correct": false,
+          "explanation": {
+            "en": "With step -2 the sequence is 6, 4, 2; the excluded stop value is 0, not 2. So the length is 3, `numbers[1]` is 4 and 5 is absent, meaning the line prints `3 4 False`.",
+            "zh": "步长为 -2 时，序列依次是 6、4、2；被排除的 stop 值是 0，而不是 2。因此长度是 3，`numbers[1]` 是 4，并且 5 不在其中，所以这一行打印 `3 4 False`。"
           }
         }
       ]
     },
     {
-      "id": "FS-J09",
+      "id": "FS-H09",
       "chapter": "lecture9",
       "topicLabel": {
-        "en": "Class inheritance",
-        "zh": "类继承"
+        "en": "Inheritance, super & name mangling",
+        "zh": "继承、super 与名称改写"
       },
       "prompt": {
-        "en": "Consider the following two classes:\n\n```python\nclass Vehicle:\n    def __init__(self, color):\n        self._color = color\n        self.__secret = \"base\"\n\n    def describe(self):\n        return f\"Vehicle {self._color}\"\n\n\nclass Car(Vehicle):\n    def __init__(self, color, doors):\n        super().__init__(color)\n        self.doors = doors\n\n    def describe(self):\n        return super().describe() + f\" with {self.doors} doors\"\n```\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
-        "zh": "阅读下面的两个类：\n\n```python\nclass Vehicle:\n    def __init__(self, color):\n        self._color = color\n        self.__secret = \"base\"\n\n    def describe(self):\n        return f\"Vehicle {self._color}\"\n\n\nclass Car(Vehicle):\n    def __init__(self, color, doors):\n        super().__init__(color)\n        self.doors = doors\n\n    def describe(self):\n        return super().describe() + f\" with {self.doors} doors\"\n```\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
+        "en": "Consider the following two classes:\n\n```python\nclass Vehicle:\n    def __init__(self, color):\n        self._color = color\n        self.__id = \"V\"\n\n    def describe(self):\n        return f\"Vehicle {self._color} {self.__id}\"\n\n    def get_id(self):\n        return self.__id\n\n\nclass Car(Vehicle):\n    def __init__(self, color, doors):\n        super().__init__(color)\n        self.__id = \"C\"\n        self.doors = doors\n\n    def describe(self):\n        return super().describe() + f\" doors={self.doors}\"\n```\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
+        "zh": "阅读下面的两个类：\n\n```python\nclass Vehicle:\n    def __init__(self, color):\n        self._color = color\n        self.__id = \"V\"\n\n    def describe(self):\n        return f\"Vehicle {self._color} {self.__id}\"\n\n    def get_id(self):\n        return self.__id\n\n\nclass Car(Vehicle):\n    def __init__(self, color, doors):\n        super().__init__(color)\n        self.__id = \"C\"\n        self.doors = doors\n\n    def describe(self):\n        return super().describe() + f\" doors={self.doors}\"\n```\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
       },
       "statements": [
         {
-          "id": "FS-J09-S1",
+          "id": "FS-H09-S1",
           "text": {
-            "en": "`Car('red', 4).describe()` returns `Vehicle red with 4 doors`, because `super().describe()` runs the base version and the child appends its own text.",
-            "zh": "`Car('red', 4).describe()` 返回 `Vehicle red with 4 doors`，因为 `super().describe()` 运行基类版本，子类再追加自己的文字。"
+            "en": "`Car(\"red\", 4).get_id()` returns `\"V\"`, because `get_id` is defined in `Vehicle` and reads the private attribute `_Vehicle__id`.",
+            "zh": "`Car(\"red\", 4).get_id()` 返回 `\"V\"`，因为 `get_id` 定义在 `Vehicle` 中，读取的是私有属性 `_Vehicle__id`。"
           },
           "correct": true,
           "explanation": {
-            "en": "`Car.describe` first calls `super().describe()` bound to the same instance, which returns `Vehicle red`; then the child adds ` with 4 doors`. Overriding replaces the base version for `Car` instances, but `super()` reuses the base implementation.",
-            "zh": "`Car.describe` 先用同一个实例调用 `super().describe()`，得到 `Vehicle red`，再由子类追加 ` with 4 doors`。重写会用子类版本替换基类版本，而 `super()` 则复用基类实现。"
+            "en": "Name mangling depends on the class that contains the code. `get_id` lives in `Vehicle`, so `self.__id` there means `_Vehicle__id`, which the base constructor set to \"V\"; the later `_Car__id` does not affect it.",
+            "zh": "名称改写取决于代码所在的类。`get_id` 定义在 `Vehicle` 中，因此其中的 `self.__id` 指的是 `_Vehicle__id`，基类构造器把它设为 \"V\"；后来设置的 `_Car__id` 不会影响它。"
           }
         },
         {
-          "id": "FS-J09-S2",
+          "id": "FS-H09-S2",
           "text": {
-            "en": "`isinstance(Car('red', 4), Vehicle)` is `False`, because the object was created from the `Car` class and its own class is not `Vehicle`.",
-            "zh": "`isinstance(Car('red', 4), Vehicle)` 的结果是 `False`，因为该对象由 `Car` 类创建，它自己的类并不是 `Vehicle`。"
+            "en": "`Car(\"red\", 4).describe()` returns `Vehicle red C doors=4`, because the `Car` constructor assigns `self.__id = \"C\"` right after calling `super().__init__`.",
+            "zh": "`Car(\"red\", 4).describe()` 返回 `Vehicle red C doors=4`，因为 `Car` 的构造器在调用 `super().__init__` 之后紧接着执行了 `self.__id = \"C\"`。"
           },
           "correct": false,
           "explanation": {
-            "en": "`isinstance` checks the object's class and all of its base classes, and a `Car` object is also a `Vehicle` because inheritance works downward. Exact class identity would need `type(obj) is Vehicle`, which is a different check.",
-            "zh": "`isinstance` 会检查对象所属的类及其所有基类，而 `Car` 对象同时也算 `Vehicle`，因为继承是向下兼容的。若想判断精确类型，应使用 `type(obj) is Vehicle`，那是另一种检查。"
+            "en": "The assignment inside `Car` creates `_Car__id`, while `Vehicle.describe` reads `_Vehicle__id`, which still holds \"V\". The real output is `Vehicle red V doors=4`.",
+            "zh": "`Car` 中执行 `self.__id = \"C\"` 创建的是 `_Car__id`，它并不会覆盖基类保存的私有属性 `_Vehicle__id`；名称改写让两个名字不同，后者仍然是 \"V\"，所以实际输出是 `Vehicle red V doors=4`。"
           }
         },
         {
-          "id": "FS-J09-S3",
+          "id": "FS-H09-S3",
           "text": {
-            "en": "If `Car.__init__` did not call `super().__init__(color)`, `Car('red', 4).describe()` would still work, because methods are inherited independently of constructors.",
-            "zh": "如果 `Car.__init__` 没有调用 `super().__init__(color)`，`Car('red', 4).describe()` 仍然能正常工作，因为方法继承与构造器无关。"
-          },
-          "correct": false,
-          "explanation": {
-            "en": "Inherited methods are available, but inherited attributes exist only after the base constructor assigns them. Without `super().__init__`, the instance has no `_color`, so the inherited `describe` raises `AttributeError` when it reads it.",
-            "zh": "继承来的方法确实可用，但继承属性只有在基类构造器执行赋值后才存在。没有调用 `super().__init__` 时实例没有 `_color`，继承的 `describe` 读取它就会抛出 `AttributeError`。"
-          }
-        },
-        {
-          "id": "FS-J09-S4",
-          "text": {
-            "en": "Inside a method of `Car`, writing `self.__secret` would raise `AttributeError`, because name mangling turns it into `_Car__secret` while the base constructor stored `_Vehicle__secret`.",
-            "zh": "在 `Car` 的方法里写 `self.__secret` 会抛出 `AttributeError`，因为名称改写会把它变成 `_Car__secret`，而基类构造器保存的是 `_Vehicle__secret`。"
+            "en": "Inside `Car.__init__`, `super().__init__(color)` runs `Vehicle.__init__` with the same object, so the protected attribute `_color` is set by the base constructor.",
+            "zh": "`Car.__init__` 中的 `super().__init__(color)` 会用同一个对象执行 `Vehicle.__init__`，因此保护属性 `_color` 由基类构造器设置。"
           },
           "correct": true,
           "explanation": {
-            "en": "Python replaces `self.__secret` with `_Car__secret` inside Car, but `Vehicle.__init__` stored the attribute as `_Vehicle__secret`. The two mangled names differ, so the child cannot read the base's private attribute.",
-            "zh": "在 `Car` 内部，Python 会把 `self.__secret` 改写成 `_Car__secret`，而 `Vehicle.__init__` 保存的是 `_Vehicle__secret`。两个改写后的名字不同，所以子类读不到基类的私有属性。"
+            "en": "`super()` binds the base-class method to the current instance, which is why no `self` argument is passed explicitly. After the call the instance has `_color` from `Vehicle` as well as its own `doors`.",
+            "zh": "`super()` 会把基类方法绑定到当前实例，因此不需要显式传入 `self`。调用之后，实例既有来自 `Vehicle` 的 `_color`，也有自己的 `doors`。"
+          }
+        },
+        {
+          "id": "FS-H09-S4",
+          "text": {
+            "en": "Moving `super().__init__(color)` to the end of `Car.__init__`, after `self.__id = \"C\"` and `self.doors = doors`, would raise `AttributeError`, because the base constructor must always run before any assignment in the child constructor.",
+            "zh": "如果把 `super().__init__(color)` 移到 `Car.__init__` 的末尾，即放在 `self.__id = \"C\"` 和 `self.doors = doors` 之后，就会抛出 `AttributeError`，因为基类构造器必须总是在子类构造器的任何赋值之前执行。"
+          },
+          "correct": false,
+          "explanation": {
+            "en": "There is no ordering rule: the constructor calls may be swapped, as long as base attributes are read only after `Vehicle.__init__` has run. With the reordered body, `describe()` still returns `Vehicle red V doors=4` and nothing is raised.",
+            "zh": "这里没有顺序要求：只要在读取基类属性之前已经执行过 `Vehicle.__init__`，两种顺序都可以。把 `super()` 移到最后，`describe()` 仍然返回 `Vehicle red V doors=4`，不会抛出异常。"
           }
         }
       ]
     },
     {
-      "id": "FS-J10",
+      "id": "FS-H10",
       "chapter": "lecture10",
       "topicLabel": {
-        "en": "Matplotlib semantics",
-        "zh": "Matplotlib 绘图语义"
+        "en": "Matplotlib format strings & axes",
+        "zh": "Matplotlib 格式字符串与坐标轴语义"
       },
       "prompt": {
-        "en": "Consider the following plotting code:\n\n```python\nimport matplotlib.pyplot as plt\n\nfig, axes = plt.subplots(2, 3, figsize=(8, 4))\naxes[0, 0].plot([1, 2, 3], [1, 4, 9], \"ro\")\naxes[1, 2].scatter([1, 2, 3], [9, 4, 1])\n```\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
-        "zh": "阅读下面的绘图代码：\n\n```python\nimport matplotlib.pyplot as plt\n\nfig, axes = plt.subplots(2, 3, figsize=(8, 4))\naxes[0, 0].plot([1, 2, 3], [1, 4, 9], \"ro\")\naxes[1, 2].scatter([1, 2, 3], [9, 4, 1])\n```\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
+        "en": "Consider the following plotting code:\n\n```python\nimport matplotlib.pyplot as plt\n\nfig, axes = plt.subplots(2, 2, figsize=(6, 4))\naxes[0, 0].plot([1, 2, 3], [3, 1, 2], \"g:\")\nplt.show()\n```\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
+        "zh": "阅读下面的绘图代码：\n\n```python\nimport matplotlib.pyplot as plt\n\nfig, axes = plt.subplots(2, 2, figsize=(6, 4))\naxes[0, 0].plot([1, 2, 3], [3, 1, 2], \"g:\")\nplt.show()\n```\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
       },
       "statements": [
         {
-          "id": "FS-J10-S1",
+          "id": "FS-H10-S1",
           "text": {
-            "en": "The format string `ro` connects the three points with a solid red line and also marks them with red circles.",
-            "zh": "格式字符串 `ro` 会用红色实线连接这三个点，并在点上画出红色圆圈。"
-          },
-          "correct": false,
-          "explanation": {
-            "en": "A format string combines marker, colour and line style: `r` means red and `o` means circle markers, but no line style is given, so only the markers are drawn. Adding `-`, such as in `r-o`, would draw a line.",
-            "zh": "格式字符串组合了标记、颜色和线型：`r` 表示红色，`o` 表示圆形标记，但没有给出线型，所以只画标记。若写成 `r-o` 这样加上 `-`，才会画出连线。"
-          }
-        },
-        {
-          "id": "FS-J10-S2",
-          "text": {
-            "en": "`axes` is a 2×3 array of Axes objects, and both plots are drawn inside the single figure `fig`.",
-            "zh": "`axes` 是一个 2×3 的 Axes 对象数组，两幅图都画在同一个图形 `fig` 里。"
+            "en": "`axes[0, 0].plot([1, 2, 3], [3, 1, 2], \"g:\")` draws a green dotted line through the three points, without markers on the points.",
+            "zh": "`axes[0, 0].plot([1, 2, 3], [3, 1, 2], \"g:\")` 会画出一条穿过这三个点的绿色点线，点上没有标记。"
           },
           "correct": true,
           "explanation": {
-            "en": "`plt.subplots(2, 3)` returns one Figure and a numpy array of six Axes with shape `(2, 3)`. Indexing selects one subplot, and every subplot belongs to the same figure, not to separate figures.",
-            "zh": "`plt.subplots(2, 3)` 返回一个 Figure 和一个包含 6 个 Axes、形状为 `(2, 3)` 的 numpy 数组。通过下标选择子图，所有子图都属于同一张图形，而不是各自独立的图。"
+            "en": "The format string combines parts by category: `g` sets the colour to green and `:` sets a dotted line style. No marker symbol such as `o` is present, so no markers are drawn.",
+            "zh": "格式字符串按类别组合各部分：`g` 表示绿色，`:` 表示点线。因为没有 `o` 之类的标记符号，所以不会画出点标记。"
           }
         },
         {
-          "id": "FS-J10-S3",
+          "id": "FS-H10-S2",
           "text": {
-            "en": "The `scatter` call draws the points without joining them, which is why scatter is used to show individual observations.",
-            "zh": "`scatter` 调用只画点、不连接它们，因此散点图适合展示一个个观测值。"
-          },
-          "correct": true,
-          "explanation": {
-            "en": "`scatter` draws markers only and does not connect consecutive points, so it suits showing individual observations and possible relationships. `plot` connects points in order, which suggests a trend along the x-axis.",
-            "zh": "`scatter` 只画标记、不连接相邻点，适合展示个体观测值以及可能的相关关系。`plot` 会按顺序连接数据点，暗示沿 x 轴的趋势，两者用途不同。"
-          }
-        },
-        {
-          "id": "FS-J10-S4",
-          "text": {
-            "en": "`figsize=(8, 4)` fixes the saved image at 800×400 pixels, no matter what `dpi` value is passed to `savefig`.",
-            "zh": "`figsize=(8, 4)` 会把保存的图片固定为 800×400 像素，无论传给 `savefig` 的 `dpi` 是多少。"
+            "en": "Replacing the format string with `\"r-o\"` would raise an error, because one format string can set either a marker or a line style, but not both.",
+            "zh": "把格式字符串换成 `\"r-o\"` 会抛出错误，因为一个格式字符串只能设置标记或线型中的一种，不能同时设置两者。"
           },
           "correct": false,
           "explanation": {
-            "en": "`figsize` is measured in inches, and the pixel size is inches multiplied by dpi. At the default dpi of 100 an 8×4 inch figure becomes 800×400 pixels, while `savefig(..., dpi=50)` saves it as 400×200 pixels.",
-            "zh": "`figsize` 的单位是英寸，像素尺寸等于英寸数乘以 dpi。默认 dpi 为 100 时，8×4 英寸的图形是 800×400 像素；若 `savefig(..., dpi=50)`，则保存为 400×200 像素。"
+            "en": "A format string may combine colour, marker and line style: `r-o` means red, circle markers and a solid line, and it runs without error because the parts are recognised independently.",
+            "zh": "格式字符串可以同时组合颜色、标记和线型：`r-o` 表示红色、圆形标记和实线，运行不会报错，因为各部分是被独立识别的。"
+          }
+        },
+        {
+          "id": "FS-H10-S3",
+          "text": {
+            "en": "`plt.subplots(2, 2)` returns four independent figures, each containing one Axes object.",
+            "zh": "`plt.subplots(2, 2)` 返回四张独立的图形，每张图形包含一个 Axes 对象。"
+          },
+          "correct": false,
+          "explanation": {
+            "en": "It returns a single Figure and a 2×2 numpy array of four Axes objects. All four subplots belong to the same figure `fig`, so there is one figure, not four.",
+            "zh": "它返回一张 Figure 以及一个 2×2、包含四个 Axes 对象的 numpy 数组。四个子图都属于同一个 `fig`，所以只有一张图形，而不是四张。"
+          }
+        },
+        {
+          "id": "FS-H10-S4",
+          "text": {
+            "en": "Saving this figure with `fig.savefig(\"plot.png\", dpi=200)` writes an image of 1200×800 pixels.",
+            "zh": "用 `fig.savefig(\"plot.png\", dpi=200)` 保存这张图形，得到的图片是 1200×800 像素。"
+          },
+          "correct": true,
+          "explanation": {
+            "en": "`figsize=(6, 4)` is measured in inches, and pixel size equals inches × dpi. At dpi=200 the image becomes 6×200 by 4×200, which is 1200×800 pixels.",
+            "zh": "`figsize=(6, 4)` 的单位是英寸，像素尺寸等于英寸数乘以 dpi，所以宽度和高度都按 dpi 放大。当 dpi=200 时，图片宽为 6×200 像素、高为 4×200 像素，也就是 1200×800 像素。"
           }
         }
       ]
     },
     {
-      "id": "FS-J11",
+      "id": "FS-H11",
       "chapter": "lecture11",
       "topicLabel": {
-        "en": "Debugging",
-        "zh": "调试"
+        "en": "Exception flow, asserts and a precedence bug",
+        "zh": "异常流程、断言与优先级 bug"
       },
       "prompt": {
-        "en": "Consider the following function and the two calls at the end:\n\n```python\ndef safe_divide(a, b):\n    try:\n        result = a / b\n    except ZeroDivisionError:\n        print(\"cannot divide by zero\")\n        return None\n    else:\n        return result\n    finally:\n        print(\"attempt finished\")\n\n\nprint(safe_divide(6, 2))\nprint(safe_divide(1, 0))\n```\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
-        "zh": "阅读下面的函数以及末尾的两次调用：\n\n```python\ndef safe_divide(a, b):\n    try:\n        result = a / b\n    except ZeroDivisionError:\n        print(\"cannot divide by zero\")\n        return None\n    else:\n        return result\n    finally:\n        print(\"attempt finished\")\n\n\nprint(safe_divide(6, 2))\nprint(safe_divide(1, 0))\n```\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
+        "en": "While reviewing the debugging chapter and an exam exercise, a student looks at two short programs and a summary validator:\n\n```python\ndef series(n):\n    total = 0\n    for k in range(1, n + 1):\n        total += (-1)**(k + 1) / k * (k + 1)\n    return total\n\n\ndef finish():\n    try:\n        return 1 / 0\n    finally:\n        return 99\n```\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
+        "zh": "复习调试章节和一道考试练习时，学生看了两段小程序和一个摘要校验器：\n\n```python\ndef series(n):\n    total = 0\n    for k in range(1, n + 1):\n        total += (-1)**(k + 1) / k * (k + 1)\n    return total\n\n\ndef finish():\n    try:\n        return 1 / 0\n    finally:\n        return 99\n```\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
       },
       "statements": [
         {
-          "id": "FS-J11-S1",
+          "id": "FS-H11-S1",
           "text": {
-            "en": "In the first call, `attempt finished` is printed before the returned value `3.0`, because `finally` runs as the function returns.",
-            "zh": "第一次调用中，`attempt finished` 先于返回值 `3.0` 被打印，因为 `finally` 会在函数返回时执行。"
+            "en": "For `n = 1`, `series(1)` returns `2.0` instead of the correct series value `0.5`, because `/` and `*` have the same precedence and are evaluated left to right, so the first term is `(1/1)*2`.",
+            "zh": "当 `n = 1` 时，`series(1)` 返回 `2.0` 而不是级数的正确值 `0.5`，因为 `/` 与 `*` 优先级相同、从左到右计算，第一项实际算成 `(1/1)*2`。"
           },
           "correct": true,
           "explanation": {
-            "en": "The `try` block succeeds, so `else` prepares `return result`; before control leaves the function, `finally` still runs and prints its text. The call therefore prints `attempt finished` first, and the outer `print` then shows `3.0`.",
-            "zh": "`try` 块成功，`else` 准备返回 `result`；但在控制流离开函数之前，`finally` 仍会执行并打印文本。因此这次调用先输出 `attempt finished`，外层的 `print` 随后显示 `3.0`。"
+            "en": "The intended term is `(-1)**(k+1) / (k * (k + 1))`, which is 1/2 = 0.5 for k = 1. Without brackets the code computes `((-1)**(k+1) / k) * (k + 1)`, so k = 1 gives 1/1*2 = 2.0. `**` binds tighter than `/`, but `/` and `*` are left-associative at the same level, so only brackets can make the denominator `k * (k + 1)`.",
+            "zh": "本意是 `(-1)**(k+1) / (k * (k + 1))`，k = 1 时为 1/2 = 0.5。没有括号时代码算的是 `((-1)**(k+1) / k) * (k + 1)`，所以 k = 1 得到 1/1*2 = 2.0。`**` 的优先级确实高于 `/`，但 `/` 和 `*` 同级且左结合，只有加括号才能让分母变成 `k * (k + 1)`。"
           }
         },
         {
-          "id": "FS-J11-S2",
+          "id": "FS-H11-S2",
           "text": {
-            "en": "The second call prints `cannot divide by zero` and `attempt finished`, and it returns `None`.",
-            "zh": "第二次调用会打印 `cannot divide by zero` 和 `attempt finished`，并返回 `None`。"
+            "en": "The expression `'$' or '%' in summary` from the Exercise 11 special-character check is true exactly when the summary contains `$` or `%`, so only summaries with those symbols are rejected.",
+            "zh": "Exercise 11 特殊字符检查中的表达式 `'$' or '%' in summary` 只在摘要包含 `$` 或 `%` 时为真，因此只会拒绝含这两个符号的摘要。"
+          },
+          "correct": false,
+          "explanation": {
+            "en": "`or` binds looser than `in`, so the expression is `'$' or ('%' in summary)`; the non-empty string `'$'` is truthy, so the result is always `'$'` and the body runs for every summary. The correct check is `'$' in summary or '%' in summary`, not an `or` between the plain string and the membership test.",
+            "zh": "`or` 的优先级低于 `in`，所以表达式等价于 `'$' or ('%' in summary)`；非空字符串 `'$'` 永远是真值，整个条件恒为真，任何摘要都会进入分支。正确写法是 `'$' in summary or '%' in summary`，不能把裸字符串和成员测试用 `or` 并列。"
+          }
+        },
+        {
+          "id": "FS-H11-S3",
+          "text": {
+            "en": "The call `finish()` returns `99` and raises no `ZeroDivisionError`, even though its `try` block evaluates `1 / 0`.",
+            "zh": "调用 `finish()` 会返回 `99` 且不抛出 `ZeroDivisionError`，尽管它的 `try` 块里计算了 `1 / 0`。"
           },
           "correct": true,
           "explanation": {
-            "en": "Dividing 1 by 0 raises `ZeroDivisionError`, so the `except` block prints its message and returns `None`; `finally` still runs on the way out, so both lines appear and the outer `print` shows `None`.",
-            "zh": "1 除以 0 会抛出 `ZeroDivisionError`，于是 `except` 块打印消息并返回 `None`；`finally` 在退出时仍会执行，所以两行都会出现，外层 `print` 显示 `None`。"
+            "en": "Evaluating the `return 1 / 0` expression raises `ZeroDivisionError`, but control then enters `finally`, whose `return 99` leaves the function normally and discards the pending exception. A `return` inside `finally` therefore overrides both an earlier return value and an in-flight exception; Python even emits a `SyntaxWarning` for this pattern.",
+            "zh": "计算 `return 1 / 0` 时确实抛出了 `ZeroDivisionError`，但控制流随后进入 `finally`，其中的 `return 99` 正常离开函数，并把挂起的异常丢弃。因此 `finally` 里的 `return` 会覆盖之前的返回值或正在传播的异常；Python 对 `finally` 中的 `return` 还会给出 `SyntaxWarning`。"
           }
         },
         {
-          "id": "FS-J11-S3",
+          "id": "FS-H11-S4",
           "text": {
-            "en": "The `else` block runs only when the `try` block raises an exception, because it belongs to the same path as `except`.",
-            "zh": "`else` 块只在 `try` 块抛出异常时执行，因为它和 `except` 属于同一条路径。"
+            "en": "Writing the guard as `assert(x > 0, 'x must be positive')` raises `AssertionError` for `x = -5`, exactly as `assert x > 0, 'x must be positive'` does.",
+            "zh": "把守卫写成 `assert(x > 0, 'x 必须为正')` 时，`x = -5` 会抛出 `AssertionError`，与 `assert x > 0, 'x 必须为正'` 完全一样。"
           },
           "correct": false,
           "explanation": {
-            "en": "`else` is the no-exception path: it runs only when the `try` block finishes without raising. When an exception is caught, the matching `except` branch runs instead, while `finally` is the block that always runs.",
-            "zh": "`else` 是“没有异常”时走的路径：只有 `try` 块正常结束才会执行。发生并被捕获异常时，转而执行对应的 `except` 分支；始终都会执行的是 `finally`。"
-          }
-        },
-        {
-          "id": "FS-J11-S4",
-          "text": {
-            "en": "When an `assert` condition is false, Python raises `ValueError`, which is why `assert` is recommended for validating user input.",
-            "zh": "`assert` 条件为假时，Python 会抛出 `ValueError`，所以推荐用 `assert` 来校验用户输入。"
-          },
-          "correct": false,
-          "explanation": {
-            "en": "A failed `assert` raises `AssertionError`, not `ValueError`. Assertions are debugging aids for internal invariants and can be removed with `python -O`, so user input should be validated by raising an explicit exception instead.",
-            "zh": "断言失败抛出的是 `AssertionError`，不是 `ValueError`。断言是检查内部不变量的调试工具，用 `python -O` 运行时还会被移除，所以用户输入应显式抛出异常来校验。"
+            "en": "With parentheses the statement means `assert (x > 0, 'x must be positive')`: the asserted object is a non-empty tuple, which is always truthy, so it never fails and Python warns 'assertion is always true'. Without parentheses the condition `x > 0` is evaluated, so `x = -5` raises `AssertionError` with the message.",
+            "zh": "加上括号后语句等价于 `assert (x > 0, 'x 必须为正')`：被断言的对象是非空元组，永远为真，所以永远不会失败，Python 还会警告“assertion is always true”。只有去掉括号，条件 `x > 0` 才会真正求值，`x = -5` 时才会抛出带消息的 `AssertionError`。"
           }
         }
       ]
     },
     {
-      "id": "FS-J12",
+      "id": "FS-H12",
       "chapter": "lecture12",
       "topicLabel": {
-        "en": "Unit testing",
-        "zh": "单元测试"
+        "en": "Unit-test boundaries and the Movie class",
+        "zh": "单元测试断言边界与 Movie 类"
       },
       "prompt": {
-        "en": "Consider the following unittest test file:\n\n```python\nimport unittest\n\n\ndef gross_price(net_price, vat_rate=0.21):\n    return round(net_price * (1 + vat_rate), 2)\n\n\nclass TestGrossPrice(unittest.TestCase):\n    def setUp(self):\n        self.net_price = 100\n\n    def test_standard_rate(self):\n        self.assertEqual(gross_price(self.net_price), 121.0)\n\n    def test_reduced_rate(self):\n        self.assertEqual(gross_price(self.net_price, 0.09), 109.0)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n```\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
-        "zh": "阅读下面的 unittest 测试文件：\n\n```python\nimport unittest\n\n\ndef gross_price(net_price, vat_rate=0.21):\n    return round(net_price * (1 + vat_rate), 2)\n\n\nclass TestGrossPrice(unittest.TestCase):\n    def setUp(self):\n        self.net_price = 100\n\n    def test_standard_rate(self):\n        self.assertEqual(gross_price(self.net_price), 121.0)\n\n    def test_reduced_rate(self):\n        self.assertEqual(gross_price(self.net_price, 0.09), 109.0)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n```\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
+        "en": "A student audits two Exercise 11/12 attempts: a summary validator with a 100-word limit and a `Movie` class under test:\n\n```python\nclass Movie:\n    def __init__(self, title, length, actors, ratings):\n        self.title = title\n        self.length = length\n        self.actors = actors\n        self.__ratings = ratings\n\n    def addRating(self, other):\n        self.__ratings = self.__ratings + other.__ratings\n\n    def getAverageRating(self):\n        return sum(self.__ratings) / len(self.__ratings)\n\n    def __len__(self):\n        return self.length\n```\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
+        "zh": "学生审查两份 Exercise 11/12 的作答：一个要求摘要不超过 100 个单词的校验器，以及一个被测试的 `Movie` 类：\n\n```python\nclass Movie:\n    def __init__(self, title, length, actors, ratings):\n        self.title = title\n        self.length = length\n        self.actors = actors\n        self.__ratings = ratings\n\n    def addRating(self, other):\n        self.__ratings = self.__ratings + other.__ratings\n\n    def getAverageRating(self):\n        return sum(self.__ratings) / len(self.__ratings)\n\n    def __len__(self):\n        return self.length\n```\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
       },
       "statements": [
         {
-          "id": "FS-J12-S1",
+          "id": "FS-H12-S1",
           "text": {
-            "en": "A passing `assertEqual` prints a line confirming the comparison, so a test method that produces no output was probably skipped.",
-            "zh": "`assertEqual` 通过时会打印一行确认信息，因此没有任何输出的测试方法多半是被跳过了。"
-          },
-          "correct": false,
-          "explanation": {
-            "en": "Passing assertions are silent: they do not print anything, and the test method finishes normally. The runner prints the summary after all tests, so an output-free test method can still have run and passed.",
-            "zh": "通过的断言不会输出任何内容，测试方法只是正常结束。测试运行器会在所有测试结束后打印汇总，所以没有输出的测试方法同样可能已经运行并通过。"
-          }
-        },
-        {
-          "id": "FS-J12-S2",
-          "text": {
-            "en": "Both test methods are collected because their names begin with `test`; renaming `test_reduced_rate` to `check_reduced_rate` would make the runner skip it silently.",
-            "zh": "两个测试方法都会被收集，因为它们的名字以 `test` 开头；若把 `test_reduced_rate` 改名为 `check_reduced_rate`，运行器就会默默跳过它。"
+            "en": "The string `' '.join(['word'] * 100)` has exactly 100 words but 499 characters, so `if len(summary) > 100: return False` rejects it even though the word limit is respected.",
+            "zh": "字符串 `' '.join(['word'] * 100)` 恰好有 100 个单词，但长度是 499 个字符，因此 `if len(summary) > 100: return False` 会拒绝它，尽管单词数没有超限。"
           },
           "correct": true,
           "explanation": {
-            "en": "The unittest loader only collects methods whose names start with `test`, so `check_reduced_rate` would become an ordinary helper that is never called automatically. A silently skipped test is a common reason a suite looks green without checking anything.",
-            "zh": "unittest 加载器只收集名字以 `test` 开头的方法，改名后 `check_reduced_rate` 只是普通辅助方法，不会被自动调用。测试被悄悄跳过，正是“套件全绿却什么都没检查”的常见原因。"
+            "en": "The string has 100 four-letter words and 99 separating spaces, so `len()` is 400 + 99 = 499 characters. The rule is about words, so the check must count `len(summary.split())`, not `len(summary)`; with the character-length check the provided boundary test that expects `True` for 100 words would fail.",
+            "zh": "这个字符串由 100 个四字母单词和 99 个分隔空格组成，`len()` 为 400 + 99 = 499 个字符。规则限制的是单词数，所以应统计 `len(summary.split())` 而不是 `len(summary)`；用字符长度检查时，Exercise 11 中期望 100 个单词返回 `True` 的边界测试就会失败。"
           }
         },
         {
-          "id": "FS-J12-S3",
+          "id": "FS-H12-S2",
           "text": {
-            "en": "`setUp` runs before every test method, so a fresh `self.net_price` is created for each test and test order does not affect the result.",
-            "zh": "`setUp` 在每个测试方法之前都会运行，因此每个测试都会新建 `self.net_price`，测试顺序不会影响结果。"
-          },
-          "correct": true,
-          "explanation": {
-            "en": "unittest creates a new test instance and calls `setUp` before each test method, so both tests start from their own fresh `self.net_price`. Tests therefore do not depend on what a previous test left behind.",
-            "zh": "unittest 会为每个测试方法创建新的测试实例，并在其运行前调用 `setUp`，所以两个测试各自从新的 `self.net_price` 开始。测试不依赖上一个测试留下的状态，因此顺序无关。"
-          }
-        },
-        {
-          "id": "FS-J12-S4",
-          "text": {
-            "en": "`assertEqual` compares decimal values with a small tolerance, so it would pass even if `gross_price(100, 0.09)` returned `109.00000000000001`.",
-            "zh": "`assertEqual` 会带一点容差地比较小数，所以即使 `gross_price(100, 0.09)` 返回 `109.00000000000001`，它也会通过。"
+            "en": "`len(Movie('Inception', 148.0, [], []))` returns `148`, because `len()` rounds the float that `__len__` returns.",
+            "zh": "`len(Movie('Inception', 148.0, [], []))` 返回 `148`，因为 `len()` 会把 `__len__` 返回的浮点数四舍五入。"
           },
           "correct": false,
           "explanation": {
-            "en": "`assertEqual` uses plain `==`, so `109.00000000000001` would not equal `109.0` and the test would fail; no rounding is applied during the comparison. `assertAlmostEqual` is the assertion that uses a tolerance for floats.",
-            "zh": "`assertEqual` 使用普通的 `==`，`109.00000000000001` 不等于 `109.0`，测试会失败，比较时并不会做四舍五入。带容差比较浮点数要用 `assertAlmostEqual`。"
+            "en": "`__len__` must return a non-negative integer; returning the float `148.0` makes `len()` raise `TypeError: 'float' object cannot be interpreted as an integer`, and no rounding happens. The constructor must convert the length, e.g. `self.length = int(length)`, because `len()` has no tolerance rule.",
+            "zh": "`__len__` 必须返回非负整数；返回浮点数 `148.0` 会让 `len()` 抛出 `TypeError: 'float' object cannot be interpreted as an integer`，并不会四舍五入。构造器里需要显式转换，例如 `self.length = int(length)`，`len()` 没有任何容差规则。"
+          }
+        },
+        {
+          "id": "FS-H12-S3",
+          "text": {
+            "en": "`movie.addRating(9)` appends `9` to the ratings list, because the method copies the number out of `other.__ratings` into the private list.",
+            "zh": "`movie.addRating(9)` 会把 `9` 追加到评分列表，因为这个方法会把 `other.__ratings` 里的数字复制到私有列表中。"
+          },
+          "correct": false,
+          "explanation": {
+            "en": "Inside the class `other.__ratings` is name-mangled to `other._Movie__ratings`, and the integer `9` has no such attribute, so the call raises `AttributeError` before the list changes. The method should take the rating itself, e.g. `def addRating(self, rating):` followed by `self.__ratings.append(rating)`.",
+            "zh": "类内部 `other.__ratings` 会被名称改写成 `other._Movie__ratings`，而整数 `9` 没有这个属性，所以调用在修改列表之前就抛出 `AttributeError`。正确签名应直接接收评分，例如 `def addRating(self, rating):` 再执行 `self.__ratings.append(rating)`。"
+          }
+        },
+        {
+          "id": "FS-H12-S4",
+          "text": {
+            "en": "For a `Movie` created with an empty ratings list, `getAverageRating()` raises `ZeroDivisionError`, and a test that wraps the call in `with self.assertRaises(ZeroDivisionError):` passes.",
+            "zh": "对于用空评分列表创建的 `Movie`，`getAverageRating()` 会抛出 `ZeroDivisionError`，而用 `with self.assertRaises(ZeroDivisionError):` 包住该调用的测试会通过。"
+          },
+          "correct": true,
+          "explanation": {
+            "en": "`sum([])` is 0 and `len([])` is 0, so the division `0 / 0` raises `ZeroDivisionError`; the empty-ratings case is an important test boundary. `assertRaises` passes when the expected exception is raised inside the `with` block, and fails if the block completes normally.",
+            "zh": "`sum([])` 为 0、`len([])` 为 0，所以除法 `0 / 0` 抛出 `ZeroDivisionError`，空评分正是必须测试的边界。`assertRaises` 在 `with` 块内抛出期望异常时通过，如果块正常执行完反而会失败。"
           }
         }
       ]
     },
     {
-      "id": "FS-J13",
+      "id": "FS-H13",
       "chapter": "lecture13",
       "topicLabel": {
-        "en": "Top-down stubs and contracts",
-        "zh": "自顶向下、桩函数与契约"
+        "en": "Top-down stubs and pattern recognition",
+        "zh": "自顶向下桩函数与模式识别"
       },
       "prompt": {
-        "en": "While working on the word-frequency program, a student writes stubs for the two helpers that are not ready yet:\n\n```python\ndef count_words(words):\n    return {\"dummy\": 1}\n\ndef most_frequent(counts):\n    return (\"dummy\", 1)\n\ndef most_frequent_word(reviews):\n    counts = count_words(reviews.split())\n    return most_frequent(counts)\n\nprint(most_frequent_word(\"great product\"))\n```\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
-        "zh": "在编写词频统计程序时，学生先给两个还没实现的辅助函数写了桩函数：\n\n```python\ndef count_words(words):\n    return {\"dummy\": 1}\n\ndef most_frequent(counts):\n    return (\"dummy\", 1)\n\ndef most_frequent_word(reviews):\n    counts = count_words(reviews.split())\n    return most_frequent(counts)\n\nprint(most_frequent_word(\"great product\"))\n```\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
+        "en": "A student starts a top-down solution with a stub and one helper, then tries to reuse a counting pattern on two different problems:\n\n```python\ndef load_scores():\n    return None          # stub, not implemented yet\n\n\ndef average(scores):\n    return sum(scores) / len(scores)\n\n\nprint(average(load_scores()))\n```\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
+        "zh": "学生先用桩函数开始自顶向下实现，再尝试把同一个计数模式复用到两个不同问题上：\n\n```python\ndef load_scores():\n    return None          # 桩函数，尚未实现\n\n\ndef average(scores):\n    return sum(scores) / len(scores)\n\n\nprint(average(load_scores()))\n```\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
       },
       "statements": [
         {
-          "id": "FS-J13-S1",
+          "id": "FS-H13-S1",
           "text": {
-            "en": "The program prints `('great', 1)` as its result, because the real word is passed from `count_words` through `most_frequent`.",
-            "zh": "程序会输出结果 `('great', 1)`，因为真实的单词会从 `count_words` 经 `most_frequent` 一路传下来。"
+            "en": "The program prints nothing but finishes without an error, because the stub returns `None` and `average` simply passes that value on.",
+            "zh": "程序不打印任何内容但会正常结束，因为桩函数返回 `None`，而 `average` 只是把这个值继续往下传。"
           },
           "correct": false,
           "explanation": {
-            "en": "Both stubs ignore their arguments: `count_words` always returns `{'dummy': 1}` and `most_frequent` always returns `('dummy', 1)`. The main function only passes data through, so the printed result is `('dummy', 1)` whatever text is entered; forgetting that a stub replaces the real data handling is the trap here.",
-            "zh": "两个桩函数都不看参数：`count_words` 总是返回 `{'dummy': 1}`，`most_frequent` 总是返回 `('dummy', 1)`。主函数只是把数据往下传，所以无论输入什么文本，输出都是 `('dummy', 1)`。忘记桩函数会替换真实数据处理，正是这里的陷阱。"
+            "en": "`sum(None)` raises `TypeError: 'NoneType' object is not iterable` before the division is reached, so the program stops with an error. A stub must keep the contract's return type and use a placeholder of that type, such as `return []`, so the rest of the pipeline can run.",
+            "zh": "`sum(None)` 会在执行除法之前抛出 `TypeError: 'NoneType' object is not iterable`，程序因此报错停止。桩函数必须保持契约约定的返回类型，用同类型的占位值，例如 `return []`，这样后续流水线才能跑起来。"
           }
         },
         {
-          "id": "FS-J13-S2",
+          "id": "FS-H13-S2",
           "text": {
-            "en": "The two helpers are stubs: they keep the final signature but return fixed dummy values, so the main function can already run end-to-end before the real word counting exists.",
-            "zh": "这两个辅助函数是桩函数：它们保留了最终的函数签名，却返回固定的假值，因此主函数在真正的词频统计写好之前就能端到端运行。"
+            "en": "If the same stub is changed to `return []`, the call now raises `ZeroDivisionError` instead of printing a number, because `average` divides by `len(scores)`.",
+            "zh": "如果把同一个桩函数改成 `return []`，这次调用会抛出 `ZeroDivisionError` 而不是打印数字，因为 `average` 会除以 `len(scores)`。"
           },
           "correct": true,
           "explanation": {
-            "en": "A stub is not a test, a comment or a deliberate crash: it is a function with the final name, parameters and return shape whose body returns a placeholder. The pipeline can therefore be checked first, and each stub is replaced one at a time when the real helpers are implemented and tested.",
-            "zh": "桩函数不是测试、注释或故意报错，而是保留最终函数名、参数和返回形式的占位实现。这样流水线可以先跑通，之后随着真实辅助函数逐个实现并测试，再逐个替换桩。"
+            "en": "`sum([])` is 0, so the expression becomes `0 / len([])` and dividing by 0 raises `ZeroDivisionError`; an empty placeholder keeps the type but exposes an edge case. When stubbing, choose a placeholder that exercises the normal path, and add an explicit test for empty input.",
+            "zh": "`sum([])` 为 0，表达式变成 `0 / len([])`，除以 0 就抛出 `ZeroDivisionError`；空占位值保持了类型，却暴露了边界情况。写桩函数时应选能走通正常路径的占位值，并为空输入单独加测试。"
           }
         },
         {
-          "id": "FS-J13-S3",
+          "id": "FS-H13-S3",
           "text": {
-            "en": "Removing the details that are irrelevant for the solution is exactly what the lecture calls decomposition, so decomposition and abstraction are the same cornerstone.",
-            "zh": "删掉与解法无关的细节，正是讲义所说的“问题分解”，所以问题分解与抽象其实是同一个基石。"
+            "en": "When the overall structure of the solution is already clear but the helper details are still unknown, the lecture recommends bottom-up development: implement and test every helper first.",
+            "zh": "当解法的整体结构已经清楚、但辅助函数的细节还不知道时，讲义建议采用自底向上开发：先把每个辅助函数实现并测试好。"
           },
           "correct": false,
           "explanation": {
-            "en": "Removing irrelevant details is abstraction, which asks which details matter and how the problem should be represented. Decomposition cuts a complex problem into smaller sub-problems with their own contracts. The lecture lists them as two different cornerstones, even though practical work uses both together.",
-            "zh": "删去无关细节属于抽象，它回答哪些细节重要、问题应如何表示。问题分解则是把复杂问题切成带有各自契约的更小子问题。讲义把二者列为不同的基石，尽管实际解题时常常一起使用。"
+            "en": "That situation is the classic case for top-down development: write the main flow with stubs first, then replace one stub at a time with a real, tested implementation. Bottom-up fits when the building blocks are already known and tested but the way to combine them is unclear.",
+            "zh": "这种情况正是自顶向下开发的典型场景：先写带桩函数的主流程，再逐个把桩替换成真实且已测试的实现。自底向上更适合“积木本身已实现并测试好、但不清楚如何组合”的情形。"
           }
         },
         {
-          "id": "FS-J13-S4",
+          "id": "FS-H13-S4",
           "text": {
-            "en": "A function contract states what the function needs (the precondition) and what it delivers (the postcondition), and the lecture recommends writing it in the docstring.",
-            "zh": "函数契约说明函数需要什么（前置条件）以及它交付什么（后置条件），讲义建议把它写进文档字符串。"
+            "en": "`sum(1 for x in [3, -1, -5, 2] if x < 0)` returns `2`, and the same conditional-counting pattern answers both 'how many orders exceed 1000' and 'how many transactions have a negative balance'.",
+            "zh": "`sum(1 for x in [3, -1, -5, 2] if x < 0)` 返回 `2`，而同一个带条件计数模式既能回答“有多少订单超过 1000”，也能回答“有多少笔交易余额为负”。"
           },
           "correct": true,
           "explanation": {
-            "en": "The contract describes the interface, not the author's name or the Python version: the precondition states which inputs are valid and the postcondition states what the caller is guaranteed to receive. In Python the contract lives in the docstring, so `help(function_name)` displays it.",
-            "zh": "契约描述的是接口，而不是作者姓名或 Python 版本：前置条件说明哪些输入合法，后置条件说明调用者保证能得到什么。在 Python 中契约写在文档字符串里，因此 `help(函数名)` 就能显示。"
+            "en": "The generator yields 1 only for the two negative values, so the count is 2; the pattern is a counter written as `sum(1 for item in data if condition)`. Pattern recognition means the same parameterised helper can be reused across different problems instead of writing a new loop each time.",
+            "zh": "生成器只对两个负数产出 1，所以计数为 2；这个模式就是把计数器写成 `sum(1 for item in data if condition)`。模式识别意味着同一个带条件的辅助函数可以跨问题复用，而不是每次重新写一遍循环。"
           }
         }
       ]
     },
     {
-      "id": "FS-J14",
+      "id": "FS-H14",
+      "chapter": "lecture14",
+      "topicLabel": {
+        "en": "Binary search, prime tests, recursion and set membership",
+        "zh": "二分、素数测试、递归与集合查找"
+      },
+      "prompt": {
+        "en": "A student reviews the algorithm-design chapter with four short questions about guessing a number by halving, the step-by-step prime test, Euclid's algorithm and `in` on lists versus sets. Decide which statements are correct. Select for each statement whether it is correct or incorrect.",
+        "zh": "学生用四个小问题复习算法设计章节：二分猜数、逐步优化的素数测试、欧几里得算法，以及列表与集合的 `in` 查找。判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
+      },
+      "statements": [
+        {
+          "id": "FS-H14-S1",
+          "text": {
+            "en": "The halving strategy needs at most 10 guesses for every secret number from 1 to 1000, while guessing 1, 2, 3, ... needs up to 1000 guesses.",
+            "zh": "对于 1 到 1000 之间的每个秘密数字，折半策略最多只需要 10 次猜测；而按 1、2、3、… 顺序猜测最多需要 1000 次。"
+          },
+          "correct": true,
+          "explanation": {
+            "en": "Each wrong guess halves the remaining range: after 10 halvings at most 1000 / 2^10 < 1 number remains, since 2^10 = 1024 > 1000. The sequential strategy may have to test all 1000 numbers, which is why halving (binary search) is O(log n) and sequential guessing is O(n).",
+            "zh": "每次猜错都会把剩余范围减半：减半 10 次后最多剩下 1000 / 2^10 < 1 个数，因为 2^10 = 1024 > 1000。顺序策略可能要试完 1000 个数，所以折半（二分查找）是 O(log n)，而顺序猜测是 O(n)。"
+          }
+        },
+        {
+          "id": "FS-H14-S2",
+          "text": {
+            "en": "For the prime `n = 1,000,003`, the version with `while d * d <= n` tests about 500 divisors (2 through 500), because one million is about one thousand squared.",
+            "zh": "对于素数 `n = 1,000,003`，使用 `while d * d <= n` 的版本大约测试 500 个除数（2 到 500），因为一百万大约是一千的平方。"
+          },
+          "correct": false,
+          "explanation": {
+            "en": "1000 squared is 1,000,000 and 1001 squared is 1,002,001, so the loop runs d = 2 through 1000, which is 999 divisor tests, not 500. The figure near 500 belongs to the odd-only version: after checking 2 it tests 3, 5, ..., 999, that is 1 + 499 = 500 divisibility checks.",
+            "zh": "1000² = 1,000,000 ≤ n，而 1001² = 1,002,001 > n，所以循环的 d 从 2 到 1000，共 999 次整除测试，而不是 500 次。接近 500 的数字属于只跳偶数版本：检查 2 之后它测试 3、5、…、999，即 1 + 499 = 500 次整除测试。"
+          }
+        },
+        {
+          "id": "FS-H14-S3",
+          "text": {
+            "en": "Euclid's algorithm can be written recursively as `return a if b == 0 else gcd(b, a % b)`; `gcd(1071, 462)` returns `21`, the same result as the `while` loop version.",
+            "zh": "欧几里得算法可以递归写成 `return a if b == 0 else gcd(b, a % b)`；`gcd(1071, 462)` 返回 `21`，与 `while` 循环版本的结果相同。"
+          },
+          "correct": true,
+          "explanation": {
+            "en": "The recursion follows gcd(1071, 462) -> gcd(462, 147) -> gcd(147, 21) -> gcd(21, 0), and the base case b == 0 returns 21; the while loop computes the same sequence. The recursive version is a direct application of the recurrence gcd(a, b) = gcd(b, a % b), and it also works when the first argument is smaller.",
+            "zh": "递归依次计算 gcd(1071, 462) → gcd(462, 147) → gcd(147, 21) → gcd(21, 0)，基线 b == 0 时返回 21；`while` 循环得到完全相同序列。递归版本就是递推式 gcd(a, b) = gcd(b, a % b) 的直接实现，第一个参数更小时也同样正确。"
+          }
+        },
+        {
+          "id": "FS-H14-S4",
+          "text": {
+            "en": "For a list of one million integers, `-1 in data` takes about the same time as `-1 in set(data)`, because Python uses hashing for both.",
+            "zh": "对于含一百万个整数的列表，`-1 in data` 与 `-1 in set(data)` 耗时差不多，因为 Python 对两者都使用哈希。"
+          },
+          "correct": false,
+          "explanation": {
+            "en": "Membership in a list scans the elements one by one, which is O(n), while a set uses a hash table, so `in` is about O(1) on average; converting the list once and reusing the set is therefore much faster for repeated lookups. Hashing is not used for list membership, and the set also gives up index access.",
+            "zh": "列表的成员测试会逐个扫描元素，是 O(n)；集合使用哈希表，`in` 平均约为 O(1)，所以一次性转换并复用集合能让反复查找快很多。列表的 `in` 并不使用哈希，而换成集合后也失去了按下标访问的能力。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "FS-H15",
       "chapter": "tutorial1",
       "topicLabel": {
-        "en": "Input conversion and basic data",
-        "zh": "输入转换与基础数据"
+        "en": "Percentages, random bounds, formatting and dict copies",
+        "zh": "百分数、随机边界、格式化与字典复制"
       },
       "prompt": {
-        "en": "A student writes a small program that reads a height as text and prints it on a business card:\n\n```python\ntext = input()          # the user types: 1,80\ntext.replace(\",\", \".\")\nheight = float(text)\nprint(f\"{height:.2f} m\")\n```\n\nAssume the user really types `1,80`. Decide which statements are correct. Select for each statement whether it is correct or incorrect.",
-        "zh": "学生写了一个小程序：从键盘读入身高文本，再把它打印到名片上：\n\n```python\ntext = input()          # 用户输入：1,80\ntext.replace(\",\", \".\")\nheight = float(text)\nprint(f\"{height:.2f} m\")\n```\n\n假设用户真的输入了 `1,80`。判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
+        "en": "A student reviews Tutorial 1 with four short questions about compound interest, random samples, business-card formatting and address dictionaries. Decide which statements are correct. Select for each statement whether it is correct or incorrect.",
+        "zh": "学生用四个小问题复习 Tutorial 1：复利计算、随机样本、名片格式化和地址字典。判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
       },
       "statements": [
         {
-          "id": "FS-J14-S1",
+          "id": "FS-H15-S1",
           "text": {
-            "en": "Calling `text.replace(',', '.')` changes `text` in place, so the following `float(text)` succeeds and the program prints `1.80 m`.",
-            "zh": "调用 `text.replace(',', '.')` 会原地改掉 `text`，因此接下来的 `float(text)` 能成功执行，程序打印 `1.80 m`。"
-          },
-          "correct": false,
-          "explanation": {
-            "en": "Strings are immutable: `replace` returns a new string and leaves `text` unchanged. Here the returned string is discarded, so `text` is still `'1,80'` and `float(text)` raises `ValueError`. The fix is `text = text.replace(',', '.')` or passing the replacement directly into `float`.",
-            "zh": "字符串是不可变的：`replace` 返回一个新字符串，并不会改变 `text`。这里返回的新字符串被丢掉了，所以 `text` 仍是 `'1,80'`，`float(text)` 会抛出 `ValueError`；修法是 `text = text.replace(',', '.')`，或把替换结果直接交给 `float`。"
-          }
-        },
-        {
-          "id": "FS-J14-S2",
-          "text": {
-            "en": "Immediately after `text = input()`, `text` has type `str`; `input()` does not automatically convert `1,80` or `2006` into a number.",
-            "zh": "执行 `text = input()` 之后，`text` 的类型是 `str`；`input()` 不会自动把 `1,80` 或 `2006` 转换成数字。"
+            "en": "`capital_report(100, 10, 3)` should return `Capital after 3 years: 133.10 EUR`, because `100 * 1.1 ** 3` is `133.10000000000005` and `.2f` displays it as `133.10`.",
+            "zh": "`capital_report(100, 10, 3)` 应返回 `Capital after 3 years: 133.10 EUR`，因为 `100 * 1.1 ** 3` 等于 `133.10000000000005`，用 `.2f` 显示为 `133.10`。"
           },
           "correct": true,
           "explanation": {
-            "en": "Keyboard input always arrives as text, even when it looks numeric, so an expression such as `input() + 1` raises `TypeError`. Convert explicitly with `int()` for whole-number fields, and with `float()` after normalising the decimal separator for heights.",
-            "zh": "键盘输入总是以文本形式到达，即使看起来像数字也一样，所以 `input() + 1` 这样的表达式会抛出 `TypeError`。整数类字段要用 `int()` 显式转换；身高类字段要先把小数分隔符规范好，再用 `float()` 转换。"
+            "en": "The growth factor is 1 + p / 100 = 1.1, so the balance is 100 × 1.1³ = 133.10000000000005; formatting with `.2f` rounds and pads to two decimals, giving `133.10`. Using 1 + p = 11 by mistake would give 133100, a common percentage error the tutorial warns about.",
+            "zh": "增长倍数是 1 + p / 100 = 1.1，所以余额是 100 × 1.1³ = 133.10000000000005；用 `.2f` 格式化会舍入并补齐两位小数，得到 `133.10`。误用 1 + p = 11 会得到 133100，这是教程提醒的常见百分数错误。"
           }
         },
         {
-          "id": "FS-J14-S3",
+          "id": "FS-H15-S2",
           "text": {
-            "en": "After `other = address`, changing `other['house']` leaves `address['house']` unchanged, because ordinary assignment copies the dictionary.",
-            "zh": "执行 `other = address` 之后，修改 `other['house']` 不会改变 `address['house']`，因为普通赋值会复制字典。"
+            "en": "`int(random.random() * 10)` can return `10` when `random.random()` comes very close to 1.",
+            "zh": "当 `random.random()` 非常接近 1 时，`int(random.random() * 10)` 可能返回 `10`。"
           },
           "correct": false,
           "explanation": {
-            "en": "Ordinary assignment copies only the reference, so both names point to the same dictionary object. Mutating it through `other` is immediately visible through `address`, which is why a copy such as `address.copy()` is needed when the original record must stay unchanged.",
-            "zh": "普通赋值只复制引用，因此两个变量指向同一个字典对象。通过 `other` 修改内容后，`address` 也会看到同样的变化；若要求原记录保持不变，就要用 `address.copy()` 之类的复制。"
+            "en": "`random.random()` returns a float in [0, 1), so multiplying by 10 gives [0, 10) and truncating with `int` always yields 0 through 9; even 0.9999999999999999 times 10 is below 10. To get 1 through 10, scale and shift or use `random.randint(1, 10)`.",
+            "zh": "`random.random()` 返回 [0, 1) 区间内的浮点数，乘以 10 得到 [0, 10)，再用 `int` 截断只能得到 0 到 9；即使 0.9999999999999999 乘以 10 也小于 10。要得到 1 到 10，应缩放后平移或使用 `random.randint(1, 10)`。"
           }
         },
         {
-          "id": "FS-J14-S4",
+          "id": "FS-H15-S3",
           "text": {
-            "en": "For the list `[1, 2, 3, 4, 100]`, the mean is `22.0` and the median is `3`; this shows that one extreme value can pull the mean far more than the median.",
-            "zh": "对于列表 `[1, 2, 3, 4, 100]`，平均数是 `22.0`，中位数是 `3`；这说明一个极端值对平均数的拉动远大于对中位数的影响。"
+            "en": "`f'{1.2:02d} m'` displays `1.20 m`, because `02d` keeps two digits after the decimal point.",
+            "zh": "`f'{1.2:02d} m'` 会显示 `1.20 m`，因为 `02d` 保留小数点后两位。"
+          },
+          "correct": false,
+          "explanation": {
+            "en": "`d` is the integer presentation type, and applying it to the float 1.2 raises `ValueError: Unknown format code 'd' for object of type 'float'`. The `02` means a minimum total width of two characters, not two decimal places; `.2f` is the format that produces `1.20`.",
+            "zh": "`d` 是整数格式化类型，用在浮点数 1.2 上会抛出 `ValueError: Unknown format code 'd' for object of type 'float'`。`02` 表示整个字段的最小宽度为 2 个字符，而不是两位小数；要得到 `1.20` 应使用 `.2f`。"
+          }
+        },
+        {
+          "id": "FS-H15-S4",
+          "text": {
+            "en": "`dict.copy()` is shallow: after `other = address.copy()`, the assignment `other['geo']['lat'] = 0` also changes `address['geo']['lat']`, because the nested `geo` dictionary is shared.",
+            "zh": "`dict.copy()` 是浅复制：执行 `other = address.copy()` 后，`other['geo']['lat'] = 0` 也会改变 `address['geo']['lat']`，因为嵌套的 `geo` 字典仍是同一个对象。"
           },
           "correct": true,
           "explanation": {
-            "en": "The sum is 110 over five values, so the mean is 22.0, while the sorted middle value stays 3 because 100 only changes an outer position. This contrast is exactly why the median can describe a typical value better when the data contain an outlier.",
-            "zh": "五个数之和是 110，所以平均数为 22.0；排序后中间项仍是 3，因为 100 只改变了最外侧的位置。均值与中位数的这种差异，正是数据含有异常值时中位数往往更能代表典型值的原因。"
+            "en": "`copy` builds a new outer dictionary but reuses the same value objects, so the nested `geo` dict is shared by both names; mutating it through the copy is visible through the original. Shallow copy is enough only for flat records whose values are immutable strings, as in the tutorial's address example; nested mutables need `copy.deepcopy`.",
+            "zh": "`copy` 只新建外层字典，复用的仍是同一批值对象，因此嵌套的 `geo` 字典被两个名字共享；通过副本修改它，原字典也能看到。只有像教程地址示例那样、值全是不可变字符串的扁平记录，浅复制才够用；嵌套可变对象需要 `copy.deepcopy`。"
           }
         }
       ]
     },
     {
-      "id": "FS-J15",
+      "id": "FS-H16",
       "chapter": "tutorial2",
       "topicLabel": {
-        "en": "Exact words, passwords and series",
-        "zh": "精确匹配、密码规则与级数"
+        "en": "Exact words, password rules and Leibniz",
+        "zh": "精确词计数、密码规则与莱布尼茨级数"
       },
       "prompt": {
-        "en": "A student reviews three Tutorial 2 exercises: counting exact words in a text, scoring a password against four rules, and approximating pi with the Leibniz series. Decide which statements are correct. Select for each statement whether it is correct or incorrect.",
-        "zh": "学生复习 Tutorial 2 的三道练习：统计文本中的精确单词、按四项规则给密码评分、用莱布尼茨级数近似 π。判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
+        "en": "A student reviews three Tutorial 2 exercises. The first program counts complete words:\n\n```python\ndef count_word(text, word=\"and\"):\n    return sum(1 for token in text.split() if token == word)\n\nprint(count_word(\"and candy AND and, and\"))\n```\n\nThe password exercise scores four rules: at least 8 characters; both upper and lower case (counted as one rule); at least one digit; at least one symbol from `!§$%&()=?+#`. The Leibniz approximation is computed as `4 * sum((-1)**i / (2*i + 1) for i in range(n + 1))`.\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
+        "zh": "学生复习 Tutorial 2 的三道练习。第一个程序统计完整单词：\n\n```python\ndef count_word(text, word=\"and\"):\n    return sum(1 for token in text.split() if token == word)\n\nprint(count_word(\"and candy AND and, and\"))\n```\n\n密码练习按四条规则计分：长度至少 8；同时含有大小写字母（合并为一条规则）；至少一个数字；至少一个来自 `!§$%&()=?+#` 的符号。莱布尼茨近似按 `4 * sum((-1)**i / (2*i + 1) for i in range(n + 1))` 计算。\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
       },
       "statements": [
         {
-          "id": "FS-J15-S1",
+          "id": "FS-H16-S1",
           "text": {
-            "en": "Because `str.count()` searches for whole words, `\"candy and sand\".count(\"and\")` returns `1`.",
-            "zh": "因为 `str.count()` 只查找完整单词，所以 `\"candy and sand\".count(\"and\")` 返回 `1`。"
-          },
-          "correct": false,
-          "explanation": {
-            "en": "`str.count` searches character by character anywhere in the string, so the letters of `and` are also found inside `candy` and `sand`; the actual result is 3. Exact-word counting needs whitespace splitting followed by equality, which is why `text.split()` and `token == word` are used instead.",
-            "zh": "`str.count` 在整个字符串中逐字符查找，因此 `and` 的字母也会出现在 `candy` 和 `sand` 内部，实际结果是 3。精确词计数必须先用 `text.split()` 拆词，再用 `token == word` 比较相等。"
-          }
-        },
-        {
-          "id": "FS-J15-S2",
-          "text": {
-            "en": "After whitespace splitting, `\"and candy and, AND\"` contains exactly one token equal to `and`.",
-            "zh": "按空白拆分后，`\"and candy and, AND\"` 中恰好只有一个与 `and` 完全相同的词。"
+            "en": "The program prints `2`, because only the first and the last token equal `and`; `AND` differs in case and `and,` keeps its comma.",
+            "zh": "程序输出 `2`，因为只有第一个和最后一个词与 `and` 完全相同；`AND` 大小写不同，`and,` 还带着逗号。"
           },
           "correct": true,
           "explanation": {
-            "en": "`split()` produces `['and', 'candy', 'and,', 'AND']`. Only the first token equals `and`; the second `and` carries a comma and the uppercase token differs in case, so neither of them counts under the exact-match rule.",
-            "zh": "`split()` 得到 `['and', 'candy', 'and,', 'AND']`。只有第一个词与 `and` 完全相同；第二个 `and` 带着逗号，大写的 `AND` 大小写不同，因此在精确匹配规则下都不计入。"
+            "en": "`split()` produces `['and', 'candy', 'AND', 'and,', 'and']`. The exact comparison `token == word` accepts only the first and the last token, so the sum is 1 + 1 = 2. Case and trailing punctuation are part of the token and must not be removed for this exercise.",
+            "zh": "`split()` 得到 `['and', 'candy', 'AND', 'and,', 'and']`。用 `token == word` 精确比较时只有第一个和最后一个词通过，因此求和为 1 + 1 = 2。大小写和词尾标点都是词的一部分，本题不应先把它们清洗掉。"
           }
         },
         {
-          "id": "FS-J15-S3",
+          "id": "FS-H16-S2",
           "text": {
-            "en": "Under the tutorial's four rules, `Aa1!` scores 3 out of 4: mixed case, a digit and an allowed symbol are present, but the length is below 8.",
-            "zh": "按照教程的四项规则，`Aa1!` 得 3 分：大小写混合、数字和允许的符号都有，但长度不足 8。"
-          },
-          "correct": true,
-          "explanation": {
-            "en": "The score counts satisfied criteria, with upper and lower case combined into one criterion. `Aa1!` contains `A`, `a`, `1` and `!`, which is an allowed symbol, so three rules pass; only the length rule fails because the password has four characters.",
-            "zh": "评分统计满足的规则项数，其中大小写同时存在合为一项。`Aa1!` 含有 `A`、`a`、`1` 和允许的符号 `!`，所以有三项通过；只有长度规则不满足，因为密码只有四个字符。"
-          }
-        },
-        {
-          "id": "FS-J15-S4",
-          "text": {
-            "en": "The unscaled Leibniz sum `S`, which adds `(-1)**i / (2*i + 1)` for `i = 0, 1, 2, ...`, already approximates `math.pi`, so multiplying it by 4 would make the result wrong.",
-            "zh": "对 `i = 0, 1, 2, ...` 累加 `(-1)**i / (2*i + 1)` 得到的莱布尼茨和 `S`（未乘 4）已经近似 `math.pi`，再乘以 4 反而会让结果变错。"
+            "en": "Replacing the body with `return text.count(word)` returns `2` as well, because `str.count` only finds complete words.",
+            "zh": "把函数体换成 `return text.count(word)` 也会返回 `2`，因为 `str.count` 只查找完整单词。"
           },
           "correct": false,
           "explanation": {
-            "en": "The unscaled series converges to `pi/4`, not `pi`, so it is the corrected value `4*S` that approximates `pi`. More terms improve the accuracy but never fix a missing factor of four, which is why the tutorial multiplies after summing.",
-            "zh": "未乘倍数的级数收敛到 `π/4` 而不是 `π`，近似 `π` 的是修正后的 `4*S`。增加项数只能提高精度，不能弥补漏掉的倍数 4，所以教程先求和再乘 4。"
+            "en": "`str.count` searches for the characters anywhere in the string, so `and` is also found inside `candy`, inside `and,` and in the final token: the actual result is 4. Exact word counting needs `split()` plus equality, because `count` knows nothing about word boundaries.",
+            "zh": "`str.count` 在字符串任意位置逐字符查找，所以 `and` 也会在 `candy` 内部、`and,` 和最后一个词中出现，实际结果是 4。精确词计数必须先用 `split()` 拆词再比较相等，因为 `count` 完全不认识词边界。"
+          }
+        },
+        {
+          "id": "FS-H16-S3",
+          "text": {
+            "en": "`Abcdef1_` scores 3 out of 4 under the tutorial's rules: it is exactly 8 characters, has both cases and a digit, but the underscore is not in the allowed symbol list.",
+            "zh": "按照教程的四条规则，`Abcdef1_` 得 3 分：它正好 8 个字符，同时有大小写和数字，但下划线不在允许的符号名单里。"
+          },
+          "correct": true,
+          "explanation": {
+            "en": "The rules are checked independently: `len('Abcdef1_') == 8` passes; `A` and `abcdef` supply both cases; `1` is a digit; the only non-alphanumeric character is `_`, and `_` is not in `!§$%&()=?+#`, so the symbol rule fails. The score is 3, not 4.",
+            "zh": "四条规则分别检查：`len('Abcdef1_') == 8` 通过；`A` 和 `abcdef` 提供大小写；`1` 是数字；唯一的非字母数字字符是 `_`，而 `_` 不在 `!§$%&()=?+#` 中，所以符号规则失败。总分是 3 分而不是 4 分。"
+          }
+        },
+        {
+          "id": "FS-H16-S4",
+          "text": {
+            "en": "`4 * sum((-1)**i / (2*i + 1) for i in range(4))` is larger than `math.pi`, because every partial sum of the Leibniz series overestimates pi.",
+            "zh": "`4 * sum((-1)**i / (2*i + 1) for i in range(4))` 大于 `math.pi`，因为莱布尼茨级数的每个部分和都高估 π。"
+          },
+          "correct": false,
+          "explanation": {
+            "en": "With four terms the sum is 1 - 1/3 + 1/5 - 1/7 = 0.723809..., and four times it is 2.895238..., which is below pi = 3.141592... . The alternating partial sums overshoot and undershoot in turn; only the first partial sum, 4, is above pi.",
+            "zh": "取四项时和是 1 - 1/3 + 1/5 - 1/7 = 0.723809...，乘 4 得 2.895238...，小于 π = 3.141592...。交错级数的部分和交替高估与低估，只有第一个部分和 4 高于 π，所以“总是高估”的说法不成立。"
           }
         }
       ]
     },
     {
-      "id": "FS-J16",
+      "id": "FS-H17",
       "chapter": "tutorial3",
       "topicLabel": {
         "en": "Class variables and special methods",
         "zh": "类变量与特殊方法"
       },
       "prompt": {
-        "en": "A student tests how class variables and instance attributes behave:\n\n```python\nclass DataSample:\n    number_of_samples = 0\n\n    def __init__(self, ph):\n        self.ph = ph\n        DataSample.number_of_samples += 1\n        self.sample_id = DataSample.number_of_samples\n\nfirst = DataSample(7.0)\nsecond = DataSample(8.0)\nprint(DataSample.number_of_samples, first.sample_id, second.sample_id)\n```\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
-        "zh": "学生测试类变量和实例属性的行为：\n\n```python\nclass DataSample:\n    number_of_samples = 0\n\n    def __init__(self, ph):\n        self.ph = ph\n        DataSample.number_of_samples += 1\n        self.sample_id = DataSample.number_of_samples\n\nfirst = DataSample(7.0)\nsecond = DataSample(8.0)\nprint(DataSample.number_of_samples, first.sample_id, second.sample_id)\n```\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
+        "en": "A student reviews the Tutorial 3 classes. First, `Invoice` adds invoices with this method:\n\n```python\nclass Invoice:\n    def __init__(self, client_name, amount, due_date_yyyymmdd):\n        self.client_name = client_name\n        self.amount = amount\n        self.due_date_yyyymmdd = due_date_yyyymmdd\n\n    def __add__(self, other):\n        return Invoice(self.client_name, self.amount + other.amount,\n                       max(self.due_date_yyyymmdd, other.due_date_yyyymmdd))\n\na = Invoice(\"KLM\", 10000, \"20270420\")\nb = Invoice(\"KLM\", 4000, \"20270331\")\nc = a + b\nprint(c.amount, c.due_date_yyyymmdd)\n```\n\nSecond, the class variable of `DataSample` is tested:\n\n```python\nclass DataSample:\n    number_of_samples = 0\n\n    def __init__(self, ph):\n        self.ph = ph\n        DataSample.number_of_samples += 1\n        self.sample_id = DataSample.number_of_samples\n\ns1 = DataSample(7.0)\nDataSample.number_of_samples += 10\ns2 = DataSample(8.0)\nprint(s1.sample_id, s2.sample_id)\n```\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
+        "zh": "学生复习 Tutorial 3 的类。第一个程序中，`Invoice` 用下面的方法相加：\n\n```python\nclass Invoice:\n    def __init__(self, client_name, amount, due_date_yyyymmdd):\n        self.client_name = client_name\n        self.amount = amount\n        self.due_date_yyyymmdd = due_date_yyyymmdd\n\n    def __add__(self, other):\n        return Invoice(self.client_name, self.amount + other.amount,\n                       max(self.due_date_yyyymmdd, other.due_date_yyyymmdd))\n\na = Invoice(\"KLM\", 10000, \"20270420\")\nb = Invoice(\"KLM\", 4000, \"20270331\")\nc = a + b\nprint(c.amount, c.due_date_yyyymmdd)\n```\n\n第二个程序测试 `DataSample` 的类变量：\n\n```python\nclass DataSample:\n    number_of_samples = 0\n\n    def __init__(self, ph):\n        self.ph = ph\n        DataSample.number_of_samples += 1\n        self.sample_id = DataSample.number_of_samples\n\ns1 = DataSample(7.0)\nDataSample.number_of_samples += 10\ns2 = DataSample(8.0)\nprint(s1.sample_id, s2.sample_id)\n```\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
       },
       "statements": [
         {
-          "id": "FS-J16-S1",
+          "id": "FS-H17-S1",
           "text": {
-            "en": "The program prints `2 1 2`: the counter is shared through the class, while each `sample_id` is captured on its own instance when that object is created.",
-            "zh": "程序会输出 `2 1 2`：计数器通过类共享，而每个 `sample_id` 在创建各自对象时被记录在对应实例上。"
+            "en": "The first program prints `14000 20270420`: the two amounts are added and the later due date is kept.",
+            "zh": "第一个程序输出 `14000 20270420`：两个金额相加，并保留较晚的到期日。"
           },
           "correct": true,
           "explanation": {
-            "en": "The constructor increments `DataSample.number_of_samples` before assigning the id, so the first object receives 1 and the second receives 2 while the counter itself ends at 2. Because `sample_id` is an ordinary instance attribute, later constructions do not renumber the earlier object.",
-            "zh": "构造函数先把 `DataSample.number_of_samples` 自增，再把值赋给编号，因此第一个对象得到 1、第二个得到 2，计数器最终为 2。`sample_id` 是普通实例属性，之后再创建对象也不会重新给旧对象编号。"
+            "en": "`__add__` builds a new invoice with `amount = 10000 + 4000 = 14000` and `due_date_yyyymmdd = max('20270420', '20270331') = '20270420'`. The `yyyymmdd` strings are compared directly, so the lexicographically larger date is also the later calendar date here.",
+            "zh": "`__add__` 构造一张新发票：金额为 `10000 + 4000 = 14000`，到期日为 `max('20270420', '20270331') = '20270420'`。两个 `yyyymmdd` 字符串直接比较，此时字典序更大也就是日期更晚。`print` 的两个参数按顺序输出，中间用一个空格分隔。"
           }
         },
         {
-          "id": "FS-J16-S2",
+          "id": "FS-H17-S2",
           "text": {
-            "en": "`first.sample_id` becomes 2 after the second object is created, because both instances share the class attribute `number_of_samples`.",
-            "zh": "第二个对象创建之后，`first.sample_id` 会变成 2，因为两个实例共享类属性 `number_of_samples`。"
-          },
-          "correct": false,
-          "explanation": {
-            "en": "Only the counter is shared; `sample_id` is assigned once on each instance and is not linked to the class variable afterwards. The common bug is writing `self.number_of_samples += 1`, which creates a separate instance attribute instead of updating the shared counter.",
-            "zh": "共享的只有计数器；`sample_id` 在各自实例上只赋值一次，之后与类变量没有联动。常见的 bug 是写成 `self.number_of_samples += 1`，那会新建一个实例属性，而不是更新共享计数器。"
-          }
-        },
-        {
-          "id": "FS-J16-S3",
-          "text": {
-            "en": "Defining `__str__` on `DataSet` is enough for `len(dataset)` to work, because both operations rely on the same string representation of the object.",
-            "zh": "只要 `DataSet` 定义了 `__str__`，`len(dataset)` 就能工作，因为这两个操作都依赖对象的同一份字符串表示。"
-          },
-          "correct": false,
-          "explanation": {
-            "en": "`len(obj)` looks for `__len__` and raises `TypeError: object of type DataSet has no len()` when it is missing, while `__str__` only supplies the text used by `print`. `__len__` must return a non-negative integer, typically the length of the private sample list.",
-            "zh": "`len(obj)` 查找的是 `__len__`，缺少它时会抛出 `TypeError: object of type DataSet has no len()`；`__str__` 只提供 `print` 使用的文本。`__len__` 必须返回非负整数，通常是私有样本列表的长度。"
-          }
-        },
-        {
-          "id": "FS-J16-S4",
-          "text": {
-            "en": "A double-underscore attribute is name-mangled: `self.__color` inside class `Car` is stored as `_Car__color`, so code outside the class can still read it as `car._Car__color`.",
-            "zh": "双下划线属性会被改写名字：`Car` 类中的 `self.__color` 实际存为 `_Car__color`，因此类外代码仍然可以通过 `car._Car__color` 读取它。"
+            "en": "The second program prints `1 12`, because the class counter is shared and keeps counting after the manual increase.",
+            "zh": "第二个程序输出 `1 12`，因为类计数器是共享的，手动增加之后仍继续计数。"
           },
           "correct": true,
           "explanation": {
-            "en": "Python rewrites every `__name` inside the class body to `_ClassName__name`, which discourages accidental access but is not real access control. The mangled attribute is ordinary, so `car._Car__color` works while the literal `car.__color` outside the class raises `AttributeError`.",
-            "zh": "Python 会把类体内出现的 `__名字` 改写成 `_类名__名字`，这只是防止误用的约定，并不是真正的访问控制。改写后的属性很普通，因此 `car._Car__color` 能读到值，而类外的字面写法 `car.__color` 会抛出 `AttributeError`。"
+            "en": "The first constructor sets `number_of_samples` to 1 and stores `sample_id = 1`. The manual `DataSample.number_of_samples += 10` makes it 11, and the second constructor increments it to 12 before reusing it, so `s1` keeps 1 and `s2` gets 12.",
+            "zh": "第一个构造函数把 `number_of_samples` 变成 1，并记下 `sample_id = 1`。手动执行 `DataSample.number_of_samples += 10` 后它变成 11，第二个构造函数再自增到 12 并将其用作编号，所以 `s1` 仍是 1、`s2` 是 12。"
+          }
+        },
+        {
+          "id": "FS-H17-S3",
+          "text": {
+            "en": "If `DataSet.__len__` is written as `return -1`, then `len(dataset)` returns `-1` instead of raising an error.",
+            "zh": "如果 `DataSet.__len__` 写成 `return -1`，那么 `len(dataset)` 会返回 `-1`，而不会抛出错误。"
+          },
+          "correct": false,
+          "explanation": {
+            "en": "`len()` requires `__len__` to return a non-negative integer; returning -1 makes Python raise `ValueError: __len__() should return >= 0`. The value is not passed through silently, so the method must count the real samples and return 0 or more.",
+            "zh": "`len()` 要求 `__len__` 返回非负整数；返回 -1 时 Python 会抛出 `ValueError: __len__() should return >= 0`，而不会原样返回这个值。因此该方法必须数出真实样本数，并返回 0 或更大的整数。"
+          }
+        },
+        {
+          "id": "FS-H17-S4",
+          "text": {
+            "en": "If `__str__` is written as `return self.client_name + \": \" + self.amount`, `print(invoice)` still works because `print` converts every value to text automatically.",
+            "zh": "如果 `__str__` 写成 `return self.client_name + \": \" + self.amount`，`print(invoice)` 仍能正常工作，因为 `print` 会自动把每个值转换成文本。"
+          },
+          "correct": false,
+          "explanation": {
+            "en": "`+` requires two strings, so joining `': '` with the integer `self.amount` raises `TypeError: can only concatenate str (not \"int\") to str` inside `__str__`. `print` calls `str()` on the object once and does not repair the concatenation; `str(self.amount)` or an f-string is needed.",
+            "zh": "`+` 两边都必须是字符串，所以把 `': '` 与整数 `self.amount` 相加会在 `__str__` 内部抛出 `TypeError: can only concatenate str (not \"int\") to str`。`print` 只对对象调用一次 `str()`，不会修复拼接；应写成 `str(self.amount)` 或使用 f-string。"
           }
         }
       ]
     },
     {
-      "id": "FS-J17",
+      "id": "FS-H18",
       "chapter": "tutorial4",
       "topicLabel": {
         "en": "Generators and inheritance",
         "zh": "生成器与继承"
       },
       "prompt": {
-        "en": "A student runs this Fibonacci program:\n\n```python\ndef fibonacci_numbers(n):\n    a, b = 0, 1\n    for _ in range(n):\n        yield a\n        a, b = b, a + b\n\ng = fibonacci_numbers(6)\nprint(sum(g))\nprint(sum(g))\n```\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
-        "zh": "学生运行下面这段斐波那契程序：\n\n```python\ndef fibonacci_numbers(n):\n    a, b = 0, 1\n    for _ in range(n):\n        yield a\n        a, b = b, a + b\n\ng = fibonacci_numbers(6)\nprint(sum(g))\nprint(sum(g))\n```\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
+        "en": "A student tests two Tutorial 4 programs. The first one updates the two Fibonacci values with separate statements:\n\n```python\ndef broken(n):\n    a, b = 0, 1\n    out = []\n    for _ in range(n):\n        out.append(a)\n        a = b\n        b = a + b\n    return out\n\nprint(broken(5))\n```\n\nThe second one uses a countdown iterator:\n\n```python\nclass Countdown:\n    def __init__(self, start):\n        self.start = start\n        self.current = start\n\n    def __iter__(self):\n        self.current = self.start\n        return self\n\n    def __next__(self):\n        if self.current == 0:\n            raise StopIteration\n        self.current -= 1\n        return self.current + 1\n\nc = Countdown(3)\nprint(list(c))\nprint(list(c))\n```\n\nThe tutorial's `LinearFunction(a0, a1)` stores the two coefficients in the inherited list `a` and returns the root of `f(x) = a0 + a1*x`.\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
+        "zh": "学生测试两段 Tutorial 4 程序。第一段用两条独立语句更新两个斐波那契值：\n\n```python\ndef broken(n):\n    a, b = 0, 1\n    out = []\n    for _ in range(n):\n        out.append(a)\n        a = b\n        b = a + b\n    return out\n\nprint(broken(5))\n```\n\n第二段使用倒计时迭代器：\n\n```python\nclass Countdown:\n    def __init__(self, start):\n        self.start = start\n        self.current = start\n\n    def __iter__(self):\n        self.current = self.start\n        return self\n\n    def __next__(self):\n        if self.current == 0:\n            raise StopIteration\n        self.current -= 1\n        return self.current + 1\n\nc = Countdown(3)\nprint(list(c))\nprint(list(c))\n```\n\n教程中的 `LinearFunction(a0, a1)` 把两个系数存进继承来的列表 `a`，并返回 `f(x) = a0 + a1*x` 的根。\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
       },
       "statements": [
         {
-          "id": "FS-J17-S1",
+          "id": "FS-H18-S1",
           "text": {
-            "en": "The program prints `12` and then `0`, because `g` is a one-shot generator that the first `sum` exhausts.",
-            "zh": "程序先输出 `12`，再输出 `0`，因为 `g` 是一次性生成器，第一次 `sum` 就把它耗尽了。"
-          },
-          "correct": true,
-          "explanation": {
-            "en": "`sum(g)` consumes the six yielded values 0, 1, 1, 2, 3 and 5 for a total of 12. A generator keeps a single running position and, once finished, raises `StopIteration`; `sum` treats that as the end and adds nothing, so the second call gives 0.",
-            "zh": "`sum(g)` 会消费生成器产出的六个数 0、1、1、2、3、5，总和为 12。生成器只有一个运行位置，结束之后再取会抛出 `StopIteration`，`sum` 把这个异常当作结束并加总为空，因此第二次得到 0。"
-          }
-        },
-        {
-          "id": "FS-J17-S2",
-          "text": {
-            "en": "When `g = fibonacci_numbers(6)` runs, the body has already produced all six numbers and stored them inside `g`, so `g` behaves like a list.",
-            "zh": "执行 `g = fibonacci_numbers(6)` 时，函数体已经产出了全部六个数并存入 `g`，所以 `g` 的行为和列表一样。"
+            "en": "Because `fibonacci_numbers(6)` received `n = 6`, `len(fibonacci_numbers(6))` returns `6`; a generator knows how many values it will yield.",
+            "zh": "因为 `fibonacci_numbers(6)` 收到了 `n = 6`，所以 `len(fibonacci_numbers(6))` 返回 `6`；生成器知道自己会产出多少个值。"
           },
           "correct": false,
           "explanation": {
-            "en": "Calling a function whose body contains `yield` only creates a generator object; no body code runs until the first `next()`. The values are produced lazily one at a time and are never stored as a list, which is why `list(g)` or `sum(g)` is needed to collect them.",
-            "zh": "调用含有 `yield` 的函数只会创建生成器对象，函数体要等到第一次 `next()` 才开始执行。各个值是按需逐个产出的，不会以列表形式保存，所以要收集它们需要 `list(g)` 或 `sum(g)`。"
+            "en": "A generator has no `__len__`, so `len()` raises `TypeError: object of type 'generator' has no len()`. The argument 6 only controls the loop when values are actually requested; to get a length you must materialize the values, for example `len(list(fibonacci_numbers(6))) == 6`.",
+            "zh": "生成器没有 `__len__`，所以 `len()` 会抛出 `TypeError: object of type 'generator' has no len()`。参数 6 只在真正取值时控制循环次数；要得到长度必须先展开，例如 `len(list(fibonacci_numbers(6))) == 6`。生成器是惰性的，不能像列表那样直接测量长度。"
           }
         },
         {
-          "id": "FS-J17-S3",
+          "id": "FS-H18-S2",
           "text": {
-            "en": "Passing `label=` to two `plt.plot` calls is enough for those labels to appear automatically; calling `plt.legend()` is unnecessary.",
-            "zh": "只要在两次 `plt.plot` 调用里都传了 `label=`，这些标签就会自动出现，不需要调用 `plt.legend()`。"
-          },
-          "correct": false,
-          "explanation": {
-            "en": "`label=` only registers a name with each plotted line; a legend is a separate artist that must be created by calling `plt.legend()`. `plt.show()` displays the figure but does not create a legend either, so without the explicit call the labels remain invisible.",
-            "zh": "`label=` 只是给每条画出的线登记一个名字；图例是独立的对象，必须调用 `plt.legend()` 才会生成。`plt.show()` 只负责显示图形，也不会创建图例，所以缺少这一步时标签不会出现在图上。"
-          }
-        },
-        {
-          "id": "FS-J17-S4",
-          "text": {
-            "en": "If `LinearFunction` inherits from `Polynomial` and calls `super().__init__(a0, a1)`, it inherits the parent's `f` method, and `isinstance(g, Polynomial)` is `True` for a linear function `g`.",
-            "zh": "如果 `LinearFunction` 继承 `Polynomial` 并在构造函数里调用 `super().__init__(a0, a1)`，它就会继承父类的 `f` 方法，而且线性函数实例 `g` 的 `isinstance(g, Polynomial)` 为 `True`。"
+            "en": "The first program prints `[0, 1, 2, 4, 8]`, because splitting the paired update destroys the old value of `a`.",
+            "zh": "第一个程序输出 `[0, 1, 2, 4, 8]`，因为把成对更新拆开后，`a` 的旧值被覆盖了。"
           },
           "correct": true,
           "explanation": {
-            "en": "`super().__init__(a0, a1)` runs the parent constructor, which stores the coefficient list and computes the degree, so the inherited `f` works without being rewritten. `isinstance` walks the inheritance chain, and every `LinearFunction` instance is therefore also a `Polynomial` instance.",
-            "zh": "`super().__init__(a0, a1)` 执行父类构造函数，保存系数列表并计算次数，因此继承来的 `f` 无需重写就能使用。`isinstance` 会沿继承链向上检查，所以每个 `LinearFunction` 实例同时也是一个 `Polynomial` 实例。"
+            "en": "`a = b` overwrites `a` before `b = a + b` is evaluated, so the new `b` is `b + b` and each value doubles: 0, 1, 2, 4, 8. The correct Fibonacci update is the simultaneous assignment `a, b = b, a + b`, which evaluates the whole right-hand side first.",
+            "zh": "`a = b` 先把 `a` 覆盖，然后才计算 `b = a + b`，新的 `b` 相当于 `b + b`，所以数值逐项翻倍：0、1、2、4、8。正确的斐波那契更新是同时赋值 `a, b = b, a + b`，它会先算完右边再赋值。"
+          }
+        },
+        {
+          "id": "FS-H18-S3",
+          "text": {
+            "en": "For `LinearFunction(3, 10)`, a `root` method that returns `self.a[0] / self.a[1]` computes `0.3`, which is the root of `f(x) = 3 + 10x`.",
+            "zh": "对于 `LinearFunction(3, 10)`，如果 `root` 返回 `self.a[0] / self.a[1]`，会算出 `0.3`，它就是 `f(x) = 3 + 10x` 的根。"
+          },
+          "correct": false,
+          "explanation": {
+            "en": "Solving `3 + 10x = 0` gives `x = -3/10 = -0.3`, so the correct expression is `-self.a[0] / self.a[1]`. The version without the minus sign returns `3/10 = 0.3`, where `f(0.3) = 3 + 3 = 6`, not 0; forgetting the minus is a common implementation error.",
+            "zh": "解 `3 + 10x = 0` 得 `x = -3/10 = -0.3`，正确写法是 `-self.a[0] / self.a[1]`。没有负号的版本返回 `3/10 = 0.3`，而 `f(0.3) = 3 + 3 = 6`，并不是 0；忘记负号是常见的实现错误。根的定义是让函数值等于 0 的 x，可以代入验证。"
+          }
+        },
+        {
+          "id": "FS-H18-S4",
+          "text": {
+            "en": "The countdown program prints `[3, 2, 1]` twice, because `__iter__` resets `current` before returning the iterator.",
+            "zh": "倒计时程序会两次输出 `[3, 2, 1]`，因为 `__iter__` 在返回迭代器之前把 `current` 重置了。"
+          },
+          "correct": true,
+          "explanation": {
+            "en": "Each `list(c)` call invokes `iter(c)`, whose body sets `self.current = self.start = 3` and returns the same object. `__next__` then yields 3, 2, 1 before raising `StopIteration`, so both calls produce a complete list; without that reset line the second list would be empty.",
+            "zh": "每次 `list(c)` 都会调用 `iter(c)`，它先把 `self.current` 设回 `self.start = 3` 再返回同一个对象。随后 `__next__` 依次产出 3、2、1 并抛出 `StopIteration`，所以两次都得到完整列表；若没有这行重置，第二次只会得到空列表。"
           }
         }
       ]
     },
     {
-      "id": "FS-J18",
+      "id": "FS-H19",
       "chapter": "tutorial5",
       "topicLabel": {
-        "en": "State, tax brackets and money rounding",
-        "zh": "对象状态、税率分段与金额舍入"
+        "en": "Progressive tax, rounding and the shopping cart",
+        "zh": "累进税、金额舍入与购物车"
       },
       "prompt": {
-        "en": "A student tests the tutorial ShoppingCart before fixing its bugs:\n\n```python\nclass ShoppingCart:\n    def __init__(self, items=[]):\n        self.items = items\n\nfirst = ShoppingCart()\nsecond = ShoppingCart()\nfirst.items.append({\"name\": \"Tea\", \"price\": 2.49, \"quantity\": 1})\nprint(len(second.items))\n```\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
-        "zh": "在修复 bug 之前，学生先测试教程里的 ShoppingCart：\n\n```python\nclass ShoppingCart:\n    def __init__(self, items=[]):\n        self.items = items\n\nfirst = ShoppingCart()\nsecond = ShoppingCart()\nfirst.items.append({\"name\": \"Tea\", \"price\": 2.49, \"quantity\": 1})\nprint(len(second.items))\n```\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
+        "en": "A student reviews the Tutorial 5 exercises. In the progressive tax, the first 10,000 euros are taxed at 0%, the part from 10,000 to 40,000 euros at 20%, and the part above 40,000 euros at 40%. For a restaurant bill, `split_bill(total, n_people)` returns `n_people` amounts with the larger amounts first and with integer cents adding up exactly to `total`. This shopping-cart program is also given:\n\n```python\nclass ShoppingCart:\n    def __init__(self):\n        self.items = []\n\n    def add_item(self, name, price, quantity=1):\n        self.items.append({\"name\": name, \"price\": price, \"quantity\": quantity})\n\n    def total(self):\n        total = 0\n        for item in self.items:\n            total += item[\"price\"]\n        return round(total, 2)\n\ncart = ShoppingCart()\ncart.add_item(\"Coffee\", 4.99, 3)\ncart.add_item(\"Milk\", 1.29)\ncart.add_item(\"Milk\", 1.29)\nprint(cart.total())\n```\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
+        "zh": "学生复习 Tutorial 5 的练习。累进税中，前 10,000 欧元税率为 0%，10,000 到 40,000 欧元的部分为 20%，超过 40,000 欧元的部分为 40%。分账函数 `split_bill(total, n_people)` 返回 `n_people` 个金额，金额大的在前，并且换成整数分后合计精确等于 `total`。另外还给出这个购物车程序：\n\n```python\nclass ShoppingCart:\n    def __init__(self):\n        self.items = []\n\n    def add_item(self, name, price, quantity=1):\n        self.items.append({\"name\": name, \"price\": price, \"quantity\": quantity})\n\n    def total(self):\n        total = 0\n        for item in self.items:\n            total += item[\"price\"]\n        return round(total, 2)\n\ncart = ShoppingCart()\ncart.add_item(\"Coffee\", 4.99, 3)\ncart.add_item(\"Milk\", 1.29)\ncart.add_item(\"Milk\", 1.29)\nprint(cart.total())\n```\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
       },
       "statements": [
         {
-          "id": "FS-J18-S1",
+          "id": "FS-H19-S1",
           "text": {
-            "en": "The program prints `1`, because the default list `[]` is evaluated once and then shared by every cart created without an explicit list.",
-            "zh": "程序输出 `1`，因为默认列表 `[]` 只在定义时求值一次，之后每个没有显式传列表的购物车都共享它。"
+            "en": "For this tax table, a correct `tax_due(50000)` returns `10000.0`.",
+            "zh": "按照这份税率表，正确的 `tax_due(50000)` 返回 `10000.0`。"
           },
           "correct": true,
           "explanation": {
-            "en": "Python evaluates default arguments when the `def` statement runs, not on every call, so `first` and `second` receive the same list object. Appending Tea through `first` is therefore visible through `second`; the safe pattern is `items=None` followed by a fresh list when `items is None`.",
-            "zh": "Python 在 `def` 语句执行时就求值默认参数，而不是每次调用时求值，所以 `first` 与 `second` 得到同一个列表对象。通过 `first` 添加 Tea 后，`second` 也能看到；安全写法是用 `items=None`，在 `items is None` 时新建列表。"
+            "en": "Only the parts inside each bracket are taxed: the first 10,000 euros pay 0%, the next 30,000 pay 30,000 x 0.20 = 6,000, and the last 10,000 pay 10,000 x 0.40 = 4,000. The total is 6,000 + 4,000 = 10,000. Multiplying all 50,000 by 20% or 40% would ignore the bracket structure.",
+            "zh": "每个税率只作用于该档内的那部分收入：前 10,000 欧元免税，接着 30,000 按 20% 得 6,000，最后 10,000 按 40% 得 4,000，合计 6,000 + 4,000 = 10,000。若把 50,000 整体乘 20% 或 40%，就忽略了累进税率的分段结构。"
           }
         },
         {
-          "id": "FS-J18-S2",
+          "id": "FS-H19-S2",
           "text": {
-            "en": "`float(\"12,50\")` returns `12.5`, because Python accepts a comma as the decimal separator when the text looks like a price.",
-            "zh": "`float(\"12,50\")` 会返回 `12.5`，因为只要文本看起来像价格，Python 就接受逗号作为小数分隔符。"
+            "en": "`int(0.29 * 100)` returns `29`, so multiplying by 100 and truncating with `int` is a safe way to convert euros to whole cents.",
+            "zh": "`int(0.29 * 100)` 返回 `29`，所以把欧元乘 100 再用 `int` 截断是转换为整数分的可靠方法。"
           },
           "correct": false,
           "explanation": {
-            "en": "`float` accepts only a dot as the decimal separator, so `float('12,50')` raises `ValueError: could not convert string to float`. The Dutch export strings must be normalised first, for example with `float(p.replace(',', '.'))`, before any arithmetic is done.",
-            "zh": "`float` 只接受小数点作为小数分隔符，因此 `float('12,50')` 会抛出 `ValueError: could not convert string to float`。荷兰语导出的字符串必须先规范，例如 `float(p.replace(',', '.'))`，再参与计算。"
+            "en": "The float representation makes `0.29 * 100` equal to `28.999999999999996`, so `int` truncates it to 28 and one cent is lost. `round(0.29 * 100)` gives 29; the tutorial therefore converts with `round` before working with integer cents.",
+            "zh": "浮点表示使 `0.29 * 100` 等于 `28.999999999999996`，`int` 截断后得到 28，凭空少了一分钱。`round(0.29 * 100)` 才得到 29，所以教程在转换成整数分时使用 `round`。金额转换应全程使用整数分，避免截断带来的误差。"
           }
         },
         {
-          "id": "FS-J18-S3",
+          "id": "FS-H19-S3",
           "text": {
-            "en": "With the brackets 0% up to 10,000, 20% from 10,000 to 40,000 and 40% above 40,000, a correct `tax_due(40000)` returns `6000.0`, because only the 30,000 above the exemption is taxed at 20%.",
-            "zh": "按照 10,000 以内 0%、10,000 到 40,000 为 20%、40,000 以上 40% 的分段，正确的 `tax_due(40000)` 返回 `6000.0`，因为只有超过免税额的 30,000 按 20% 计税。"
+            "en": "For the example cart in the prompt, the shown `total` method returns `17.55`; the quantity is included because the loop visits every dictionary in `items`.",
+            "zh": "对于题目中的示例购物车，所给 `total` 方法返回 `17.55`；因为循环访问了 `items` 里的每个字典，数量已经被计入。"
+          },
+          "correct": false,
+          "explanation": {
+            "en": "The loop adds only `item['price']`, so it computes 4.99 + 1.29 + 1.29 = 7.57 and ignores the 3 Coffees. The correct total is 4.99 x 3 + 1.29 + 1.29 = 17.55, which needs `total += item['price'] * item['quantity']`; visiting every dictionary does not by itself include the quantity.",
+            "zh": "循环只累加 `item['price']`，算的是 4.99 + 1.29 + 1.29 = 7.57，三杯咖啡的数量被忽略。正确总价是 4.99 x 3 + 1.29 + 1.29 = 17.55，需要写成 `total += item['price'] * item['quantity']`；仅仅遍历每个字典并不会自动计入数量。"
+          }
+        },
+        {
+          "id": "FS-H19-S4",
+          "text": {
+            "en": "A correct `split_bill(0.07, 3)` returns `[0.03, 0.02, 0.02]`, so the three shares contain exactly 7 cents in total.",
+            "zh": "正确的 `split_bill(0.07, 3)` 返回 `[0.03, 0.02, 0.02]`，三份金额合起来正好是 7 分。"
           },
           "correct": true,
           "explanation": {
-            "en": "An income of exactly 40,000 still falls in the second bracket, so the tax is `(40000 - 10000) * 0.20 = 6000.0`. Multiplying the whole income by 20% gives 8000 and also charges the tax-free first bracket, which is the classic misreading of a progressive table.",
-            "zh": "收入正好 40,000 仍属于第二档，所以税额是 `(40000 - 10000) * 0.20 = 6000.0`。若把全部收入乘以 20% 会得到 8000，等于对免税的第一档也收了税，这是对累进税率表最典型的误读。"
+            "en": "7 cents shared between 3 people gives `7 // 3 = 2` cents as the base, with remainder `7 % 3 = 1` extra cent for the first person: 3, 2 and 2 cents, i.e. `[0.03, 0.02, 0.02]`. Integer arithmetic keeps the total exact; rounding each float share separately could lose a cent.",
+            "zh": "7 分分给 3 人，基础份额是 `7 // 3 = 2` 分，余数 `7 % 3 = 1` 分给第一个人，得到 3、2、2 分，即 `[0.03, 0.02, 0.02]`。全程用整数运算才能保证合计精确；若分别对浮点份额取整可能丢分。"
           }
-        },
+        }
+      ]
+    },
+    {
+      "id": "FS-H20",
+      "chapter": "tutorial6",
+      "topicLabel": {
+        "en": "Sentiment, IBAN, cash rounding and the sieve",
+        "zh": "情感分数、IBAN、现金取整与埃氏筛"
+      },
+      "prompt": {
+        "en": "A student reviews Tutorial 6. The sentiment score is the number of positive words minus the number of negative words, ignoring case and the punctuation `.,!?;:`:\n\n```python\npositive_words = {\"great\", \"excellent\", \"good\", \"comfortable\", \"fast\", \"love\", \"perfect\", \"recommend\"}\nnegative_words = {\"bad\", \"broken\", \"slow\", \"poor\", \"disappointed\", \"noisy\", \"expensive\", \"never\"}\n\ndef clean_words(text):\n    text = text.lower()\n    for character in \".,!?;:\":\n        text = text.replace(character, \"\")\n    return text.split()\n\ndef sentiment_score(text):\n    score = 0\n    for word in clean_words(text):\n        if word in positive_words:\n            score += 1\n        elif word in negative_words:\n            score -= 1\n    return score\n```\n\nAn IBAN is normalized to upper case without spaces, its first four characters are moved to the end, and every letter becomes two digits with A = 10 and Z = 35; the IBAN is valid when the resulting integer modulo 97 equals 1. For cash payments the total is rounded to the nearest 5 cents (1-2 cents down, 3-4 cents up, 6-7 cents down, 8-9 cents up), and `change(price, paid)` uses as few notes and coins as possible. `sieve(limit)` returns all prime numbers up to `limit`.\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
+        "zh": "学生复习 Tutorial 6。情感分数等于评论中积极词的个数减去消极词的个数，比较时忽略大小写和标点 `.,!?;:`：\n\n```python\npositive_words = {\"great\", \"excellent\", \"good\", \"comfortable\", \"fast\", \"love\", \"perfect\", \"recommend\"}\nnegative_words = {\"bad\", \"broken\", \"slow\", \"poor\", \"disappointed\", \"noisy\", \"expensive\", \"never\"}\n\ndef clean_words(text):\n    text = text.lower()\n    for character in \".,!?;:\":\n        text = text.replace(character, \"\")\n    return text.split()\n\ndef sentiment_score(text):\n    score = 0\n    for word in clean_words(text):\n        if word in positive_words:\n            score += 1\n        elif word in negative_words:\n            score -= 1\n    return score\n```\n\nIBAN 先规范化为不含空格的大写字符串，把前四个字符移到末尾，再把每个字母换成两位数字（A = 10，Z = 35）；得到的整数对 97 取模等于 1 时 IBAN 有效。现金支付时总额四舍五入到最接近的 5 分（尾数 1-2 分向下、3-4 分向上、6-7 分向下、8-9 分向上），`change(price, paid)` 用尽可能少的纸币和硬币找零。`sieve(limit)` 返回不超过 `limit` 的所有素数。\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
+      },
+      "statements": [
         {
-          "id": "FS-J18-S4",
+          "id": "FS-H20-S1",
           "text": {
-            "en": "A correct `split_bill(10, 3)` returns `[3.33, 3.33, 3.33]`; losing one cent to rounding is acceptable because the shares are floats.",
-            "zh": "正确的 `split_bill(10, 3)` 返回 `[3.33, 3.33, 3.33]`；因为份额是浮点数，舍入时少一分钱是可以接受的。"
+            "en": "In the IBAN algorithm, an IBAN is valid when the final number modulo 97 is `0`; the example `NL91 ABNA 0417 1643 00` has remainder `0`, so it returns `True`.",
+            "zh": "在 IBAN 算法中，最终数字对 97 取模等于 `0` 时 IBAN 有效；示例 `NL91 ABNA 0417 1643 00` 的余数正是 `0`，所以返回 `True`。"
           },
           "correct": false,
           "explanation": {
-            "en": "The specification requires the returned amounts to sum exactly to the total, so `[3.33, 3.33, 3.33]` loses a cent and is invalid. The correct result is `[3.34, 3.33, 3.33]`: work in integer cents, give the remainder to the first people and convert back at the end while keeping larger amounts first.",
-            "zh": "规范要求返回的金额之和精确等于总额，因此 `[3.33, 3.33, 3.33]` 丢掉了一分钱，不合法。正确结果是 `[3.34, 3.33, 3.33]`：先用整数分计算，把余数分给前面的人，最后再换算回来，并保持金额从大到小排列。"
+            "en": "The check requires remainder 1, not 0: A = 10, ..., Z = 35, the first four characters are moved to the end, and then `int(digits) % 97 == 1`. For the example the converted number is `101123100417164300232191` and its remainder is 1, so the IBAN is valid for the right reason.",
+            "zh": "校验要求余数为 1，而不是 0：A = 10、…、Z = 35，前四个字符移到末尾后，`int(digits) % 97 == 1` 才有效。示例转换后的数字是 `101123100417164300232191`，对 97 取模得 1，因此它是因余数为 1 而有效。"
+          }
+        },
+        {
+          "id": "FS-H20-S2",
+          "text": {
+            "en": "`sentiment_score(\"I love this speaker! Perfect for parties.\")` returns `2`, so the review is classified as `positive`.",
+            "zh": "`sentiment_score(\"I love this speaker! Perfect for parties.\")` 返回 `2`，因此这条评论被分类为 `positive`。"
+          },
+          "correct": true,
+          "explanation": {
+            "en": "`clean_words` lowercases and strips `.,!?;:`, giving `['i', 'love', 'this', 'speaker', 'perfect', 'for', 'parties']`. `love` and `perfect` are the only words in the positive set, so the score is 2; `classify(2)` returns `positive` because the score is greater than 0.",
+            "zh": "`clean_words` 先转小写并去掉 `.,!?;:`，得到 `['i', 'love', 'this', 'speaker', 'perfect', 'for', 'parties']`。只有 `love` 和 `perfect` 在积极词集合中，所以得 2 分；`classify(2)` 因分数大于 0 返回 `positive`，分数为 0 时才会分类为 `neutral`。"
+          }
+        },
+        {
+          "id": "FS-H20-S3",
+          "text": {
+            "en": "`round_cash(13.36)` returns `13.35`, and paying 20 euros for that price gives the change `{5.0: 1, 1.0: 1, 0.5: 1, 0.1: 1, 0.05: 1}`.",
+            "zh": "`round_cash(13.36)` 返回 `13.35`，为该价格支付 20 欧元时找零为 `{5.0: 1, 1.0: 1, 0.5: 1, 0.1: 1, 0.05: 1}`。"
+          },
+          "correct": true,
+          "explanation": {
+            "en": "13.36 euros is 1336 cents, and the nearest multiple of 5 is 1335 = 13.35. The change is 2000 - 1335 = 665 cents; greedily taking 500 + 100 + 50 + 10 + 5 gives one 5-euro note, one 1-euro coin, and 50, 10 and 5 cent coins, matching the dictionary exactly.",
+            "zh": "13.36 欧元是 1336 分，最接近的 5 的倍数是 1335 分，即 13.35。找零为 2000 - 1335 = 665 分；贪心依次取 500、100、50、10、5，即一张 5 欧元、一枚 1 欧元，以及 50、10、5 分硬币，与字典完全一致。"
+          }
+        },
+        {
+          "id": "FS-H20-S4",
+          "text": {
+            "en": "`sieve(1)` returns `[1]`, because the algorithm only crosses out multiples of primes starting from 2, so 1 is never crossed out.",
+            "zh": "`sieve(1)` 返回 `[1]`，因为算法只划掉从 2 开始的素数的倍数，所以 1 永远不会被划掉。"
+          },
+          "correct": false,
+          "explanation": {
+            "en": "The implementation returns `[]` immediately for `limit < 2`, and for larger limits it also sets `is_prime[0] = is_prime[1] = False`; 1 is not prime by definition. For example, `sieve(10)` returns `[2, 3, 5, 7]`, and `sieve(30)` returns 10 primes including 29.",
+            "zh": "实现在 `limit < 2` 时直接返回 `[]`；对更大的上限也会先设置 `is_prime[0] = is_prime[1] = False`，因为 1 按定义不是素数。例如 `sieve(10)` 返回 `[2, 3, 5, 7]`，`sieve(30)` 返回包括 29 在内的 10 个素数。"
           }
         }
       ]

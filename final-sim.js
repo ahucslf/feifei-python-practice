@@ -173,8 +173,8 @@ function fsIntro() {
   return `<div class="fs-intro">
     <b>${fsT('最终模拟', 'Final simulation')}</b> ·
     ${fsT(
-      '15 组判断 + 2 道编程，共 17 题 / 100 分。题库池覆盖全部 18 章；每次打开、刷新或点「重新组卷」都会重新随机抽 15 组判断。判断题每组 4 分，编程题每题 20 分；编程题来自 Exercise 11 与 Exercise 12，提交后自动运行测试。',
-      '15 true/false groups + 2 coding questions · 17 questions / 100 pts. The pool covers all 18 chapters; every open, refresh or Rebuild draws a fresh set of 15 groups. Each true/false group is 4 pts and each coding question is 20 pts. Coding questions come from Exercise 11 and Exercise 12 and are auto-checked on submit.'
+      '15 组判断 + 2 道编程，共 17 题 / 100 分。判断题池覆盖 20 章，难度对齐 Exercise 11/12；每次打开、刷新或点「重新组卷」都会重新随机抽 15 组判断。判断题每组 4 分，编程题每题 20 分；编程题来自 Exercise 11 与 Exercise 12，提交后自动运行测试。',
+      '15 true/false groups + 2 coding questions · 17 questions / 100 pts. The pool covers 20 chapters and is aligned with the Exercise 11/12 difficulty; every open, refresh or Rebuild draws a fresh set of 15 groups. Each true/false group is 4 pts and each coding question is 20 pts. Coding questions come from Exercise 11 and Exercise 12 and are auto-checked on submit.'
     )}
   </div>`;
 }

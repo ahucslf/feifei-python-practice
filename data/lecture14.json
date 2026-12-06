@@ -1,0 +1,2837 @@
+[
+  {
+    "id": "L14-001",
+    "chapter": "lecture14",
+    "topic": "algorithm-basics",
+    "topicLabel": {
+      "en": "Algorithm basics",
+      "zh": "算法基础"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Definition of an algorithm",
+      "zh": "算法的定义"
+    },
+    "prompt": {
+      "en": "The lecture defines an algorithm. Which statement gives that definition correctly?",
+      "zh": "讲义给出了算法的定义。下面哪句话正确地表述了它？"
+    },
+    "explanation": {
+      "en": "The definition has three parts that all matter: the sequence is finite, every instruction is well defined, and the instructions turn the input into the desired output. A program is only one possible implementation of an algorithm, so not every Python program is automatically an algorithm in this sense, and a library is a collection of implementations rather than a sequence of instructions. Allowing a program to run forever would break finiteness, which is one of the properties listed by Knuth.",
+      "zh": "这个定义有三个要点：步骤序列有限、每条指令定义明确、指令把输入变成期望的输出。程序只是算法的一种实现方式，所以并非任何 Python 程序都自动满足这个定义，函数库也只是实现的集合，而不是一个指令序列。允许程序永远运行会破坏有限性，而有限性正是 Knuth 列出的性质之一。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 2",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "A finite sequence of well-defined instructions that computes the desired output from a given input.",
+        "zh": "一个有限的、定义明确的指令序列，它根据给定的输入计算出期望的输出。"
+      },
+      {
+        "en": "Any Python program, because every program solves a problem.",
+        "zh": "任何 Python 程序，因为每个程序都在解决一个问题。"
+      },
+      {
+        "en": "A library of ready-made functions that a program can call.",
+        "zh": "一个供程序调用的现成函数库。"
+      },
+      {
+        "en": "An idea for a program that does not need to terminate.",
+        "zh": "一个不需要终止的程序构想。"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "id": "L14-002",
+    "chapter": "lecture14",
+    "topic": "algorithm-basics",
+    "topicLabel": {
+      "en": "Algorithm basics",
+      "zh": "算法基础"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Knuth algorithm properties",
+      "zh": "算法应具备的性质"
+    },
+    "prompt": {
+      "en": "Knuth lists properties that every algorithm must have. Which of the following is NOT one of them?",
+      "zh": "Knuth 列出了每个算法都必须具备的性质。下面哪一项不属于这些性质？"
+    },
+    "explanation": {
+      "en": "The five properties in the lecture are finiteness, definiteness, input, output and effectiveness, and efficiency is not among them. A correct algorithm may still be far too slow for large inputs, which is why the lecture analyses efficiency separately with Big-O notation. Demanding O(n log n) would wrongly exclude genuinely useful algorithms such as linear search or the naive prime test, which are still algorithms even though they are slower.",
+      "zh": "讲义列出的五个性质是有限性、确定性、输入、输出和有效性，高效性并不在其中。正确的算法仍可能对大规模输入太慢，所以讲义用大 O 记号单独分析效率。要求必须达到 O(n log n) 会错误地排除线性查找、朴素素数测试等确实有用的算法，它们虽然更慢，但仍然算算法。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 2",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "Effectiveness: every step is simple enough to be carried out exactly.",
+        "zh": "有效性：每一步都足够简单，可以被精确执行。"
+      },
+      {
+        "en": "Efficiency: it must run in O(n log n) time.",
+        "zh": "高效性：它必须在 O(n log n) 时间内运行。"
+      },
+      {
+        "en": "Finiteness: it terminates after a finite number of steps.",
+        "zh": "有限性：经过有限步之后终止。"
+      },
+      {
+        "en": "Definiteness: every step is precisely and unambiguously defined.",
+        "zh": "确定性：每一步都精确、无歧义地定义。"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "id": "L14-003",
+    "chapter": "lecture14",
+    "topic": "algorithm-basics",
+    "topicLabel": {
+      "en": "Algorithm basics",
+      "zh": "算法基础"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Representation trade-offs",
+      "zh": "算法表示方式的取舍"
+    },
+    "prompt": {
+      "en": "The lecture compares four ways to represent an algorithm. Which representation shows the control flow visually but becomes large and confusing for complex algorithms?",
+      "zh": "讲义比较了四种表示算法的方式。哪种表示能直观地展示控制流，但对复杂算法会变得庞大而混乱？"
+    },
+    "explanation": {
+      "en": "A flow diagram makes the control flow visible through its standard shapes (ovals, rectangles, diamonds) and the arrows between them, which is exactly the advantage the lecture table lists. Its drawback is that it becomes large and confusing for complex algorithms. Natural language is easy to read but ambiguous, pseudo code is precise but has no fixed standard, and program code is executable but contains many technical details.",
+      "zh": "流程图用标准图形（椭圆、矩形、菱形）以及它们之间的箭头把控制流直观地展示出来，这正是讲义表格列出的优点。它的缺点是遇到复杂算法会变得庞大而混乱。自然语言易懂但有歧义，伪代码精确但没有统一标准，程序代码可执行但包含许多技术细节。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 3",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "Program code",
+        "zh": "程序代码"
+      },
+      {
+        "en": "Natural language",
+        "zh": "自然语言"
+      },
+      {
+        "en": "Flow diagram",
+        "zh": "流程图"
+      },
+      {
+        "en": "Pseudo code",
+        "zh": "伪代码"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "id": "L14-004",
+    "chapter": "lecture14",
+    "topic": "algorithm-basics",
+    "topicLabel": {
+      "en": "Algorithm basics",
+      "zh": "算法基础"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Three control structures",
+      "zh": "三种控制结构"
+    },
+    "prompt": {
+      "en": "According to the structured program theorem as presented in the lecture, every algorithm can be built from which three control structures?",
+      "zh": "按照讲义介绍的结构化程序定理，每个算法都可以由哪三种控制结构组合而成？"
+    },
+    "explanation": {
+      "en": "The structured program theorem says the three building blocks are sequence (one instruction after another), selection (if, elif, else) and iteration (for, while). Functions are an additional structuring device for decomposition, not one of the three control structures, and recursion is a special form of repetition that the lecture treats later. Input and output are not control structures at all, so the other three options mix categories.",
+      "zh": "结构化程序定理指出三种基本构件是顺序（一条指令接一条指令）、选择（if、elif、else）和循环（for、while）。函数是额外用于分解的结构化工具，不属于三种控制结构；递归是后面才专门讲的一种特殊重复形式。输入和输出则完全不是控制结构，所以其余三个选项都混淆了类别。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 5",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "Functions, classes and modules",
+        "zh": "函数、类、模块"
+      },
+      {
+        "en": "Recursion, hashing and sorting",
+        "zh": "递归、哈希、排序"
+      },
+      {
+        "en": "Input, output and comments",
+        "zh": "输入、输出、注释"
+      },
+      {
+        "en": "Sequence, selection and iteration",
+        "zh": "顺序、选择、循环"
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "id": "L14-005",
+    "chapter": "lecture14",
+    "topic": "algorithm-basics",
+    "topicLabel": {
+      "en": "Algorithm basics",
+      "zh": "算法基础"
+    },
+    "difficulty": 2,
+    "type": "mcq",
+    "title": {
+      "en": "Next step after pseudocode",
+      "zh": "写出伪代码之后"
+    },
+    "prompt": {
+      "en": "The design recipe in the lecture lists seven steps. Immediately after generalizing the approach to pseudo code, which step comes next?",
+      "zh": "讲义的设计流程列出七个步骤。把思路推广成伪代码之后，紧接着的下一步是什么？"
+    },
+    "explanation": {
+      "en": "The recipe goes: solve small examples by hand, describe the approach, generalize to pseudo code, trace it by hand, implement, test, and analyse. Tracing before coding catches logic errors while they are still cheap to fix, which is why the dry run is not an optional extra. Timing comes only after a correct implementation exists, and nothing in the recipe asks for several programming languages.",
+      "zh": "流程依次是：手算小例子、用自然语言描述思路、推广成伪代码、手算追踪、实现、测试、分析。在写代码之前追踪，能在修改代价最低的时候发现逻辑错误，所以试运行不是可有可无的一步。计时只有在得到正确实现之后才有意义，流程里也没有要求用多种语言重写。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "Trace the algorithm by hand in a table (dry run).",
+        "zh": "用表格手算追踪算法（试运行）。"
+      },
+      {
+        "en": "Measure the running time with time.perf_counter().",
+        "zh": "用 time.perf_counter() 测量运行时间。"
+      },
+      {
+        "en": "Rewrite it in at least three programming languages.",
+        "zh": "至少用三种编程语言重写它。"
+      },
+      {
+        "en": "Delete the pseudo code and start coding from scratch.",
+        "zh": "删掉伪代码，从零开始写代码。"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "id": "L14-006",
+    "chapter": "lecture14",
+    "topic": "algorithm-basics",
+    "topicLabel": {
+      "en": "Algorithm basics",
+      "zh": "算法基础"
+    },
+    "difficulty": 3,
+    "type": "mcq",
+    "title": {
+      "en": "Which property is violated",
+      "zh": "违反了哪条性质"
+    },
+    "prompt": {
+      "en": "Consider this pseudo code, started with n = 5:\n\n```\nFUNCTION count_up(n)\n    SET result TO 0\n    WHILE n != 0\n        SET n TO n + 1\n        SET result TO result + 1\n    RETURN result\n```\n\nWhich property of an algorithm does it violate?",
+      "zh": "看下面这段伪代码，从 n = 5 开始执行：\n\n```\nFUNCTION count_up(n)\n    SET result TO 0\n    WHILE n != 0\n        SET n TO n + 1\n        SET result TO result + 1\n    RETURN result\n```\n\n它违反了算法的哪一条性质？"
+    },
+    "explanation": {
+      "en": "Starting at 5, n grows by one on every pass and is never equal to 0 again, so the loop runs forever and the algorithm does not terminate. That breaks finiteness, the first property of the list. The individual steps are perfectly clear, so definiteness is fine; the function does return a value, so output is fine; and addition is certainly simple enough to be effective. The bug is in the direction of the update, not in the clarity of the instructions.",
+      "zh": "从 5 开始，每循环一次 n 就加 1，再也不会等于 0，所以循环永远运行，算法不会终止。这破坏了性质列表中的第一条：有限性。每一步本身都清清楚楚，所以确定性没问题；函数确实有返回值，所以输出性也没问题；加法显然足够简单，有效性同样没问题。问题出在更新方向，而不是指令是否清晰。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 2",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "Effectiveness, because addition is too complex to carry out.",
+        "zh": "有效性，因为加法太复杂、无法执行。"
+      },
+      {
+        "en": "Finiteness, because the loop never terminates.",
+        "zh": "有限性，因为循环永远不会终止。"
+      },
+      {
+        "en": "Definiteness, because n + 1 is ambiguous.",
+        "zh": "确定性，因为 n + 1 有歧义。"
+      },
+      {
+        "en": "Output, because the function returns nothing.",
+        "zh": "输出性，因为函数没有返回值。"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "id": "L14-007",
+    "chapter": "lecture14",
+    "topic": "binary-search",
+    "topicLabel": {
+      "en": "Binary search",
+      "zh": "二分查找"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Ten guesses are enough",
+      "zh": "十次猜测足够"
+    },
+    "prompt": {
+      "en": "A secret number lies between 1 and 1000. With the halving strategy, what is the largest number of guesses that can ever be needed?",
+      "zh": "一个秘密数字在 1 到 1000 之间。使用折半策略，最多需要猜多少次？"
+    },
+    "explanation": {
+      "en": "Each guess removes about half of the remaining range, and 2^10 = 1024 is greater than 1000, so ten halvings reduce the candidates to a single number. The value 1000 is the worst case of the sequential strategy, not of halving, and 3 or 100 are simply far from the bound. The exact bound is the smallest k with 2^k greater than or equal to the number of candidates.",
+      "zh": "每次猜测都会去掉剩余范围的一半，而 2^10 = 1024 大于 1000，所以十次折半就能把候选缩小到一个数。1000 是顺序策略的最坏情况，不是折半策略的；3 和 100 都远离这个界。精确的上界是使 2^k 大于等于候选数量的最小 k。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 9",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "1000",
+        "zh": "1000 次"
+      },
+      {
+        "en": "3",
+        "zh": "3 次"
+      },
+      {
+        "en": "10",
+        "zh": "10 次"
+      },
+      {
+        "en": "100",
+        "zh": "100 次"
+      }
+    ],
+    "answer": 2,
+    "verification": "assert 2 ** 9 <= 1000 < 2 ** 10\nassert 2 ** 10 == 1024\n"
+  },
+  {
+    "id": "L14-008",
+    "chapter": "lecture14",
+    "topic": "binary-search",
+    "topicLabel": {
+      "en": "Binary search",
+      "zh": "二分查找"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Worst case when counting up",
+      "zh": "顺序猜测的最坏情况"
+    },
+    "prompt": {
+      "en": "Strategy 1 guesses 1, 2, 3, ... in order. If the secret number is 1000 in the range 1 to 1000, how many guesses does this strategy need?",
+      "zh": "策略 1 按 1、2、3……的顺序逐个猜。如果秘密数字是 1 到 1000 中的 1000，这个策略需要猜多少次？"
+    },
+    "explanation": {
+      "en": "Sequential guessing reaches 1000 only on the one-thousandth guess, because it starts at 1 and counts upward one step at a time. This is the worst case of strategy 1 and shows why the halving strategy matters, since halving needs at most ten guesses for the same range. The values 10 and 500 belong to halving or to the middle of the range, not to counting up.",
+      "zh": "顺序猜测从 1 开始一步一步往上数，所以只有猜到第 1000 次才会命中 1000。这是策略 1 的最坏情况，也说明了折半策略的价值：同样范围下折半最多只需要十次。10 和 500 分别属于折半策略或范围中点，与逐个往上数无关。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "10",
+        "zh": "10 次"
+      },
+      {
+        "en": "500",
+        "zh": "500 次"
+      },
+      {
+        "en": "999",
+        "zh": "999 次"
+      },
+      {
+        "en": "1000",
+        "zh": "1000 次"
+      }
+    ],
+    "answer": 3,
+    "verification": "guesses = 0\nfor guess in range(1, 1001):\n    guesses += 1\n    if guess == 1000:\n        break\nassert guesses == 1000\n"
+  },
+  {
+    "id": "L14-009",
+    "chapter": "lecture14",
+    "topic": "binary-search",
+    "topicLabel": {
+      "en": "Binary search",
+      "zh": "二分查找"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Binary search precondition",
+      "zh": "二分查找的前提"
+    },
+    "prompt": {
+      "en": "The lecture says the halving strategy is binary search and that it works whenever the possibilities are sorted. Which precondition does binary search require?",
+      "zh": "讲义指出折半策略就是二分查找，并说只要候选是有序的它就能用。二分查找要求什么前提？"
+    },
+    "explanation": {
+      "en": "Binary search decides which half to keep by comparing the middle element with the target, and that decision is only valid if the data is ordered. Positivity and uniqueness are not needed: a sorted list with duplicates still supports the strategy. The requirement is about the order of the possibilities, not about the container, which is why the lecture stresses sorted input and warns that unsorted data can send the search into the wrong half.",
+      "zh": "二分查找把中间元素与目标比较，再据此决定保留哪一半，而这个决定只有在数据有序时才是正确的。正整数和唯一性都不是必要条件：有序列表即使有重复元素也能使用该策略。这个前提针对的是候选的排列顺序，而不是容器类型，所以讲义强调输入必须有序，并提醒无序数据会把查找引向错误的一半。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 9",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "The values are sorted, so that one comparison can discard one half.",
+        "zh": "数据已排好序，这样一次比较就能排除一半。"
+      },
+      {
+        "en": "All values are positive integers.",
+        "zh": "所有值都是正整数。"
+      },
+      {
+        "en": "Every value appears exactly once.",
+        "zh": "每个值恰好出现一次。"
+      },
+      {
+        "en": "The values are stored in a set rather than in a list.",
+        "zh": "数据存放在集合里而不是列表里。"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "id": "L14-010",
+    "chapter": "lecture14",
+    "topic": "binary-search",
+    "topicLabel": {
+      "en": "Binary search",
+      "zh": "二分查找"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "First halving guess",
+      "zh": "第一次折半猜哪里"
+    },
+    "prompt": {
+      "en": "The range is 1 to 1000 inclusive and the halving strategy starts by guessing the middle. Which number is guessed first?",
+      "zh": "范围是 1 到 1000（含两端），折半策略先猜中间值。第一次猜的是哪个数？"
+    },
+    "explanation": {
+      "en": "The code guesses (low + high) // 2 with low = 1 and high = 1000, which gives 1001 // 2 = 500, so 500 is the first guess. Guessing 1 would be the sequential strategy, and 1000 is just the other end of the range. Integer division matters here: (1 + 1000) / 2 would give 500.5, while floor division keeps the guess an integer inside the range.",
+      "zh": "代码用 (low + high) // 2 计算猜测值，low = 1、high = 1000 时得到 1001 // 2 = 500，所以第一次猜 500。猜 1 是顺序策略，1000 只是范围的另一端。这里的整除很关键：(1 + 1000) / 2 会得到 500.5，而向下取整的除法保证猜测值仍是范围内的整数。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "1000",
+        "zh": "1000"
+      },
+      {
+        "en": "500",
+        "zh": "500"
+      },
+      {
+        "en": "1",
+        "zh": "1"
+      },
+      {
+        "en": "501",
+        "zh": "501"
+      }
+    ],
+    "answer": 1,
+    "verification": "assert (1 + 1000) // 2 == 500\nassert (1 + 1000) / 2 == 500.5\n"
+  },
+  {
+    "id": "L14-011",
+    "chapter": "lecture14",
+    "topic": "binary-search",
+    "topicLabel": {
+      "en": "Binary search",
+      "zh": "二分查找"
+    },
+    "difficulty": 2,
+    "type": "mcq",
+    "title": {
+      "en": "Trace of the halving loop",
+      "zh": "折半循环的追踪"
+    },
+    "prompt": {
+      "en": "The trace below comes from the halving strategy for one secret number. How many guesses are needed in total?\n\n```\nGuess 1 : range 1 - 1000 -> guess 500 -> higher\nGuess 2 : range 501 - 1000 -> guess 750 -> lower\nGuess 3 : range 501 - 749 -> guess 625 -> higher\nGuess 4 : range 626 - 749 -> guess 687 -> higher\nGuess 5 : range 688 - 749 -> guess 718 -> lower\nGuess 6 : range 688 - 717 -> guess 702 -> lower\nGuess 7 : range 688 - 701 -> guess 694 -> higher\nGuess 8 : range 695 - 701 -> guess 698 -> higher\n```",
+      "zh": "下面的追踪记录来自某个秘密数字的折半策略。总共需要猜多少次？\n\n```\nGuess 1 : range 1 - 1000 -> guess 500 -> higher\nGuess 2 : range 501 - 1000 -> guess 750 -> lower\nGuess 3 : range 501 - 749 -> guess 625 -> higher\nGuess 4 : range 626 - 749 -> guess 687 -> higher\nGuess 5 : range 688 - 749 -> guess 718 -> lower\nGuess 6 : range 688 - 717 -> guess 702 -> lower\nGuess 7 : range 688 - 701 -> guess 694 -> higher\nGuess 8 : range 695 - 701 -> guess 698 -> higher\n```"
+    },
+    "explanation": {
+      "en": "The trace already shows eight guesses, and the secret is still not found: after guess 8 the remaining range is 699 to 701. The next middle is (699 + 701) // 2 = 700, so the ninth guess succeeds. Counting only the printed lines gives 8, which is the usual off-by-one trap; the number of guesses is the completed lines plus the final correct guess.",
+      "zh": "追踪里已经出现了八次猜测，但秘密数字还没找到：第 8 次之后剩余范围是 699 到 701。下一个中点是 (699 + 701) // 2 = 700，所以第 9 次会猜中。只数打印出来的行数会得到 8，这是常见的差一错误；猜测次数等于已完成的行数再加上最后命中的那一次。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "10",
+        "zh": "10 次"
+      },
+      {
+        "en": "7",
+        "zh": "7 次"
+      },
+      {
+        "en": "9",
+        "zh": "9 次"
+      },
+      {
+        "en": "8",
+        "zh": "8 次"
+      }
+    ],
+    "answer": 2,
+    "verification": "def answer(guess, secret):\n    if guess < secret:\n        return \"higher\"\n    elif guess > secret:\n        return \"lower\"\n    return \"correct\"\n\ndef count_guesses(secret, low=1, high=1000):\n    guesses = 0\n    while low <= high:\n        guesses += 1\n        guess = (low + high) // 2\n        result = answer(guess, secret)\n        if result == \"correct\":\n            return guesses\n        elif result == \"higher\":\n            low = guess + 1\n        else:\n            high = guess - 1\n\nassert count_guesses(700) == 9\nassert (699 + 701) // 2 == 700\n"
+  },
+  {
+    "id": "L14-012",
+    "chapter": "lecture14",
+    "topic": "binary-search",
+    "topicLabel": {
+      "en": "Binary search",
+      "zh": "二分查找"
+    },
+    "difficulty": 3,
+    "type": "mcq",
+    "title": {
+      "en": "Fixing a hanging search",
+      "zh": "修好会卡住的查找"
+    },
+    "prompt": {
+      "en": "This binary search does not always terminate:\n\n```python\ndef find(values, target):\n    low, high = 0, len(values) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if values[mid] == target:\n            return mid\n        elif values[mid] < target:\n            low = mid\n        else:\n            high = mid - 1\n    return -1\n```\n\nFor example, find([1, 3], 3) loops forever. Which single change fixes the loop correctly?",
+      "zh": "下面这个二分查找并不总能终止：\n\n```python\ndef find(values, target):\n    low, high = 0, len(values) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if values[mid] == target:\n            return mid\n        elif values[mid] < target:\n            low = mid\n        else:\n            high = mid - 1\n    return -1\n```\n\n例如 find([1, 3], 3) 会永远循环。只改一处，哪一处能正确修好它？"
+    },
+    "explanation": {
+      "en": "When values[mid] is smaller than the target, the target cannot be at mid, so the new low must be mid + 1; leaving low at mid means the range can stay exactly the same and the loop repeats the same state forever. The high update is already correct, because high = mid - 1 is what removes the examined middle from the range. Changing the mid formula or weakening the loop condition does not restore the key invariant that the range shrinks on every pass.",
+      "zh": "当 values[mid] 小于目标时，目标不可能在 mid 上，所以新的 low 必须是 mid + 1；如果 low 停在 mid，范围可能完全不变，循环就会永远重复同一个状态。high 的更新本来是对的，因为 high = mid - 1 正好把已经检查过的中点移出范围。改中点公式或放宽循环条件，都无法恢复“每轮范围必须缩小”这个关键不变量。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 9",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "Replace while low <= high with while low < high.",
+        "zh": "把 while low <= high 改成 while low < high。"
+      },
+      {
+        "en": "Replace mid = (low + high) // 2 with mid = low.",
+        "zh": "把 mid = (low + high) // 2 改成 mid = low。"
+      },
+      {
+        "en": "Replace high = mid - 1 with high = mid.",
+        "zh": "把 high = mid - 1 改成 high = mid。"
+      },
+      {
+        "en": "Replace low = mid with low = mid + 1.",
+        "zh": "把 low = mid 改成 low = mid + 1。"
+      }
+    ],
+    "answer": 3,
+    "verification": "values, target = [1, 3], 3\nlow, high = 0, len(values) - 1\nmid = (low + high) // 2\nassert values[mid] < target\nassert mid == low          # keeping low = mid repeats the state\nassert mid + 1 == 1        # the correct update moves low past mid\n"
+  },
+  {
+    "id": "L14-013",
+    "chapter": "lecture14",
+    "topic": "prime-optimization",
+    "topicLabel": {
+      "en": "Prime test optimization",
+      "zh": "素数测试优化"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "What a prime number is",
+      "zh": "什么是素数"
+    },
+    "prompt": {
+      "en": "Which definition of a prime number matches the lecture?",
+      "zh": "下面哪个定义与讲义一致？"
+    },
+    "explanation": {
+      "en": "The lecture defines a prime as a whole number greater than 1 with no divisors other than 1 and itself, which is why 2, 3, 5, 7 and 11 are the first primes. Not every odd number is prime, because 9 = 3 * 3, and testing only 2, 3 and 5 misses factors such as 7. Numbers that factor into two smaller numbers are composites, and the condition greater than 1 keeps 1 out of the primes.",
+      "zh": "讲义把素数定义为大于 1 且除 1 和它本身外没有其他因数的整数，所以前几个素数是 2、3、5、7、11。并非所有奇数都是素数，例如 9 = 3 * 3；只检查 2、3、5 又会漏掉 7 这样的因数。能分解成两个更小整数乘积的数是合数，而“大于 1”这个条件把 1 排除在素数之外。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 10",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "A whole number greater than 1 whose only divisors are 1 and itself.",
+        "zh": "大于 1 的整数，且只能被 1 和它本身整除。"
+      },
+      {
+        "en": "Any odd whole number, because even numbers are divisible by 2.",
+        "zh": "任何奇数，因为偶数都能被 2 整除。"
+      },
+      {
+        "en": "A whole number that is not divisible by 2, 3 or 5.",
+        "zh": "不能被 2、3 或 5 整除的整数。"
+      },
+      {
+        "en": "A number that can be written as the product of two smaller numbers.",
+        "zh": "可以写成两个更小整数乘积的数。"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "id": "L14-014",
+    "chapter": "lecture14",
+    "topic": "prime-optimization",
+    "topicLabel": {
+      "en": "Prime test optimization",
+      "zh": "素数测试优化"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Why stop at square root",
+      "zh": "为什么只需试到平方根"
+    },
+    "prompt": {
+      "en": "The second version of the prime test stops when d * d > n. Which observation justifies that stopping point?",
+      "zh": "素数测试的第二版在 d * d > n 时停止。哪一条观察支持这个停止条件？"
+    },
+    "explanation": {
+      "en": "If n has a factorization a * b with a <= b, then a is at most the square root of n, because two factors both larger than the square root would multiply to more than n. So once the loop passes the square root without finding a divisor, no divisor can be left. The other options are wrong: not every composite is even (9 = 3 * 3), the square root is not the largest divisor, and the relative speed of the two comparisons is irrelevant here.",
+      "zh": "若 n 有分解 n = a * b 且 a <= b，那么 a 一定不超过 n 的平方根，因为两个都大于平方根的因数相乘会超过 n。所以循环一旦越过平方根还没找到因数，就不可能再有因数了。其余选项都错：并非所有合数都是偶数（9 = 3 * 3），平方根也不是最大的因数，两个比较式的相对快慢在这里无关紧要。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 13",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "Python computes d * d faster than the comparison d <= n.",
+        "zh": "Python 计算 d * d 比计算 d <= n 更快。"
+      },
+      {
+        "en": "Divisors come in pairs: if n = a * b with a <= b, then a <= sqrt(n), so a factor would already have been found.",
+        "zh": "因数成对出现：若 n = a * b 且 a <= b，则 a <= sqrt(n)，所以更小的那个因数早就被找到了。"
+      },
+      {
+        "en": "Every composite number is even, so testing d = 2 is enough.",
+        "zh": "每个合数都是偶数，所以只测 d = 2 就够了。"
+      },
+      {
+        "en": "The square root is the largest divisor of any number.",
+        "zh": "平方根是任何数的最大因数。"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "id": "L14-015",
+    "chapter": "lecture14",
+    "topic": "prime-optimization",
+    "topicLabel": {
+      "en": "Prime test optimization",
+      "zh": "素数测试优化"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Divisions in the prime table",
+      "zh": "素数试验的除法次数"
+    },
+    "prompt": {
+      "en": "For n = 1,000,003 the lecture table compares the three versions. Which row correctly states the number of division checks?",
+      "zh": "对于 n = 1,000,003，讲义的表格比较了三个版本。哪一行正确给出了除法检查的次数？"
+    },
+    "explanation": {
+      "en": "Step 1 tries every divisor from 2 to n - 1, which is roughly n and therefore about one million checks here. Step 2 stops at the square root, and the square root of 1,000,003 is about 1000, so about one thousand checks are enough. This is the difference between O(n) and O(sqrt(n)); halving the work again in step 3 changes the constant, not the growth.",
+      "zh": "第 1 步要试从 2 到 n - 1 的所有除数，规模大约是 n，所以这里约一百万次检查。第 2 步停在平方根处，而 1,000,003 的平方根约为 1000，所以约一千次检查就够了。这正是 O(n) 与 O(sqrt(n)) 的区别；第 3 步再把工作量减半，改变的是常数因子而不是增长趋势。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 19",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "Both versions need about 1,000,000 checks.",
+        "zh": "两个版本都约需 1,000,000 次检查。"
+      },
+      {
+        "en": "Step 2 needs about 1,000,000,000 checks.",
+        "zh": "第 2 步约需 1,000,000,000 次检查。"
+      },
+      {
+        "en": "Step 1 needs about 1,000,000 checks, step 2 about 1,000.",
+        "zh": "第 1 步约需 1,000,000 次检查，第 2 步约需 1,000 次。"
+      },
+      {
+        "en": "Step 1 needs about 1,000 checks, step 2 about 1,000,000.",
+        "zh": "第 1 步约需 1,000 次检查，第 2 步约需 1,000,000 次。"
+      }
+    ],
+    "answer": 2,
+    "verification": "assert 1000 ** 2 <= 1_000_003 < 1001 ** 2\nassert int(1_000_003 ** 0.5) == 1000\n"
+  },
+  {
+    "id": "L14-016",
+    "chapter": "lecture14",
+    "topic": "prime-optimization",
+    "topicLabel": {
+      "en": "Prime test optimization",
+      "zh": "素数测试优化"
+    },
+    "difficulty": 2,
+    "type": "mcq",
+    "title": {
+      "en": "Avoiding floats in the loop",
+      "zh": "循环条件不用浮点数"
+    },
+    "prompt": {
+      "en": "The lecture writes d * d <= n instead of d <= math.sqrt(n). What is the reason given in the lecture?",
+      "zh": "讲义把循环条件写成 d * d <= n，而不是 d <= math.sqrt(n)。讲义给出的理由是什么？"
+    },
+    "explanation": {
+      "en": "sqrt returns a float, and comparing a float with an integer can be thrown off by rounding near perfect squares, while d * d <= n stays in exact integer arithmetic for every size. Python handles large numbers in math.sqrt perfectly well, and it never caches the product between iterations, because d changes each time. The last option confuses an irrational value with an uncomputable one: sqrt(2) is irrational but has a perfectly good float approximation.",
+      "zh": "sqrt 返回浮点数，在完全平方数附近，浮点数与整数的比较可能因舍入而出错；而 d * d <= n 在任何规模下都保持在精确的整数运算中。Python 处理 math.sqrt 的大数没有问题，它也不会在迭代之间缓存这个乘积，因为 d 每次都变。最后一个选项把“无理数”和“无法计算”混为一谈：sqrt(2) 是无理数，但完全可以得到浮点近似值。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 13",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "math.sqrt() does not work for numbers larger than one million.",
+        "zh": "math.sqrt() 对大于一百万的数不起作用。"
+      },
+      {
+        "en": "d * d is computed once and then cached by Python.",
+        "zh": "d * d 只会计算一次，然后被 Python 缓存。"
+      },
+      {
+        "en": "The square root of a prime is irrational, so it cannot be computed.",
+        "zh": "素数的平方根是无理数，所以无法计算。"
+      },
+      {
+        "en": "Multiplication stays in exact integer arithmetic and avoids floating-point rounding errors.",
+        "zh": "用乘法可以保持在精确的整数运算中，避免浮点数的舍入误差。"
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "id": "L14-017",
+    "chapter": "lecture14",
+    "topic": "prime-optimization",
+    "topicLabel": {
+      "en": "Prime test optimization",
+      "zh": "素数测试优化"
+    },
+    "difficulty": 3,
+    "type": "mcq",
+    "title": {
+      "en": "Checks in the odd-only test",
+      "zh": "只测奇数时的检查次数"
+    },
+    "prompt": {
+      "en": "is_prime_odd(91) runs the third version of the prime test from the lecture. The number 91 is odd and equals 7 * 13. How many times is the loop condition d * d <= n checked before the function returns?",
+      "zh": "is_prime_odd(91) 运行讲义中素数测试的第三个版本。91 是奇数，且等于 7 * 13。函数返回之前，循环条件 d * d <= n 一共被检查了多少次？"
+    },
+    "explanation": {
+      "en": "The function first handles 2 and then starts at d = 3, increasing d by 2 each time. The loop condition is checked for d = 3 and d = 5, and at d = 7 the condition still holds but the remainder is zero, so the function returns False. That is three loop checks, not 45: the even candidates are skipped, and the loop stops at the first factor instead of running to the square root.",
+      "zh": "函数先处理 2，然后从 d = 3 开始，每次把 d 加 2。循环条件在 d = 3 和 d = 5 时都成立，到了 d = 7 条件也成立，但余数为 0，于是函数返回 False。因此一共检查了三次循环条件，而不是 45 次：偶数候选被跳过，而且循环在遇到第一个因数时就停止了，不会一直跑到平方根。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 16",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "3",
+        "zh": "3 次"
+      },
+      {
+        "en": "0",
+        "zh": "0 次"
+      },
+      {
+        "en": "1",
+        "zh": "1 次"
+      },
+      {
+        "en": "45",
+        "zh": "45 次"
+      }
+    ],
+    "answer": 0,
+    "verification": "n = 91\nchecks = 0\nd = 3\nwhile d * d <= n:\n    checks += 1\n    if n % d == 0:\n        break\n    d += 2\nassert checks == 3\nassert 91 == 7 * 13\n"
+  },
+  {
+    "id": "L14-018",
+    "chapter": "lecture14",
+    "topic": "recursion",
+    "topicLabel": {
+      "en": "Recursion",
+      "zh": "递归"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Parts of a recursive function",
+      "zh": "递归函数的两个部分"
+    },
+    "prompt": {
+      "en": "Every recursive function needs which two parts, according to the lecture?",
+      "zh": "按照讲义，每个递归函数都需要哪两个部分？"
+    },
+    "explanation": {
+      "en": "The base case stops the recursion by solving a problem small enough to handle directly, and the recursive case reduces the current problem to a smaller one and calls the function again. Without the base case the function calls itself forever until Python raises RecursionError. Loops, global counters and duplicate function names are not what the recursive pattern requires; in fact recursion usually replaces a loop.",
+      "zh": "基本情况通过直接解决一个足够小的问题来终止递归，递归情况则把当前问题缩小并再次调用函数自身。缺少基本情况时，函数会不断调用自己，直到 Python 抛出 RecursionError。循环、全局计数器、同名函数都不是递归模式必需的东西；事实上递归通常用来替代循环。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 21",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "Two functions with the same name in different modules.",
+        "zh": "两个位于不同模块、名字相同的函数。"
+      },
+      {
+        "en": "A base case that is solved directly and a recursive case that reduces the problem.",
+        "zh": "一个直接求解的基本情况，以及一个把问题缩小的递归情况。"
+      },
+      {
+        "en": "A for loop and a while loop.",
+        "zh": "一个 for 循环和一个 while 循环。"
+      },
+      {
+        "en": "A global variable and a counter.",
+        "zh": "一个全局变量和一个计数器。"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "id": "L14-019",
+    "chapter": "lecture14",
+    "topic": "recursion",
+    "topicLabel": {
+      "en": "Recursion",
+      "zh": "递归"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Value of factorial(5)",
+      "zh": "阶乘递归的结果"
+    },
+    "prompt": {
+      "en": "The lecture defines factorial recursively: factorial(0) = 1 and factorial(n) = n * factorial(n - 1). What does factorial(5) return?",
+      "zh": "讲义用递归定义阶乘：factorial(0) = 1，factorial(n) = n * factorial(n - 1)。factorial(5) 返回什么？"
+    },
+    "explanation": {
+      "en": "Unrolling the recursive calls gives 5 * 4 * 3 * 2 * 1 * 1, which is 120. A common mistake is to think factorial means adding the numbers or counting down, which would give 15 or 5; another is to multiply 5 by itself, which gives 25. The base case factorial(0) = 1 is what lets the chain of multiplications stop with the right value.",
+      "zh": "展开递归调用得到 5 * 4 * 3 * 2 * 1 * 1，也就是 120。常见错误是把阶乘当成把数相加或数数，那会得到 15 或 5；还有人把它当成 5 乘自己，得到 25。基本情况 factorial(0) = 1 正是让这串乘法以正确的值结束的关键。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 22",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "5",
+        "zh": "5"
+      },
+      {
+        "en": "15",
+        "zh": "15"
+      },
+      {
+        "en": "120",
+        "zh": "120"
+      },
+      {
+        "en": "25",
+        "zh": "25"
+      }
+    ],
+    "answer": 2,
+    "verification": "def factorial(n):\n    if n == 0:\n        return 1\n    return n * factorial(n - 1)\n\nassert factorial(5) == 120\nassert 5 * 4 * 3 * 2 * 1 * 1 == 120\n"
+  },
+  {
+    "id": "L14-020",
+    "chapter": "lecture14",
+    "topic": "recursion",
+    "topicLabel": {
+      "en": "Recursion",
+      "zh": "递归"
+    },
+    "difficulty": 2,
+    "type": "mcq",
+    "title": {
+      "en": "When the base case is missing",
+      "zh": "缺少基本情况会怎样"
+    },
+    "prompt": {
+      "en": "A recursive countdown function forgets its base case. When it is called, what does Python do?",
+      "zh": "一个递归的倒计时函数漏写了基本情况。调用它时，Python 会怎样？"
+    },
+    "explanation": {
+      "en": "Without a base case the function keeps calling itself with no way to stop, so the call stack grows until Python hits its recursion limit and raises RecursionError. Python does not turn recursion into a loop and has no silent one-hundred-call cutoff. This is exactly the failure mode the lecture warns about when it says every recursive function needs a base case.",
+      "zh": "没有基本情况，函数就一直调用自己而没有停止的办法，调用栈不断增长，直到 Python 达到递归深度限制并抛出 RecursionError。Python 不会把递归自动变成循环，也没有隐式的“一百次就停”规则。这正是讲义强调每个递归函数都需要基本情况时所说的失败情形。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 21",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "It automatically stops after one hundred calls and returns 0.",
+        "zh": "它在一百次调用之后自动停止并返回 0。"
+      },
+      {
+        "en": "It converts itself into a loop and finishes normally.",
+        "zh": "它把自己转换成循环并正常结束。"
+      },
+      {
+        "en": "It returns None immediately without doing anything.",
+        "zh": "它什么都不做，立刻返回 None。"
+      },
+      {
+        "en": "It keeps making recursive calls until Python raises RecursionError.",
+        "zh": "它不断进行递归调用，直到 Python 抛出 RecursionError。"
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "id": "L14-021",
+    "chapter": "lecture14",
+    "topic": "recursion",
+    "topicLabel": {
+      "en": "Recursion",
+      "zh": "递归"
+    },
+    "difficulty": 3,
+    "type": "mcq",
+    "title": {
+      "en": "Counting the recursive calls",
+      "zh": "数一数递归调用"
+    },
+    "prompt": {
+      "en": "How many times is factorial called in total when factorial(4) is evaluated with the lecture definition, whose base case is factorial(0) = 1? Count the first call as well.",
+      "zh": "用讲义的递归定义计算 factorial(4) 时，factorial 一共被调用多少次？基本情况是 factorial(0) = 1，初次调用也要计入。"
+    },
+    "explanation": {
+      "en": "The calls are factorial(4), factorial(3), factorial(2), factorial(1) and factorial(0), five in total, because the base case is reached at 0 and is itself a call. Counting only the multiplications gives 4, which is the usual off-by-one error. After factorial(0) returns 1, the pending multiplications unwind in reverse order and produce 24.",
+      "zh": "调用依次是 factorial(4)、factorial(3)、factorial(2)、factorial(1) 和 factorial(0)，共五次，因为基本情况在 0 处触达，而它本身也是一次调用。只数乘法会得到 4，这是常见的差一错误。factorial(0) 返回 1 之后，挂起的乘法按相反顺序逐层展开，最终得到 24。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 22",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "5",
+        "zh": "5 次"
+      },
+      {
+        "en": "4",
+        "zh": "4 次"
+      },
+      {
+        "en": "6",
+        "zh": "6 次"
+      },
+      {
+        "en": "1",
+        "zh": "1 次"
+      }
+    ],
+    "answer": 0,
+    "verification": "calls = 0\n\ndef factorial(n):\n    global calls\n    calls += 1\n    if n == 0:\n        return 1\n    return n * factorial(n - 1)\n\nassert factorial(4) == 24\nassert calls == 5\n"
+  },
+  {
+    "id": "L14-022",
+    "chapter": "lecture14",
+    "topic": "divide-conquer",
+    "topicLabel": {
+      "en": "Divide and conquer",
+      "zh": "分治"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "What divide and conquer means",
+      "zh": "分治的含义"
+    },
+    "prompt": {
+      "en": "Which description of divide and conquer matches the lecture?",
+      "zh": "哪种关于分治的描述与讲义一致？"
+    },
+    "explanation": {
+      "en": "The lecture defines divide and conquer as splitting a problem into smaller problems of the same type, solving them recursively and combining the solutions, with guessing a number by halving as the running example. Trying all solutions describes brute force, taking the local best describes greedy, and remembering overlapping sub-problems describes dynamic programming. Keeping these four names apart is exactly what the strategy table is for.",
+      "zh": "讲义把分治定义为：把问题拆成同类型的小问题，递归求解，再合并结果；猜数字时不断折半就是贯穿全章的示例。尝试所有解描述的是暴力法，总是取当下最好描述的是贪心，记住重叠子问题的答案描述的是动态规划。把这四个名字区分清楚，正是策略表格的用途。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 25",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "Remember the answers to overlapping sub-problems to avoid repeated work.",
+        "zh": "记住重叠子问题的答案以避免重复计算。"
+      },
+      {
+        "en": "Split the problem into smaller problems of the same type, solve them recursively and combine the results.",
+        "zh": "把问题拆成同类型的小问题，递归求解，再合并结果。"
+      },
+      {
+        "en": "Try every possible solution and keep the best one.",
+        "zh": "尝试所有可能的解，并保留最好的一个。"
+      },
+      {
+        "en": "Always take the choice that looks best right now.",
+        "zh": "总是选择当下看起来最好的选项。"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "id": "L14-023",
+    "chapter": "lecture14",
+    "topic": "divide-conquer",
+    "topicLabel": {
+      "en": "Divide and conquer",
+      "zh": "分治"
+    },
+    "difficulty": 2,
+    "type": "mcq",
+    "title": {
+      "en": "Spotting divide and conquer",
+      "zh": "认出分治"
+    },
+    "prompt": {
+      "en": "Which of these lecture examples is presented as divide and conquer?",
+      "zh": "下面哪个讲义示例被作为分治的例子？"
+    },
+    "explanation": {
+      "en": "Halving the remaining range repeats the same problem on a smaller range, which is exactly what divide and conquer does, and the recursive version of the guessing game makes this explicit. Greedy change is an example of greedy, checking all pairs is brute force, and the downward gcd search is also brute force. The example shows that divide and conquer describes the structure of the sub-problems, not the syntax used to implement it.",
+      "zh": "把剩余范围折半，就是在更小的范围上重复同一个问题，这正是分治的做法，递归版的猜数字把这一点写得非常清楚。贪心找零属于贪心，检查所有日期对属于暴力法，从大到小试除数的 gcd 也是暴力法。这个例子说明分治描述的是子问题的结构，而不是实现时用到的语法。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 25",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "Checking all pairs of days to find the best stock trade.",
+        "zh": "检查所有日期对来寻找最佳股票交易。"
+      },
+      {
+        "en": "Computing the gcd by trying every candidate divisor downward.",
+        "zh": "从大到小尝试每个候选除数来计算 gcd。"
+      },
+      {
+        "en": "Guessing a number by always taking the middle of the remaining range.",
+        "zh": "猜数字时总是取剩余范围的中点。"
+      },
+      {
+        "en": "Giving change with the largest coin that fits.",
+        "zh": "用能放下的最大硬币找零。"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "id": "L14-024",
+    "chapter": "lecture14",
+    "topic": "divide-conquer",
+    "topicLabel": {
+      "en": "Divide and conquer",
+      "zh": "分治"
+    },
+    "difficulty": 3,
+    "type": "mcq",
+    "title": {
+      "en": "Recursive guess for 1 to 8",
+      "zh": "一到八的递归猜测"
+    },
+    "prompt": {
+      "en": "The range is 1 to 8 and the secret number is 7. Use the recursive halving strategy: always guess the middle of the remaining range, taking the lower middle when the range has even length. How many guesses are needed?",
+      "zh": "范围是 1 到 8，秘密数字是 7。使用递归的折半策略：总是猜剩余范围的中点，若范围长度为偶数则取靠下的中点。需要猜多少次？"
+    },
+    "explanation": {
+      "en": "The guesses are 4, then 6, then 7: after the first answer the range becomes 5 to 8, after the second it becomes 7 to 8, and the middle 7 is the secret. Three guesses are enough because 2^3 = 8 covers eight possible numbers. Guessing 1 would be the sequential strategy, and 4 and 8 are a guess and the range size rather than a count of guesses.",
+      "zh": "猜测依次是 4、6、7：第一次回答后范围变成 5 到 8，第二次后变成 7 到 8，中点 7 就是秘密数字。三次就够了，因为 2^3 = 8 覆盖了八个可能的数。猜 1 是顺序策略，而 4 和 8 分别是一次猜测和范围大小，都不是猜测次数。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 24",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "1",
+        "zh": "1 次"
+      },
+      {
+        "en": "8",
+        "zh": "8 次"
+      },
+      {
+        "en": "4",
+        "zh": "4 次"
+      },
+      {
+        "en": "3",
+        "zh": "3 次"
+      }
+    ],
+    "answer": 3,
+    "verification": "def answer(guess, secret):\n    if guess < secret:\n        return \"higher\"\n    elif guess > secret:\n        return \"lower\"\n    return \"correct\"\n\ndef guess_recursive(secret, low=1, high=8, guesses=1):\n    guess = (low + high) // 2\n    result = answer(guess, secret)\n    if result == \"correct\":\n        return guesses\n    elif result == \"higher\":\n        return guess_recursive(secret, guess + 1, high, guesses + 1)\n    return guess_recursive(secret, low, guess - 1, guesses + 1)\n\nassert guess_recursive(7) == 3\nassert (1 + 8) // 2 == 4 and (5 + 8) // 2 == 6\n"
+  },
+  {
+    "id": "L14-025",
+    "chapter": "lecture14",
+    "topic": "strategies",
+    "topicLabel": {
+      "en": "Design strategies",
+      "zh": "算法设计策略"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Brute force in one sentence",
+      "zh": "一句话说清暴力法"
+    },
+    "prompt": {
+      "en": "How does the lecture describe the brute force strategy?",
+      "zh": "讲义是怎样描述暴力法策略的？"
+    },
+    "explanation": {
+      "en": "Brute force, also called exhaustive search, enumerates all candidate solutions and keeps the best, which the lecture illustrates with all pairs of days for a stock trade. Its strength is that it always finds the best solution if it finishes, and its weakness is that it is often far too slow. The other options describe divide and conquer, hashing and sorting rather than the defining idea of brute force.",
+      "zh": "暴力法又称穷举搜索，它枚举所有候选解并保留最好的一个，讲义用股票交易中检查所有日期对来说明。它的优点是只要能跑完就一定能找到最优解，缺点是往往太慢。其余选项描述的是分治、哈希和排序，而不是暴力法的核心思想。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 27",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "Try all possible solutions and choose the best one.",
+        "zh": "尝试所有可能的解，并选出最好的一个。"
+      },
+      {
+        "en": "Split the input in half and recurse on both halves.",
+        "zh": "把输入分成两半，对两半分别递归。"
+      },
+      {
+        "en": "Use a hash table so that lookups become constant time.",
+        "zh": "使用哈希表让查找变成常数时间。"
+      },
+      {
+        "en": "Sort the data first and then scan it once.",
+        "zh": "先给数据排序，然后只扫描一遍。"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "id": "L14-026",
+    "chapter": "lecture14",
+    "topic": "strategies",
+    "topicLabel": {
+      "en": "Design strategies",
+      "zh": "算法设计策略"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Greedy choice",
+      "zh": "贪心选择"
+    },
+    "prompt": {
+      "en": "What characterizes a greedy algorithm in the lecture table?",
+      "zh": "在讲义表格中，贪心算法的特点是什么？"
+    },
+    "explanation": {
+      "en": "Greedy means taking the locally best choice right now, as when giving change with the largest coin that fits. The lecture stresses that greedy algorithms are fast and simple but do not always find the best solution, so a guarantee of optimality is exactly what greedy lacks in general. Trying all possibilities is brute force, and storing sub-problem answers is dynamic programming.",
+      "zh": "贪心就是在当下选择局部最优，例如找零时总是用能放下的最大硬币。讲义强调贪心算法又快又简单，但并不总能找到最好的解，所以“保证最优”恰恰是贪心一般做不到的。尝试所有可能性是暴力法，存储子问题答案是动态规划。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 27",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "It stores the solution of every sub-problem in a table.",
+        "zh": "它把每个子问题的解都存进表格。"
+      },
+      {
+        "en": "It always takes the choice that looks best at the moment.",
+        "zh": "它总是选择当下看起来最好的选项。"
+      },
+      {
+        "en": "It guarantees the optimal solution for every problem.",
+        "zh": "它对每个问题都保证给出最优解。"
+      },
+      {
+        "en": "It tries all possibilities before deciding.",
+        "zh": "它在做出决定之前尝试所有可能性。"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "id": "L14-027",
+    "chapter": "lecture14",
+    "topic": "strategies",
+    "topicLabel": {
+      "en": "Design strategies",
+      "zh": "算法设计策略"
+    },
+    "difficulty": 2,
+    "type": "mcq",
+    "title": {
+      "en": "Overlapping sub-problems",
+      "zh": "重叠子问题"
+    },
+    "prompt": {
+      "en": "Which strategy does the lecture describe as solving overlapping sub-problems only once and remembering their solutions?",
+      "zh": "讲义把哪种策略描述为“对重叠子问题只求解一次并记住结果”？"
+    },
+    "explanation": {
+      "en": "Dynamic programming is the strategy that solves overlapping sub-problems only once and reuses the stored answers, which the lecture lists as an outlook for the coin problem. Brute force enumerates everything, greedy commits to the locally best choice, and divide and conquer splits into independent sub-problems and combines them. The word overlapping is the key: plain divide and conquer works on sub-problems that do not share their work.",
+      "zh": "动态规划对重叠子问题只求解一次并复用保存的答案，讲义把它列为硬币问题的展望。暴力法枚举一切，贪心直接选定局部最优，分治则把问题拆成彼此独立的子问题再合并。关键是“重叠”二字：普通分治处理的子问题之间并不共享计算。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 27",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "Greedy",
+        "zh": "贪心法"
+      },
+      {
+        "en": "Divide and conquer",
+        "zh": "分治法"
+      },
+      {
+        "en": "Dynamic programming",
+        "zh": "动态规划"
+      },
+      {
+        "en": "Brute force",
+        "zh": "暴力法"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "id": "L14-028",
+    "chapter": "lecture14",
+    "topic": "strategies",
+    "topicLabel": {
+      "en": "Design strategies",
+      "zh": "算法设计策略"
+    },
+    "difficulty": 2,
+    "type": "mcq",
+    "title": {
+      "en": "Choosing a strategy",
+      "zh": "如何选择策略"
+    },
+    "prompt": {
+      "en": "A team needs the best possible solution for a small input and does not care how long the program runs. Which strategy does the lecture comparison suggest first?",
+      "zh": "团队需要针对一个小规模输入得到尽可能好的解，而不在乎程序运行多久。讲义的比较建议先用哪种策略？"
+    },
+    "explanation": {
+      "en": "The lecture says a good first step is often a brute force solution, because it is easy to design and always finds the best solution, and it can later serve as a reference for testing a smarter algorithm. Greedy is fast but not always optimal, dynamic programming is not automatically better for every problem, and divide and conquer certainly does need to combine the partial results.",
+      "zh": "讲义说，很好的第一步常常是先写一个暴力法解：它容易设计，而且总能找到最优解，之后还可以作为参照来测试更聪明的算法。贪心虽快但不总最优，动态规划并非对每个问题都自动更好，分治则确实需要合并各部分的结果。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 27",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "Greedy, because it is always optimal and fast.",
+        "zh": "贪心法，因为它总是最优而且快。"
+      },
+      {
+        "en": "Dynamic programming, because it always beats brute force.",
+        "zh": "动态规划，因为它总能胜过暴力法。"
+      },
+      {
+        "en": "Divide and conquer, because it never needs to combine results.",
+        "zh": "分治法，因为它从不需要合并结果。"
+      },
+      {
+        "en": "Brute force, because it finds the best solution but may be slow.",
+        "zh": "暴力法，因为它能找到最优解，但可能很慢。"
+      }
+    ],
+    "answer": 3
+  },
+  {
+    "id": "L14-029",
+    "chapter": "lecture14",
+    "topic": "strategies",
+    "topicLabel": {
+      "en": "Design strategies",
+      "zh": "算法设计策略"
+    },
+    "difficulty": 3,
+    "type": "mcq",
+    "title": {
+      "en": "When greedy misses the optimum",
+      "zh": "贪心错过的更优解"
+    },
+    "prompt": {
+      "en": "Coins have the values 4, 3 and 1, and the amount to give is 6. The greedy strategy takes 4, then 1, then 1. What does this example show?",
+      "zh": "硬币面值为 4、3、1，需要找零 6。贪心策略先取 4，再取 1，再取 1。这个例子说明了什么？"
+    },
+    "explanation": {
+      "en": "Greedy takes the largest coin that fits and never reconsiders, so here it needs three coins, while 3 + 3 reaches 6 with only two. This is the lecture warning that greedy does not always find the best solution, which is why a brute force reference or dynamic programming may be needed. Neither sorting direction nor an even amount rescues greedy from this counterexample, and brute force can certainly solve the problem by trying combinations.",
+      "zh": "贪心取能放下的最大硬币且从不回头，所以这里用了三枚；而 3 + 3 只用两枚就凑出 6。这正是讲义提醒的“贪心不总找到最优解”，因此有时需要暴力法作参照或使用动态规划。排序方向或金额为偶数都无法让贪心摆脱这个反例，而暴力法当然可以通过尝试各种组合来解决该问题。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 27",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "Greedy can use more coins than the optimal solution, which here is two coins of value 3.",
+        "zh": "贪心可能比最优解用更多硬币，这里最优解是两枚面值 3 的硬币。"
+      },
+      {
+        "en": "Greedy always finds the optimal solution when the amount is even.",
+        "zh": "只要金额是偶数，贪心总能找到最优解。"
+      },
+      {
+        "en": "The coin values must be sorted in ascending order for greedy to work.",
+        "zh": "为了让贪心有效，硬币面值必须按升序排列。"
+      },
+      {
+        "en": "Brute force cannot solve the coin problem at all.",
+        "zh": "暴力法完全无法解决硬币问题。"
+      }
+    ],
+    "answer": 0,
+    "verification": "def greedy(amount, coins=(4, 3, 1)):\n    used = []\n    for coin in coins:\n        while amount >= coin:\n            amount -= coin\n            used.append(coin)\n    return used\n\nassert greedy(6) == [4, 1, 1]\nassert len(greedy(6)) == 3\nassert len([3, 3]) == 2 < 3\n"
+  },
+  {
+    "id": "L14-030",
+    "chapter": "lecture14",
+    "topic": "efficiency",
+    "topicLabel": {
+      "en": "Efficiency",
+      "zh": "算法效率"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "What Big-O describes",
+      "zh": "大O描述什么"
+    },
+    "prompt": {
+      "en": "Why does the lecture introduce the Big-O notation instead of only measuring running times?",
+      "zh": "为什么讲义要引入大 O 记号，而不是只测量运行时间？"
+    },
+    "explanation": {
+      "en": "A measured time depends on the machine and its current load, so it is hard to compare across computers, while Big-O captures how the number of steps grows with the input size and therefore how the algorithm scales. The lecture still uses measurement, for example with time.perf_counter, as an experiment alongside the analysis, so claiming that measurement is useless is too strong. Big-O is not a stopwatch and does not produce seconds.",
+      "zh": "测得的运行时间取决于机器和当时的负载，很难跨电脑比较；而大 O 抓住的是步骤数随输入规模如何增长，也就是算法的可扩展性。讲义仍然使用测量，例如用 time.perf_counter 做实验，和分析并列，所以说测量毫无用处太绝对。大 O 不是秒表，不会给出具体秒数。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 29",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "Big-O gives the exact running time in seconds for any input.",
+        "zh": "大 O 能给出任意输入下的精确运行秒数。"
+      },
+      {
+        "en": "Measured times depend on the computer, while Big-O describes how the number of steps grows with the input size.",
+        "zh": "测得的运行时间取决于电脑，而大 O 描述步骤数如何随输入规模增长。"
+      },
+      {
+        "en": "Big-O replaces the need to write correct code.",
+        "zh": "大 O 让写对代码变得不再重要。"
+      },
+      {
+        "en": "Measured times cannot be compared at all, so measurement is useless.",
+        "zh": "测得的运行时间完全无法比较，所以测量毫无用处。"
+      }
+    ],
+    "answer": 1
+  },
+  {
+    "id": "L14-031",
+    "chapter": "lecture14",
+    "topic": "efficiency",
+    "topicLabel": {
+      "en": "Efficiency",
+      "zh": "算法效率"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "Membership in list and set",
+      "zh": "列表与集合的成员判断"
+    },
+    "prompt": {
+      "en": "The lecture experiment compares -1 in customer_list with -1 in customer_set. Which description of the expected result is correct?",
+      "zh": "讲义实验比较了 -1 in customer_list 与 -1 in customer_set。关于预期结果，哪种描述是正确的？"
+    },
+    "explanation": {
+      "en": "For a list, in checks the elements one after another, so the time grows with the length, which is O(n). For a set or dictionary Python uses hashing, so in takes about the same time regardless of size, which is O(1). The experiment confirms this: the list time grows with n while the set time stays flat, and the hashing description belongs to the set, not to the list.",
+      "zh": "对列表来说，in 会逐个检查元素，所以耗时随长度增长，即 O(n)。对集合或字典，Python 使用哈希，因此 in 无论规模多大耗时都差不多，即 O(1)。实验证实了这一点：列表耗时随 n 增长，集合耗时基本持平；哈希属于集合，不属于列表。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 30",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "Both checks always take exactly the same time.",
+        "zh": "两种检查的耗时总是完全相同。"
+      },
+      {
+        "en": "The list check uses hashing, which is why it is O(1).",
+        "zh": "列表检查使用哈希，所以它是 O(1)。"
+      },
+      {
+        "en": "The list check takes longer as the list grows, while the set check stays about the same because of hashing.",
+        "zh": "列表变大后检查会更慢，而集合因为使用哈希，检查时间基本不变。"
+      },
+      {
+        "en": "The set check becomes slower than the list check for large inputs.",
+        "zh": "输入很大时集合检查会比列表检查更慢。"
+      }
+    ],
+    "answer": 2
+  },
+  {
+    "id": "L14-032",
+    "chapter": "lecture14",
+    "topic": "efficiency",
+    "topicLabel": {
+      "en": "Efficiency",
+      "zh": "算法效率"
+    },
+    "difficulty": 2,
+    "type": "mcq",
+    "title": {
+      "en": "Steps for one million",
+      "zh": "一百万规模的对数步数"
+    },
+    "prompt": {
+      "en": "For n = 1,000,000 the lecture table gives about 20 steps for O(log n). Which reasoning justifies this number?",
+      "zh": "对于 n = 1,000,000，讲义表格给 O(log n) 约 20 步。哪一种推理能解释这个数？"
+    },
+    "explanation": {
+      "en": "Halving leaves roughly n / 2^k candidates after k guesses, so the number of guesses is the smallest k with 2^k at least n. Since 2^20 = 1,048,576 is just above one million, 20 steps are enough. The square-root reasoning belongs to the prime test, and the constant 20 would only apply to input sizes in this range, not to every size.",
+      "zh": "经过 k 次折半后大约还剩 n / 2^k 个候选，所以猜测次数是使 2^k 至少为 n 的最小 k。由于 2^20 = 1,048,576 刚好多于一百万，20 步就够了。平方根的推理属于素数测试，而常数 20 只适用于这个规模的输入，并不是任何规模都固定 20 步。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 29",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "The square root of one million is one thousand, so about 20 halvings are needed.",
+        "zh": "一百万的平方根是一千，所以大约需要 20 次折半。"
+      },
+      {
+        "en": "Ten percent of one million is one hundred thousand, which rounds to 20.",
+        "zh": "一百万的百分之十是十万，约等于 20。"
+      },
+      {
+        "en": "Binary search always needs 20 steps, whatever the input size.",
+        "zh": "二分查找无论输入多大都固定需要 20 步。"
+      },
+      {
+        "en": "Each halving removes half the candidates, and 2^20 is a little more than one million.",
+        "zh": "每次折半排除一半候选，而 2^20 略大于一百万。"
+      }
+    ],
+    "answer": 3,
+    "verification": "assert 2 ** 19 < 1_000_000 <= 2 ** 20\nassert 2 ** 20 == 1_048_576\n"
+  },
+  {
+    "id": "L14-033",
+    "chapter": "lecture14",
+    "topic": "efficiency",
+    "topicLabel": {
+      "en": "Efficiency",
+      "zh": "算法效率"
+    },
+    "difficulty": 2,
+    "type": "mcq",
+    "title": {
+      "en": "Same growth, different constant",
+      "zh": "同阶增长与常数因子"
+    },
+    "prompt": {
+      "en": "Prime test step 3 checks only odd divisors, about half as many as step 2, yet the lecture says both are O(sqrt(n)). Why?",
+      "zh": "素数测试第 3 步只检查奇数除数，大约只有第 2 步的一半，但讲义说两者都是 O(sqrt(n))。为什么？"
+    },
+    "explanation": {
+      "en": "Multiplying the number of steps by one half changes the constant but not how the work grows with n, and Big-O deliberately discards constant factors, so O(sqrt(n)) applies to both steps. The lecture adds that a factor of two can still matter in practice even when the growth class is the same. The square root is not a constant: it grows with n, just more slowly than n.",
+      "zh": "把步骤数乘以二分之一改变的是常数因子，而不是工作量随 n 增长的方式；大 O 刻意忽略常数因子，所以两步都是 O(sqrt(n))。讲义补充说，即使增长类别相同，实际中两倍的差距仍然可能重要。平方根不是常数：它随 n 增长，只是比 n 慢得多。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 19",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "Big-O ignores constant factors, so halving the work does not change the growth class.",
+        "zh": "大 O 忽略常数因子，所以把工作量减半不会改变增长类别。"
+      },
+      {
+        "en": "Step 3 is not really faster, because odd numbers are rarer.",
+        "zh": "第 3 步其实并不更快，因为奇数更少见。"
+      },
+      {
+        "en": "Both steps are actually O(n), because the square root is a constant.",
+        "zh": "两步实际上都是 O(n)，因为平方根是一个常数。"
+      },
+      {
+        "en": "Big-O only counts divisions that actually find a factor.",
+        "zh": "大 O 只统计真正找到因数的那些除法。"
+      }
+    ],
+    "answer": 0
+  },
+  {
+    "id": "L14-034",
+    "chapter": "lecture14",
+    "topic": "efficiency",
+    "topicLabel": {
+      "en": "Efficiency",
+      "zh": "算法效率"
+    },
+    "difficulty": 3,
+    "type": "mcq",
+    "title": {
+      "en": "Three hours of quadratic work",
+      "zh": "平方复杂度的耗时"
+    },
+    "prompt": {
+      "en": "A computer executes about 10^8 simple steps per second. For an O(n^2) algorithm with n = 10,000, about how many steps are needed, and how long does that take?",
+      "zh": "一台电脑每秒大约执行 10^8 个简单步骤。对于 n = 10,000 的 O(n^2) 算法，大约需要多少步，耗时多久？"
+    },
+    "explanation": {
+      "en": "Quadratic growth gives n^2 = 10,000^2 = 10^8 steps, and at 10^8 steps per second that is about one second. The figures 10^12 steps and three hours belong to n = 1,000,000, which is one hundred times larger. The other values come from using n instead of n^2, or from squaring twice by mistake.",
+      "zh": "平方增长意味着 n^2 = 10,000^2 = 10^8 步，按每秒 10^8 步计算约为 1 秒。10^12 步和 3 小时对应的是 n = 1,000,000，也就是一百倍大的规模。其余数值要么是把 n^2 当成了 n，要么是重复平方造成的。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 29",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "10^16 steps, about 28 hours.",
+        "zh": "10^16 步，约 28 小时。"
+      },
+      {
+        "en": "10^8 steps, about 1 second.",
+        "zh": "10^8 步，约 1 秒。"
+      },
+      {
+        "en": "10^12 steps, about 3 hours.",
+        "zh": "10^12 步，约 3 小时。"
+      },
+      {
+        "en": "10^4 steps, far less than a second.",
+        "zh": "10^4 步，远不到 1 秒。"
+      }
+    ],
+    "answer": 1,
+    "verification": "n = 10_000\nsteps = n * n\nassert steps == 10 ** 8\nassert steps / 10 ** 8 == 1\nassert 1_000_000 ** 2 == 10 ** 12\n"
+  },
+  {
+    "id": "L14-035",
+    "chapter": "lecture14",
+    "topic": "gcd-assignment",
+    "topicLabel": {
+      "en": "GCD assignment",
+      "zh": "最大公约数作业"
+    },
+    "difficulty": 1,
+    "type": "mcq",
+    "title": {
+      "en": "The gcd of two numbers",
+      "zh": "两数的最大公约数"
+    },
+    "prompt": {
+      "en": "The lecture states that gcd(1200, 800) = 400. What does that mean?",
+      "zh": "讲义指出 gcd(1200, 800) = 400。这句话是什么意思？"
+    },
+    "explanation": {
+      "en": "The greatest common divisor is the largest integer dividing both numbers without remainder, and 1200 = 3 * 400 while 800 = 2 * 400, so 400 qualifies and is the largest such divisor. The smallest common multiple is a different concept and would be 2400 here. The average of 1200 and 800 is 1000, and their sum divided by five is 400 only by coincidence, which does not define a gcd.",
+      "zh": "最大公约数是能同时整除两个数且没有余数的最大整数；1200 = 3 * 400，800 = 2 * 400，所以 400 符合条件并且是最大的这种除数。最小公倍数是另一个概念，在这里是 2400。1200 与 800 的平均数是 1000；两数之和除以五恰好也是 400，但那只是巧合，并不能定义最大公约数。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 33",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "400 is the sum of the two numbers divided by five.",
+        "zh": "400 是两数之和除以五。"
+      },
+      {
+        "en": "400 is the average of 1200 and 800.",
+        "zh": "400 是 1200 和 800 的平均数。"
+      },
+      {
+        "en": "400 is the largest integer that divides both 1200 and 800 without remainder.",
+        "zh": "400 是能同时整除 1200 和 800 的最大整数。"
+      },
+      {
+        "en": "400 is the smallest integer that both 1200 and 800 can divide.",
+        "zh": "400 是 1200 和 800 都能整除的最小整数。"
+      }
+    ],
+    "answer": 2,
+    "verification": "import math\nassert math.gcd(1200, 800) == 400\nassert 1200 // 400 == 3 and 800 // 400 == 2\nassert (1200 + 800) / 5 == 400\n"
+  },
+  {
+    "id": "L14-036",
+    "chapter": "lecture14",
+    "topic": "gcd-assignment",
+    "topicLabel": {
+      "en": "GCD assignment",
+      "zh": "最大公约数作业"
+    },
+    "difficulty": 2,
+    "type": "mcq",
+    "title": {
+      "en": "Euclid trace table",
+      "zh": "欧几里得追踪表"
+    },
+    "prompt": {
+      "en": "The lecture traces gcd_euclid(1071, 462). How many times does the while loop run before it stops?",
+      "zh": "讲义追踪了 gcd_euclid(1071, 462)。while 循环在停止之前一共运行了多少次？"
+    },
+    "explanation": {
+      "en": "The trace goes (1071, 462), then (462, 147), then (147, 21), and finally (21, 0), so the loop body runs three times. The value 21 is the final answer, not the number of iterations, and 147 is an intermediate remainder. Counting the rows that change the pair, rather than counting answers or remainders, is what a trace table is for.",
+      "zh": "追踪依次是 (1071, 462)、(462, 147)、(147, 21)，最后到 (21, 0)，所以循环体运行了三次。21 是最终答案而不是迭代次数，147 是中间余数。追踪表的作用正是数清“改变数对”的那些行，而不是去数答案或余数。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 35",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "options": [
+      {
+        "en": "1",
+        "zh": "1 次"
+      },
+      {
+        "en": "21",
+        "zh": "21 次"
+      },
+      {
+        "en": "147",
+        "zh": "147 次"
+      },
+      {
+        "en": "3",
+        "zh": "3 次"
+      }
+    ],
+    "answer": 3,
+    "verification": "def gcd_euclid_steps(a, b):\n    steps = 0\n    while b != 0:\n        a, b = b, a % b\n        steps += 1\n    return steps\n\nassert gcd_euclid_steps(1071, 462) == 3\nassert (1071, 462) == (1071, 462)\n"
+  },
+  {
+    "id": "L14-037",
+    "chapter": "lecture14",
+    "topic": "algorithm-basics",
+    "topicLabel": {
+      "en": "Algorithm basics",
+      "zh": "算法基础"
+    },
+    "difficulty": 1,
+    "type": "code",
+    "title": {
+      "en": "Best revenue month",
+      "zh": "收入最高的月份"
+    },
+    "prompt": {
+      "en": "The lecture implements the best_month function that finds the month with the highest revenue. Write best_month(revenues) that receives a dictionary mapping month names to revenue values and returns the month with the highest revenue. If several months are tied, return the first one in dictionary order. The dictionary is never empty.",
+      "zh": "讲义实现了 best_month 函数来找出收入最高的月份。编写 best_month(revenues)，接收“月份 → 收入”的字典，返回收入最高的月份。若有多个月份并列最高，返回字典顺序中最早出现的那个。字典不会为空。"
+    },
+    "explanation": {
+      "en": "The function is the lecture example: remember the best month seen so far while iterating over the dictionary once. Initializing best with None handles the first comparison without special-casing the loop, and using > rather than >= keeps the first month when two revenues are tied. No sorting is needed, so the single pass is enough.",
+      "zh": "这个函数就是讲义中的例子：遍历一次字典，同时记住目前收入最高的月份。用 None 初始化 best 可以让第一次比较不需要单独处理；比较时用 > 而不是 >=，就能在两个收入并列时保留先出现的月份。整个过程不需要排序，一次遍历就够。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 4",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def best_month(revenues):\n    # Write your code here\n    pass\n",
+    "solution": "def best_month(revenues):\n    best = None\n    for month in revenues:\n        if best is None or revenues[month] > revenues[best]:\n            best = month\n    return best\n",
+    "tests": "assert best_month({\"Jan\": 12500, \"Feb\": 11800, \"Mar\": 15200, \"Apr\": 14100, \"May\": 16900, \"Jun\": 15800}) == \"May\"\nassert best_month({\"Q1\": 7}) == \"Q1\"\nassert best_month({\"Jan\": 100, \"Feb\": 50, \"Mar\": 25}) == \"Jan\"\nassert best_month({\"A\": 10, \"B\": 10}) == \"A\"\nassert best_month({\"A\": 1, \"B\": 2, \"C\": 2}) == \"B\"\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the lecture revenue table, a single month, a winner in the first position and two tie cases.",
+      "zh": "覆盖讲义中的收入表、只有一个月、第一个月最高，以及两种并列情况。"
+    }
+  },
+  {
+    "id": "L14-038",
+    "chapter": "lecture14",
+    "topic": "algorithm-basics",
+    "topicLabel": {
+      "en": "Algorithm basics",
+      "zh": "算法基础"
+    },
+    "difficulty": 1,
+    "type": "code",
+    "title": {
+      "en": "Running maximum trace",
+      "zh": "运行最大值追踪"
+    },
+    "prompt": {
+      "en": "A trace table records the values of the variables after each step. Write running_max_trace(values) that returns a list of tuples (value, maximum_so_far), one entry per element of values, where maximum_so_far is the largest value seen up to and including that element. For an empty list return [].",
+      "zh": "追踪表记录每一步之后各变量的值。编写 running_max_trace(values)，返回元组列表 (value, maximum_so_far)，每个元素对应 values 中的一个数，其中 maximum_so_far 是到这里（含当前元素）为止出现过的最大值。空列表返回 []。"
+    },
+    "explanation": {
+      "en": "This is a dry run in code: for each element the function records the element and the running maximum, so the returned list is exactly the maximum column of a trace table. Keeping the previous maximum when the new value is smaller is what makes the trace readable and correct. Negative numbers are a good check, because starting the maximum at 0 would corrupt the first entries.",
+      "zh": "这就是把“试运行”写成程序：对每个元素同时记录元素本身和当前的运行最大值，返回的列表正好对应追踪表中“最大值”那一列。新值更小时保留原来的最大值，追踪才既正确又可读。用负数检查很合适，因为把最大值初始化为 0 会让开头的记录出错。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def running_max_trace(values):\n    # Write your code here\n    pass\n",
+    "solution": "def running_max_trace(values):\n    result = []\n    current = None\n    for value in values:\n        if current is None or value > current:\n            current = value\n        result.append((value, current))\n    return result\n",
+    "tests": "assert running_max_trace([3, 1, 4, 1, 5]) == [(3, 3), (1, 3), (4, 4), (1, 4), (5, 5)]\nassert running_max_trace([]) == []\nassert running_max_trace([7]) == [(7, 7)]\nassert running_max_trace([-5, -2, -9]) == [(-5, -5), (-2, -2), (-9, -2)]\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks a mixed sequence, the empty list, a single element and a sequence of negative values.",
+      "zh": "检查混合序列、空列表、单个元素，以及全为负数的序列。"
+    }
+  },
+  {
+    "id": "L14-039",
+    "chapter": "lecture14",
+    "topic": "algorithm-basics",
+    "topicLabel": {
+      "en": "Algorithm basics",
+      "zh": "算法基础"
+    },
+    "difficulty": 1,
+    "type": "code",
+    "title": {
+      "en": "Pseudocode to Python",
+      "zh": "伪代码翻译成代码"
+    },
+    "prompt": {
+      "en": "Translate this pseudo code from the lecture into Python:\n\n```\nFUNCTION count_above(values, limit)\n    SET count TO 0\n    FOR EACH v IN values\n        IF v > limit THEN\n            SET count TO count + 1\n    RETURN count\n```\n\nWrite count_above(values, limit) returning how many values are strictly greater than limit.",
+      "zh": "把讲义中的这段伪代码翻译成 Python：\n\n```\nFUNCTION count_above(values, limit)\n    SET count TO 0\n    FOR EACH v IN values\n        IF v > limit THEN\n            SET count TO count + 1\n    RETURN count\n```\n\n编写 count_above(values, limit)，返回严格大于 limit 的值的个数。"
+    },
+    "explanation": {
+      "en": "Pseudo code separates the logic from Python syntax: one counter, a loop over the values and one strict comparison. The strict comparison matters, because a value equal to limit must not be counted. Returning 0 for an empty list comes out naturally from a loop that never runs, which is why tracing the pseudo code first makes the translation short.",
+      "zh": "伪代码把逻辑和 Python 语法分开：一个计数器、一个遍历数值的循环、一个严格比较。严格比较很重要，因为等于 limit 的值不能被计入。空列表返回 0 是自然的，因为循环一次都不执行；这也说明先手算追踪伪代码能让翻译变得很短。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 3",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def count_above(values, limit):\n    # Write your code here\n    pass\n",
+    "solution": "def count_above(values, limit):\n    count = 0\n    for v in values:\n        if v > limit:\n            count = count + 1\n    return count\n",
+    "tests": "assert count_above([1, 5, 7], 4) == 2\nassert count_above([], 0) == 0\nassert count_above([1, 2, 3], 5) == 0\nassert count_above([4], 4) == 0\nassert count_above([5], 4) == 1\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a mixed list, the empty list, all values too small, the equality boundary and a single value just above the limit.",
+      "zh": "覆盖混合列表、空列表、所有值都太小、恰好相等，以及只比 limit 大一点的情况。"
+    }
+  },
+  {
+    "id": "L14-040",
+    "chapter": "lecture14",
+    "topic": "binary-search",
+    "topicLabel": {
+      "en": "Binary search",
+      "zh": "二分查找"
+    },
+    "difficulty": 2,
+    "type": "code",
+    "title": {
+      "en": "Counting halving guesses",
+      "zh": "数折半猜测次数"
+    },
+    "prompt": {
+      "en": "Write count_guesses(secret, low=1, high=1000) that returns how many guesses the halving strategy needs to find secret in the inclusive range low to high. Guess the middle with (low + high) // 2; if the guess is too small continue in the upper half, if it is too large continue in the lower half. You may assume low <= secret <= high.",
+      "zh": "编写 count_guesses(secret, low=1, high=1000)，返回在闭区间 low 到 high 中用折半策略找到 secret 所需的猜测次数。用 (low + high) // 2 猜中点；猜小了就到上半部分继续，猜大了就到下半部分继续。可以假定 low <= secret <= high。"
+    },
+    "explanation": {
+      "en": "The loop keeps low and high as the bounds of the still possible range and shrinks that range by half after each answer, so the number of passes is the number of guesses. The boundary cases are the first guess being correct, which takes one guess, and a secret near an end of the range, which takes the maximum number of guesses. The bound update adding or subtracting one matters, because keeping the old end can repeat a guess forever.",
+      "zh": "循环用 low 和 high 维护仍然可能的范围，每次回答之后范围大约缩小一半，所以循环执行的次数就是猜测次数。边界情况有两种：第一次就猜中，只需要一次；秘密数字靠近范围端点，则需要最多的次数。更新边界时的加一或减一很关键，因为保留旧的端点可能会让同一次猜测不断重复。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def count_guesses(secret, low=1, high=1000):\n    # Write your code here\n    pass\n",
+    "solution": "def count_guesses(secret, low=1, high=1000):\n    guesses = 0\n    while low <= high:\n        guesses += 1\n        guess = (low + high) // 2\n        if guess == secret:\n            return guesses\n        elif guess < secret:\n            low = guess + 1\n        else:\n            high = guess - 1\n    return guesses\n",
+    "tests": "assert count_guesses(500) == 1\nassert count_guesses(700) == 9\nassert count_guesses(1) == 9\nassert count_guesses(2) == 10\nassert count_guesses(1000) == 10\nassert all(count_guesses(s) <= 10 for s in range(1, 1001))\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks the first-guess hit, two secrets on the left edge, the right edge, and that no secret needs more than ten guesses.",
+      "zh": "检查第一次就命中、左端的两个秘密数字、右端，以及没有任何秘密数字需要超过十次猜测。"
+    }
+  },
+  {
+    "id": "L14-041",
+    "chapter": "lecture14",
+    "topic": "binary-search",
+    "topicLabel": {
+      "en": "Binary search",
+      "zh": "二分查找"
+    },
+    "difficulty": 2,
+    "type": "code",
+    "title": {
+      "en": "Binary search index",
+      "zh": "二分查找下标"
+    },
+    "prompt": {
+      "en": "Binary search uses the fact that the values are sorted. Write binary_search(sorted_values, target) that returns the index of target in the sorted list, or -1 if target is not present. Use the halving strategy: compare the middle element and continue in the half where the target can still be.",
+      "zh": "二分查找利用了数据有序这一点。编写 binary_search(sorted_values, target)，返回 target 在有序列表中的下标；如果不存在则返回 -1。使用折半策略：比较中间元素，然后到目标可能存在的另一半继续查找。"
+    },
+    "explanation": {
+      "en": "The function keeps two indices and examines the middle of the current window, discarding the half that cannot contain the target. Updating low to mid + 1 and high to mid - 1 removes the examined middle, so the window strictly shrinks and the loop must end. The empty list and a missing value both return -1, which is the boundary behaviour the tests pin down.",
+      "zh": "函数维护两个下标，每次检查当前窗口的中间元素，并丢掉不可能包含目标的那一半。把 low 更新为 mid + 1、high 更新为 mid - 1，就把检查过的中点排除掉，窗口严格缩小，循环一定会结束。空列表和找不到目标都返回 -1，测试把这些边界行为固定下来。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 9",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def binary_search(sorted_values, target):\n    # Write your code here\n    pass\n",
+    "solution": "def binary_search(sorted_values, target):\n    low = 0\n    high = len(sorted_values) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if sorted_values[mid] == target:\n            return mid\n        elif sorted_values[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1\n",
+    "tests": "assert binary_search([], 1) == -1\nassert binary_search([1], 1) == 0\nassert binary_search([1, 3, 5, 7, 9], 5) == 2\nassert binary_search([1, 3, 5, 7, 9], 1) == 0\nassert binary_search([1, 3, 5, 7, 9], 9) == 4\nassert binary_search([1, 3, 5, 7, 9], 4) == -1\nassert binary_search(list(range(1000)), 999) == 999\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the empty list, a single element, the middle, both ends, a missing value and a long list.",
+      "zh": "覆盖空列表、单个元素、中间位置、两端、不存在的值，以及一个长列表。"
+    }
+  },
+  {
+    "id": "L14-042",
+    "chapter": "lecture14",
+    "topic": "prime-optimization",
+    "topicLabel": {
+      "en": "Prime test optimization",
+      "zh": "素数测试优化"
+    },
+    "difficulty": 2,
+    "type": "code",
+    "title": {
+      "en": "Primes up to a limit",
+      "zh": "列出范围内的素数"
+    },
+    "prompt": {
+      "en": "Write primes_up_to(limit) that returns the list of all prime numbers from 2 up to and including limit, in ascending order. Use the optimized prime test from the lecture: stop when d * d > n and, after checking 2, only test odd divisors.",
+      "zh": "编写 primes_up_to(limit)，返回从 2 到 limit（含 limit）之间的所有素数，按升序排列。使用讲义中的优化素数测试：当 d * d > n 时停止，检查完 2 之后只测试奇数除数。"
+    },
+    "explanation": {
+      "en": "The function combines the optimized prime test with a loop over the candidates, which is the step-by-step version from the lecture collapsed into one helper. Stopping at d * d > n and skipping even divisors keeps the number of checks small; the special handling of 2 is required because 2 is the only even prime. A limit below 2 gives the empty list, which is the boundary case.",
+      "zh": "这个函数把优化后的素数测试和遍历候选数结合起来，相当于把讲义中一步步推导的版本收进一个辅助函数。在 d * d > n 时停止并跳过偶数除数，可以显著减少检查次数；2 需要单独处理，因为它是唯一的偶素数。limit 小于 2 时返回空列表，这是边界情况。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 14",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def primes_up_to(limit):\n    # Write your code here\n    pass\n",
+    "solution": "def primes_up_to(limit):\n    def is_prime(n):\n        if n < 2:\n            return False\n        if n % 2 == 0:\n            return n == 2\n        d = 3\n        while d * d <= n:\n            if n % d == 0:\n                return False\n            d += 2\n        return True\n\n    return [n for n in range(2, limit + 1) if is_prime(n)]\n",
+    "tests": "assert primes_up_to(1) == []\nassert primes_up_to(2) == [2]\nassert primes_up_to(10) == [2, 3, 5, 7]\nassert primes_up_to(30) == [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]\nassert len(primes_up_to(100)) == 25\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks limits below 2, exactly 2, the first ten primes, the lecture list up to 30 and the count up to 100.",
+      "zh": "检查小于 2 的 limit、恰好为 2、前十个素数、到 30 的讲义列表，以及到 100 的素数个数。"
+    }
+  },
+  {
+    "id": "L14-043",
+    "chapter": "lecture14",
+    "topic": "prime-optimization",
+    "topicLabel": {
+      "en": "Prime test optimization",
+      "zh": "素数测试优化"
+    },
+    "difficulty": 1,
+    "type": "code",
+    "title": {
+      "en": "Naive divisor checks",
+      "zh": "朴素除数检查次数"
+    },
+    "prompt": {
+      "en": "The naive prime test tries d = 2, 3, ..., n - 1 and returns at the first divisor. Write count_divisor_checks(n) that returns how many remainder checks (n % d) the test performs for n. If n < 2 the function returns immediately, so the result is 0.",
+      "zh": "朴素素数测试从 d = 2, 3, ..., n - 1 依次尝试，遇到第一个因数就返回。编写 count_divisor_checks(n)，返回该测试对 n 执行了多少次取余检查（n % d）。若 n < 2，函数会立即返回，所以结果是 0。"
+    },
+    "explanation": {
+      "en": "Counting the checks makes the difference between the versions visible: a prime n needs n - 2 checks in the naive version, while a composite stops early at its smallest factor. For n = 9 the checks are d = 2 and d = 3, so the answer is 2, and for n = 7 the loop tries 2, 3, 4, 5 and 6 before returning True. This step count is the timing-free measurement behind O(n).",
+      "zh": "数清检查次数能把各版本的差别显示出来：在朴素版本里，素数 n 需要 n - 2 次检查，而合数会在最小的因数处提前停止。对 n = 9，检查的是 d = 2 和 d = 3，所以答案是 2；对 n = 7，循环会依次尝试 2、3、4、5、6 才返回 True。这个步数正是不依赖计时的、支撑 O(n) 的度量。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 12",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def count_divisor_checks(n):\n    # Write your code here\n    pass\n",
+    "solution": "def count_divisor_checks(n):\n    if n < 2:\n        return 0\n    checks = 0\n    for d in range(2, n):\n        checks += 1\n        if n % d == 0:\n            return checks\n    return checks\n",
+    "tests": "assert count_divisor_checks(1) == 0\nassert count_divisor_checks(2) == 0\nassert count_divisor_checks(4) == 1\nassert count_divisor_checks(7) == 5\nassert count_divisor_checks(9) == 2\nassert count_divisor_checks(97) == 95\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers n below 2, the empty range for 2, an even composite, a prime and a composite with a small factor.",
+      "zh": "覆盖小于 2 的 n、2 对应的空范围、偶合数、素数，以及有小因数的合数。"
+    }
+  },
+  {
+    "id": "L14-044",
+    "chapter": "lecture14",
+    "topic": "prime-optimization",
+    "topicLabel": {
+      "en": "Prime test optimization",
+      "zh": "素数测试优化"
+    },
+    "difficulty": 3,
+    "type": "code",
+    "title": {
+      "en": "First prime above",
+      "zh": "找出更大的下一个素数"
+    },
+    "prompt": {
+      "en": "Write first_prime_above(limit) that returns the smallest prime number strictly greater than limit. Use the optimized prime test that stops at the square root.",
+      "zh": "编写 first_prime_above(limit)，返回严格大于 limit 的最小素数。使用停在平方根处的优化素数测试。"
+    },
+    "explanation": {
+      "en": "The function combines two ideas from the lecture: a correct prime test and a search that starts at limit + 1 and moves upward until the test succeeds. Using the square-root stopping point keeps the repeated tests cheap, and the strict inequality matters when limit itself is prime, since 97 must lead to 101 rather than 97. Negative limits still return 2, because 2 is the smallest prime.",
+      "zh": "这个函数结合了讲义中的两个想法：正确的素数测试，以及从 limit + 1 开始逐个往上试直到成功的搜索。用平方根作为停止点可以让反复测试保持便宜；当 limit 本身是素数时，严格大于很关键，例如 97 的答案必须是 101 而不是 97。limit 为负数时仍返回 2，因为 2 是最小的素数。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 14",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def first_prime_above(limit):\n    # Write your code here\n    pass\n",
+    "solution": "def first_prime_above(limit):\n    def is_prime(n):\n        if n < 2:\n            return False\n        d = 2\n        while d * d <= n:\n            if n % d == 0:\n                return False\n            d += 1\n        return True\n\n    candidate = limit + 1\n    while not is_prime(candidate):\n        candidate += 1\n    return candidate\n",
+    "tests": "assert first_prime_above(-5) == 2\nassert first_prime_above(1) == 2\nassert first_prime_above(2) == 3\nassert first_prime_above(10) == 11\nassert first_prime_above(97) == 101\nassert first_prime_above(1000) == 1009\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks negative and tiny limits, a limit that is itself prime, and a stretch of composite numbers after 1000.",
+      "zh": "检查负数与很小的 limit、limit 本身就是素数的情况，以及 1000 之后一段连续合数。"
+    }
+  },
+  {
+    "id": "L14-045",
+    "chapter": "lecture14",
+    "topic": "recursion",
+    "topicLabel": {
+      "en": "Recursion",
+      "zh": "递归"
+    },
+    "difficulty": 1,
+    "type": "code",
+    "title": {
+      "en": "Recursive factorial",
+      "zh": "递归求阶乘"
+    },
+    "prompt": {
+      "en": "The lecture defines factorial recursively. Write factorial(n) that returns n! using recursion and the base case factorial(0) = 1. You may assume n is a non-negative integer.",
+      "zh": "讲义用递归定义阶乘。编写 factorial(n)，用递归和基本情况 factorial(0) = 1 返回 n!。可假定 n 是非负整数。"
+    },
+    "explanation": {
+      "en": "The recursive case n * factorial(n - 1) reduces the problem until the base case 0 returns 1, after which the multiplications unwind. The base case must be 0 rather than 1, because factorial(0) is defined as 1 and that value is needed for the product to be correct. This is the smallest example of a function that calls itself.",
+      "zh": "递归情况 n * factorial(n - 1) 不断把问题缩小，直到基本情况 0 返回 1，然后乘法逐层展开。基本情况必须是 0 而不是 1，因为 factorial(0) 定义为 1，乘积需要这个值才正确。这是函数调用自身的最小例子。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 22",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def factorial(n):\n    # Write your code here\n    pass\n",
+    "solution": "def factorial(n):\n    if n == 0:\n        return 1\n    return n * factorial(n - 1)\n",
+    "tests": "assert factorial(0) == 1\nassert factorial(1) == 1\nassert factorial(3) == 6\nassert factorial(5) == 120\nassert factorial(10) == 3628800\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the base case 0, the base case reached from 1, and three values that check the recursion.",
+      "zh": "覆盖基本情况 0、从 1 走到基本情况，以及三个检验递归的取值。"
+    }
+  },
+  {
+    "id": "L14-046",
+    "chapter": "lecture14",
+    "topic": "recursion",
+    "topicLabel": {
+      "en": "Recursion",
+      "zh": "递归"
+    },
+    "difficulty": 1,
+    "type": "code",
+    "title": {
+      "en": "Recursive list sum",
+      "zh": "递归求列表和"
+    },
+    "prompt": {
+      "en": "Write recursive_sum(values) that returns the sum of the numbers in the list using recursion. Do not use the built-in sum() and do not use a loop. For an empty list return 0.",
+      "zh": "编写 recursive_sum(values)，用递归返回列表中所有数字的和。不得使用内置的 sum()，也不得使用循环。空列表返回 0。"
+    },
+    "explanation": {
+      "en": "The list is reduced by adding the first element to the recursive sum of the rest, so the recursion follows the structure of the list. The base case is the empty list, which sums to 0; without it the recursion would never stop. This mirrors the factorial pattern, where each call handles one piece and delegates the smaller remainder.",
+      "zh": "把第一个元素与“其余部分的递归和”相加，就让递归沿着列表结构推进。基本情况是空列表，其和为 0；没有它递归永远不会停止。这与阶乘的模式相同：每次调用处理一个片段，把更小的剩余部分交给下一次调用。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 21",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def recursive_sum(values):\n    # Write your code here\n    pass\n",
+    "solution": "def recursive_sum(values):\n    if not values:\n        return 0\n    return values[0] + recursive_sum(values[1:])\n",
+    "tests": "assert recursive_sum([]) == 0\nassert recursive_sum([5]) == 5\nassert recursive_sum([1, 2, 3, 4]) == 10\nassert recursive_sum([-2, 2, 7]) == 7\nassert recursive_sum([0, 0, 0]) == 0\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the empty list, a single element, an ascending run, numbers that cancel out and zeros.",
+      "zh": "覆盖空列表、单个元素、递增序列、相互抵消的数，以及全零。"
+    }
+  },
+  {
+    "id": "L14-047",
+    "chapter": "lecture14",
+    "topic": "recursion",
+    "topicLabel": {
+      "en": "Recursion",
+      "zh": "递归"
+    },
+    "difficulty": 3,
+    "type": "code",
+    "title": {
+      "en": "Recursive guessing count",
+      "zh": "递归版猜数字次数"
+    },
+    "prompt": {
+      "en": "The lecture describes the halving strategy recursively. Write recursive_guesses(secret, low=1, high=1000, guesses=1) that returns the number of guesses needed to find secret. Guess the middle of the range; if the guess is too small, recurse into the upper half, otherwise recurse into the lower half. The base case is the correct guess.",
+      "zh": "讲义用递归描述了折半策略。编写 recursive_guesses(secret, low=1, high=1000, guesses=1)，返回找到 secret 所需的猜测次数。猜范围的中点；如果猜小了就递归到上半部分，否则递归到下半部分。基本情况是猜中。"
+    },
+    "explanation": {
+      "en": "The function is the recursive form of the guessing game: each call handles one guess and passes the reduced range and the incremented count to the next call. The recursive case must move the bound past the guess (guess + 1 or guess - 1), otherwise the same middle can be guessed twice and the recursion never shrinks the range. The answers must match the iterative version exactly, including the ten-guess bound for one thousand values.",
+      "zh": "这个函数是猜数字游戏的递归写法：每次调用处理一次猜测，并把缩小后的范围和加一后的次数传给下一次调用。递归情况必须把边界移过这次猜测（guess + 1 或 guess - 1），否则同一个中点可能被猜两次，范围永不缩小。结果必须与迭代版本完全一致，包括一千个值最多十次猜测的界。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 24",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def recursive_guesses(secret, low=1, high=1000, guesses=1):\n    # Write your code here\n    pass\n",
+    "solution": "def recursive_guesses(secret, low=1, high=1000, guesses=1):\n    guess = (low + high) // 2\n    if guess == secret:\n        return guesses\n    elif guess < secret:\n        return recursive_guesses(secret, guess + 1, high, guesses + 1)\n    else:\n        return recursive_guesses(secret, low, guess - 1, guesses + 1)\n",
+    "tests": "assert recursive_guesses(500) == 1\nassert recursive_guesses(700) == 9\nassert recursive_guesses(1) == 9\nassert recursive_guesses(1000) == 10\nassert all(recursive_guesses(s) <= 10 for s in range(1, 1001))\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks the first-guess hit, three edge or deep secrets, and the ten-guess bound for every secret from 1 to 1000.",
+      "zh": "检查第一次就命中、三个边界或较深的秘密数字，以及 1 到 1000 每个秘密数字都不超过十次的界。"
+    }
+  },
+  {
+    "id": "L14-048",
+    "chapter": "lecture14",
+    "topic": "divide-conquer",
+    "topicLabel": {
+      "en": "Divide and conquer",
+      "zh": "分治"
+    },
+    "difficulty": 2,
+    "type": "code",
+    "title": {
+      "en": "Merge two sorted lists",
+      "zh": "合并两个有序列表"
+    },
+    "prompt": {
+      "en": "Divide and conquer has three stages: split, solve recursively and combine. For two already sorted lists the combine stage is a merge. Write merge_sorted(left, right) that returns one sorted list containing all elements of left and right, keeping duplicates.",
+      "zh": "分治有三个阶段：拆分、递归求解、合并。对于两个已经排好序的列表，合并阶段就是归并。编写 merge_sorted(left, right)，返回一个包含 left 和 right 所有元素的升序列表，重复元素要保留。"
+    },
+    "explanation": {
+      "en": "The merge walks both sorted lists with two indices and always takes the smaller front element, which produces the combined sorted list in one pass. This is the combine step of divide and conquer: the recursive splitting is already done, so the remaining job is to join the solved parts without sorting everything again. Either side being empty is a boundary case that must still produce a correct result.",
+      "zh": "归并用两个下标同时遍历两个有序列表，每次取较小的队首元素，一遍就能得到合并后的有序列表。这正是分治的合并阶段：拆分已经由递归完成，剩下的工作是把已解好的部分接起来，而不是重新排序。任意一边为空都是边界情况，仍必须得到正确结果。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 27",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def merge_sorted(left, right):\n    # Write your code here\n    pass\n",
+    "solution": "def merge_sorted(left, right):\n    result = []\n    i = 0\n    j = 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]:\n            result.append(left[i])\n            i += 1\n        else:\n            result.append(right[j])\n            j += 1\n    result.extend(left[i:])\n    result.extend(right[j:])\n    return result\n",
+    "tests": "assert merge_sorted([], []) == []\nassert merge_sorted([], [1, 2]) == [1, 2]\nassert merge_sorted([1, 2], []) == [1, 2]\nassert merge_sorted([1, 3, 5], [2, 4, 6]) == [1, 2, 3, 4, 5, 6]\nassert merge_sorted([1, 2, 2], [2, 3]) == [1, 2, 2, 2, 3]\nassert merge_sorted([5], [1]) == [1, 5]\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers both empty lists, one empty side, interleaved values, duplicates and the reversed single-element case.",
+      "zh": "覆盖两个空列表、一边为空、交错取值、重复元素，以及单个元素且顺序相反的情况。"
+    }
+  },
+  {
+    "id": "L14-049",
+    "chapter": "lecture14",
+    "topic": "divide-conquer",
+    "topicLabel": {
+      "en": "Divide and conquer",
+      "zh": "分治"
+    },
+    "difficulty": 3,
+    "type": "code",
+    "title": {
+      "en": "Divide and conquer maximum",
+      "zh": "分治求最大值"
+    },
+    "prompt": {
+      "en": "Write divide_conquer_max(values) that returns the largest element of a non-empty list using divide and conquer: split the list into two halves, find the maximum of each half recursively and return the larger result. Raise ValueError when values is empty.",
+      "zh": "编写 divide_conquer_max(values)，用分治返回非空列表中的最大元素：把列表拆成两半，分别递归求最大值，再返回较大的那个。values 为空时抛出 ValueError。"
+    },
+    "explanation": {
+      "en": "The base case is a list with one element, whose maximum is that element; larger lists are split in half and the answers are combined with a comparison. Splitting by the middle keeps the recursion balanced, so the depth is logarithmic and the total work is linear. Negative numbers are a useful check, because starting the best value at 0 would give a wrong answer here.",
+      "zh": "基本情况是只有一个元素的列表，它的最大值就是该元素；更长的列表被分成两半，再用一次比较把两个答案合并。按中点拆分能让递归保持平衡，因此深度是对数级，总工作量是线性的。用负数检查很合适，因为把最佳值初始化为 0 会得到错误结果。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 25",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def divide_conquer_max(values):\n    # Write your code here\n    pass\n",
+    "solution": "def divide_conquer_max(values):\n    if not values:\n        raise ValueError(\"values must not be empty\")\n    if len(values) == 1:\n        return values[0]\n    middle = len(values) // 2\n    left_max = divide_conquer_max(values[:middle])\n    right_max = divide_conquer_max(values[middle:])\n    return left_max if left_max >= right_max else right_max\n",
+    "tests": "assert divide_conquer_max([3]) == 3\nassert divide_conquer_max([2, 7, 1, 8, 2]) == 8\nassert divide_conquer_max([-5, -2, -9]) == -2\nassert divide_conquer_max([4, 4, 2, 4]) == 4\ntry:\n    divide_conquer_max([])\nexcept ValueError:\n    pass\nelse:\n    assert False, \"expected ValueError for an empty list\"\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a single element, a mixed list, all negatives, duplicates, and the empty-list error case.",
+      "zh": "覆盖单个元素、混合列表、全负数、重复元素，以及空列表的错误情况。"
+    }
+  },
+  {
+    "id": "L14-050",
+    "chapter": "lecture14",
+    "topic": "strategies",
+    "topicLabel": {
+      "en": "Design strategies",
+      "zh": "算法设计策略"
+    },
+    "difficulty": 1,
+    "type": "code",
+    "title": {
+      "en": "Counting brute force pairs",
+      "zh": "数暴力法的数对"
+    },
+    "prompt": {
+      "en": "The brute force strategy for the stock trade examines every pair of days. Write count_pairs(n) that returns how many unordered pairs can be formed from n items, so that the brute force count can be compared with the formula n * (n - 1) // 2. Return 0 for n < 2.",
+      "zh": "股票交易的暴力法会检查每一个日期对。编写 count_pairs(n)，返回从 n 个元素中能组成多少个无序对，以便把暴力法的次数与公式 n * (n - 1) // 2 对照。n < 2 时返回 0。"
+    },
+    "explanation": {
+      "en": "Brute force over all pairs has to touch every unordered pair once, and their number is n * (n - 1) // 2, which is the count behind the O(n^2) row of the lecture table. Returning 0 for n = 0 and n = 1 matches the fact that no pair exists then. The division by 2 is there because the pair (a, b) is the same pair as (b, a).",
+      "zh": "两两暴力法必须把每个无序对恰好处理一次，其数量是 n * (n - 1) // 2，正是讲义表格 O(n^2) 那一行背后的计数。n = 0 和 n = 1 时返回 0，因为那时不存在任何数对。除以 2 是因为 (a, b) 与 (b, a) 是同一个数对。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 27",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def count_pairs(n):\n    # Write your code here\n    pass\n",
+    "solution": "def count_pairs(n):\n    if n < 2:\n        return 0\n    return n * (n - 1) // 2\n",
+    "tests": "assert count_pairs(0) == 0\nassert count_pairs(1) == 0\nassert count_pairs(2) == 1\nassert count_pairs(3) == 3\nassert count_pairs(4) == 6\nassert count_pairs(10) == 45\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers zero and one item, small inputs whose pair count can be checked by hand, and a larger value.",
+      "zh": "覆盖 0 个和 1 个元素、可以手算数对的小规模输入，以及一个更大的取值。"
+    }
+  },
+  {
+    "id": "L14-051",
+    "chapter": "lecture14",
+    "topic": "strategies",
+    "topicLabel": {
+      "en": "Design strategies",
+      "zh": "算法设计策略"
+    },
+    "difficulty": 2,
+    "type": "code",
+    "title": {
+      "en": "Greedy change",
+      "zh": "贪心找零"
+    },
+    "prompt": {
+      "en": "The greedy strategy for giving change always takes the largest coin that still fits. Euro cent coins are 200, 100, 50, 20, 10, 5, 2 and 1. Write give_change_greedy(amount) that returns the list of coins used for amount cents, largest first. Return [] for amount 0.",
+      "zh": "找零的贪心策略总是取能放下的最大硬币。欧元硬币的面值（以分为单位）是 200、100、50、20、10、5、2、1。编写 give_change_greedy(amount)，返回为 amount 分找零所用的硬币列表，从大到小排列。amount 为 0 时返回 []。"
+    },
+    "explanation": {
+      "en": "The greedy loop walks the coin values from largest to smallest and takes each coin as often as it fits, which is the strategy the lecture describes for giving change. The returned list is ordered from the largest coin to the smallest, so it directly shows the greedy choices in order. Amount 0 is a valid boundary and needs no coins, while the 1-cent coin guarantees that every amount can be formed.",
+      "zh": "贪心循环从最大面值到最小面值依次尝试，每种硬币只要还放得下就尽量多取，这正是讲义描述的找零策略。返回列表从大到小排列，因此直接按顺序展示了贪心的选择。金额 0 是合法边界，不需要任何硬币；而 1 分硬币保证了任何金额都能凑出来。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 27",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def give_change_greedy(amount):\n    # Write your code here\n    pass\n",
+    "solution": "def give_change_greedy(amount):\n    coins = [200, 100, 50, 20, 10, 5, 2, 1]\n    result = []\n    for coin in coins:\n        while amount >= coin:\n            amount -= coin\n            result.append(coin)\n    return result\n",
+    "tests": "assert give_change_greedy(0) == []\nassert give_change_greedy(1) == [1]\nassert give_change_greedy(3) == [2, 1]\nassert give_change_greedy(5) == [5]\nassert give_change_greedy(30) == [20, 10]\nassert give_change_greedy(188) == [100, 50, 20, 10, 5, 2, 1]\nassert give_change_greedy(388) == [200, 100, 50, 20, 10, 5, 2, 1]\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers zero, one cent, a small combination, exact coins, a multi-coin amount and one that needs every denomination.",
+      "zh": "覆盖 0 分、1 分、小组合、恰好整币、多枚硬币的金额，以及用到全部面值的金额。"
+    }
+  },
+  {
+    "id": "L14-052",
+    "chapter": "lecture14",
+    "topic": "strategies",
+    "topicLabel": {
+      "en": "Design strategies",
+      "zh": "算法设计策略"
+    },
+    "difficulty": 2,
+    "type": "code",
+    "title": {
+      "en": "Best trade profit",
+      "zh": "最佳交易利润"
+    },
+    "prompt": {
+      "en": "The brute force example in the lecture examines all pairs of days for a stock trade. Write best_trade_profit(prices) that returns the best profit from buying on one day and selling on a later day, or 0 if no profit is possible. A list with no prices or a single price has profit 0.",
+      "zh": "讲义的暴力法示例检查股票交易中所有可能的日期对。编写 best_trade_profit(prices)，返回某天买入、之后的某天卖出的最大利润；如果无法获利则返回 0。空列表或只有一个价格时利润为 0。"
+    },
+    "explanation": {
+      "en": "The function examines a buy day and a sell day with the sell day after the buy day, which is the all-pairs brute force from the lecture, and keeps the largest difference found. Returning 0 when prices only fall means that no trade is made, which is better than a negative result. The pair loop also makes the quadratic cost visible: for n prices there are about n^2 / 2 buy and sell pairs.",
+      "zh": "函数检查一个买入日和一个卖出日，且卖出日在买入日之后，这就是讲义的两两暴力法，并保留找到的最大差价。当价格一直下跌时返回 0，表示不做交易，这比返回负数更合理。双重循环也让平方级代价变得直观：n 个价格大约有 n^2 / 2 个买卖日期对。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 27",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def best_trade_profit(prices):\n    # Write your code here\n    pass\n",
+    "solution": "def best_trade_profit(prices):\n    best = 0\n    for i in range(len(prices)):\n        for j in range(i + 1, len(prices)):\n            profit = prices[j] - prices[i]\n            if profit > best:\n                best = profit\n    return best\n",
+    "tests": "assert best_trade_profit([]) == 0\nassert best_trade_profit([1]) == 0\nassert best_trade_profit([7, 1, 5, 3, 6, 4]) == 5\nassert best_trade_profit([7, 6, 4, 3, 1]) == 0\nassert best_trade_profit([2, 4, 1, 7]) == 6\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the empty and single-price cases, a mixed price list, only falling prices and a later big rise.",
+      "zh": "覆盖空列表和单价格、混合价格、持续下跌，以及后面大幅上涨的情况。"
+    }
+  },
+  {
+    "id": "L14-053",
+    "chapter": "lecture14",
+    "topic": "efficiency",
+    "topicLabel": {
+      "en": "Efficiency",
+      "zh": "算法效率"
+    },
+    "difficulty": 1,
+    "type": "code",
+    "title": {
+      "en": "Measure running time",
+      "zh": "测量运行时间"
+    },
+    "prompt": {
+      "en": "The lecture uses time.perf_counter() to measure running times. Write measure(function, *arguments) that calls function(*arguments) once and returns the elapsed time in seconds as a float, measured with time.perf_counter(). Import time at the top of your solution.",
+      "zh": "讲义使用 time.perf_counter() 测量运行时间。编写 measure(function, *arguments)，调用 function(*arguments) 一次，并返回用 time.perf_counter() 测得的耗时秒数（float）。在解的开头 import time。"
+    },
+    "explanation": {
+      "en": "The helper takes one timestamp before the call and one after it, and the difference is the running time in seconds; perf_counter is a high-resolution clock suitable for short measurements. Passing the arguments through *arguments means the helper can time any function without knowing its signature. The helper returns the time instead of printing it, so the tests can check the type and compare measurements.",
+      "zh": "这个辅助函数在调用前取一次时间戳、调用后再取一次，差值就是以秒为单位的运行时间；perf_counter 是高精度时钟，适合测量短时间。用 *arguments 转发参数，使辅助函数不需要知道被测量函数的签名。函数返回时间而不是打印时间，这样测试才能检查类型并比较测量结果。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 18",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "import time\n\n\ndef measure(function, *arguments):\n    # Write your code here\n    pass\n",
+    "solution": "import time\n\n\ndef measure(function, *arguments):\n    start = time.perf_counter()\n    function(*arguments)\n    return time.perf_counter() - start\n",
+    "tests": "result = measure(lambda: None)\nassert isinstance(result, float)\nassert result >= 0\nassert measure(lambda x: x * 2, 21) >= 0\nassert measure(lambda a, b: a + b, 2, 3) >= 0\nassert isinstance(measure(lambda: [i * i for i in range(1000)]), float)\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Checks the returned type and non-negative time for a call without arguments, with one argument, with two arguments and for a slightly larger computation.",
+      "zh": "检查返回类型与非负耗时，覆盖无参数、一个参数、两个参数，以及稍大一些的计算。"
+    }
+  },
+  {
+    "id": "L14-054",
+    "chapter": "lecture14",
+    "topic": "efficiency",
+    "topicLabel": {
+      "en": "Efficiency",
+      "zh": "算法效率"
+    },
+    "difficulty": 2,
+    "type": "code",
+    "title": {
+      "en": "Common elements fast",
+      "zh": "高效求共同元素"
+    },
+    "prompt": {
+      "en": "The lecture experiment shows that membership in a set is much faster than in a list. Write common_elements(a, b) that returns the distinct values appearing in both lists, sorted in ascending order. Build a set from one of the inputs so that the membership checks are fast.",
+      "zh": "讲义实验表明，集合的成员判断比列表快得多。编写 common_elements(a, b)，返回同时出现在两个列表中的不同值，按升序排列。用其中一个输入构造集合，使成员判断变快。"
+    },
+    "explanation": {
+      "en": "Converting b to a set turns every membership check into an average O(1) hash lookup instead of an O(n) scan of a list, which is exactly the list-versus-set effect the lecture measures. A set also removes duplicates, so sorted over the set of shared values gives each shared value exactly once. Sorting the result at the end keeps the output deterministic, because the iteration order of a set is not guaranteed.",
+      "zh": "把 b 转成集合后，每次成员判断都变成平均 O(1) 的哈希查找，而不是列表的 O(n) 扫描，这正是讲义测量的列表与集合的差别。集合还能去重，所以对共同值组成的集合排序后，每个共同值恰好出现一次。最后排序让输出确定，因为集合的遍历顺序并不保证。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 30",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def common_elements(a, b):\n    # Write your code here\n    pass\n",
+    "solution": "def common_elements(a, b):\n    b_set = set(b)\n    return sorted({value for value in a if value in b_set})\n",
+    "tests": "assert common_elements([], [1, 2]) == []\nassert common_elements([1, 2, 3], [2, 3, 4]) == [2, 3]\nassert common_elements([3, 1, 2, 2], [2, 3]) == [2, 3]\nassert common_elements([1, 2, 3], [4, 5]) == []\nassert common_elements([5], [5]) == [5]\nassert common_elements([1, 1, 1], [1]) == [1]\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers an empty first list, partial overlap, unsorted and duplicated input, no overlap, and repeated values.",
+      "zh": "覆盖第一个列表为空、部分重叠、无序且有重复的输入、完全不重叠，以及重复值。"
+    }
+  },
+  {
+    "id": "L14-055",
+    "chapter": "lecture14",
+    "topic": "efficiency",
+    "topicLabel": {
+      "en": "Efficiency",
+      "zh": "算法效率"
+    },
+    "difficulty": 1,
+    "type": "code",
+    "title": {
+      "en": "List lookup steps",
+      "zh": "列表查找步数"
+    },
+    "prompt": {
+      "en": "When Python checks x in values for a list, it compares x with the elements one after another. Write count_lookup_steps(values, target) that returns how many comparisons a list membership check needs: the 1-based position if target is found, or len(values) if it is not there. Return 0 for an empty list.",
+      "zh": "当 Python 对列表执行 x in values 时，它会逐个比较元素。编写 count_lookup_steps(values, target)，返回列表成员判断所需的比较次数：找到时返回从 1 开始的位置，找不到时返回 len(values)。空列表返回 0。"
+    },
+    "explanation": {
+      "en": "The function simulates the linear scan that makes list membership O(n): in the best case the first element matches, and in the worst case every element is checked. This step count is the measurement the lecture contrasts with the flat cost of a set lookup. An empty list performs no comparisons, so the answer is 0.",
+      "zh": "这个函数模拟的是让列表成员判断成为 O(n) 的线性扫描：最好情况下第一个元素就匹配，最坏情况下要检查每一个元素。这个步数正是讲义拿来与集合查找的固定代价作对比的度量。空列表不进行任何比较，所以答案是 0。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 30",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def count_lookup_steps(values, target):\n    # Write your code here\n    pass\n",
+    "solution": "def count_lookup_steps(values, target):\n    for index in range(len(values)):\n        if values[index] == target:\n            return index + 1\n    return len(values)\n",
+    "tests": "assert count_lookup_steps([], 5) == 0\nassert count_lookup_steps([10, 20, 30], 10) == 1\nassert count_lookup_steps([10, 20, 30], 30) == 3\nassert count_lookup_steps([10, 20, 30], 99) == 3\nassert count_lookup_steps([1], 1) == 1\nassert count_lookup_steps(list(range(100)), 99) == 100\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the empty list, a match at the first and last position, a missing value and a long list.",
+      "zh": "覆盖空列表、第一个和最后一个位置命中、值不存在，以及一个长列表。"
+    }
+  },
+  {
+    "id": "L14-056",
+    "chapter": "lecture14",
+    "topic": "gcd-assignment",
+    "topicLabel": {
+      "en": "GCD assignment",
+      "zh": "最大公约数作业"
+    },
+    "difficulty": 1,
+    "type": "code",
+    "title": {
+      "en": "GCD by brute force",
+      "zh": "暴力求最大公约数"
+    },
+    "prompt": {
+      "en": "Write gcd_brute_force(a, b) exactly as in the lecture assignment: start with d = min(a, b) and count down; return the first d that divides both numbers. Assume a and b are positive integers.",
+      "zh": "按照讲义作业的要求编写 gcd_brute_force(a, b)：从 d = min(a, b) 开始向下递减，返回第一个能同时整除两个数的 d。假定 a 和 b 是正整数。"
+    },
+    "explanation": {
+      "en": "The brute force version starts at the largest possible candidate and walks downward, so the first divisor it meets is automatically the greatest common divisor. The loop may end at 1, because 1 always divides both numbers. Its cost is O(min(a, b)) in the worst case, which the lecture contrasts with the much faster Euclidean version.",
+      "zh": "暴力版本从最大的可能候选开始向下走，所以它遇到的第一个除数自然就是最大公约数。循环最远走到 1 即可，因为 1 总能整除任何数。它在最坏情况下的代价是 O(min(a, b))，讲义正是用这一点与快得多的欧几里得版本作对比。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 34",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def gcd_brute_force(a, b):\n    # Write your code here\n    pass\n",
+    "solution": "def gcd_brute_force(a, b):\n    d = min(a, b)\n    while d > 1:\n        if a % d == 0 and b % d == 0:\n            return d\n        d -= 1\n    return 1\n",
+    "tests": "assert gcd_brute_force(1071, 462) == 21\nassert gcd_brute_force(1200, 800) == 400\nassert gcd_brute_force(7, 7) == 7\nassert gcd_brute_force(1, 999) == 1\nassert gcd_brute_force(13, 17) == 1\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the lecture pair, the 1200 and 800 example, equal numbers, the smallest possible input and two primes.",
+      "zh": "覆盖讲义中的数对、1200 与 800 的例子、两数相等、最小输入，以及两个素数。"
+    }
+  },
+  {
+    "id": "L14-057",
+    "chapter": "lecture14",
+    "topic": "gcd-assignment",
+    "topicLabel": {
+      "en": "GCD assignment",
+      "zh": "最大公约数作业"
+    },
+    "difficulty": 1,
+    "type": "code",
+    "title": {
+      "en": "GCD by Euclid",
+      "zh": "欧几里得求gcd"
+    },
+    "prompt": {
+      "en": "Write gcd_euclid(a, b) using the Euclidean algorithm: while b is not 0, replace (a, b) with (b, a % b) and return a. Handle non-negative integers; gcd(0, 5) is 5 and gcd(5, 0) is 5.",
+      "zh": "用欧几里得算法编写 gcd_euclid(a, b)：当 b 不为 0 时，把 (a, b) 替换为 (b, a % b)，最后返回 a。要能处理非负整数；gcd(0, 5) 是 5，gcd(5, 0) 是 5。"
+    },
+    "explanation": {
+      "en": "The algorithm relies on gcd(a, b) = gcd(b, a % b): the remainder preserves every common divisor, so replacing the pair does not change the answer. The loop ends when the second number becomes 0, and the first number is then the greatest common divisor. It needs far fewer steps than the downward brute force version, which the lecture shows on 1071 and 462.",
+      "zh": "算法依据 gcd(a, b) = gcd(b, a % b)：余数保留了所有公因数，所以替换数对不会改变答案。当第二个数变为 0 时循环结束，此时第一个数就是最大公约数。它需要的步数远少于向下递减的暴力版本，讲义用 1071 和 462 展示了这一点。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 36",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def gcd_euclid(a, b):\n    # Write your code here\n    pass\n",
+    "solution": "def gcd_euclid(a, b):\n    while b != 0:\n        a, b = b, a % b\n    return a\n",
+    "tests": "assert gcd_euclid(1071, 462) == 21\nassert gcd_euclid(1200, 800) == 400\nassert gcd_euclid(17, 13) == 1\nassert gcd_euclid(5, 0) == 5\nassert gcd_euclid(0, 5) == 5\nassert gcd_euclid(100, 100) == 100\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the lecture trace, the 1200 and 800 example, coprime numbers, both zero-argument orders and equal numbers.",
+      "zh": "覆盖讲义追踪、1200 与 800、互素的数、两种零参数顺序，以及两数相等。"
+    }
+  },
+  {
+    "id": "L14-058",
+    "chapter": "lecture14",
+    "topic": "gcd-assignment",
+    "topicLabel": {
+      "en": "GCD assignment",
+      "zh": "最大公约数作业"
+    },
+    "difficulty": 2,
+    "type": "code",
+    "title": {
+      "en": "Euclid iteration count",
+      "zh": "欧几里得循环次数"
+    },
+    "prompt": {
+      "en": "Write gcd_euclid_steps(a, b) that returns how many times the while loop of Euclid runs for the pair (a, b), that is, how many remainder operations are performed. For gcd(1071, 462) the trace in the lecture has three rows before b becomes 0.",
+      "zh": "编写 gcd_euclid_steps(a, b)，返回欧几里得算法对 (a, b) 的 while 循环运行了多少次，也就是做了多少次取余运算。对 gcd(1071, 462)，讲义中的追踪在 b 变为 0 之前有三行。"
+    },
+    "explanation": {
+      "en": "Counting the loop passes turns the trace table into something a test can check: each pass replaces (a, b) by (b, a % b) and consumes one row of the table. The count is 0 when b is already 0, and one pass is enough when b divides a. This step count is what makes the difference between the Euclidean version and the O(min(a, b)) brute force version measurable.",
+      "zh": "数清循环次数，就把追踪表变成了测试可以检查的东西：每一轮把 (a, b) 换成 (b, a % b)，同时消耗表格中的一行。若 b 已经为 0，则次数为 0；若 b 能整除 a，则一次就够。这个步数让欧几里得版本与 O(min(a, b)) 的暴力版本之间的差别变得可度量。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 35",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def gcd_euclid_steps(a, b):\n    # Write your code here\n    pass\n",
+    "solution": "def gcd_euclid_steps(a, b):\n    steps = 0\n    while b != 0:\n        a, b = b, a % b\n        steps += 1\n    return steps\n",
+    "tests": "assert gcd_euclid_steps(1071, 462) == 3\nassert gcd_euclid_steps(1200, 800) == 2\nassert gcd_euclid_steps(17, 13) == 3\nassert gcd_euclid_steps(5, 0) == 0\nassert gcd_euclid_steps(100, 100) == 1\nassert gcd_euclid_steps(21, 6) == 2\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the lecture trace, the 1200 and 800 pair, coprime numbers, an already finished pair, equal numbers and a clean division.",
+      "zh": "覆盖讲义追踪、1200 与 800、互素数、已经结束的数对、两数相等，以及整除的情况。"
+    }
+  },
+  {
+    "id": "L14-059",
+    "chapter": "lecture14",
+    "topic": "gcd-assignment",
+    "topicLabel": {
+      "en": "GCD assignment",
+      "zh": "最大公约数作业"
+    },
+    "difficulty": 2,
+    "type": "code",
+    "title": {
+      "en": "LCM from the gcd",
+      "zh": "用gcd求最小公倍数"
+    },
+    "prompt": {
+      "en": "The gcd also helps to compute the least common multiple. Write lcm_from_gcd(a, b) that returns the smallest positive integer divisible by both a and b, using the relation a * b = gcd(a, b) * lcm(a, b). Assume a and b are positive integers.",
+      "zh": "最大公约数还能帮助计算最小公倍数。编写 lcm_from_gcd(a, b)，利用关系 a * b = gcd(a, b) * lcm(a, b)，返回同时能被 a 和 b 整除的最小正整数。假定 a 和 b 是正整数。"
+    },
+    "explanation": {
+      "en": "The relation a * b = gcd(a, b) * lcm(a, b) lets the function reuse the gcd instead of trying multiples one by one. Dividing before multiplying is a simple precaution against unnecessarily large intermediate values when a * b would be big. For a = 6 and b = 8 the gcd is 2, so the lcm is 48 / 2 = 24, which is much smaller than the product.",
+      "zh": "关系式 a * b = gcd(a, b) * lcm(a, b) 让函数可以复用 gcd，而不必逐个尝试倍数。先除后乘是一个简单的预防措施，避免 a * b 很大时产生不必要的大中间值。对 a = 6、b = 8，gcd 是 2，所以 lcm 是 48 / 2 = 24，比两数之积小得多。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 33",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "import math\n\n\ndef lcm_from_gcd(a, b):\n    # Write your code here\n    pass\n",
+    "solution": "import math\n\n\ndef lcm_from_gcd(a, b):\n    g = math.gcd(a, b)\n    return a // g * b\n",
+    "tests": "assert lcm_from_gcd(6, 8) == 24\nassert lcm_from_gcd(5, 7) == 35\nassert lcm_from_gcd(12, 12) == 12\nassert lcm_from_gcd(1, 7) == 7\nassert lcm_from_gcd(21, 6) == 42\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a shared factor, coprime numbers, equal numbers, the neutral element 1 and a pair where the larger number is not a multiple.",
+      "zh": "覆盖有公因数、互素、两数相等、中性元素 1，以及较大数不是另一个的倍数的情况。"
+    }
+  },
+  {
+    "id": "L14-060",
+    "chapter": "lecture14",
+    "topic": "gcd-assignment",
+    "topicLabel": {
+      "en": "GCD assignment",
+      "zh": "最大公约数作业"
+    },
+    "difficulty": 2,
+    "type": "code",
+    "title": {
+      "en": "Reduce a ratio",
+      "zh": "约分比例"
+    },
+    "prompt": {
+      "en": "The lecture notes that gcd(1200, 800) = 400 reduces the ratio 1200 : 800 to 3 : 2. Write reduce_ratio(a, b) that returns a tuple (numerator, denominator) of the ratio in lowest terms. Assume a and b are positive integers.",
+      "zh": "讲义指出 gcd(1200, 800) = 400 能把比例 1200 : 800 化成 3 : 2。编写 reduce_ratio(a, b)，返回最简形式的比例元组 (分子, 分母)。假定 a 和 b 是正整数。"
+    },
+    "explanation": {
+      "en": "Dividing both numbers by their greatest common divisor removes every common factor, which is exactly what reducing a ratio means. The Euclidean gcd finds that divisor quickly, and 1200 : 800 becomes 3 : 2 after dividing by 400. A pair of equal numbers reduces to (1, 1), and coprime numbers such as 13 and 17 stay unchanged.",
+      "zh": "把两个数同时除以它们的最大公约数，就能去掉所有公因数，这正是约分的含义。欧几里得算法能快速找到这个除数，1200 : 800 除以 400 后变成 3 : 2。两个相等的数会化成 (1, 1)，而 13 和 17 这样的互素数保持不变。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 33",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited lecture concepts; not an official exam question.",
+        "zh": "依据所标讲义知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "starter": "def reduce_ratio(a, b):\n    # Write your code here\n    pass\n",
+    "solution": "def reduce_ratio(a, b):\n    x, y = a, b\n    while y != 0:\n        x, y = y, x % y\n    return (a // x, b // x)\n",
+    "tests": "assert reduce_ratio(1200, 800) == (3, 2)\nassert reduce_ratio(1071, 462) == (51, 22)\nassert reduce_ratio(7, 7) == (1, 1)\nassert reduce_ratio(3, 9) == (1, 3)\nassert reduce_ratio(13, 17) == (13, 17)\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the lecture example, the 1071 and 462 trace pair, equal numbers, a multiple case and coprime numbers.",
+      "zh": "覆盖讲义例子、1071 与 462 的追踪数对、两数相等、倍数关系，以及互素数。"
+    }
+  }
+]

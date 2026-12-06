@@ -779,6 +779,66 @@ L13-057,13_Decomposition_Pattern_Recognition_filled.ipynb,综合应用,code,2,Le
 L13-058,13_Decomposition_Pattern_Recognition_filled.ipynb,综合应用,code,2,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 39,,adapted
 L13-059,13_Decomposition_Pattern_Recognition_filled.ipynb,综合应用,code,3,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 39,,adapted
 L13-060,13_Decomposition_Pattern_Recognition_filled.ipynb,综合应用,code,3,Lecture 13 · 13_Decomposition_Pattern_Recognition_filled.ipynb · cell 16,,adapted
+L14-001,14_Algorithm_Design_filled.ipynb,算法基础,mcq,1,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 2,,adapted
+L14-002,14_Algorithm_Design_filled.ipynb,算法基础,mcq,1,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 2,,adapted
+L14-003,14_Algorithm_Design_filled.ipynb,算法基础,mcq,1,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 3,,adapted
+L14-004,14_Algorithm_Design_filled.ipynb,算法基础,mcq,1,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 5,,adapted
+L14-005,14_Algorithm_Design_filled.ipynb,算法基础,mcq,2,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 6,,adapted
+L14-006,14_Algorithm_Design_filled.ipynb,算法基础,mcq,3,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 2,,adapted
+L14-007,14_Algorithm_Design_filled.ipynb,二分查找,mcq,1,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 9,,adapted
+L14-008,14_Algorithm_Design_filled.ipynb,二分查找,mcq,1,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 8,,adapted
+L14-009,14_Algorithm_Design_filled.ipynb,二分查找,mcq,1,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 9,,adapted
+L14-010,14_Algorithm_Design_filled.ipynb,二分查找,mcq,1,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 8,,adapted
+L14-011,14_Algorithm_Design_filled.ipynb,二分查找,mcq,2,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 8,,adapted
+L14-012,14_Algorithm_Design_filled.ipynb,二分查找,mcq,3,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 9,,adapted
+L14-013,14_Algorithm_Design_filled.ipynb,素数测试优化,mcq,1,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 10,,adapted
+L14-014,14_Algorithm_Design_filled.ipynb,素数测试优化,mcq,1,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 13,,adapted
+L14-015,14_Algorithm_Design_filled.ipynb,素数测试优化,mcq,1,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 19,,adapted
+L14-016,14_Algorithm_Design_filled.ipynb,素数测试优化,mcq,2,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 13,,adapted
+L14-017,14_Algorithm_Design_filled.ipynb,素数测试优化,mcq,3,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 16,,adapted
+L14-018,14_Algorithm_Design_filled.ipynb,递归,mcq,1,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 21,,adapted
+L14-019,14_Algorithm_Design_filled.ipynb,递归,mcq,1,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 22,,adapted
+L14-020,14_Algorithm_Design_filled.ipynb,递归,mcq,2,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 21,,adapted
+L14-021,14_Algorithm_Design_filled.ipynb,递归,mcq,3,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 22,,adapted
+L14-022,14_Algorithm_Design_filled.ipynb,分治,mcq,1,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 25,,adapted
+L14-023,14_Algorithm_Design_filled.ipynb,分治,mcq,2,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 25,,adapted
+L14-024,14_Algorithm_Design_filled.ipynb,分治,mcq,3,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 24,,adapted
+L14-025,14_Algorithm_Design_filled.ipynb,算法设计策略,mcq,1,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 27,,adapted
+L14-026,14_Algorithm_Design_filled.ipynb,算法设计策略,mcq,1,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 27,,adapted
+L14-027,14_Algorithm_Design_filled.ipynb,算法设计策略,mcq,2,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 27,,adapted
+L14-028,14_Algorithm_Design_filled.ipynb,算法设计策略,mcq,2,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 27,,adapted
+L14-029,14_Algorithm_Design_filled.ipynb,算法设计策略,mcq,3,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 27,,adapted
+L14-030,14_Algorithm_Design_filled.ipynb,算法效率,mcq,1,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 29,,adapted
+L14-031,14_Algorithm_Design_filled.ipynb,算法效率,mcq,1,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 30,,adapted
+L14-032,14_Algorithm_Design_filled.ipynb,算法效率,mcq,2,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 29,,adapted
+L14-033,14_Algorithm_Design_filled.ipynb,算法效率,mcq,2,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 19,,adapted
+L14-034,14_Algorithm_Design_filled.ipynb,算法效率,mcq,3,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 29,,adapted
+L14-035,14_Algorithm_Design_filled.ipynb,最大公约数作业,mcq,1,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 33,,adapted
+L14-036,14_Algorithm_Design_filled.ipynb,最大公约数作业,mcq,2,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 35,,adapted
+L14-037,14_Algorithm_Design_filled.ipynb,算法基础,code,1,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 4,,adapted
+L14-038,14_Algorithm_Design_filled.ipynb,算法基础,code,1,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 6,,adapted
+L14-039,14_Algorithm_Design_filled.ipynb,算法基础,code,1,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 3,,adapted
+L14-040,14_Algorithm_Design_filled.ipynb,二分查找,code,2,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 8,,adapted
+L14-041,14_Algorithm_Design_filled.ipynb,二分查找,code,2,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 9,,adapted
+L14-042,14_Algorithm_Design_filled.ipynb,素数测试优化,code,2,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 14,,adapted
+L14-043,14_Algorithm_Design_filled.ipynb,素数测试优化,code,1,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 12,,adapted
+L14-044,14_Algorithm_Design_filled.ipynb,素数测试优化,code,3,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 14,,adapted
+L14-045,14_Algorithm_Design_filled.ipynb,递归,code,1,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 22,,adapted
+L14-046,14_Algorithm_Design_filled.ipynb,递归,code,1,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 21,,adapted
+L14-047,14_Algorithm_Design_filled.ipynb,递归,code,3,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 24,,adapted
+L14-048,14_Algorithm_Design_filled.ipynb,分治,code,2,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 27,,adapted
+L14-049,14_Algorithm_Design_filled.ipynb,分治,code,3,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 25,,adapted
+L14-050,14_Algorithm_Design_filled.ipynb,算法设计策略,code,1,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 27,,adapted
+L14-051,14_Algorithm_Design_filled.ipynb,算法设计策略,code,2,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 27,,adapted
+L14-052,14_Algorithm_Design_filled.ipynb,算法设计策略,code,2,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 27,,adapted
+L14-053,14_Algorithm_Design_filled.ipynb,算法效率,code,1,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 18,,adapted
+L14-054,14_Algorithm_Design_filled.ipynb,算法效率,code,2,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 30,,adapted
+L14-055,14_Algorithm_Design_filled.ipynb,算法效率,code,1,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 30,,adapted
+L14-056,14_Algorithm_Design_filled.ipynb,最大公约数作业,code,1,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 34,,adapted
+L14-057,14_Algorithm_Design_filled.ipynb,最大公约数作业,code,1,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 36,,adapted
+L14-058,14_Algorithm_Design_filled.ipynb,最大公约数作业,code,2,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 35,,adapted
+L14-059,14_Algorithm_Design_filled.ipynb,最大公约数作业,code,2,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 33,,adapted
+L14-060,14_Algorithm_Design_filled.ipynb,最大公约数作业,code,2,Lecture 14 · 14_Algorithm_Design_filled.ipynb · cell 33,,adapted
 T1-001,Tutorial1_Solutions.ipynb,输入与类型转换,mcq,1,Tutorial1_Solutions.ipynb · Exercise 1 (cells 2–3); related: ubvu March 2026 Python Fundamentals challenges,https://github.com/ubvu/Python-Software-Carpentry/blob/main/Introductory/Code/2026/March/1_Python_Fundamentals_Challenges.ipynb,adapted
 T1-002,Tutorial1_Solutions.ipynb,输入与类型转换,mcq,1,Tutorial1_Solutions.ipynb · Exercise 1 (cells 2–3); related: ubvu March 2026 Python Fundamentals challenges,https://github.com/ubvu/Python-Software-Carpentry/blob/main/Introductory/Code/2026/March/1_Python_Fundamentals_Challenges.ipynb,adapted
 T1-003,Tutorial1_Solutions.ipynb,输入与类型转换,mcq,1,Tutorial1_Solutions.ipynb · Exercise 1 (cells 2–3); related: ubvu March 2026 Python Fundamentals challenges,https://github.com/ubvu/Python-Software-Carpentry/blob/main/Introductory/Code/2026/March/1_Python_Fundamentals_Challenges.ipynb,adapted
@@ -1079,3 +1139,63 @@ T5-057,Tutorial5_Solutions.ipynb,审计 LLM 代码,code,2,Tutorial 5 · Tutorial
 T5-058,Tutorial5_Solutions.ipynb,综合调试,code,3,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 7,,adapted
 T5-059,Tutorial5_Solutions.ipynb,综合调试,code,1,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 18,,adapted
 T5-060,Tutorial5_Solutions.ipynb,综合调试,code,1,Tutorial 5 · Tutorial5_Solutions.ipynb · cell 13,,adapted
+T6-001,Tutorial6_Solutions(1).ipynb,评论情感分析,mcq,1,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 3,,adapted
+T6-002,Tutorial6_Solutions(1).ipynb,评论情感分析,mcq,1,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 4,,adapted
+T6-003,Tutorial6_Solutions(1).ipynb,评论情感分析,mcq,1,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 6,,adapted
+T6-004,Tutorial6_Solutions(1).ipynb,评论情感分析,mcq,2,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 6,,adapted
+T6-005,Tutorial6_Solutions(1).ipynb,评论情感分析,mcq,2,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 6,,adapted
+T6-006,Tutorial6_Solutions(1).ipynb,评论情感分析,mcq,3,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 6,,adapted
+T6-007,Tutorial6_Solutions(1).ipynb,IBAN 校验,mcq,1,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 8,,adapted
+T6-008,Tutorial6_Solutions(1).ipynb,IBAN 校验,mcq,1,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 8,,adapted
+T6-009,Tutorial6_Solutions(1).ipynb,IBAN 校验,mcq,1,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 8,,adapted
+T6-010,Tutorial6_Solutions(1).ipynb,IBAN 校验,mcq,2,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 9,,adapted
+T6-011,Tutorial6_Solutions(1).ipynb,IBAN 校验,mcq,1,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 9,,adapted
+T6-012,Tutorial6_Solutions(1).ipynb,IBAN 校验,mcq,3,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 10,,adapted
+T6-013,Tutorial6_Solutions(1).ipynb,现金 5 分取整,mcq,1,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 14,,adapted
+T6-014,Tutorial6_Solutions(1).ipynb,现金 5 分取整,mcq,1,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 14,,adapted
+T6-015,Tutorial6_Solutions(1).ipynb,现金 5 分取整,mcq,2,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 13,,adapted
+T6-016,Tutorial6_Solutions(1).ipynb,现金 5 分取整,mcq,3,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 13,,adapted
+T6-017,Tutorial6_Solutions(1).ipynb,找零贪心,mcq,1,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 13,,adapted
+T6-018,Tutorial6_Solutions(1).ipynb,找零贪心,mcq,1,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 15,,adapted
+T6-019,Tutorial6_Solutions(1).ipynb,找零贪心,mcq,2,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 16,,adapted
+T6-020,Tutorial6_Solutions(1).ipynb,找零贪心,mcq,2,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 16,,adapted
+T6-021,Tutorial6_Solutions(1).ipynb,埃氏筛,mcq,1,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 18,,adapted
+T6-022,Tutorial6_Solutions(1).ipynb,埃氏筛,mcq,1,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 18,,adapted
+T6-023,Tutorial6_Solutions(1).ipynb,埃氏筛,mcq,1,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 18,,adapted
+T6-024,Tutorial6_Solutions(1).ipynb,埃氏筛,mcq,3,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 18,,adapted
+T6-025,Tutorial6_Solutions(1).ipynb,埃氏筛,mcq,2,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 19,,adapted
+T6-026,Tutorial6_Solutions(1).ipynb,unittest 单元测试,mcq,1,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 11,,adapted
+T6-027,Tutorial6_Solutions(1).ipynb,unittest 单元测试,mcq,1,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 11,,adapted
+T6-028,Tutorial6_Solutions(1).ipynb,unittest 单元测试,mcq,2,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 11,,adapted
+T6-029,Tutorial6_Solutions(1).ipynb,unittest 单元测试,mcq,2,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 11,,adapted
+T6-030,Tutorial6_Solutions(1).ipynb,综合练习,mcq,1,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 3,,adapted
+T6-031,Tutorial6_Solutions(1).ipynb,综合练习,mcq,1,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 6,,adapted
+T6-032,Tutorial6_Solutions(1).ipynb,综合练习,mcq,2,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 16,,adapted
+T6-033,Tutorial6_Solutions(1).ipynb,综合练习,mcq,2,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 6,,adapted
+T6-034,Tutorial6_Solutions(1).ipynb,综合练习,mcq,3,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 16,,adapted
+T6-035,Tutorial6_Solutions(1).ipynb,综合练习,mcq,2,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 8,,adapted
+T6-036,Tutorial6_Solutions(1).ipynb,综合练习,mcq,3,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 13,,adapted
+T6-037,Tutorial6_Solutions(1).ipynb,评论情感分析,code,1,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 6,,adapted
+T6-038,Tutorial6_Solutions(1).ipynb,评论情感分析,code,1,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 6,,adapted
+T6-039,Tutorial6_Solutions(1).ipynb,评论情感分析,code,2,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 6,,adapted
+T6-040,Tutorial6_Solutions(1).ipynb,评论情感分析,code,3,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 6,,adapted
+T6-041,Tutorial6_Solutions(1).ipynb,IBAN 校验,code,1,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 10,,adapted
+T6-042,Tutorial6_Solutions(1).ipynb,IBAN 校验,code,1,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 10,,adapted
+T6-043,Tutorial6_Solutions(1).ipynb,IBAN 校验,code,2,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 10,,adapted
+T6-044,Tutorial6_Solutions(1).ipynb,IBAN 校验,code,3,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 10,,adapted
+T6-045,Tutorial6_Solutions(1).ipynb,现金 5 分取整,code,1,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 14,,adapted
+T6-046,Tutorial6_Solutions(1).ipynb,现金 5 分取整,code,2,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 14,,adapted
+T6-047,Tutorial6_Solutions(1).ipynb,现金 5 分取整,code,1,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 14,,adapted
+T6-048,Tutorial6_Solutions(1).ipynb,找零贪心,code,1,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 15,,adapted
+T6-049,Tutorial6_Solutions(1).ipynb,找零贪心,code,2,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 16,,adapted
+T6-050,Tutorial6_Solutions(1).ipynb,找零贪心,code,2,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 15,,adapted
+T6-051,Tutorial6_Solutions(1).ipynb,埃氏筛,code,1,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 20,,adapted
+T6-052,Tutorial6_Solutions(1).ipynb,埃氏筛,code,1,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 20,,adapted
+T6-053,Tutorial6_Solutions(1).ipynb,埃氏筛,code,2,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 20,,adapted
+T6-054,Tutorial6_Solutions(1).ipynb,埃氏筛,code,2,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 20,,adapted
+T6-055,Tutorial6_Solutions(1).ipynb,unittest 单元测试,code,1,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 11,,adapted
+T6-056,Tutorial6_Solutions(1).ipynb,unittest 单元测试,code,2,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 11,,adapted
+T6-057,Tutorial6_Solutions(1).ipynb,unittest 单元测试,code,3,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 11,,adapted
+T6-058,Tutorial6_Solutions(1).ipynb,综合练习,code,1,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 6,,adapted
+T6-059,Tutorial6_Solutions(1).ipynb,综合练习,code,1,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 11,,adapted
+T6-060,Tutorial6_Solutions(1).ipynb,综合练习,code,3,Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 6,,adapted

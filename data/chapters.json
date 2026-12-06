@@ -184,6 +184,20 @@
       }
     },
     {
+      "id": "lecture14",
+      "code": "14",
+      "name": {
+        "en": "Algorithm Design",
+        "zh": "算法设计"
+      },
+      "file": "14_Algorithm_Design_filled.ipynb",
+      "icon": "book",
+      "description": {
+        "en": "From guessing games and primes to recursion and GCD: design, compare and improve algorithms.",
+        "zh": "从猜数字、素数优化到递归与 GCD，学习设计、比较和改进算法。"
+      }
+    },
+    {
       "id": "tutorial1",
       "code": "T1",
       "name": {
@@ -251,6 +265,20 @@
       "description": {
         "en": "Debug invoices, progressive tax, a shopping cart and bill splitting with unit tests.",
         "zh": "用单元测试调试发票、累进税、购物车与分账练习。"
+      }
+    },
+    {
+      "id": "tutorial6",
+      "code": "T6",
+      "name": {
+        "en": "Tutorial 6",
+        "zh": "综合练习六"
+      },
+      "file": "Tutorial6_Solutions(1).ipynb",
+      "icon": "book",
+      "description": {
+        "en": "Practise sentiment analysis, IBAN validation, cash rounding, greedy change and the sieve of Eratosthenes.",
+        "zh": "用情感分析、IBAN 校验、现金取整、贪心找零与埃氏筛综合练习算法设计。"
       }
     }
   ]

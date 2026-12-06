@@ -1,0 +1,2858 @@
+[
+  {
+    "id": "T6-001",
+    "chapter": "tutorial6",
+    "topic": "sentiment",
+    "topicLabel": {
+      "en": "Review sentiment",
+      "zh": "评论情感分析"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Score one review",
+      "zh": "单条评论打分"
+    },
+    "prompt": {
+      "en": "The Tutorial 6 shop uses these word sets:\n\n```python\npositive_words = {\"great\", \"excellent\", \"good\", \"comfortable\", \"fast\", \"love\", \"perfect\", \"recommend\"}\nnegative_words = {\"bad\", \"broken\", \"slow\", \"poor\", \"disappointed\", \"noisy\", \"expensive\", \"never\"}\n```\n\nWhat is the sentiment score of the review `\"Great sound, but the cable was broken after a month.\"`? The score is the number of positive words minus the number of negative words.",
+      "zh": "Tutorial 6 的网店使用下面两组情感词：\n\n```python\npositive_words = {\"great\", \"excellent\", \"good\", \"comfortable\", \"fast\", \"love\", \"perfect\", \"recommend\"}\nnegative_words = {\"bad\", \"broken\", \"slow\", \"poor\", \"disappointed\", \"noisy\", \"expensive\", \"never\"}\n```\n\n评论 `\"Great sound, but the cable was broken after a month.\"` 的情感分数是多少？分数等于正面词个数减去负面词个数。"
+    },
+    "explanation": {
+      "en": "The review contains one positive word (`great`) and one negative word (`broken`), so the score is 1 - 1 = 0. Words such as `sound`, `cable` and `month` appear in neither set and change nothing, and punctuation is removed before the words are compared. Reading `broken` as neutral or counting `but` as negative are the usual mistakes.",
+      "zh": "评论里有一个正面词 `great` 和一个负面词 `broken`，所以分数是 1 - 1 = 0。`sound`、`cable`、`month` 等词不在任何一组里，不影响分数；比较前还要去掉标点。常见错误是把 `broken` 当成中性词，或把 `but` 当成负面词。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 3",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "0",
+        "zh": "0"
+      },
+      {
+        "en": "1",
+        "zh": "1"
+      },
+      {
+        "en": "-1",
+        "zh": "-1"
+      },
+      {
+        "en": "2",
+        "zh": "2"
+      }
+    ],
+    "answer": 0,
+    "verification": "positive_words = {\"great\", \"excellent\", \"good\", \"comfortable\", \"fast\", \"love\", \"perfect\", \"recommend\"}\nnegative_words = {\"bad\", \"broken\", \"slow\", \"poor\", \"disappointed\", \"noisy\", \"expensive\", \"never\"}\n\n\ndef clean_words(text):\n    text = text.lower()\n    for character in \".,!?;:\":\n        text = text.replace(character, \"\")\n    return text.split()\n\n\ndef sentiment_score(text, positive=positive_words, negative=negative_words):\n    score = 0\n    for word in clean_words(text):\n        if word in positive:\n            score += 1\n        elif word in negative:\n            score -= 1\n    return score\n\n\ndef classify(score):\n    if score > 0:\n        return \"positive\"\n    if score < 0:\n        return \"negative\"\n    return \"neutral\"\n\n\nreviews = [\n    {\"product\": \"Headphones\", \"text\": \"Great sound and very comfortable. Excellent value!\"},\n    {\"product\": \"Headphones\", \"text\": \"Good sound, but the cable was broken after a month.\"},\n    {\"product\": \"Headphones\", \"text\": \"Disappointed. Noisy and too expensive.\"},\n    {\"product\": \"Speaker\", \"text\": \"I love this speaker! Perfect for parties.\"},\n    {\"product\": \"Speaker\", \"text\": \"Good quality, fast delivery. I recommend it.\"},\n    {\"product\": \"Charger\", \"text\": \"Slow charging and poor quality.\"},\n    {\"product\": \"Charger\", \"text\": \"Never buy this. Broken after one week!\"},\n    {\"product\": \"Charger\", \"text\": \"Good price, fast charging.\"},\n]\n\n\ndef average_score_per_product(data=reviews):\n    totals = {}\n    counts = {}\n    for review in data:\n        product = review[\"product\"]\n        totals[product] = totals.get(product, 0) + sentiment_score(review[\"text\"])\n        counts[product] = counts.get(product, 0) + 1\n    return {product: round(totals[product] / counts[product], 2) for product in totals}\n\n\ndef best_product(averages):\n    best = None\n    for product in averages:\n        if best is None or averages[product] > averages[best]:\n            best = product\n    return best\n\nassert sentiment_score(\"Great sound, but the cable was broken after a month.\") == 0"
+  },
+  {
+    "id": "T6-002",
+    "chapter": "tutorial6",
+    "topic": "sentiment",
+    "topicLabel": {
+      "en": "Review sentiment",
+      "zh": "评论情感分析"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Cleaning review words",
+      "zh": "清洗评论单词"
+    },
+    "prompt": {
+      "en": "A student lower-cases the text `\"Great sound, but the cable was broken!\"` and then wants to split it into words. Which expression returns `[\"great\", \"sound\", \"but\", \"the\", \"cable\", \"was\", \"broken\"]`, i.e. only lower-case words without punctuation?",
+      "zh": "一名同学先把文本 `\"Great sound, but the cable was broken!\"` 转成小写，再想把它拆成单词。哪个表达式返回 `[\"great\", \"sound\", \"but\", \"the\", \"cable\", \"was\", \"broken\"]`，也就是只有小写、不含标点的单词？"
+    },
+    "explanation": {
+      "en": "The correct order is: lower-case the text, remove every punctuation mark and only then call `split()`. Plain `text.split()` keeps `Great` capitalised and leaves `sound,` and `broken!` with punctuation; `split(\",\")` returns two chunks; removing only `!` still leaves the comma in `sound,`. The tutorial therefore loops over the characters `\".,!?;:\"` before splitting.",
+      "zh": "正确顺序是：先转小写，再逐个去掉标点，最后才调用 `split()`。直接 `text.split()` 会保留大写的 `Great`，以及 `sound,`、`broken!` 里的标点；按逗号拆分只得到两段；只去掉 `!` 则 `sound,` 里的逗号还在。所以教程在拆分前循环删除 `\".,!?;:\"` 这些字符。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 4",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`text.lower().replace(\"!\", \"\").split()`",
+        "zh": "`text.lower().replace(\"!\", \"\").split()`"
+      },
+      {
+        "en": "`text.lower().replace(\",\", \"\").replace(\"!\", \"\").split()`",
+        "zh": "`text.lower().replace(\",\", \"\").replace(\"!\", \"\").split()`"
+      },
+      {
+        "en": "`text.split()`",
+        "zh": "`text.split()`"
+      },
+      {
+        "en": "`text.lower().split(\",\")`",
+        "zh": "`text.lower().split(\",\")`"
+      }
+    ],
+    "answer": 1,
+    "verification": "positive_words = {\"great\", \"excellent\", \"good\", \"comfortable\", \"fast\", \"love\", \"perfect\", \"recommend\"}\nnegative_words = {\"bad\", \"broken\", \"slow\", \"poor\", \"disappointed\", \"noisy\", \"expensive\", \"never\"}\n\n\ndef clean_words(text):\n    text = text.lower()\n    for character in \".,!?;:\":\n        text = text.replace(character, \"\")\n    return text.split()\n\n\ndef sentiment_score(text, positive=positive_words, negative=negative_words):\n    score = 0\n    for word in clean_words(text):\n        if word in positive:\n            score += 1\n        elif word in negative:\n            score -= 1\n    return score\n\n\ndef classify(score):\n    if score > 0:\n        return \"positive\"\n    if score < 0:\n        return \"negative\"\n    return \"neutral\"\n\n\nreviews = [\n    {\"product\": \"Headphones\", \"text\": \"Great sound and very comfortable. Excellent value!\"},\n    {\"product\": \"Headphones\", \"text\": \"Good sound, but the cable was broken after a month.\"},\n    {\"product\": \"Headphones\", \"text\": \"Disappointed. Noisy and too expensive.\"},\n    {\"product\": \"Speaker\", \"text\": \"I love this speaker! Perfect for parties.\"},\n    {\"product\": \"Speaker\", \"text\": \"Good quality, fast delivery. I recommend it.\"},\n    {\"product\": \"Charger\", \"text\": \"Slow charging and poor quality.\"},\n    {\"product\": \"Charger\", \"text\": \"Never buy this. Broken after one week!\"},\n    {\"product\": \"Charger\", \"text\": \"Good price, fast charging.\"},\n]\n\n\ndef average_score_per_product(data=reviews):\n    totals = {}\n    counts = {}\n    for review in data:\n        product = review[\"product\"]\n        totals[product] = totals.get(product, 0) + sentiment_score(review[\"text\"])\n        counts[product] = counts.get(product, 0) + 1\n    return {product: round(totals[product] / counts[product], 2) for product in totals}\n\n\ndef best_product(averages):\n    best = None\n    for product in averages:\n        if best is None or averages[product] > averages[best]:\n            best = product\n    return best\n\ntext = \"Great sound, but the cable was broken!\"\nassert clean_words(text) == [\"great\", \"sound\", \"but\", \"the\", \"cable\", \"was\", \"broken\"]\nassert text.split() != clean_words(text)\nassert text.lower().replace(\"!\", \"\").split()[1] == \"sound,\"\nassert text.lower().split(\",\") != clean_words(text)"
+  },
+  {
+    "id": "T6-003",
+    "chapter": "tutorial6",
+    "topic": "sentiment",
+    "topicLabel": {
+      "en": "Review sentiment",
+      "zh": "评论情感分析"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Neutral at zero",
+      "zh": "零分算中性"
+    },
+    "prompt": {
+      "en": "Here is the classification function from Tutorial 6:\n\n```python\ndef classify(score):\n    if score > 0:\n        return \"positive\"\n    elif score < 0:\n        return \"negative\"\n    return \"neutral\"\n```\n\nWhich call returns `\"neutral\"`?",
+      "zh": "下面是 Tutorial 6 的分类函数：\n\n```python\ndef classify(score):\n    if score > 0:\n        return \"positive\"\n    elif score < 0:\n        return \"negative\"\n    return \"neutral\"\n```\n\n哪个调用返回 `\"neutral\"`？"
+    },
+    "explanation": {
+      "en": "Only a score that is neither greater than zero nor smaller than zero reaches the final `return \"neutral\"`, and that happens exactly for `score == 0`. A score of `1` or `0.5` is positive and `-1` is negative. Writing the first condition as `score >= 0` would wrongly classify a score of zero as positive.",
+      "zh": "只有既不大于 0、也不小于 0 的分数才会执行最后的 `return \"neutral\"`，也就是 `score == 0` 时。`1` 和 `0.5` 是正分，`-1` 是负分。若把第一个条件写成 `score >= 0`，零分就会被误判为正面。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`classify(-1)`",
+        "zh": "`classify(-1)`"
+      },
+      {
+        "en": "`classify(0.5)`",
+        "zh": "`classify(0.5)`"
+      },
+      {
+        "en": "`classify(0)`",
+        "zh": "`classify(0)`"
+      },
+      {
+        "en": "`classify(1)`",
+        "zh": "`classify(1)`"
+      }
+    ],
+    "answer": 2,
+    "verification": "positive_words = {\"great\", \"excellent\", \"good\", \"comfortable\", \"fast\", \"love\", \"perfect\", \"recommend\"}\nnegative_words = {\"bad\", \"broken\", \"slow\", \"poor\", \"disappointed\", \"noisy\", \"expensive\", \"never\"}\n\n\ndef clean_words(text):\n    text = text.lower()\n    for character in \".,!?;:\":\n        text = text.replace(character, \"\")\n    return text.split()\n\n\ndef sentiment_score(text, positive=positive_words, negative=negative_words):\n    score = 0\n    for word in clean_words(text):\n        if word in positive:\n            score += 1\n        elif word in negative:\n            score -= 1\n    return score\n\n\ndef classify(score):\n    if score > 0:\n        return \"positive\"\n    if score < 0:\n        return \"negative\"\n    return \"neutral\"\n\n\nreviews = [\n    {\"product\": \"Headphones\", \"text\": \"Great sound and very comfortable. Excellent value!\"},\n    {\"product\": \"Headphones\", \"text\": \"Good sound, but the cable was broken after a month.\"},\n    {\"product\": \"Headphones\", \"text\": \"Disappointed. Noisy and too expensive.\"},\n    {\"product\": \"Speaker\", \"text\": \"I love this speaker! Perfect for parties.\"},\n    {\"product\": \"Speaker\", \"text\": \"Good quality, fast delivery. I recommend it.\"},\n    {\"product\": \"Charger\", \"text\": \"Slow charging and poor quality.\"},\n    {\"product\": \"Charger\", \"text\": \"Never buy this. Broken after one week!\"},\n    {\"product\": \"Charger\", \"text\": \"Good price, fast charging.\"},\n]\n\n\ndef average_score_per_product(data=reviews):\n    totals = {}\n    counts = {}\n    for review in data:\n        product = review[\"product\"]\n        totals[product] = totals.get(product, 0) + sentiment_score(review[\"text\"])\n        counts[product] = counts.get(product, 0) + 1\n    return {product: round(totals[product] / counts[product], 2) for product in totals}\n\n\ndef best_product(averages):\n    best = None\n    for product in averages:\n        if best is None or averages[product] > averages[best]:\n            best = product\n    return best\n\nassert classify(0) == \"neutral\"\nassert classify(1) == \"positive\"\nassert classify(0.5) == \"positive\"\nassert classify(-1) == \"negative\""
+  },
+  {
+    "id": "T6-004",
+    "chapter": "tutorial6",
+    "topic": "sentiment",
+    "topicLabel": {
+      "en": "Review sentiment",
+      "zh": "评论情感分析"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Else instead of elif",
+      "zh": "else 与 elif 之差"
+    },
+    "prompt": {
+      "en": "A student writes this scoring loop:\n\n```python\nscore = 0\nfor word in clean_words(text):\n    if word in positive_words:\n        score += 1\n    else:\n        score -= 1\n```\n\nThe tutorial uses `elif word in negative_words:` instead of `else:`. What does the buggy version return for `\"Good price, fast charging.\"` with the tutorial word sets?",
+      "zh": "一名同学写出下面的打分循环：\n\n```python\nscore = 0\nfor word in clean_words(text):\n    if word in positive_words:\n        score += 1\n    else:\n        score -= 1\n```\n\n教程用的是 `elif word in negative_words:`，而不是 `else:`。使用教程词表时，这个有 bug 的版本对 `\"Good price, fast charging.\"` 返回什么？"
+    },
+    "explanation": {
+      "en": "`else` runs for every word that is not positive, so the neutral words `price` and `charging` subtract one point each: 2 - 2 = 0. The correct `elif` only subtracts for words in the negative set, so `good` and `fast` give 2. This is exactly why the comment in the tutorial solution says \"elif, not else\".",
+      "zh": "`else` 会对所有“不是正面词”的词执行，于是中性词 `price` 和 `charging` 也各扣 1 分：2 - 2 = 0。正确的 `elif` 只对负面词扣分，所以 `good`、`fast` 应得 2 分。这正是教程解里注释“elif, not else”的原因。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "2",
+        "zh": "2"
+      },
+      {
+        "en": "-2",
+        "zh": "-2"
+      },
+      {
+        "en": "1",
+        "zh": "1"
+      },
+      {
+        "en": "0",
+        "zh": "0"
+      }
+    ],
+    "answer": 3,
+    "verification": "positive_words = {\"great\", \"excellent\", \"good\", \"comfortable\", \"fast\", \"love\", \"perfect\", \"recommend\"}\nnegative_words = {\"bad\", \"broken\", \"slow\", \"poor\", \"disappointed\", \"noisy\", \"expensive\", \"never\"}\n\n\ndef clean_words(text):\n    text = text.lower()\n    for character in \".,!?;:\":\n        text = text.replace(character, \"\")\n    return text.split()\n\n\ndef sentiment_score(text, positive=positive_words, negative=negative_words):\n    score = 0\n    for word in clean_words(text):\n        if word in positive:\n            score += 1\n        elif word in negative:\n            score -= 1\n    return score\n\n\ndef classify(score):\n    if score > 0:\n        return \"positive\"\n    if score < 0:\n        return \"negative\"\n    return \"neutral\"\n\n\nreviews = [\n    {\"product\": \"Headphones\", \"text\": \"Great sound and very comfortable. Excellent value!\"},\n    {\"product\": \"Headphones\", \"text\": \"Good sound, but the cable was broken after a month.\"},\n    {\"product\": \"Headphones\", \"text\": \"Disappointed. Noisy and too expensive.\"},\n    {\"product\": \"Speaker\", \"text\": \"I love this speaker! Perfect for parties.\"},\n    {\"product\": \"Speaker\", \"text\": \"Good quality, fast delivery. I recommend it.\"},\n    {\"product\": \"Charger\", \"text\": \"Slow charging and poor quality.\"},\n    {\"product\": \"Charger\", \"text\": \"Never buy this. Broken after one week!\"},\n    {\"product\": \"Charger\", \"text\": \"Good price, fast charging.\"},\n]\n\n\ndef average_score_per_product(data=reviews):\n    totals = {}\n    counts = {}\n    for review in data:\n        product = review[\"product\"]\n        totals[product] = totals.get(product, 0) + sentiment_score(review[\"text\"])\n        counts[product] = counts.get(product, 0) + 1\n    return {product: round(totals[product] / counts[product], 2) for product in totals}\n\n\ndef best_product(averages):\n    best = None\n    for product in averages:\n        if best is None or averages[product] > averages[best]:\n            best = product\n    return best\n\ndef buggy_score(text):\n    score = 0\n    for word in clean_words(text):\n        if word in positive_words:\n            score += 1\n        else:\n            score -= 1\n    return score\nassert buggy_score(\"Good price, fast charging.\") == 0\nassert sentiment_score(\"Good price, fast charging.\") == 2\nassert buggy_score(\"Good bad good\") == 1\nassert sentiment_score(\"Good bad good\") == 1"
+  },
+  {
+    "id": "T6-005",
+    "chapter": "tutorial6",
+    "topic": "sentiment",
+    "topicLabel": {
+      "en": "Review sentiment",
+      "zh": "评论情感分析"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Average for Headphones",
+      "zh": "耳机平均分"
+    },
+    "prompt": {
+      "en": "The three Headphones reviews in the tutorial have sentiment scores 3, 0 and -3. The shop reports the average sentiment score per product rounded to two decimals. What is the average score for Headphones?",
+      "zh": "教程中三条 Headphones 评论的情感分数分别是 3、0 和 -3。网店按商品报告平均情感分数（保留两位小数）。Headphones 的平均分是多少？"
+    },
+    "explanation": {
+      "en": "The three scores add up to 3 + 0 - 3 = 0, and there are three Headphones reviews, so the average is 0 / 3 = 0.0. Dividing by the total number of reviews (8) or ignoring the minus sign gives the wrong values, and rounding to two decimals does not change 0.0.",
+      "zh": "三条分数相加为 3 + 0 - 3 = 0，而 Headphones 共有三条评论，所以平均分是 0 / 3 = 0.0。若除以所有评论数（8）或忽略负号就会得到错误答案，保留两位小数并不会改变 0.0。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "0.0",
+        "zh": "0.0"
+      },
+      {
+        "en": "1.0",
+        "zh": "1.0"
+      },
+      {
+        "en": "-1.0",
+        "zh": "-1.0"
+      },
+      {
+        "en": "0.33",
+        "zh": "0.33"
+      }
+    ],
+    "answer": 0,
+    "verification": "assert round((3 + 0 + (-3)) / 3, 2) == 0.0\nassert round((3 + 0 - 3) / 8, 2) == 0.0\nassert round(3 / 3, 2) == 1.0"
+  },
+  {
+    "id": "T6-006",
+    "chapter": "tutorial6",
+    "topic": "sentiment",
+    "topicLabel": {
+      "en": "Review sentiment",
+      "zh": "评论情感分析"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Highest average product",
+      "zh": "平均分最高的商品"
+    },
+    "prompt": {
+      "en": "Averages are stored as `{\"Headphones\": -0.67, \"Speaker\": -1.5}`, so every product has a negative average. A student wants the product with the highest average. Which expression reliably returns it?",
+      "zh": "平均分存为 `{\"Headphones\": -0.67, \"Speaker\": -1.5}`，所有商品的平均分都是负数。一名同学想找出平均分最高的商品。哪个表达式能可靠地返回它？"
+    },
+    "explanation": {
+      "en": "`max(averages, key=averages.get)` compares the values and returns the matching key, so it still works when every average is negative. `max(averages)` compares the product names alphabetically and returns `\"Speaker\"`; `averages[max(averages)]` then returns the value -1.5 instead of a product; sorting with `key=averages.get` and taking index 0 returns the lowest average. The same trap appears when a loop initialises the best score with 0 instead of `None`.",
+      "zh": "`max(averages, key=averages.get)` 用值来比较并返回对应的键，所以即使所有平均分都是负数也正确。`max(averages)` 按商品名字母顺序比较，返回 `\"Speaker\"`；`averages[max(averages)]` 得到的是数值 -1.5，不是商品；按 `key=averages.get` 排序后取下标 0 得到的是平均分最低的商品。用循环实现时，把初始最佳值写成 0 而不是 `None` 也会踩同样的坑。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`sorted(averages, key=averages.get)[0]`",
+        "zh": "`sorted(averages, key=averages.get)[0]`"
+      },
+      {
+        "en": "`max(averages, key=averages.get)`",
+        "zh": "`max(averages, key=averages.get)`"
+      },
+      {
+        "en": "`max(averages)`",
+        "zh": "`max(averages)`"
+      },
+      {
+        "en": "`averages[max(averages)]`",
+        "zh": "`averages[max(averages)]`"
+      }
+    ],
+    "answer": 1,
+    "verification": "averages = {\"Headphones\": -0.67, \"Speaker\": -1.5}\nassert max(averages, key=averages.get) == \"Headphones\"\nassert max(averages) == \"Speaker\"\nassert averages[max(averages)] == -1.5\nassert sorted(averages, key=averages.get)[0] == \"Speaker\""
+  },
+  {
+    "id": "T6-007",
+    "chapter": "tutorial6",
+    "topic": "iban",
+    "topicLabel": {
+      "en": "IBAN validation",
+      "zh": "IBAN 校验"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Normalising an IBAN",
+      "zh": "规范化 IBAN"
+    },
+    "prompt": {
+      "en": "Step 1 of the IBAN algorithm removes all spaces and converts all letters to upper case:\n\n```python\ndef normalize(iban):\n    return iban.replace(\" \", \"\").upper()\n```\n\nWhat is `normalize(\" nl91 abna 0417 1643 00 \")`?",
+      "zh": "IBAN 算法的第一步是去掉所有空格并把字母转成大写：\n\n```python\ndef normalize(iban):\n    return iban.replace(\" \", \"\").upper()\n```\n\n`normalize(\" nl91 abna 0417 1643 00 \")` 的结果是什么？"
+    },
+    "explanation": {
+      "en": "`str.replace(\" \", \"\")` removes every space, including the spaces at the beginning and the end, and `.upper()` turns `nl91abna...` into upper case, so the result is `\"NL91ABNA0417164300\"`. Leaving the lower-case letters or the spaces means later steps compare the wrong string, and the last option has one extra zero, which would also fail the length check.",
+      "zh": "`str.replace(\" \", \"\")` 会删除包括首尾在内的所有空格，`.upper()` 再把 `nl91abna...` 变大写，结果是 `\"NL91ABNA0417164300\"`。保留小写或空格会让后续步骤比较错误的字符串；最后一个选项多了一个 0，长度检查也不会通过。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`\"NL91 ABNA 0417 1643 00\"`",
+        "zh": "`\"NL91 ABNA 0417 1643 00\"`"
+      },
+      {
+        "en": "`\"NL91ABNA04171643000\"`",
+        "zh": "`\"NL91ABNA04171643000\"`"
+      },
+      {
+        "en": "`\"NL91ABNA0417164300\"`",
+        "zh": "`\"NL91ABNA0417164300\"`"
+      },
+      {
+        "en": "`\"nl91abna0417164300\"`",
+        "zh": "`\"nl91abna0417164300\"`"
+      }
+    ],
+    "answer": 2,
+    "verification": "assert \" nl91 abna 0417 1643 00 \".replace(\" \", \"\").upper() == \"NL91ABNA0417164300\"\nassert \" nl91 abna 0417 1643 00 \".replace(\" \", \"\").upper() != \"nl91abna0417164300\"\nassert len(\"NL91ABNA0417164300\") == 18\nassert len(\"NL91ABNA04171643000\") == 19"
+  },
+  {
+    "id": "T6-008",
+    "chapter": "tutorial6",
+    "topic": "iban",
+    "topicLabel": {
+      "en": "IBAN validation",
+      "zh": "IBAN 校验"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Letter N to digits",
+      "zh": "字母 N 转数字"
+    },
+    "prompt": {
+      "en": "Step 4 replaces every letter by two digits: `A` = 10, `B` = 11, ..., `Z` = 35. With `LETTERS = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"`, which two digits replace the letter `N`?",
+      "zh": "第 4 步把每个字母换成两位数字：`A` = 10，`B` = 11，……，`Z` = 35。已知 `LETTERS = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"`，字母 `N` 应换成哪两位数字？"
+    },
+    "explanation": {
+      "en": "`N` is the 14th letter, so `LETTERS.find(\"N\")` is 13. The code is the zero-based index plus 10, and 13 + 10 = 23. Using the one-based position 14 forgets the offset, 24 comes from adding the wrong constant, and 32 is the two digits written in the wrong order.",
+      "zh": "`N` 是第 14 个字母，所以 `LETTERS.find(\"N\")` 等于 13。编码等于从 0 开始的下标加 10，即 13 + 10 = 23。用从 1 开始的位置 14 就漏掉了偏移量；24 是加错常数；32 是把两位数字写反了。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`\"14\"`",
+        "zh": "`\"14\"`"
+      },
+      {
+        "en": "`\"24\"`",
+        "zh": "`\"24\"`"
+      },
+      {
+        "en": "`\"32\"`",
+        "zh": "`\"32\"`"
+      },
+      {
+        "en": "`\"23\"`",
+        "zh": "`\"23\"`"
+      }
+    ],
+    "answer": 3,
+    "verification": "LETTERS = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\nassert LETTERS.find(\"N\") == 13\nassert str(LETTERS.find(\"N\") + 10) == \"23\"\nassert str(LETTERS.find(\"A\") + 10) == \"10\"\nassert str(LETTERS.find(\"Z\") + 10) == \"35\""
+  },
+  {
+    "id": "T6-009",
+    "chapter": "tutorial6",
+    "topic": "iban",
+    "topicLabel": {
+      "en": "IBAN validation",
+      "zh": "IBAN 校验"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Remainder of the NL example",
+      "zh": "NL 示例的余数"
+    },
+    "prompt": {
+      "en": "For `NL91 ABNA 0417 1643 00` the algorithm moves the first four characters to the end and replaces the letters, giving `101123100417164300232191`. An IBAN is valid when the remainder after division by 97 is 1. What is `101123100417164300232191 % 97`?",
+      "zh": "对 `NL91 ABNA 0417 1643 00`，算法先把前四个字符移到末尾再替换字母，得到 `101123100417164300232191`。IBAN 有效当且仅当它除以 97 的余数为 1。`101123100417164300232191 % 97` 是多少？"
+    },
+    "explanation": {
+      "en": "The whole rearranged string is converted to one integer and divided by 97; the remainder is 1, so the check digits of this tutorial example are correct. A remainder of 0 would mean the number is divisible by 97, which is the opposite of what the algorithm requires. Do not try to compute this by hand digit by digit; a program handles the long integer exactly.",
+      "zh": "把重排后的整个字符串看成一个整数再除以 97，余数为 1，说明教程这个示例的校验位是正确的。余数为 0 表示能被 97 整除，恰好与算法的要求相反。这种超长整数不要手算逐位，交给程序做精确整除即可。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`1`",
+        "zh": "`1`"
+      },
+      {
+        "en": "`0`",
+        "zh": "`0`"
+      },
+      {
+        "en": "`2`",
+        "zh": "`2`"
+      },
+      {
+        "en": "`96`",
+        "zh": "`96`"
+      }
+    ],
+    "answer": 0,
+    "verification": "assert 101123100417164300232191 % 97 == 1\nassert 101123100417164300232191 % 97 != 0\nassert (101123100417164300232191 - 1) % 97 == 0"
+  },
+  {
+    "id": "T6-010",
+    "chapter": "tutorial6",
+    "topic": "iban",
+    "topicLabel": {
+      "en": "IBAN validation",
+      "zh": "IBAN 校验"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Format check versus checksum",
+      "zh": "格式检查与校验位"
+    },
+    "prompt": {
+      "en": "`has_valid_format(iban)` checks the characters and the country-specific length on an already normalised IBAN; only `is_valid_iban` later computes the remainder modulo 97. Which of these typed IBANs is rejected already by the format check, rather than by the modulo 97 step?",
+      "zh": "`has_valid_format(iban)` 在已规范化的 IBAN 上检查字符和国家对应长度；mod 97 校验位则留到 `is_valid_iban` 里才计算。下面哪个输错的 IBAN 在格式检查阶段就会被拒绝，而不是在 mod 97 阶段？"
+    },
+    "explanation": {
+      "en": "After removing the spaces, `\"NL91 ABNA 0417 1643\"` has only 16 characters instead of the 18 required for the Netherlands, so the length part of the format check returns `False`. The other three strings are 18 characters long, start with `NL` and contain only letters and digits, so the format is accepted; they fail later because their remainder modulo 97 is not 1. That is why `TestIban` needs both kinds of invalid examples.",
+      "zh": "去掉空格后，`\"NL91 ABNA 0417 1643\"` 只有 16 个字符，而荷兰 IBAN 要求 18 个，因此格式检查中的长度检查返回 `False`。另外三串都是 18 个字符、以 `NL` 开头且只含字母数字，所以格式通过；它们在 mod 97 阶段因为余数不是 1 才失败。所以 `TestIban` 两类无效示例都要写。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 9",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`\"NL91 ABNA 0417 1643 01\"` — typo in the account number",
+        "zh": "`\"NL91 ABNA 0417 1643 01\"` —— 账号里打错一位"
+      },
+      {
+        "en": "`\"NL91 ABNA 0417 1643\"` — wrong length",
+        "zh": "`\"NL91 ABNA 0417 1643\"` —— 长度不对"
+      },
+      {
+        "en": "`\"NL92 ABNA 0417 1643 00\"` — wrong check digits",
+        "zh": "`\"NL92 ABNA 0417 1643 00\"` —— 校验位错误"
+      },
+      {
+        "en": "`\"NL91 ABNA 0471 1643 00\"` — two digits swapped",
+        "zh": "`\"NL91 ABNA 0471 1643 00\"` —— 两位数字写反"
+      }
+    ],
+    "answer": 1,
+    "verification": "IBAN_LENGTHS = {\"NL\": 18, \"DE\": 22, \"BE\": 16}\nLETTERS = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\nDIGITS = \"0123456789\"\n\n\ndef has_valid_format(iban):\n    for character in iban:\n        if character not in LETTERS and character not in DIGITS:\n            return False\n    country = iban[:2]\n    return country in IBAN_LENGTHS and len(iban) == IBAN_LENGTHS[country]\n\nassert has_valid_format(\"NL91ABNA04171643\") is False\nassert has_valid_format(\"NL92ABNA0417164300\") is True\nassert has_valid_format(\"NL91ABNA0471164300\") is True\nassert has_valid_format(\"NL91ABNA0417164301\") is True\nassert has_valid_format(\"XX91ABNA0417164300\") is False"
+  },
+  {
+    "id": "T6-011",
+    "chapter": "tutorial6",
+    "topic": "iban",
+    "topicLabel": {
+      "en": "IBAN validation",
+      "zh": "IBAN 校验"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Moving the first four",
+      "zh": "前四位移到末尾"
+    },
+    "prompt": {
+      "en": "Step 3 moves the first four characters of the normalised IBAN to the end. Which slice expression does that for `iban = \"NL91ABNA0417164300\"`?",
+      "zh": "第 3 步把规范化 IBAN 的前四个字符移到末尾。对 `iban = \"NL91ABNA0417164300\"`，哪个切片表达式能完成这一步？"
+    },
+    "explanation": {
+      "en": "`iban[4:]` is everything from position 4 to the end (`\"ABNA0417164300\"`) and `iban[:4]` is the first four characters (`\"NL91\"`), so concatenating them gives `\"ABNA0417164300NL91\"`. The second expression simply rebuilds the original string, moving two instead of four characters cuts the country code in half, and the last expression drops the first four characters entirely.",
+      "zh": "`iban[4:]` 是第 5 个字符到末尾（`\"ABNA0417164300\"`），`iban[:4]` 是前四个字符（`\"NL91\"`），拼接后得到 `\"ABNA0417164300NL91\"`。第二个表达式只是还原原串；移动两位会把国家代码切断；最后一个表达式直接丢掉了前四个字符。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 9",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`iban[2:] + iban[:2]`",
+        "zh": "`iban[2:] + iban[:2]`"
+      },
+      {
+        "en": "`iban[4:] + iban[4:]`",
+        "zh": "`iban[4:] + iban[4:]`"
+      },
+      {
+        "en": "`iban[4:] + iban[:4]`",
+        "zh": "`iban[4:] + iban[:4]`"
+      },
+      {
+        "en": "`iban[:4] + iban[4:]`",
+        "zh": "`iban[:4] + iban[4:]`"
+      }
+    ],
+    "answer": 2,
+    "verification": "iban = \"NL91ABNA0417164300\"\nassert iban[4:] + iban[:4] == \"ABNA0417164300NL91\"\nassert iban[:4] + iban[4:] == iban\nassert iban[2:] + iban[:2] != \"ABNA0417164300NL91\"\nassert len(iban[4:] + iban[:4]) == 18"
+  },
+  {
+    "id": "T6-012",
+    "chapter": "tutorial6",
+    "topic": "iban",
+    "topicLabel": {
+      "en": "IBAN validation",
+      "zh": "IBAN 校验"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Skipping the rearrangement",
+      "zh": "漏掉字符重排"
+    },
+    "prompt": {
+      "en": "A student forgets step 3 and computes `int(letters_to_digits(normalize(iban))) % 97` directly on the normalised IBAN, without moving the first four characters to the end. For `\"NL91 ABNA 0417 1643 00\"` the digit string is `232191101123100417164300`. What remainder does the student get?",
+      "zh": "一名同学忘了第 3 步，直接对规范化后的 IBAN 计算 `int(letters_to_digits(normalize(iban))) % 97`，没有把前四个字符移到末尾。对 `\"NL91 ABNA 0417 1643 00\"`，数字串是 `232191101123100417164300`。这名同学得到的余数是多少？"
+    },
+    "explanation": {
+      "en": "Without the move, the digits start with the country code and the check digits (`232191...`), and the remainder modulo 97 is 41. The correct rearrangement produces `101123100417164300232191`, whose remainder is 1. So this valid IBAN would be rejected, which is why the order of the five steps matters: check digits only work at the end of the number.",
+      "zh": "不做重排时，数字串以国家代码和校验位开头（`232191...`），除以 97 的余数是 41。正确重排后得到 `101123100417164300232191`，余数才是 1。于是这个本来有效的 IBAN 会被误判为无效，这说明五步的顺序很重要：校验位只有放到数字末尾才起作用。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 10",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "1",
+        "zh": "1"
+      },
+      {
+        "en": "0",
+        "zh": "0"
+      },
+      {
+        "en": "96",
+        "zh": "96"
+      },
+      {
+        "en": "41",
+        "zh": "41"
+      }
+    ],
+    "answer": 3,
+    "verification": "IBAN_LENGTHS = {\"NL\": 18, \"DE\": 22, \"BE\": 16}\nLETTERS = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\nDIGITS = \"0123456789\"\n\n\ndef has_valid_format(iban):\n    for character in iban:\n        if character not in LETTERS and character not in DIGITS:\n            return False\n    country = iban[:2]\n    return country in IBAN_LENGTHS and len(iban) == IBAN_LENGTHS[country]\n\n\ndef normalize(iban):\n    return iban.replace(\" \", \"\").upper()\n\n\ndef rearrange(iban):\n    return iban[4:] + iban[:4]\n\n\ndef letters_to_digits(text):\n    result = \"\"\n    for character in text:\n        if character in LETTERS:\n            result += str(LETTERS.find(character) + 10)\n        else:\n            result += character\n    return result\n\n\ndef is_valid_iban(iban):\n    iban = iban.replace(\" \", \"\").upper()\n    if not has_valid_format(iban):\n        return False\n    return int(letters_to_digits(rearrange(iban))) % 97 == 1\n\nassert int(letters_to_digits(normalize(\"NL91 ABNA 0417 1643 00\"))) % 97 == 41\nassert int(letters_to_digits(rearrange(normalize(\"NL91 ABNA 0417 1643 00\")))) % 97 == 1\nassert is_valid_iban(\"NL91 ABNA 0417 1643 00\") is True"
+  },
+  {
+    "id": "T6-013",
+    "chapter": "tutorial6",
+    "topic": "cash-rounding",
+    "topicLabel": {
+      "en": "Cash rounding to 5 cents",
+      "zh": "现金 5 分取整"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Rounding 13.33 euros",
+      "zh": "13.33 欧取整"
+    },
+    "prompt": {
+      "en": "Dutch cash payments are rounded to the nearest multiple of 5 cents: amounts ending in 1 or 2 cents are rounded down, amounts ending in 3 or 4 cents are rounded up. What does `round_cash(13.33)` return?",
+      "zh": "荷兰现金支付要取整到最近的 5 分：末位是 1 或 2 分的向下取整，末位是 3 或 4 分的向上取整。`round_cash(13.33)` 返回多少？"
+    },
+    "explanation": {
+      "en": "Work in whole cents: 13.33 euros is 1333 cents. Since the last digit is 3, the amount rounds up to 1335 cents, and 1335 / 100 = 13.35 euros. Rounding down to 1330 or all the way to 1340 both break the 5-cent rule, and leaving 13.33 unchanged means no rounding happened at all.",
+      "zh": "先换算成整分：13.33 欧等于 1333 分。末位是 3，所以向上取整到 1335 分，1335 / 100 = 13.35 欧。取到 1330 甚至 1340 都违反 5 分规则；保留 13.33 则说明根本没有取整。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 14",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "13.35",
+        "zh": "13.35"
+      },
+      {
+        "en": "13.30",
+        "zh": "13.30"
+      },
+      {
+        "en": "13.40",
+        "zh": "13.40"
+      },
+      {
+        "en": "13.33",
+        "zh": "13.33"
+      }
+    ],
+    "answer": 0,
+    "verification": "def round_cash(amount):\n    cents = round(amount * 100)\n    return 5 * round(cents / 5) / 100\n\nassert round_cash(13.33) == 13.35\nassert round(13.33 * 100) == 1333\nassert 5 * round(1333 / 5) == 1335"
+  },
+  {
+    "id": "T6-014",
+    "chapter": "tutorial6",
+    "topic": "cash-rounding",
+    "topicLabel": {
+      "en": "Cash rounding to 5 cents",
+      "zh": "现金 5 分取整"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Rounding 13.38 euros",
+      "zh": "13.38 欧取整"
+    },
+    "prompt": {
+      "en": "The same 5-cent cash rule applies. What does `round_cash(13.38)` return?",
+      "zh": "同样使用 5 分现金取整规则。`round_cash(13.38)` 返回多少？"
+    },
+    "explanation": {
+      "en": "13.38 euros is 1338 cents and the last digit is 8, so the amount rounds up to the next multiple of five, which is 1340 cents or 13.40 euros. 13.35 would be the result for amounts ending in 3 or 4, and 13.30 is two steps too low. The formula `5 * round(cents / 5) / 100` gives the same answer.",
+      "zh": "13.38 欧等于 1338 分，末位是 8，所以要向上取到 5 的下一个倍数，即 1340 分，也就是 13.40 欧。13.35 是末位为 3 或 4 时的结果，13.30 则低了两档。用公式 `5 * round(cents / 5) / 100` 也会得到同一答案。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 14",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "13.38",
+        "zh": "13.38"
+      },
+      {
+        "en": "13.40",
+        "zh": "13.40"
+      },
+      {
+        "en": "13.35",
+        "zh": "13.35"
+      },
+      {
+        "en": "13.30",
+        "zh": "13.30"
+      }
+    ],
+    "answer": 1,
+    "verification": "def round_cash(amount):\n    cents = round(amount * 100)\n    return 5 * round(cents / 5) / 100\n\nassert round_cash(13.38) == 13.40\nassert round(13.38 * 100) == 1338\nassert 5 * round(1338 / 5) == 1340"
+  },
+  {
+    "id": "T6-015",
+    "chapter": "tutorial6",
+    "topic": "cash-rounding",
+    "topicLabel": {
+      "en": "Cash rounding to 5 cents",
+      "zh": "现金 5 分取整"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Whole cents, not truncation",
+      "zh": "用整分而不是截断"
+    },
+    "prompt": {
+      "en": "The tutorial hint says to work with whole cents. Which observation best explains why `round(amount * 100)` is used instead of `int(amount * 100)`?",
+      "zh": "教程提示要用整分来算。哪个观察最能解释为什么用 `round(amount * 100)` 而不是 `int(amount * 100)`？"
+    },
+    "explanation": {
+      "en": "Floats store most decimal fractions approximately, so `0.29 * 100` can come out a tiny bit below 29. Truncating with `int()` would drop a whole cent before the 5-cent rule is even applied, while `round()` recovers the intended integer number of cents. `int()` does work on floats, and `amount * 100` is a float, not a string.",
+      "zh": "浮点数只能近似表示大多数十进制小数，所以 `0.29 * 100` 可能比 29 略小。用 `int()` 截断会在应用 5 分规则之前就丢掉一整分，而 `round()` 能还原出想要的整分数。`int()` 其实可以转换浮点数，`amount * 100` 得到的也是浮点数而不是字符串。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 13",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`round()` always rounds halves away from zero, which matches the 5-cent rule.",
+        "zh": "`round()` 总是把 .5 向远离零的方向舍入，正好符合 5 分规则。"
+      },
+      {
+        "en": "`amount * 100` always produces a string that has to be rounded first.",
+        "zh": "`amount * 100` 总是产生字符串，必须先取整。"
+      },
+      {
+        "en": "`0.29 * 100` evaluates to `28.999999999999996`, so `int(...)` gives 28 cents instead of 29.",
+        "zh": "`0.29 * 100` 的结果是 `28.999999999999996`，所以 `int(...)` 得到 28 分而不是 29 分。"
+      },
+      {
+        "en": "`int()` cannot convert a float value to an integer.",
+        "zh": "`int()` 无法把浮点数转换成整数。"
+      }
+    ],
+    "answer": 2,
+    "verification": "assert int(0.29 * 100) == 28\nassert round(0.29 * 100) == 29\nassert isinstance(int(0.29), int)\nassert isinstance(0.29 * 100, float)"
+  },
+  {
+    "id": "T6-016",
+    "chapter": "tutorial6",
+    "topic": "cash-rounding",
+    "topicLabel": {
+      "en": "Cash rounding to 5 cents",
+      "zh": "现金 5 分取整"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Rounding the total once",
+      "zh": "总额只取整一次"
+    },
+    "prompt": {
+      "en": "A register adds three products of 13.33, 13.33 and 13.34 euros, rounds the total once with `round_cash`, and then works with that cash total. A second register rounds every product first and adds the rounded amounts. How do the two cash totals compare?",
+      "zh": "一台收银机把 13.33、13.33、13.34 欧三件商品先相加，再用 `round_cash` 对总额取整一次，然后按取整后的现金总额处理。另一台收银机先对每件商品取整再相加。两种做法的现金总额相比如何？"
+    },
+    "explanation": {
+      "en": "The exact total is 13.33 + 13.33 + 13.34 = 40.00, which is already a multiple of 5 cents, so rounding the total gives 40.00. Rounding each product first gives 13.35 + 13.35 + 13.35 = 40.05 because every item ends in 3 cents. The order of rounding therefore changes the amount by five cents, which is why the tutorial rounds only the total.",
+      "zh": "精确总额是 13.33 + 13.33 + 13.34 = 40.00，本来就是 5 分的倍数，所以按总额取整得到 40.00。先逐件取整则是 13.35 + 13.35 + 13.35 = 40.05，因为每件都以 3 分结尾。取整的顺序会让金额相差 5 分，所以教程只对总额取整。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 13",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "Both approaches give 40.00.",
+        "zh": "两种做法都得到 40.00。"
+      },
+      {
+        "en": "Both approaches give 40.05.",
+        "zh": "两种做法都得到 40.05。"
+      },
+      {
+        "en": "Rounding the total gives 40.05; rounding each product first gives 40.00.",
+        "zh": "按总额取整得到 40.05；先逐件取整再加得到 40.00。"
+      },
+      {
+        "en": "Rounding the total gives 40.00; rounding each product first gives 40.05.",
+        "zh": "按总额取整得到 40.00；先逐件取整再加得到 40.05。"
+      }
+    ],
+    "answer": 3,
+    "verification": "def round_cash(amount):\n    cents = round(amount * 100)\n    return 5 * round(cents / 5) / 100\n\nitems = [13.33, 13.33, 13.34]\nassert round_cash(sum(items)) == 40.00\nassert round(sum(round_cash(item) for item in items), 2) == 40.05\nassert round(sum(items), 2) == 40.00"
+  },
+  {
+    "id": "T6-017",
+    "chapter": "tutorial6",
+    "topic": "change-greedy",
+    "topicLabel": {
+      "en": "Greedy change",
+      "zh": "找零贪心"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Change for 13.38",
+      "zh": "13.38 欧的找零"
+    },
+    "prompt": {
+      "en": "The tutorial example: price 13.38, paid 50, the price is rounded to 13.40 and the change is 36.60 euros. Which dictionary does `change(13.38, 50)` return?",
+      "zh": "教程示例：价格 13.38、付 50，价格取整为 13.40，找零 36.60 欧。`change(13.38, 50)` 返回哪个字典？"
+    },
+    "explanation": {
+      "en": "The change is 50 - 13.40 = 36.60 euros. Greedy takes one 20, one 10, one 5, one 1, one 50-cent and one 10-cent piece: 20 + 10 + 5 + 1 + 0.5 + 0.1 = 36.60. The second option uses a 2-euro coin and does not add up to 36.60; the third takes three 10-euro notes instead of a 20; the last needs three 20-cent coins, which is more pieces than the greedy algorithm uses.",
+      "zh": "找零为 50 - 13.40 = 36.60 欧。贪心依次取 1 张 20、1 张 10、1 张 5、1 枚 1 欧、1 枚 50 分和 1 枚 10 分：20 + 10 + 5 + 1 + 0.5 + 0.1 = 36.60。第二个选项用了 2 欧硬币，金额凑不成 36.60；第三个用了三张 10 欧而不是一张 20；最后一个用了三枚 20 分，枚数比贪心更多。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 13",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`{20.0: 1, 10.0: 1, 5.0: 1, 1.0: 1, 0.5: 1, 0.1: 1}`",
+        "zh": "`{20.0: 1, 10.0: 1, 5.0: 1, 1.0: 1, 0.5: 1, 0.1: 1}`"
+      },
+      {
+        "en": "`{20.0: 1, 10.0: 1, 5.0: 1, 2.0: 1, 0.5: 1, 0.1: 1}`",
+        "zh": "`{20.0: 1, 10.0: 1, 5.0: 1, 2.0: 1, 0.5: 1, 0.1: 1}`"
+      },
+      {
+        "en": "`{10.0: 3, 5.0: 1, 1.0: 1, 0.5: 1, 0.1: 1}`",
+        "zh": "`{10.0: 3, 5.0: 1, 1.0: 1, 0.5: 1, 0.1: 1}`"
+      },
+      {
+        "en": "`{20.0: 1, 10.0: 1, 5.0: 1, 1.0: 1, 0.2: 3}`",
+        "zh": "`{20.0: 1, 10.0: 1, 5.0: 1, 1.0: 1, 0.2: 3}`"
+      }
+    ],
+    "answer": 0,
+    "verification": "def round_cash(amount):\n    cents = round(amount * 100)\n    return 5 * round(cents / 5) / 100\n\nEURO_DENOMINATIONS = [5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5]\n\n\ndef change(price, paid):\n    price_cents = round(round_cash(price) * 100)\n    paid_cents = round(paid * 100)\n    if paid_cents < price_cents:\n        raise ValueError(\"The paid amount is too small.\")\n    rest = paid_cents - price_cents\n    result = {}\n    for denomination in EURO_DENOMINATIONS:\n        count = rest // denomination\n        if count > 0:\n            result[denomination / 100] = count\n            rest -= count * denomination\n    return result\n\nassert change(13.38, 50) == {20.0: 1, 10.0: 1, 5.0: 1, 1.0: 1, 0.5: 1, 0.1: 1}\nassert sum(value * count for value, count in change(13.38, 50).items()) == 36.6\nassert sum(change(13.38, 50).values()) == 6"
+  },
+  {
+    "id": "T6-018",
+    "chapter": "tutorial6",
+    "topic": "change-greedy",
+    "topicLabel": {
+      "en": "Greedy change",
+      "zh": "找零贪心"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Greedy denomination order",
+      "zh": "贪心面额顺序"
+    },
+    "prompt": {
+      "en": "The greedy change algorithm always takes the largest note or coin that still fits, then repeats. Which list orders the euro denominations (in cents) correctly for this algorithm?",
+      "zh": "找零贪心算法总是先取仍然装得下的最大面额，然后重复。哪个列表把欧元面额（单位为分）排成了算法需要的顺序？"
+    },
+    "explanation": {
+      "en": "Greedy must try the biggest denomination first: 50, 20, 10 and 5 euro notes, then 2 and 1 euro coins, then the 50, 20, 10 and 5 cent coins, all in cents. Starting with the smallest coin would need dozens of pieces for a normal change amount. The third list forgets the 5-cent coin and the fourth has 5 and 10 cents swapped, so both would give wrong change.",
+      "zh": "贪心必须从最大面额开始：先 50、20、10、5 欧纸币，再 2 欧、1 欧硬币，最后 50、20、10、5 分硬币，统统换算成以分为单位。若从小硬币开始，普通找零都会动用几十枚。第三个列表漏了 5 分硬币，第四个把 5 分和 10 分的顺序颠倒了，都会导致找零错误。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 15",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`[5000, 2000, 1000, 500, 200, 100, 50, 20, 5, 10]`",
+        "zh": "`[5000, 2000, 1000, 500, 200, 100, 50, 20, 5, 10]`"
+      },
+      {
+        "en": "`[5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5]`",
+        "zh": "`[5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5]`"
+      },
+      {
+        "en": "`[5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000]`",
+        "zh": "`[5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000]`"
+      },
+      {
+        "en": "`[5000, 2000, 1000, 500, 200, 100, 50, 20, 10]`",
+        "zh": "`[5000, 2000, 1000, 500, 200, 100, 50, 20, 10]`"
+      }
+    ],
+    "answer": 1,
+    "verification": "EURO_DENOMINATIONS = [5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5]\nassert EURO_DENOMINATIONS == sorted(EURO_DENOMINATIONS, reverse=True)\nassert len(EURO_DENOMINATIONS) == 10\nassert EURO_DENOMINATIONS[-1] == 5\nassert 5000 in EURO_DENOMINATIONS and 2000 in EURO_DENOMINATIONS"
+  },
+  {
+    "id": "T6-019",
+    "chapter": "tutorial6",
+    "topic": "change-greedy",
+    "topicLabel": {
+      "en": "Greedy change",
+      "zh": "找零贪心"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Payment below the price",
+      "zh": "付款低于价格"
+    },
+    "prompt": {
+      "en": "`change(price, paid)` rounds `price` with `round_cash` first and raises `ValueError` when the paid amount is smaller than the rounded price. Which call raises `ValueError`?",
+      "zh": "`change(price, paid)` 先用 `round_cash` 对 `price` 取整，当付款金额小于取整后的价格时抛出 `ValueError`。哪个调用会抛出 `ValueError`？"
+    },
+    "explanation": {
+      "en": "The price 13.38 rounds to 13.40, which is more than the paid 13.30, so the function must raise `ValueError`. Paying 13.40 exactly gives an empty change dictionary, paying 20 for a 20-euro item also gives no change, and 7.21 with 10 is a normal valid payment. The rounding happens before the comparison, which is why 13.30 is too small even though it is close to the unrounded price.",
+      "zh": "价格 13.38 取整为 13.40，大于实付的 13.30，所以函数必须抛出 `ValueError`。付 13.40 正好等于取整后的价格，返回空字典；买 20 欧的商品付 20 也无零可找；7.21 付 10 是正常有效付款。取整发生在比较之前，所以 13.30 虽然接近未取整的价格，仍然不够。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 16",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`change(20, 20)`",
+        "zh": "`change(20, 20)`"
+      },
+      {
+        "en": "`change(7.21, 10)`",
+        "zh": "`change(7.21, 10)`"
+      },
+      {
+        "en": "`change(13.38, 13.30)`",
+        "zh": "`change(13.38, 13.30)`"
+      },
+      {
+        "en": "`change(13.38, 13.40)`",
+        "zh": "`change(13.38, 13.40)`"
+      }
+    ],
+    "answer": 2,
+    "verification": "def round_cash(amount):\n    cents = round(amount * 100)\n    return 5 * round(cents / 5) / 100\n\nEURO_DENOMINATIONS = [5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5]\n\n\ndef change(price, paid):\n    price_cents = round(round_cash(price) * 100)\n    paid_cents = round(paid * 100)\n    if paid_cents < price_cents:\n        raise ValueError(\"The paid amount is too small.\")\n    rest = paid_cents - price_cents\n    result = {}\n    for denomination in EURO_DENOMINATIONS:\n        count = rest // denomination\n        if count > 0:\n            result[denomination / 100] = count\n            rest -= count * denomination\n    return result\n\ntry:\n    change(13.38, 13.30)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"13.30 must be too small\")\nassert change(13.38, 13.40) == {}\nassert change(20, 20) == {}\nassert change(7.21, 10) != {}"
+  },
+  {
+    "id": "T6-020",
+    "chapter": "tutorial6",
+    "topic": "change-greedy",
+    "topicLabel": {
+      "en": "Greedy change",
+      "zh": "找零贪心"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Change for 7.21 paid 10",
+      "zh": "7.21 欧付 10 欧"
+    },
+    "prompt": {
+      "en": "What does `change(7.21, 10)` return? The price is rounded with `round_cash` before the change is computed.",
+      "zh": "`change(7.21, 10)` 返回什么？计算找零前会先用 `round_cash` 对价格取整。"
+    },
+    "explanation": {
+      "en": "The price 7.21 ends in 1 cent, so it rounds down to 7.20. The change is 10 - 7.20 = 2.80 euros, which greedy breaks into 2 + 0.5 + 0.2 + 0.1. Four 20-cent coins also add up to 2.80 but need more pieces, the tutorial omits denominations with count zero, and there is no 30-cent coin.",
+      "zh": "价格 7.21 的末位是 1 分，向下取整为 7.20。找零为 10 - 7.20 = 2.80 欧，贪心拆成 2 + 0.5 + 0.2 + 0.1。四枚 20 分也能凑成 2.80，但枚数更多；教程会省略数量为 0 的面额；欧元里也没有 30 分硬币。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 16",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`{2.0: 1, 0.2: 4}`",
+        "zh": "`{2.0: 1, 0.2: 4}`"
+      },
+      {
+        "en": "`{2.0: 1, 0.5: 1, 0.2: 1, 0.1: 1, 0.05: 0}`",
+        "zh": "`{2.0: 1, 0.5: 1, 0.2: 1, 0.1: 1, 0.05: 0}`"
+      },
+      {
+        "en": "`{2.0: 1, 0.5: 1, 0.3: 1}`",
+        "zh": "`{2.0: 1, 0.5: 1, 0.3: 1}`"
+      },
+      {
+        "en": "`{2.0: 1, 0.5: 1, 0.2: 1, 0.1: 1}`",
+        "zh": "`{2.0: 1, 0.5: 1, 0.2: 1, 0.1: 1}`"
+      }
+    ],
+    "answer": 3,
+    "verification": "def round_cash(amount):\n    cents = round(amount * 100)\n    return 5 * round(cents / 5) / 100\n\nEURO_DENOMINATIONS = [5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5]\n\n\ndef change(price, paid):\n    price_cents = round(round_cash(price) * 100)\n    paid_cents = round(paid * 100)\n    if paid_cents < price_cents:\n        raise ValueError(\"The paid amount is too small.\")\n    rest = paid_cents - price_cents\n    result = {}\n    for denomination in EURO_DENOMINATIONS:\n        count = rest // denomination\n        if count > 0:\n            result[denomination / 100] = count\n            rest -= count * denomination\n    return result\n\nassert change(7.21, 10) == {2.0: 1, 0.5: 1, 0.2: 1, 0.1: 1}\nassert sum(change(7.21, 10).values()) == 4\nassert round_cash(7.21) == 7.20\nassert sum(value * count for value, count in change(7.21, 10).items()) == 2.8"
+  },
+  {
+    "id": "T6-021",
+    "chapter": "tutorial6",
+    "topic": "sieve",
+    "topicLabel": {
+      "en": "Sieve of Eratosthenes",
+      "zh": "埃氏筛"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Primes up to 30",
+      "zh": "30 以内的素数"
+    },
+    "prompt": {
+      "en": "How many prime numbers does `sieve(30)` return? The sieve keeps the numbers from 2 to 30 that are never crossed out.",
+      "zh": "`sieve(30)` 返回多少个素数？埃氏筛保留 2 到 30 中从未被划掉的数。"
+    },
+    "explanation": {
+      "en": "The primes up to 30 are 2, 3, 5, 7, 11, 13, 17, 19, 23 and 29, so there are ten of them. Forgetting that 2 is prime gives nine, counting 1 as a prime also gives a wrong list, and 15 is simply the number of odd numbers in the same range. The final list comprehension only keeps the positions that are still `True`.",
+      "zh": "30 以内的素数是 2、3、5、7、11、13、17、19、23、29，共 10 个。若忘了 2 是素数会得到 9 个；把 1 也算作素数同样会出错；15 只是这个范围里奇数的个数。最后一步列表推导只保留仍然是 `True` 的位置。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 18",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "10",
+        "zh": "10"
+      },
+      {
+        "en": "9",
+        "zh": "9"
+      },
+      {
+        "en": "11",
+        "zh": "11"
+      },
+      {
+        "en": "15",
+        "zh": "15"
+      }
+    ],
+    "answer": 0,
+    "verification": "def sieve(limit):\n    if limit < 2:\n        return []\n    is_prime = [True] * (limit + 1)\n    is_prime[0] = False\n    is_prime[1] = False\n    i = 2\n    while i * i <= limit:\n        if is_prime[i]:\n            for j in range(i * i, limit + 1, i):\n                is_prime[j] = False\n        i += 1\n    return [k for k in range(limit + 1) if is_prime[k]]\n\nassert sieve(30) == [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]\nassert len(sieve(30)) == 10\nassert 9 not in sieve(30)\nassert 1 not in sieve(30)"
+  },
+  {
+    "id": "T6-022",
+    "chapter": "tutorial6",
+    "topic": "sieve",
+    "topicLabel": {
+      "en": "Sieve of Eratosthenes",
+      "zh": "埃氏筛"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "First number crossed out",
+      "zh": "第一个被划掉的数"
+    },
+    "prompt": {
+      "en": "The inner loop crosses out the multiples of `i` starting at `i * i`. Which number is crossed out first when `i = 2` and `limit = 30`?",
+      "zh": "内层循环从 `i * i` 开始划掉 `i` 的倍数。当 `i = 2`、`limit = 30` 时，第一个被划掉的数是哪个？"
+    },
+    "explanation": {
+      "en": "The loop starts at `2 * 2 = 4`, so 4 is crossed out first, then 6, 8, 10 and so on. The number 2 itself is the prime that stays, 6 and 8 are crossed out only after 4. Starting at `2 * i` would give the same first value for `i = 2`, but for a larger prime such as 5 it would waste time on multiples that smaller primes already removed.",
+      "zh": "循环从 `2 * 2 = 4` 开始，所以先划掉 4，再划 6、8、10……。数字 2 本身是要保留的素数，6 和 8 排在 4 后面才被划掉。对 `i = 2` 来说从 `2 * i` 开始结果一样，但对 5 这样更大的素数，从 2 倍开始只会重复划掉更小素数已经处理过的数。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 18",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "8",
+        "zh": "8"
+      },
+      {
+        "en": "4",
+        "zh": "4"
+      },
+      {
+        "en": "2",
+        "zh": "2"
+      },
+      {
+        "en": "6",
+        "zh": "6"
+      }
+    ],
+    "answer": 1,
+    "verification": "def sieve(limit):\n    if limit < 2:\n        return []\n    is_prime = [True] * (limit + 1)\n    is_prime[0] = False\n    is_prime[1] = False\n    i = 2\n    while i * i <= limit:\n        if is_prime[i]:\n            for j in range(i * i, limit + 1, i):\n                is_prime[j] = False\n        i += 1\n    return [k for k in range(limit + 1) if is_prime[k]]\n\nassert 2 * 2 == 4\nassert list(range(4, 31, 2))[:3] == [4, 6, 8]\nassert sieve(30)[0] == 2\nassert 4 not in sieve(30)"
+  },
+  {
+    "id": "T6-023",
+    "chapter": "tutorial6",
+    "topic": "sieve",
+    "topicLabel": {
+      "en": "Sieve of Eratosthenes",
+      "zh": "埃氏筛"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Sieve up to 10",
+      "zh": "10 以内的筛法"
+    },
+    "prompt": {
+      "en": "What does `sieve(10)` return?",
+      "zh": "`sieve(10)` 返回什么？"
+    },
+    "explanation": {
+      "en": "The primes not exceeding 10 are 2, 3, 5 and 7. The sieve starts with `is_prime[0]` and `is_prime[1]` set to `False`, so 1 is never included; 9 is crossed out when `i = 3`; and 7 must be included because the upper bound is inclusive. The comprehension iterates over `range(limit + 1)`, which is `0..10`, not `0..9`.",
+      "zh": "10 以内的素数是 2、3、5、7。筛法先把 `is_prime[0]` 和 `is_prime[1]` 置为 `False`，所以 1 永远不会出现；当 `i = 3` 时 9 被划掉；上界是包含的，所以 7 必须保留。列表推导遍历的是 `range(limit + 1)`，即 `0..10`，而不是 `0..9`。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 18",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`[2, 3, 5, 7, 9]`",
+        "zh": "`[2, 3, 5, 7, 9]`"
+      },
+      {
+        "en": "`[2, 3, 5]`",
+        "zh": "`[2, 3, 5]`"
+      },
+      {
+        "en": "`[2, 3, 5, 7]`",
+        "zh": "`[2, 3, 5, 7]`"
+      },
+      {
+        "en": "`[1, 2, 3, 5, 7]`",
+        "zh": "`[1, 2, 3, 5, 7]`"
+      }
+    ],
+    "answer": 2,
+    "verification": "def sieve(limit):\n    if limit < 2:\n        return []\n    is_prime = [True] * (limit + 1)\n    is_prime[0] = False\n    is_prime[1] = False\n    i = 2\n    while i * i <= limit:\n        if is_prime[i]:\n            for j in range(i * i, limit + 1, i):\n                is_prime[j] = False\n        i += 1\n    return [k for k in range(limit + 1) if is_prime[k]]\n\nassert sieve(10) == [2, 3, 5, 7]\nassert 1 not in sieve(10)\nassert 9 not in sieve(10)\nassert 7 in sieve(10)"
+  },
+  {
+    "id": "T6-024",
+    "chapter": "tutorial6",
+    "topic": "sieve",
+    "topicLabel": {
+      "en": "Sieve of Eratosthenes",
+      "zh": "埃氏筛"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Array one element short",
+      "zh": "数组少一个元素"
+    },
+    "prompt": {
+      "en": "A student allocates `is_prime = [True] * limit` instead of `[True] * (limit + 1)`:\n\n```python\ndef sieve(limit):\n    is_prime = [True] * limit\n    is_prime[0] = False\n    is_prime[1] = False\n    i = 2\n    while i * i <= limit:\n        if is_prime[i]:\n            for j in range(i * i, limit + 1, i):\n                is_prime[j] = False\n        i += 1\n    return [k for k in range(limit + 1) if is_prime[k]]\n```\n\nWhat happens for `sieve(30)`?",
+      "zh": "一名同学把 `is_prime = [True] * (limit + 1)` 写成了 `[True] * limit`：\n\n```python\ndef sieve(limit):\n    is_prime = [True] * limit\n    is_prime[0] = False\n    is_prime[1] = False\n    i = 2\n    while i * i <= limit:\n        if is_prime[i]:\n            for j in range(i * i, limit + 1, i):\n                is_prime[j] = False\n        i += 1\n    return [k for k in range(limit + 1) if is_prime[k]]\n```\n\n`sieve(30)` 会发生什么？"
+    },
+    "explanation": {
+      "en": "A list of length 30 has indices 0 to 29, but the inner loop runs up to `limit` inclusive. When `i = 2` the loop eventually assigns `is_prime[30] = False`, which is outside the list, so Python raises `IndexError`. The fix is the `+ 1` in `[True] * (limit + 1)`, exactly as in the tutorial pseudo code; `range` also needs `limit + 1` so the limit itself is included.",
+      "zh": "长度为 30 的列表下标只有 0 到 29，而内层循环一直跑到包含 `limit`。当 `i = 2` 时最终会执行 `is_prime[30] = False`，超出列表范围，于是 Python 抛出 `IndexError`。修复方法就是教程伪代码里的 `[True] * (limit + 1)`；`range` 也要用 `limit + 1` 才能包含上限。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 18",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "It raises `ValueError`, because 30 is not a valid limit.",
+        "zh": "抛出 `ValueError`，因为 30 不是合法的上限。"
+      },
+      {
+        "en": "It raises `TypeError`, because `range` cannot step by `i`.",
+        "zh": "抛出 `TypeError`，因为 `range` 不能以 `i` 为步长。"
+      },
+      {
+        "en": "It works and returns the correct prime list.",
+        "zh": "它能正常运行并返回正确的素数列表。"
+      },
+      {
+        "en": "It raises `IndexError`, because index 30 is outside the list.",
+        "zh": "抛出 `IndexError`，因为下标 30 超出了列表范围。"
+      }
+    ],
+    "answer": 3,
+    "verification": "def sieve_buggy(limit):\n    is_prime = [True] * limit\n    is_prime[0] = False\n    is_prime[1] = False\n    i = 2\n    while i * i <= limit:\n        if is_prime[i]:\n            for j in range(i * i, limit + 1, i):\n                is_prime[j] = False\n        i += 1\n    return [k for k in range(limit + 1) if is_prime[k]]\ntry:\n    sieve_buggy(30)\nexcept IndexError:\n    pass\nelse:\n    raise AssertionError(\"expected IndexError\")\nassert [True] * 30 != [True] * 31\nassert len([True] * 30) == 30"
+  },
+  {
+    "id": "T6-025",
+    "chapter": "tutorial6",
+    "topic": "sieve",
+    "topicLabel": {
+      "en": "Sieve of Eratosthenes",
+      "zh": "埃氏筛"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Why start at i times i",
+      "zh": "为什么从 i² 开始"
+    },
+    "prompt": {
+      "en": "The inner loop crosses out multiples of the prime `i` starting at `j = i * i` instead of `j = 2 * i`. Why is this safe?",
+      "zh": "内层循环从 `j = i * i` 而不是 `j = 2 * i` 开始划掉素数 `i` 的倍数。为什么这样做是安全的？"
+    },
+    "explanation": {
+      "en": "Take `i = 5`: the multiples below 25 are 10, 15 and 20. They have the smaller factors 2, 3 and 2, so they were already crossed out when those primes were processed; only 25, 30 and further multiples are new. `i * i` is not always odd (for `i = 2` it is 4), no number below it is larger than the limit, and `range` accepts any start value.",
+      "zh": "以 `i = 5` 为例：小于 25 的倍数是 10、15、20，它们分别含有更小的因子 2、3、2，在处理那些素数时就已经被划掉，只有 25、30 及以后的倍数才是新的。`i * i` 并不总是奇数（`i = 2` 时是 4）；小于它的数不可能超过上限；`range` 也接受任意起点。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 19",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "The smaller multiples i*2, i*3, ..., i*(i-1) have a smaller factor and were already crossed out by an earlier prime.",
+        "zh": "更小的倍数 i*2、i*3、……、i*(i-1) 都含有更小的因子，已经被更早的素数划掉了。"
+      },
+      {
+        "en": "Because i * i is always the first odd multiple of i.",
+        "zh": "因为 i * i 总是 i 的第一个奇数倍数。"
+      },
+      {
+        "en": "Because every number below i * i is already larger than the limit.",
+        "zh": "因为小于 i * i 的每个数都已经超过上限。"
+      },
+      {
+        "en": "Because `range` cannot start below i * i.",
+        "zh": "因为 `range` 不能从小于 i * i 的地方开始。"
+      }
+    ],
+    "answer": 0,
+    "verification": "limit = 30\nassert [j for j in range(2 * 5, 25, 5)] == [10, 15, 20]\nassert 10 % 2 == 0 and 15 % 3 == 0 and 20 % 2 == 0\nassert [j for j in range(5 * 5, limit + 1, 5)] == [25, 30]\nassert 2 * 2 == 4"
+  },
+  {
+    "id": "T6-026",
+    "chapter": "tutorial6",
+    "topic": "unittest",
+    "topicLabel": {
+      "en": "Testing with unittest",
+      "zh": "unittest 单元测试"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Asserting neutral",
+      "zh": "断言中性结果"
+    },
+    "prompt": {
+      "en": "A `unittest` test for the Tutorial 6 function `classify(score)` must check that a score of 0 is classified as `\"neutral\"`. Which assertion is correct?",
+      "zh": "一个针对 Tutorial 6 函数 `classify(score)` 的 `unittest` 测试要检查分数 0 被分类为 `\"neutral\"`。哪个断言是正确的？"
+    },
+    "explanation": {
+      "en": "`assertEqual` compares the returned value with the expected string `\"neutral\"`, so the test fails if the function returns anything else. Comparing with the number 0, expecting a `ValueError` or expecting `None` all describe the wrong expected behaviour. Every test should state one concrete expected result, just like the `TestIban` methods in the tutorial.",
+      "zh": "`assertEqual` 把函数返回值与期望字符串 `\"neutral\"` 比较，函数返回别的值测试就会失败。与数字 0 比较、期望抛出 `ValueError`、期望返回 `None` 都描述错了预期行为。每个测试都应写明一个具体的预期结果，就像教程里的 `TestIban` 那些测试方法一样。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 11",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`self.assertIsNone(classify(0))`",
+        "zh": "`self.assertIsNone(classify(0))`"
+      },
+      {
+        "en": "`self.assertEqual(classify(0), \"neutral\")`",
+        "zh": "`self.assertEqual(classify(0), \"neutral\")`"
+      },
+      {
+        "en": "`self.assertEqual(classify(0), 0)`",
+        "zh": "`self.assertEqual(classify(0), 0)`"
+      },
+      {
+        "en": "`self.assertRaises(ValueError, classify, 0)`",
+        "zh": "`self.assertRaises(ValueError, classify, 0)`"
+      }
+    ],
+    "answer": 1,
+    "verification": "import io, unittest\ndef classify(score):\n    if score > 0:\n        return \"positive\"\n    if score < 0:\n        return \"negative\"\n    return \"neutral\"\nclass TestClassify(unittest.TestCase):\n    def test_neutral(self):\n        self.assertEqual(classify(0), \"neutral\")\n    def test_positive(self):\n        self.assertEqual(classify(2), \"positive\")\nresult = unittest.TextTestRunner(stream=io.StringIO()).run(\n    unittest.TestLoader().loadTestsFromTestCase(TestClassify))\nassert result.testsRun == 2\nassert result.wasSuccessful()\nassert result.failures == [] and result.errors == []"
+  },
+  {
+    "id": "T6-027",
+    "chapter": "tutorial6",
+    "topic": "unittest",
+    "topicLabel": {
+      "en": "Testing with unittest",
+      "zh": "unittest 单元测试"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Asserting an invalid IBAN",
+      "zh": "断言无效 IBAN"
+    },
+    "prompt": {
+      "en": "`is_valid_iban(\"NL92 ABNA 0417 1643 00\")` is expected to be `False` because the check digits are wrong. Which line belongs in the `TestIban` class from Tutorial 6?",
+      "zh": "`is_valid_iban(\"NL92 ABNA 0417 1643 00\")` 的校验位错误，期望返回 `False`。哪一行应该写在 Tutorial 6 的 `TestIban` 类里？"
+    },
+    "explanation": {
+      "en": "For an input that must be rejected, `assertFalse` passes exactly when the function returns `False`. `assertTrue` and `assertEqual(..., True)` express the opposite expectation and would report a failure. The third option tests a valid IBAN and would wrongly demand that the validator reject the correct `NL91` example. Match the assertion to the expected truth value of the function call.",
+      "zh": "对必须被拒绝的输入，`assertFalse` 恰好在函数返回 `False` 时通过。`assertTrue` 和 `assertEqual(..., True)` 表达的是相反预期，会报失败。第三个选项测试的是有效 IBAN，等于错误地要求校验器拒绝正确的 `NL91` 示例。断言方法要和函数调用预期的真假值对应。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 11",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`self.assertFalse(is_valid_iban(\"NL91 ABNA 0417 1643 00\"))`",
+        "zh": "`self.assertFalse(is_valid_iban(\"NL91 ABNA 0417 1643 00\"))`"
+      },
+      {
+        "en": "`self.assertEqual(is_valid_iban(\"NL92 ABNA 0417 1643 00\"), True)`",
+        "zh": "`self.assertEqual(is_valid_iban(\"NL92 ABNA 0417 1643 00\"), True)`"
+      },
+      {
+        "en": "`self.assertFalse(is_valid_iban(\"NL92 ABNA 0417 1643 00\"))`",
+        "zh": "`self.assertFalse(is_valid_iban(\"NL92 ABNA 0417 1643 00\"))`"
+      },
+      {
+        "en": "`self.assertTrue(is_valid_iban(\"NL92 ABNA 0417 1643 00\"))`",
+        "zh": "`self.assertTrue(is_valid_iban(\"NL92 ABNA 0417 1643 00\"))`"
+      }
+    ],
+    "answer": 2,
+    "verification": "import io, unittest\ndef is_valid_iban(iban):\n    return iban.startswith(\"NL91\")\nclass TestIban(unittest.TestCase):\n    def test_wrong_check_digits(self):\n        self.assertFalse(is_valid_iban(\"NL92 ABNA 0417 1643 00\"))\n    def test_valid_dutch_iban(self):\n        self.assertTrue(is_valid_iban(\"NL91 ABNA 0417 1643 00\"))\nresult = unittest.TextTestRunner(stream=io.StringIO()).run(\n    unittest.TestLoader().loadTestsFromTestCase(TestIban))\nassert result.testsRun == 2 and result.wasSuccessful()\nassert len(result.failures) == 0"
+  },
+  {
+    "id": "T6-028",
+    "chapter": "tutorial6",
+    "topic": "unittest",
+    "topicLabel": {
+      "en": "Testing with unittest",
+      "zh": "unittest 单元测试"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Wrong expectation in a test",
+      "zh": "测试期望写错"
+    },
+    "prompt": {
+      "en": "In `TestIban` a student writes `self.assertTrue(is_valid_iban(\"NL92 ABNA 0417 1643 00\"))` even though the check digits of that IBAN are wrong. When the suite runs, how does unittest report this test?",
+      "zh": "在 `TestIban` 里，一名同学写了 `self.assertTrue(is_valid_iban(\"NL92 ABNA 0417 1643 00\"))`，而这个 IBAN 的校验位其实是错的。运行测试套件时，unittest 会如何报告这个测试？"
+    },
+    "explanation": {
+      "en": "`is_valid_iban` returns `False`, so `assertTrue(False)` raises `AssertionError`. unittest reports a failed assertion as FAIL; ERROR is reserved for unexpected exceptions such as a `TypeError` inside the tested code. `assertTrue` checks that its argument is truthy, so returning `False` cannot make the test pass, and nothing about the input makes unittest skip the test automatically.",
+      "zh": "`is_valid_iban` 返回 `False`，于是 `assertTrue(False)` 抛出 `AssertionError`。unittest 把断言失败报告为 FAIL；ERROR 用于被测代码里出现的 `TypeError` 之类意外异常。`assertTrue` 检查参数是否为真，返回 `False` 不可能让测试通过；输入本身也不会让 unittest 自动跳过测试。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 11",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "As an ERROR, because the test raised an unexpected exception.",
+        "zh": "报告为 ERROR，因为测试抛出了意外异常。"
+      },
+      {
+        "en": "It passes, because `assertTrue` only checks that a boolean was returned.",
+        "zh": "测试通过，因为 `assertTrue` 只检查返回的是布尔值。"
+      },
+      {
+        "en": "It is skipped, because the IBAN is invalid.",
+        "zh": "被跳过，因为 IBAN 无效。"
+      },
+      {
+        "en": "As a FAIL, because the assertion fails with `AssertionError`.",
+        "zh": "报告为 FAIL，因为断言失败并抛出 `AssertionError`。"
+      }
+    ],
+    "answer": 3,
+    "verification": "import io, unittest\ndef is_valid_iban(iban):\n    return iban.startswith(\"NL91\")\nclass TestIban(unittest.TestCase):\n    def test_wrong_expectation(self):\n        self.assertTrue(is_valid_iban(\"NL92 ABNA 0417 1643 00\"))\nresult = unittest.TextTestRunner(stream=io.StringIO()).run(\n    unittest.TestLoader().loadTestsFromTestCase(TestIban))\nassert result.testsRun == 1\nassert len(result.failures) == 1\nassert result.errors == []\nassert not result.wasSuccessful()"
+  },
+  {
+    "id": "T6-029",
+    "chapter": "tutorial6",
+    "topic": "unittest",
+    "topicLabel": {
+      "en": "Testing with unittest",
+      "zh": "unittest 单元测试"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Counting discovered tests",
+      "zh": "数一数被发现的测试"
+    },
+    "prompt": {
+      "en": "A test class contains the methods `test_valid_dutch_iban`, `test_wrong_length`, `check_unknown_country` and `test_invalid_character`. How many methods does the unittest loader run as tests?",
+      "zh": "一个测试类包含方法 `test_valid_dutch_iban`、`test_wrong_length`、`check_unknown_country` 和 `test_invalid_character`。unittest 加载器会把多少个方法当作测试运行？"
+    },
+    "explanation": {
+      "en": "The loader only treats methods whose names start with `test` as tests, so `test_valid_dutch_iban`, `test_wrong_length` and `test_invalid_character` run: three tests. The helper `check_unknown_country` is not run, which is why helper methods in a test class use names without the `test` prefix. Renaming a test to `check_...` silently removes it from the suite.",
+      "zh": "加载器只把名字以 `test` 开头的方法当作测试，因此 `test_valid_dutch_iban`、`test_wrong_length` 和 `test_invalid_character` 会被运行，共 3 个。辅助方法 `check_unknown_country` 不会运行，这也解释了为什么测试类里的辅助方法不用 `test` 前缀。把测试改名为 `check_...` 会让它悄悄从测试套件中消失。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 11",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "3",
+        "zh": "3"
+      },
+      {
+        "en": "2",
+        "zh": "2"
+      },
+      {
+        "en": "4",
+        "zh": "4"
+      },
+      {
+        "en": "1",
+        "zh": "1"
+      }
+    ],
+    "answer": 0,
+    "verification": "import unittest\nclass TestIban(unittest.TestCase):\n    def test_valid_dutch_iban(self):\n        self.assertTrue(True)\n    def test_wrong_length(self):\n        self.assertTrue(True)\n    def check_unknown_country(self):\n        self.assertTrue(True)\n    def test_invalid_character(self):\n        self.assertTrue(True)\nsuite = unittest.TestLoader().loadTestsFromTestCase(TestIban)\nassert suite.countTestCases() == 3\nassert TestIban.check_unknown_country is not None"
+  },
+  {
+    "id": "T6-030",
+    "chapter": "tutorial6",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated practice",
+      "zh": "综合练习"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Classifying one review",
+      "zh": "给一条评论分类"
+    },
+    "prompt": {
+      "en": "With the Tutorial 6 word sets, what is the classification of `\"Disappointed. Noisy and too expensive.\"`?",
+      "zh": "使用 Tutorial 6 的词表，`\"Disappointed. Noisy and too expensive.\"` 的分类是什么？"
+    },
+    "explanation": {
+      "en": "The sentence contains the three negative words `disappointed`, `noisy` and `expensive` and no positive word, so the score is -3. A negative score is classified as `\"negative\"`. The words `and`, `too` and the punctuation are ignored, and `classify` never raises an exception for a numeric score.",
+      "zh": "这句话包含 `disappointed`、`noisy`、`expensive` 三个负面词，没有正面词，所以分数是 -3。负分被分类为 `\"negative\"`。`and`、`too` 等词和标点都被忽略，`classify` 对数字分数也不会抛异常。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 3",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "It raises `ValueError`.",
+        "zh": "会抛出 `ValueError`。"
+      },
+      {
+        "en": "`\"negative\"`",
+        "zh": "`\"negative\"`"
+      },
+      {
+        "en": "`\"neutral\"`",
+        "zh": "`\"neutral\"`"
+      },
+      {
+        "en": "`\"positive\"`",
+        "zh": "`\"positive\"`"
+      }
+    ],
+    "answer": 1,
+    "verification": "positive_words = {\"great\", \"excellent\", \"good\", \"comfortable\", \"fast\", \"love\", \"perfect\", \"recommend\"}\nnegative_words = {\"bad\", \"broken\", \"slow\", \"poor\", \"disappointed\", \"noisy\", \"expensive\", \"never\"}\n\n\ndef clean_words(text):\n    text = text.lower()\n    for character in \".,!?;:\":\n        text = text.replace(character, \"\")\n    return text.split()\n\n\ndef sentiment_score(text, positive=positive_words, negative=negative_words):\n    score = 0\n    for word in clean_words(text):\n        if word in positive:\n            score += 1\n        elif word in negative:\n            score -= 1\n    return score\n\n\ndef classify(score):\n    if score > 0:\n        return \"positive\"\n    if score < 0:\n        return \"negative\"\n    return \"neutral\"\n\n\nreviews = [\n    {\"product\": \"Headphones\", \"text\": \"Great sound and very comfortable. Excellent value!\"},\n    {\"product\": \"Headphones\", \"text\": \"Good sound, but the cable was broken after a month.\"},\n    {\"product\": \"Headphones\", \"text\": \"Disappointed. Noisy and too expensive.\"},\n    {\"product\": \"Speaker\", \"text\": \"I love this speaker! Perfect for parties.\"},\n    {\"product\": \"Speaker\", \"text\": \"Good quality, fast delivery. I recommend it.\"},\n    {\"product\": \"Charger\", \"text\": \"Slow charging and poor quality.\"},\n    {\"product\": \"Charger\", \"text\": \"Never buy this. Broken after one week!\"},\n    {\"product\": \"Charger\", \"text\": \"Good price, fast charging.\"},\n]\n\n\ndef average_score_per_product(data=reviews):\n    totals = {}\n    counts = {}\n    for review in data:\n        product = review[\"product\"]\n        totals[product] = totals.get(product, 0) + sentiment_score(review[\"text\"])\n        counts[product] = counts.get(product, 0) + 1\n    return {product: round(totals[product] / counts[product], 2) for product in totals}\n\n\ndef best_product(averages):\n    best = None\n    for product in averages:\n        if best is None or averages[product] > averages[best]:\n            best = product\n    return best\n\ntext = \"Disappointed. Noisy and too expensive.\"\nassert sentiment_score(text) == -3\nassert classify(sentiment_score(text)) == \"negative\"\nassert classify(0) == \"neutral\""
+  },
+  {
+    "id": "T6-031",
+    "chapter": "tutorial6",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated practice",
+      "zh": "综合练习"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Speaker average score",
+      "zh": "音箱平均分"
+    },
+    "prompt": {
+      "en": "The two Speaker reviews in the tutorial score 2 and 3. What is the average sentiment score for Speaker, rounded to two decimals?",
+      "zh": "教程里两条 Speaker 评论的分数是 2 和 3。Speaker 的平均情感分数（保留两位小数）是多少？"
+    },
+    "explanation": {
+      "en": "Add the two scores, 2 + 3 = 5, and divide by the number of Speaker reviews, which is 2: 5 / 2 = 2.5. There is no further rounding because 2.5 already has one decimal. Using the total number of reviews (8) instead of the two Speaker reviews is the classic mistake when aggregating per product.",
+      "zh": "两条分数相加 2 + 3 = 5，除以 Speaker 评论条数 2，得到 5 / 2 = 2.5。2.5 已经只有一位小数，不需要再舍入。按商品汇总时，常见的错误是除以全部评论数（8），而不是该商品的评论数 2。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "3.0",
+        "zh": "3.0"
+      },
+      {
+        "en": "1.5",
+        "zh": "1.5"
+      },
+      {
+        "en": "2.5",
+        "zh": "2.5"
+      },
+      {
+        "en": "2.0",
+        "zh": "2.0"
+      }
+    ],
+    "answer": 2,
+    "verification": "positive_words = {\"great\", \"excellent\", \"good\", \"comfortable\", \"fast\", \"love\", \"perfect\", \"recommend\"}\nnegative_words = {\"bad\", \"broken\", \"slow\", \"poor\", \"disappointed\", \"noisy\", \"expensive\", \"never\"}\n\n\ndef clean_words(text):\n    text = text.lower()\n    for character in \".,!?;:\":\n        text = text.replace(character, \"\")\n    return text.split()\n\n\ndef sentiment_score(text, positive=positive_words, negative=negative_words):\n    score = 0\n    for word in clean_words(text):\n        if word in positive:\n            score += 1\n        elif word in negative:\n            score -= 1\n    return score\n\n\ndef classify(score):\n    if score > 0:\n        return \"positive\"\n    if score < 0:\n        return \"negative\"\n    return \"neutral\"\n\n\nreviews = [\n    {\"product\": \"Headphones\", \"text\": \"Great sound and very comfortable. Excellent value!\"},\n    {\"product\": \"Headphones\", \"text\": \"Good sound, but the cable was broken after a month.\"},\n    {\"product\": \"Headphones\", \"text\": \"Disappointed. Noisy and too expensive.\"},\n    {\"product\": \"Speaker\", \"text\": \"I love this speaker! Perfect for parties.\"},\n    {\"product\": \"Speaker\", \"text\": \"Good quality, fast delivery. I recommend it.\"},\n    {\"product\": \"Charger\", \"text\": \"Slow charging and poor quality.\"},\n    {\"product\": \"Charger\", \"text\": \"Never buy this. Broken after one week!\"},\n    {\"product\": \"Charger\", \"text\": \"Good price, fast charging.\"},\n]\n\n\ndef average_score_per_product(data=reviews):\n    totals = {}\n    counts = {}\n    for review in data:\n        product = review[\"product\"]\n        totals[product] = totals.get(product, 0) + sentiment_score(review[\"text\"])\n        counts[product] = counts.get(product, 0) + 1\n    return {product: round(totals[product] / counts[product], 2) for product in totals}\n\n\ndef best_product(averages):\n    best = None\n    for product in averages:\n        if best is None or averages[product] > averages[best]:\n            best = product\n    return best\n\naverages = average_score_per_product()\nassert averages[\"Speaker\"] == 2.5\nassert round((2 + 3) / 2, 2) == 2.5\nassert round(5 / 8, 2) != 2.5"
+  },
+  {
+    "id": "T6-032",
+    "chapter": "tutorial6",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated practice",
+      "zh": "综合练习"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Pieces for 36.60 change",
+      "zh": "36.60 欧零钱几枚"
+    },
+    "prompt": {
+      "en": "The tutorial's `change(13.38, 50)` returns the change for the rounded price of 13.40 euros. How many notes and coins does the greedy result contain in total?",
+      "zh": "教程的 `change(13.38, 50)` 给出取整后价格 13.40 欧的找零。贪心结果中一共有多少张纸币和多少枚硬币？"
+    },
+    "explanation": {
+      "en": "The change is 36.60 euros and greedy uses 20 + 10 + 5 + 1 + 0.5 + 0.1, which is six pieces. A solution that uses a 2-euro coin instead of the 1-euro coin needs seven pieces, and an amount near 37 euros cannot be paid with fewer than six of these denominations. The dictionary has one entry per used denomination, and each count here is 1, so the answer equals `sum(result.values())`.",
+      "zh": "找零 36.60 欧，贪心用 20 + 10 + 5 + 1 + 0.5 + 0.1，共六枚。若用 2 欧硬币替代 1 欧硬币会变成七枚；在这个面额体系下，37 欧附近的金额也不可能少于六枚。结果字典每个用到的面额一项，这里每项数量都是 1，所以答案等于 `sum(result.values())`。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 16",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "5",
+        "zh": "5"
+      },
+      {
+        "en": "7",
+        "zh": "7"
+      },
+      {
+        "en": "8",
+        "zh": "8"
+      },
+      {
+        "en": "6",
+        "zh": "6"
+      }
+    ],
+    "answer": 3,
+    "verification": "def round_cash(amount):\n    cents = round(amount * 100)\n    return 5 * round(cents / 5) / 100\n\nEURO_DENOMINATIONS = [5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5]\n\n\ndef change(price, paid):\n    price_cents = round(round_cash(price) * 100)\n    paid_cents = round(paid * 100)\n    if paid_cents < price_cents:\n        raise ValueError(\"The paid amount is too small.\")\n    rest = paid_cents - price_cents\n    result = {}\n    for denomination in EURO_DENOMINATIONS:\n        count = rest // denomination\n        if count > 0:\n            result[denomination / 100] = count\n            rest -= count * denomination\n    return result\n\nresult = change(13.38, 50)\nassert sum(result.values()) == 6\nassert len(result) == 6\nassert round(sum(value * count for value, count in result.items()), 2) == 36.60"
+  },
+  {
+    "id": "T6-033",
+    "chapter": "tutorial6",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated practice",
+      "zh": "综合练习"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Best product overall",
+      "zh": "全场最佳商品"
+    },
+    "prompt": {
+      "en": "For the eight tutorial reviews the average sentiment scores are Headphones 0.0, Speaker 2.5 and Charger -0.67. Which product does `best_product(averages)` return?",
+      "zh": "对教程的八条评论，各商品平均情感分数为 Headphones 0.0、Speaker 2.5、Charger -0.67。`best_product(averages)` 返回哪个商品？"
+    },
+    "explanation": {
+      "en": "Speaker has the highest average (2.5), so it is the best product. Headphones sits at 0.0 and Charger is negative, but a negative average for one product does not make the function return `None`; only an empty dictionary does. Initialising a manual loop with `best = 0` instead of `None` would also be wrong when every average is negative.",
+      "zh": "Speaker 的平均分最高（2.5），所以是最佳商品。Headphones 是 0.0，Charger 是负数，但某个商品的平均分为负并不会让函数返回 `None`；只有空字典才返回 `None`。手写循环时把初始值写成 `best = 0` 而不是 `None`，在所有平均分都为负时同样会出错。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`\"Speaker\"`",
+        "zh": "`\"Speaker\"`"
+      },
+      {
+        "en": "`\"Headphones\"`",
+        "zh": "`\"Headphones\"`"
+      },
+      {
+        "en": "`\"Charger\"`",
+        "zh": "`\"Charger\"`"
+      },
+      {
+        "en": "`None`, because one average is negative.",
+        "zh": "`None`，因为有一个平均分是负数。"
+      }
+    ],
+    "answer": 0,
+    "verification": "positive_words = {\"great\", \"excellent\", \"good\", \"comfortable\", \"fast\", \"love\", \"perfect\", \"recommend\"}\nnegative_words = {\"bad\", \"broken\", \"slow\", \"poor\", \"disappointed\", \"noisy\", \"expensive\", \"never\"}\n\n\ndef clean_words(text):\n    text = text.lower()\n    for character in \".,!?;:\":\n        text = text.replace(character, \"\")\n    return text.split()\n\n\ndef sentiment_score(text, positive=positive_words, negative=negative_words):\n    score = 0\n    for word in clean_words(text):\n        if word in positive:\n            score += 1\n        elif word in negative:\n            score -= 1\n    return score\n\n\ndef classify(score):\n    if score > 0:\n        return \"positive\"\n    if score < 0:\n        return \"negative\"\n    return \"neutral\"\n\n\nreviews = [\n    {\"product\": \"Headphones\", \"text\": \"Great sound and very comfortable. Excellent value!\"},\n    {\"product\": \"Headphones\", \"text\": \"Good sound, but the cable was broken after a month.\"},\n    {\"product\": \"Headphones\", \"text\": \"Disappointed. Noisy and too expensive.\"},\n    {\"product\": \"Speaker\", \"text\": \"I love this speaker! Perfect for parties.\"},\n    {\"product\": \"Speaker\", \"text\": \"Good quality, fast delivery. I recommend it.\"},\n    {\"product\": \"Charger\", \"text\": \"Slow charging and poor quality.\"},\n    {\"product\": \"Charger\", \"text\": \"Never buy this. Broken after one week!\"},\n    {\"product\": \"Charger\", \"text\": \"Good price, fast charging.\"},\n]\n\n\ndef average_score_per_product(data=reviews):\n    totals = {}\n    counts = {}\n    for review in data:\n        product = review[\"product\"]\n        totals[product] = totals.get(product, 0) + sentiment_score(review[\"text\"])\n        counts[product] = counts.get(product, 0) + 1\n    return {product: round(totals[product] / counts[product], 2) for product in totals}\n\n\ndef best_product(averages):\n    best = None\n    for product in averages:\n        if best is None or averages[product] > averages[best]:\n            best = product\n    return best\n\naverages = average_score_per_product()\nassert averages == {\"Headphones\": 0.0, \"Speaker\": 2.5, \"Charger\": -0.67}\nassert best_product(averages) == \"Speaker\"\nassert best_product({}) is None"
+  },
+  {
+    "id": "T6-034",
+    "chapter": "tutorial6",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated practice",
+      "zh": "综合练习"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Change for a tiny price",
+      "zh": "极小额消费的找零"
+    },
+    "prompt": {
+      "en": "What does `change(0.05, 100.00)` return? The price is rounded with `round_cash` first.",
+      "zh": "`change(0.05, 100.00)` 返回什么？价格会先用 `round_cash` 取整。"
+    },
+    "explanation": {
+      "en": "The price 0.05 stays 0.05 after rounding, so the change is 99.95 euros or 9995 cents. Greedy takes 50, then two 20s (49.95 left), then 5, two 2s, 0.5, two 0.2s and finally 0.05; the total is 99.95 and every count is positive. The other options add up to the same amount but use more pieces (four 10-cent coins or two 10-cent plus one 20-cent coin), and the tutorial never stores denominations whose count is zero.",
+      "zh": "价格 0.05 取整后仍是 0.05，所以找零是 99.95 欧，即 9995 分。贪心依次取 50、两张 20（剩 49.95）、5、两张 2、0.5、两张 0.2，最后 0.05；合计 99.95，且每项数量都大于 0。其他选项虽然金额也对，但用了更多枚（四枚 10 分，或两枚 10 分加一枚 20 分）；教程也从不保存数量为 0 的面额。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 16",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`{50.0: 1, 20.0: 2, 5.0: 1, 2.0: 2, 0.5: 1, 0.2: 1, 0.1: 2, 0.05: 1}`",
+        "zh": "`{50.0: 1, 20.0: 2, 5.0: 1, 2.0: 2, 0.5: 1, 0.2: 1, 0.1: 2, 0.05: 1}`"
+      },
+      {
+        "en": "`{50.0: 1, 20.0: 2, 5.0: 1, 2.0: 2, 0.5: 1, 0.2: 2, 0.05: 1}`",
+        "zh": "`{50.0: 1, 20.0: 2, 5.0: 1, 2.0: 2, 0.5: 1, 0.2: 2, 0.05: 1}`"
+      },
+      {
+        "en": "`{50.0: 1, 20.0: 2, 5.0: 1, 2.0: 2, 0.5: 1, 0.1: 4, 0.05: 1}`",
+        "zh": "`{50.0: 1, 20.0: 2, 5.0: 1, 2.0: 2, 0.5: 1, 0.1: 4, 0.05: 1}`"
+      },
+      {
+        "en": "`{50.0: 1, 20.0: 2, 10.0: 0, 5.0: 1, 2.0: 2, 0.5: 1, 0.2: 2, 0.05: 1}`",
+        "zh": "`{50.0: 1, 20.0: 2, 10.0: 0, 5.0: 1, 2.0: 2, 0.5: 1, 0.2: 2, 0.05: 1}`"
+      }
+    ],
+    "answer": 1,
+    "verification": "def round_cash(amount):\n    cents = round(amount * 100)\n    return 5 * round(cents / 5) / 100\n\nEURO_DENOMINATIONS = [5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5]\n\n\ndef change(price, paid):\n    price_cents = round(round_cash(price) * 100)\n    paid_cents = round(paid * 100)\n    if paid_cents < price_cents:\n        raise ValueError(\"The paid amount is too small.\")\n    rest = paid_cents - price_cents\n    result = {}\n    for denomination in EURO_DENOMINATIONS:\n        count = rest // denomination\n        if count > 0:\n            result[denomination / 100] = count\n            rest -= count * denomination\n    return result\n\nresult = change(0.05, 100.00)\nassert result == {50.0: 1, 20.0: 2, 5.0: 1, 2.0: 2, 0.5: 1, 0.2: 2, 0.05: 1}\nassert sum(result.values()) == 10\nassert 10.0 not in result and 1.0 not in result\nassert round(sum(value * count for value, count in result.items()), 2) == 99.95"
+  },
+  {
+    "id": "T6-035",
+    "chapter": "tutorial6",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated practice",
+      "zh": "综合练习"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Which IBAN is valid",
+      "zh": "哪个 IBAN 有效"
+    },
+    "prompt": {
+      "en": "Which of these IBANs passes the whole Tutorial 6 check, both the format check and the modulo 97 test? The Netherlands `NL` uses 18 characters, Germany `DE` 22 and Belgium `BE` 16.",
+      "zh": "下面哪个 IBAN 能通过 Tutorial 6 的完整检查（格式检查和 mod 97 校验）？荷兰 `NL` 用 18 个字符，德国 `DE` 用 22 个，比利时 `BE` 用 16 个。"
+    },
+    "explanation": {
+      "en": "The lower-case string is normalised to `NL91ABNA0417164300`, which has the correct 18-character NL format and remainder 1 modulo 97, so it is valid. `NL92` keeps the right format but has wrong check digits, the third string is only 16 characters long, and `XX` is not a supported country. Lower case and spaces are removed in step 1, so they never make otherwise valid input fail.",
+      "zh": "小写字符串规范化后是 `NL91ABNA0417164300`，符合荷兰 18 位的格式且 mod 97 余数为 1，因此有效。`NL92` 格式正确但校验位错误；第三个字符串只有 16 位；`XX` 不是支持的国家。第 1 步会去掉小写和空格，所以它们不会让本来有效的输入失败。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 8",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`\"NL91ABNA04171643\"`",
+        "zh": "`\"NL91ABNA04171643\"`"
+      },
+      {
+        "en": "`\"XX91ABNA0417164300\"`",
+        "zh": "`\"XX91ABNA0417164300\"`"
+      },
+      {
+        "en": "`\"nl91abna0417164300\"`",
+        "zh": "`\"nl91abna0417164300\"`"
+      },
+      {
+        "en": "`\"NL92ABNA0417164300\"`",
+        "zh": "`\"NL92ABNA0417164300\"`"
+      }
+    ],
+    "answer": 2,
+    "verification": "IBAN_LENGTHS = {\"NL\": 18, \"DE\": 22, \"BE\": 16}\nLETTERS = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\nDIGITS = \"0123456789\"\n\n\ndef has_valid_format(iban):\n    for character in iban:\n        if character not in LETTERS and character not in DIGITS:\n            return False\n    country = iban[:2]\n    return country in IBAN_LENGTHS and len(iban) == IBAN_LENGTHS[country]\n\n\ndef normalize(iban):\n    return iban.replace(\" \", \"\").upper()\n\n\ndef rearrange(iban):\n    return iban[4:] + iban[:4]\n\n\ndef letters_to_digits(text):\n    result = \"\"\n    for character in text:\n        if character in LETTERS:\n            result += str(LETTERS.find(character) + 10)\n        else:\n            result += character\n    return result\n\n\ndef is_valid_iban(iban):\n    iban = iban.replace(\" \", \"\").upper()\n    if not has_valid_format(iban):\n        return False\n    return int(letters_to_digits(rearrange(iban))) % 97 == 1\n\nassert is_valid_iban(\"nl91abna0417164300\") is True\nassert is_valid_iban(\"NL92ABNA0417164300\") is False\nassert is_valid_iban(\"NL91ABNA04171643\") is False\nassert is_valid_iban(\"XX91ABNA0417164300\") is False\nassert is_valid_iban(\"DE89 3704 0044 0532 0130 00\") is True"
+  },
+  {
+    "id": "T6-036",
+    "chapter": "tutorial6",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated practice",
+      "zh": "综合练习"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Register rounds the total",
+      "zh": "收银机按总额取整"
+    },
+    "prompt": {
+      "en": "A cash register adds three products of 13.33, 13.33 and 13.34 euros, rounds the total once with `round_cash`, and then computes the change for a payment of 50 euros. Which change dictionary does it return?",
+      "zh": "一台收银机把 13.33、13.33、13.34 欧三件商品相加，用 `round_cash` 对总额取整一次，再计算付 50 欧的找零。它返回哪个找零字典？"
+    },
+    "explanation": {
+      "en": "The exact total 13.33 + 13.33 + 13.34 = 40.00 is already a multiple of 5 cents, so it stays 40.00 and the change is 10.00 euros: one 10-euro note. The second option is what happens if every product is rounded first (13.35 + 13.35 + 13.35 = 40.05, change 9.95). The register rounds once, so the other two options are wrong: one 10-euro note is fewer pieces than two 5-euro notes.",
+      "zh": "精确总额 13.33 + 13.33 + 13.34 = 40.00 本来就是 5 分的倍数，所以仍为 40.00，找零 10.00 欧，即一张 10 欧纸币。第二个选项是先逐件取整的结果（13.35 + 13.35 + 13.35 = 40.05，找零 9.95）。收银机只取整一次，所以另外两个选项都错：一张 10 欧比两张 5 欧更少。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 13",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "mcq",
+    "options": [
+      {
+        "en": "`{5.0: 1, 2.0: 2, 0.5: 1, 0.2: 2, 0.05: 1}`",
+        "zh": "`{5.0: 1, 2.0: 2, 0.5: 1, 0.2: 2, 0.05: 1}`"
+      },
+      {
+        "en": "`{10.0: 1, 0.05: 1}`",
+        "zh": "`{10.0: 1, 0.05: 1}`"
+      },
+      {
+        "en": "`{5.0: 2}`",
+        "zh": "`{5.0: 2}`"
+      },
+      {
+        "en": "`{10.0: 1}`",
+        "zh": "`{10.0: 1}`"
+      }
+    ],
+    "answer": 3,
+    "verification": "def round_cash(amount):\n    cents = round(amount * 100)\n    return 5 * round(cents / 5) / 100\n\nEURO_DENOMINATIONS = [5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5]\n\n\ndef change(price, paid):\n    price_cents = round(round_cash(price) * 100)\n    paid_cents = round(paid * 100)\n    if paid_cents < price_cents:\n        raise ValueError(\"The paid amount is too small.\")\n    rest = paid_cents - price_cents\n    result = {}\n    for denomination in EURO_DENOMINATIONS:\n        count = rest // denomination\n        if count > 0:\n            result[denomination / 100] = count\n            rest -= count * denomination\n    return result\n\nitems = [13.33, 13.33, 13.34]\ntotal = round_cash(sum(items))\nassert total == 40.00\nassert change(total, 50) == {10.0: 1}\nassert change(40.05, 50) == {5.0: 1, 2.0: 2, 0.5: 1, 0.2: 2, 0.05: 1}\nassert change(40.05, 50) != change(total, 50)"
+  },
+  {
+    "id": "T6-037",
+    "chapter": "tutorial6",
+    "topic": "sentiment",
+    "topicLabel": {
+      "en": "Review sentiment",
+      "zh": "评论情感分析"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Clean review words",
+      "zh": "清洗评论单词"
+    },
+    "prompt": {
+      "en": "Implement `clean_words(text)` for the Tutorial 6 sentiment analysis. Lower-case the text, remove every character in `\".,!?;:\"`, and return the remaining words as a list by calling `split()`. `clean_words(\"\")` must return `[]`.",
+      "zh": "实现 Tutorial 6 情感分析的 `clean_words(text)`。先把文本转小写，删除 `\".,!?;:\"` 中的每个字符，再用 `split()` 把剩下的内容拆成单词列表。`clean_words(\"\")` 必须返回 `[]`。"
+    },
+    "explanation": {
+      "en": "Lower-casing first makes every word comparable with the lower-case word sets. Replacing each of the six punctuation characters with an empty string is enough because the tutorial only needs to ignore that set, and `split()` with no argument removes repeated spaces. An empty string becomes an empty list automatically; for a word like `\"LOVE\"` the lower-case form `love` is what matters for the score.",
+      "zh": "先转小写，单词才能和全小写的词表比较。教程只要求忽略这六种标点，所以逐个替换成空字符串就够了；不带参数的 `split()` 会自动处理连续空格。空字符串自然得到空列表；像 `\"LOVE\"` 这样的单词，参与打分的是小写形式 `love`。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def clean_words(text):\n    # Write your code here\n    pass\n",
+    "solution": "def clean_words(text):\n    text = text.lower()\n    for character in \".,!?;:\":\n        text = text.replace(character, \"\")\n    return text.split()\n",
+    "tests": "assert clean_words(\"Great sound and very comfortable.\") == [\"great\", \"sound\", \"and\", \"very\", \"comfortable\"]\nassert clean_words(\"Disappointed. Noisy and too expensive!\") == [\"disappointed\", \"noisy\", \"and\", \"too\", \"expensive\"]\nassert clean_words(\"\") == []\nassert clean_words(\"LOVE it\") == [\"love\", \"it\"]\nassert clean_words(\"Good sound, but the cable was broken after a month.\") == [\"good\", \"sound\", \"but\", \"the\", \"cable\", \"was\", \"broken\", \"after\", \"a\", \"month\"]\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the positive review, the review with negative words, the empty string, an upper-case word and the longer tutorial review sentence.",
+      "zh": "覆盖正面评论、含负面词的评论、空字符串、大写单词以及教程中较长的评论句子。"
+    }
+  },
+  {
+    "id": "T6-038",
+    "chapter": "tutorial6",
+    "topic": "sentiment",
+    "topicLabel": {
+      "en": "Review sentiment",
+      "zh": "评论情感分析"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Score a review",
+      "zh": "给评论打分"
+    },
+    "prompt": {
+      "en": "Implement `sentiment_score(text, positive_words, negative_words)`: add 1 for every word of the cleaned text that appears in `positive_words` and subtract 1 for every word that appears in `negative_words`. Words in neither set score 0, so use `elif` rather than `else`. Clean the text with the tutorial rule (lower case, remove `\".,!?;:\"`).",
+      "zh": "实现 `sentiment_score(text, positive_words, negative_words)`：清洗后文本中每个出现在 `positive_words` 里的词加 1，每个出现在 `negative_words` 里的词减 1。两组之外的词不得分，因此要用 `elif` 而不是 `else`。清洗规则与教程一致（转小写，删除 `\".,!?;:\"`）。"
+    },
+    "explanation": {
+      "en": "The score starts at 0 and every clean word adds at most one point. The `elif` is essential: with a plain `else` every word that is not positive, including neutral words such as `the` or `price`, would subtract a point. Set membership is checked on the cleaned lower-case word, so punctuation must already be gone. An empty text has no words and therefore scores 0.",
+      "zh": "分数从 0 开始，每个清洗后的单词最多贡献一分。`elif` 很关键：如果写成普通 `else`，所有非正面词（包括 `the`、`price` 这类中性词）都会各扣一分。判断集合成员用的是清洗后的小写单词，所以标点必须先去掉。空文本没有单词，因此得 0 分。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def sentiment_score(text, positive_words, negative_words):\n    # Write your code here\n    pass\n",
+    "solution": "def clean_words(text):\n    text = text.lower()\n    for character in \".,!?;:\":\n        text = text.replace(character, \"\")\n    return text.split()\n\n\ndef sentiment_score(text, positive_words, negative_words):\n    score = 0\n    for word in clean_words(text):\n        if word in positive_words:\n            score += 1\n        elif word in negative_words:\n            score -= 1\n    return score\n",
+    "tests": "positive = {\"great\", \"excellent\", \"good\", \"comfortable\", \"fast\", \"love\", \"perfect\", \"recommend\"}\nnegative = {\"bad\", \"broken\", \"slow\", \"poor\", \"disappointed\", \"noisy\", \"expensive\", \"never\"}\nassert sentiment_score(\"Great sound and very comfortable. Excellent value!\", positive, negative) == 3\nassert sentiment_score(\"Good sound, but the cable was broken after a month.\", positive, negative) == 0\nassert sentiment_score(\"Disappointed. Noisy and too expensive.\", positive, negative) == -3\nassert sentiment_score(\"\", positive, negative) == 0\nassert sentiment_score(\"Good bad good\", {\"good\"}, {\"bad\"}) == 1\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the three tutorial reviews with scores 3, 0 and -3, the empty string and a custom two-word word-set case with one positive and one negative word.",
+      "zh": "覆盖教程中得分为 3、0、-3 的三条评论、空字符串，以及一个自定义词表（一正一负）的例子。"
+    }
+  },
+  {
+    "id": "T6-039",
+    "chapter": "tutorial6",
+    "topic": "sentiment",
+    "topicLabel": {
+      "en": "Review sentiment",
+      "zh": "评论情感分析"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Average per product",
+      "zh": "各商品平均分"
+    },
+    "prompt": {
+      "en": "Implement `average_score_per_product(reviews, positive_words, negative_words)`. Each review is a dictionary with keys `\"product\"` and `\"text\"`. Return a dictionary that maps every product to its average sentiment score, rounded to two decimals. Return `{}` for an empty review list.",
+      "zh": "实现 `average_score_per_product(reviews, positive_words, negative_words)`。每条评论是一个含 `\"product\"` 和 `\"text\"` 键的字典。返回一个字典，把每个商品映射到它的平均情感分数（保留两位小数）。评论列表为空时返回 `{}`。"
+    },
+    "explanation": {
+      "en": "Collect the total score and the number of reviews per product in two dictionaries while looping once over the reviews. Only after the loop divide the total by the count for that product, so Headphones uses 3 reviews, not all 8. `round(..., 2)` produces -0.67 for Charger. A common bug is dividing by `len(reviews)` for every product, which gives wrong averages when the products have different numbers of reviews.",
+      "zh": "一遍遍历评论，用两个字典分别累计每个商品的总分和评论条数。循环结束后再用该商品自己的条数去除总分，所以 Headphones 除以 3 而不是全部 8 条。Charger 经过 `round(..., 2)` 得到 -0.67。常见 bug 是每个商品都除以 `len(reviews)`，当各商品评论数不同时平均分就错了。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def average_score_per_product(reviews, positive_words, negative_words):\n    # Write your code here\n    pass\n",
+    "solution": "def clean_words(text):\n    text = text.lower()\n    for character in \".,!?;:\":\n        text = text.replace(character, \"\")\n    return text.split()\n\n\ndef sentiment_score(text, positive_words, negative_words):\n    score = 0\n    for word in clean_words(text):\n        if word in positive_words:\n            score += 1\n        elif word in negative_words:\n            score -= 1\n    return score\n\n\ndef average_score_per_product(reviews, positive_words, negative_words):\n    totals = {}\n    counts = {}\n    for review in reviews:\n        product = review[\"product\"]\n        score = sentiment_score(review[\"text\"], positive_words, negative_words)\n        totals[product] = totals.get(product, 0) + score\n        counts[product] = counts.get(product, 0) + 1\n    averages = {}\n    for product in totals:\n        averages[product] = round(totals[product] / counts[product], 2)\n    return averages\n",
+    "tests": "positive = {\"great\", \"excellent\", \"good\", \"comfortable\", \"fast\", \"love\", \"perfect\", \"recommend\"}\nnegative = {\"bad\", \"broken\", \"slow\", \"poor\", \"disappointed\", \"noisy\", \"expensive\", \"never\"}\nreviews = [\n    {\"product\": \"Headphones\", \"text\": \"Great sound and very comfortable. Excellent value!\"},\n    {\"product\": \"Headphones\", \"text\": \"Good sound, but the cable was broken after a month.\"},\n    {\"product\": \"Headphones\", \"text\": \"Disappointed. Noisy and too expensive.\"},\n    {\"product\": \"Speaker\", \"text\": \"I love this speaker! Perfect for parties.\"},\n    {\"product\": \"Speaker\", \"text\": \"Good quality, fast delivery. I recommend it.\"},\n    {\"product\": \"Charger\", \"text\": \"Slow charging and poor quality.\"},\n    {\"product\": \"Charger\", \"text\": \"Never buy this. Broken after one week!\"},\n    {\"product\": \"Charger\", \"text\": \"Good price, fast charging.\"},\n]\nassert average_score_per_product(reviews, positive, negative) == {\"Headphones\": 0.0, \"Speaker\": 2.5, \"Charger\": -0.67}\nassert average_score_per_product([], positive, negative) == {}\nassert average_score_per_product([{\"product\": \"Pen\", \"text\": \"Good and fast.\"}], positive, negative) == {\"Pen\": 2.0}\nassert average_score_per_product(\n    [{\"product\": \"Mug\", \"text\": \"Good.\"}, {\"product\": \"Mug\", \"text\": \"Bad.\"}, {\"product\": \"Mug\", \"text\": \"Good.\"}], positive, negative) == {\"Mug\": 0.33}\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the eight tutorial reviews (Headphones 0.0, Speaker 2.5, Charger -0.67), an empty list, a single review and a product whose three scores average to 0.33 after rounding.",
+      "zh": "覆盖教程的八条评论（Headphones 0.0、Speaker 2.5、Charger -0.67）、空列表、单条评论，以及三条评论平均后为 0.33 的商品。"
+    }
+  },
+  {
+    "id": "T6-040",
+    "chapter": "tutorial6",
+    "topic": "sentiment",
+    "topicLabel": {
+      "en": "Review sentiment",
+      "zh": "评论情感分析"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Best product",
+      "zh": "最佳商品"
+    },
+    "prompt": {
+      "en": "Implement `best_product(averages)`. Return the product with the highest average score. Return `None` for an empty dictionary, and return the first product in dictionary order when several products share the highest average. Do not assume that the averages are positive.",
+      "zh": "实现 `best_product(averages)`。返回平均分最高的商品。字典为空时返回 `None`；多个商品并列最高时，按字典顺序返回最先出现的那个。不要假设平均分都是正数。"
+    },
+    "explanation": {
+      "en": "Start with `best = None` and replace it only when the current product has a strictly higher average. Initialising `best` with 0 or with a string key is the classic bug: with all-negative averages no product ever beats 0, and an empty dictionary must return `None`. The strict `>` comparison keeps the first product when two averages are equal, which matches dictionary insertion order.",
+      "zh": "初始值设为 `best = None`，只有当当前商品平均分严格更高时才替换。经典 bug 是把初始值写成 0 或某个字符串键：当所有平均分都是负数时没有商品能超过 0，而空字典必须返回 `None`。用严格的 `>` 比较可以让平均分相同时保留先出现的商品，与字典的插入顺序一致。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def best_product(averages):\n    # Write your code here\n    pass\n",
+    "solution": "def best_product(averages):\n    best = None\n    for product in averages:\n        if best is None or averages[product] > averages[best]:\n            best = product\n    return best\n",
+    "tests": "assert best_product({\"Headphones\": 0.0, \"Speaker\": 2.5, \"Charger\": -0.67}) == \"Speaker\"\nassert best_product({}) is None\nassert best_product({\"A\": -2.0, \"B\": -3.5}) == \"A\"\nassert best_product({\"A\": -3.5, \"B\": -2.0}) == \"B\"\nassert best_product({\"A\": 1.0, \"B\": 1.0}) == \"A\"\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the tutorial averages, the empty dictionary, two all-negative dictionaries in both orders (the bug shows up when every average is below zero) and a tie that must keep the first product.",
+      "zh": "覆盖教程的平均分、空字典、两个全为负数的字典（顺序相反，能暴露“初始值为 0”的 bug），以及必须保留第一个商品的并列情况。"
+    }
+  },
+  {
+    "id": "T6-041",
+    "chapter": "tutorial6",
+    "topic": "iban",
+    "topicLabel": {
+      "en": "IBAN validation",
+      "zh": "IBAN 校验"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Normalise an IBAN",
+      "zh": "规范化 IBAN"
+    },
+    "prompt": {
+      "en": "Implement `normalize_iban(iban)`: remove every space and convert all letters to upper case, as in step 1 of the Tutorial 6 IBAN algorithm. Spaces can also appear at the beginning or the end. `normalize_iban(\"\")` returns `\"\"`.",
+      "zh": "实现 `normalize_iban(iban)`：删除所有空格并把字母转成大写，对应 Tutorial 6 IBAN 算法的第 1 步。空格也可能出现在开头或结尾。`normalize_iban(\"\")` 返回 `\"\"`。"
+    },
+    "explanation": {
+      "en": "`str.replace(\" \", \"\")` removes every single space wherever it appears, and `.upper()` handles the letter case. Because the output feeds the format check and the digit conversion, leaving one space or one lower-case letter would make a valid IBAN fail later. The empty string stays empty, which the other functions then reject.",
+      "zh": "`str.replace(\" \", \"\")` 会删掉任意位置的空格，`.upper()` 负责字母大小写。由于输出还要交给格式检查和数字转换，只要漏掉一个空格或一个小写字母，本来有效的 IBAN 就会在后面失败。空字符串处理后仍是空字符串，后续函数会把它判为无效。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 10",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def normalize_iban(iban):\n    # Write your code here\n    pass\n",
+    "solution": "def normalize_iban(iban):\n    return iban.replace(\" \", \"\").upper()\n",
+    "tests": "assert normalize_iban(\"NL91 ABNA 0417 1643 00\") == \"NL91ABNA0417164300\"\nassert normalize_iban(\"de89 3704 0044 0532 0130 00\") == \"DE89370400440532013000\"\nassert normalize_iban(\" nl91abna0417164300 \") == \"NL91ABNA0417164300\"\nassert normalize_iban(\"BE68 5390 0754 7034\") == \"BE68539007547034\"\nassert normalize_iban(\"\") == \"\"\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the Dutch example from the tutorial, a lower-case German IBAN, leading and trailing spaces, the Belgian example and the empty string.",
+      "zh": "覆盖教程中的荷兰示例、小写的德国 IBAN、首尾带空格、比利时示例以及空字符串。"
+    }
+  },
+  {
+    "id": "T6-042",
+    "chapter": "tutorial6",
+    "topic": "iban",
+    "topicLabel": {
+      "en": "IBAN validation",
+      "zh": "IBAN 校验"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Letters into digits",
+      "zh": "字母转数字"
+    },
+    "prompt": {
+      "en": "Implement `letters_to_digits(text)`: replace every letter `A` to `Z` by its two-digit code (`A` -> `\"10\"`, `B` -> `\"11\"`, ..., `Z` -> `\"35\"`) and keep every other character unchanged. Return a string.",
+      "zh": "实现 `letters_to_digits(text)`：把每个字母 `A` 到 `Z` 换成两位编码（`A` -> `\"10\"`，`B` -> `\"11\"`，……，`Z` -> `\"35\"`），其他字符保持不变。返回字符串。"
+    },
+    "explanation": {
+      "en": "`LETTERS.find(character)` gives the zero-based position of a letter, so adding 10 turns `A` into 10 and `Z` into 35. Digits and any other characters are copied unchanged, which keeps the rearranged IBAN ready for `int()`. Remember that every letter becomes exactly two digits; using the one-based position or forgetting the offset breaks the modulo 97 result.",
+      "zh": "`LETTERS.find(character)` 得到字母从 0 开始的位置，加 10 后 `A` 变成 10、`Z` 变成 35。数字和其他字符原样复制，这样重排后的 IBAN 才能直接 `int()`。注意每个字母都要变成正好两位数字；用从 1 开始的位置或漏掉偏移量都会破坏 mod 97 的结果。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 10",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def letters_to_digits(text):\n    # Write your code here\n    pass\n",
+    "solution": "LETTERS = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\n\n\ndef letters_to_digits(text):\n    result = \"\"\n    for character in text:\n        if character in LETTERS:\n            result += str(LETTERS.find(character) + 10)\n        else:\n            result += character\n    return result\n",
+    "tests": "assert letters_to_digits(\"NL91\") == \"232191\"\nassert letters_to_digits(\"AB\") == \"1011\"\nassert letters_to_digits(\"ABNA0417164300NL91\") == \"101123100417164300232191\"\nassert letters_to_digits(\"123\") == \"123\"\nassert letters_to_digits(\"\") == \"\"\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the tutorial letters NL91, the two-letter case AB, the full rearranged Dutch IBAN, a digit-only string and the empty string.",
+      "zh": "覆盖教程中的字母 NL91、两个字母 AB、完整的荷兰重排字符串、纯数字字符串以及空字符串。"
+    }
+  },
+  {
+    "id": "T6-043",
+    "chapter": "tutorial6",
+    "topic": "iban",
+    "topicLabel": {
+      "en": "IBAN validation",
+      "zh": "IBAN 校验"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Check the IBAN format",
+      "zh": "检查 IBAN 格式"
+    },
+    "prompt": {
+      "en": "Implement `has_valid_iban_format(iban)` for an already normalised IBAN. Return `True` only when every character is a letter or a digit, the first two characters name a supported country, and the length matches that country: NL 18, DE 22, BE 16. Otherwise return `False`.",
+      "zh": "实现 `has_valid_iban_format(iban)`，输入是已规范化的 IBAN。仅当所有字符都是字母或数字、前两个字符是受支持的国家代码、且长度与该国家匹配（NL 18、DE 22、BE 16）时返回 `True`，否则返回 `False`。"
+    },
+    "explanation": {
+      "en": "The format check has two independent parts: characters and length. Loop over the string once to reject anything that is not a letter or digit, then look the first two characters up in the length table so an unknown country is rejected too. This function deliberately does not test the check digits; `is_valid_iban` does that in the modulo 97 step. Input is expected to be normalised, so a remaining space makes the format invalid.",
+      "zh": "格式检查包含两个独立部分：字符和长度。先遍历字符串拒绝任何非字母数字字符，再用前两个字符查长度表，这样未知国家也会被拒绝。这个函数有意不检查校验位，那一步由 `is_valid_iban` 的 mod 97 完成。输入应当是已规范化的，所以残留一个空格就会让格式无效。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 10",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def has_valid_iban_format(iban):\n    # Write your code here\n    pass\n",
+    "solution": "IBAN_LENGTHS = {\"NL\": 18, \"DE\": 22, \"BE\": 16}\nLETTERS = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\nDIGITS = \"0123456789\"\n\n\ndef has_valid_iban_format(iban):\n    for character in iban:\n        if character not in LETTERS and character not in DIGITS:\n            return False\n    country = iban[:2]\n    return country in IBAN_LENGTHS and len(iban) == IBAN_LENGTHS[country]\n",
+    "tests": "assert has_valid_iban_format(\"NL91ABNA0417164300\") is True\nassert has_valid_iban_format(\"DE89370400440532013000\") is True\nassert has_valid_iban_format(\"BE68539007547034\") is True\nassert has_valid_iban_format(\"NL91ABNA04171643\") is False\nassert has_valid_iban_format(\"XX91ABNA0417164300\") is False\nassert has_valid_iban_format(\"NL91 ABNA0417164300\") is False\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers valid NL, DE and BE examples, a Dutch IBAN that is one character too short, an unknown country code and a string that still contains a space.",
+      "zh": "覆盖有效的 NL、DE、BE 示例、少一个字符的荷兰 IBAN、未知国家代码，以及仍含空格的字符串。"
+    }
+  },
+  {
+    "id": "T6-044",
+    "chapter": "tutorial6",
+    "topic": "iban",
+    "topicLabel": {
+      "en": "IBAN validation",
+      "zh": "IBAN 校验"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Validate a full IBAN",
+      "zh": "校验完整 IBAN"
+    },
+    "prompt": {
+      "en": "Implement `is_valid_iban(iban)` with the full Tutorial 6 algorithm. Normalise the input (remove spaces, upper case), check the format (only letters and digits; NL 18, DE 22, BE 16 characters), move the first four characters to the end, replace every letter by two digits (`A` -> 10, ..., `Z` -> 35), turn the string into an integer and return `True` exactly when the remainder modulo 97 is 1. Return `False` for every invalid input, including wrong length, unknown country, bad characters and a wrong check digit.",
+      "zh": "用完整的 Tutorial 6 算法实现 `is_valid_iban(iban)`：先规范化（去空格、转大写），检查格式（只含字母数字；NL 18 位、DE 22 位、BE 16 位），把前四个字符移到末尾，把每个字母换成两位数字（`A` -> 10，……，`Z` -> 35），把字符串转成整数，当且仅当除以 97 余 1 时返回 `True`。长度不对、未知国家、含非法字符、校验位错误等所有无效输入都返回 `False`。"
+    },
+    "explanation": {
+      "en": "The order of the steps matters: normalise before the format check, check the length before slicing, rearrange before converting the letters, and only then reduce the huge integer modulo 97. The check passes when the remainder is 1, not 0. Any string that does not reach the last step returns `False`, so unknown countries, wrong lengths and punctuation never raise an exception; keeping all five helpers separate matches the tutorial decomposition.",
+      "zh": "步骤顺序很重要：先规范化再做格式检查，先查长度再切片，先重排再把字母换成数字，最后才把大整数对 97 取余。余数为 1 时校验通过，而不是 0。没有走到最后一步的输入都返回 `False`，所以未知国家、长度错误和标点都不会抛异常；把五个辅助函数分开写正好对应教程的问题分解。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 10",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def is_valid_iban(iban):\n    # Write your code here\n    pass\n",
+    "solution": "IBAN_LENGTHS = {\"NL\": 18, \"DE\": 22, \"BE\": 16}\nLETTERS = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\nDIGITS = \"0123456789\"\n\n\ndef is_valid_iban(iban):\n    iban = iban.replace(\" \", \"\").upper()\n    for character in iban:\n        if character not in LETTERS and character not in DIGITS:\n            return False\n    country = iban[:2]\n    if country not in IBAN_LENGTHS or len(iban) != IBAN_LENGTHS[country]:\n        return False\n    rearranged = iban[4:] + iban[:4]\n    digits = \"\"\n    for character in rearranged:\n        if character in LETTERS:\n            digits += str(LETTERS.find(character) + 10)\n        else:\n            digits += character\n    return int(digits) % 97 == 1\n",
+    "tests": "assert is_valid_iban(\"NL91 ABNA 0417 1643 00\") is True\nassert is_valid_iban(\"nl91abna0417164300\") is True\nassert is_valid_iban(\"DE89 3704 0044 0532 0130 00\") is True\nassert is_valid_iban(\"BE68 5390 0754 7034\") is True\nassert is_valid_iban(\"NL92 ABNA 0417 1643 00\") is False\nassert is_valid_iban(\"NL91 ABNA 0417 1643 01\") is False\nassert is_valid_iban(\"NL91 ABNA 0417 1643\") is False\nassert is_valid_iban(\"XX91 ABNA 0417 1643 00\") is False\nassert is_valid_iban(\"NL91-ABNA-0417-1643-00\") is False\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the valid Dutch, lower-case Dutch, German and Belgian IBANs, a wrong check digit, a typo in the account number, a wrong length, an unknown country and an IBAN containing hyphens.",
+      "zh": "覆盖有效的荷兰、小写荷兰、德国和比利时 IBAN，以及校验位错误、账号打错一位、长度不对、未知国家、含连字符的 IBAN。"
+    }
+  },
+  {
+    "id": "T6-045",
+    "chapter": "tutorial6",
+    "topic": "cash-rounding",
+    "topicLabel": {
+      "en": "Cash rounding to 5 cents",
+      "zh": "现金 5 分取整"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Round a cash amount",
+      "zh": "现金金额取整"
+    },
+    "prompt": {
+      "en": "Implement `round_cash(amount)` for Dutch cash payments: round the amount to the nearest multiple of 5 cents (amounts ending in 1 or 2 cents round down, 3 or 4 cents round up). Work with whole cents to avoid floating point surprises: compute `cents = round(amount * 100)` and return `5 * round(cents / 5) / 100`.",
+      "zh": "实现荷兰现金支付用的 `round_cash(amount)`：把金额取整到最近的 5 分（末位 1、2 分向下，3、4 分向上）。为避免浮点误差要按整分计算：先 `cents = round(amount * 100)`，再返回 `5 * round(cents / 5) / 100`。"
+    },
+    "explanation": {
+      "en": "Converting to an integer number of cents first makes the 5-cent rule easy: divide by 5, round to the nearest integer and multiply back. `round(cents / 5)` turns 1333 into 267 (the next multiple of five below), so the result is 1335 cents or 13.35 euros. Working directly with floats such as `round(amount * 20) / 20` is the same idea but the cent version keeps the rounding visible and matches the tutorial hint.",
+      "zh": "先把金额换算成整数分，5 分规则就很好实现：除以 5、四舍五入到整数、再乘回去。`round(cents / 5)` 把 1333 变成 267（下方最近的 5 的倍数），结果就是 1335 分，即 13.35 欧。直接用 `round(amount * 20) / 20` 虽然思路相同，但先算整分能让取整过程更清楚，也符合教程提示。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 14",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def round_cash(amount):\n    # Write your code here\n    pass\n",
+    "solution": "def round_cash(amount):\n    cents = round(amount * 100)\n    return 5 * round(cents / 5) / 100\n",
+    "tests": "assert round_cash(13.33) == 13.35\nassert round_cash(13.31) == 13.30\nassert round_cash(13.38) == 13.40\nassert round_cash(13.35) == 13.35\nassert round_cash(13.36) == 13.35\nassert round_cash(0.0) == 0.0\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers a typical round-up (13.33), a round-down (13.31), the 3-cent boundary going up (13.38), an amount that is already a multiple of five (13.35), 13.36 rounding down and zero.",
+      "zh": "覆盖典型向上取整（13.33）、向下取整（13.31）、3 分边界的向上取整（13.38）、本来就是 5 的倍数（13.35）、13.36 向下取整以及 0。"
+    }
+  },
+  {
+    "id": "T6-046",
+    "chapter": "tutorial6",
+    "topic": "cash-rounding",
+    "topicLabel": {
+      "en": "Cash rounding to 5 cents",
+      "zh": "现金 5 分取整"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Round the cash total",
+      "zh": "对现金总额取整"
+    },
+    "prompt": {
+      "en": "Implement `round_cash_total(amounts)`: add up all amounts in euros first, round that total once with the 5-cent cash rule, and return the rounded total in euros. Return `0.0` for an empty list.",
+      "zh": "实现 `round_cash_total(amounts)`：先把所有以欧元计的金额相加，再对总额应用一次 5 分现金取整规则，返回取整后的欧元总额。空列表返回 `0.0`。"
+    },
+    "explanation": {
+      "en": "The rounding happens exactly once, on the sum, because a cash register rounds the amount the customer actually has to pay. Summing 13.33 + 13.33 gives 26.66, which rounds to 26.65, while rounding each item first would give 13.35 + 13.35 = 26.70. Three amounts of 0.02 add up to 0.06 and round to 0.05. `sum([])` is 0, so the empty case returns 0.0 without a special branch.",
+      "zh": "取整只发生一次，作用在总额上，因为收银机取整的是顾客真正要付的金额。13.33 + 13.33 = 26.66，取整为 26.65；若先逐项取整再加，则得到 13.35 + 13.35 = 26.70。三个 0.02 相加为 0.06，取整为 0.05。`sum([])` 等于 0，所以空列表无需特判就返回 0.0。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 14",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def round_cash_total(amounts):\n    # Write your code here\n    pass\n",
+    "solution": "def round_cash_total(amounts):\n    total = sum(amounts)\n    cents = round(total * 100)\n    return 5 * round(cents / 5) / 100\n",
+    "tests": "assert round_cash_total([13.33, 13.33]) == 26.65\nassert round_cash_total([0.02, 0.02, 0.02]) == 0.05\nassert round_cash_total([]) == 0.0\nassert round_cash_total([13.33]) == 13.35\nassert round_cash_total([0.01, 0.01]) == 0.0\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers rounding the sum once for two 13.33 amounts, three sub-five-cent amounts, the empty list, a single amount and a total that rounds down to zero.",
+      "zh": "覆盖两笔 13.33 相加后只取整一次、三笔“分”级金额、空列表、单笔金额，以及取整后为 0 的总额。"
+    }
+  },
+  {
+    "id": "T6-047",
+    "chapter": "tutorial6",
+    "topic": "cash-rounding",
+    "topicLabel": {
+      "en": "Cash rounding to 5 cents",
+      "zh": "现金 5 分取整"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Round each amount",
+      "zh": "逐项现金取整"
+    },
+    "prompt": {
+      "en": "Implement `round_cash_each(amounts)`: round every amount separately with the 5-cent cash rule and return a list of the rounded amounts in the same order. Return `[]` for an empty list.",
+      "zh": "实现 `round_cash_each(amounts)`：对每笔金额分别应用 5 分现金取整规则，按原顺序返回取整后的金额列表。空列表返回 `[]`。"
+    },
+    "explanation": {
+      "en": "Apply the same 5-cent rule to each amount and build a new list in the original order. An empty input gives an empty list naturally because the loop body never runs. Comparing this with `round_cash_total` shows why the order of rounding matters: here each amount is rounded on its own, so [0.01, 0.02, 0.03] becomes [0.0, 0.0, 0.05] instead of the 0.05 that the sum 0.06 would round to.",
+      "zh": "对每笔金额应用同样的 5 分规则，并按原顺序构建新列表。空输入时循环体不执行，自然得到空列表。把它和 `round_cash_total` 对比就能看出取整顺序的影响：这里每笔单独取整，所以 [0.01, 0.02, 0.03] 变成 [0.0, 0.0, 0.05]，而不是总额 0.06 取整后的 0.05。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 14",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def round_cash_each(amounts):\n    # Write your code here\n    pass\n",
+    "solution": "def round_cash(amount):\n    cents = round(amount * 100)\n    return 5 * round(cents / 5) / 100\n\n\ndef round_cash_each(amounts):\n    rounded = []\n    for amount in amounts:\n        rounded.append(round_cash(amount))\n    return rounded\n",
+    "tests": "assert round_cash_each([13.31, 13.33, 13.38]) == [13.30, 13.35, 13.40]\nassert round_cash_each([]) == []\nassert round_cash_each([0.01, 0.02, 0.03]) == [0.0, 0.0, 0.05]\nassert round_cash_each([5.00, 2.50]) == [5.0, 2.5]\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers three different rounding directions, the empty list, three sub-five-cent amounts rounded separately and amounts that are already multiples of five cents.",
+      "zh": "覆盖三个不同取整方向、空列表、三笔“分”级金额逐项取整，以及本来就在 5 分刻度上的金额。"
+    }
+  },
+  {
+    "id": "T6-048",
+    "chapter": "tutorial6",
+    "topic": "change-greedy",
+    "topicLabel": {
+      "en": "Greedy change",
+      "zh": "找零贪心"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Greedy euro breakdown",
+      "zh": "欧元贪心拆分"
+    },
+    "prompt": {
+      "en": "Implement `greedy_breakdown(rest_cents)`: return a dictionary that maps a denomination (in cents) to the number of pieces used. Always take the largest euro denomination that still fits. The denominations are 2000, 1000, 500, 200, 100, 50, 20, 10 and 5 cents. Omit denominations with count 0, and return `{}` when `rest_cents` is 0.",
+      "zh": "实现 `greedy_breakdown(rest_cents)`：返回一个字典，把面额（单位：分）映射到使用枚数。每次都取仍然装得下的最大欧元面额。面额为 2000、1000、500、200、100、50、20、10、5 分。数量为 0 的面额省略；`rest_cents` 为 0 时返回 `{}`。"
+    },
+    "explanation": {
+      "en": "For each denomination in descending order, integer division gives how many pieces fit and the remainder is passed on. Only store the denomination when its count is positive, so the result does not contain zero entries. 3660 cents becomes one 20-euro note, one 10-euro note, one 5-euro note, one 1-euro coin, one 50-cent coin and one 10-cent coin. This is the core of the tutorial `change` function, before the euro conversion.",
+      "zh": "按从大到小的顺序，每个面额用整除算出能放几枚，再把余数传给下一个面额。只有数量大于 0 时才写入字典，因此结果里不会出现 0 项。3660 分变成一张 20 欧、一张 10 欧、一张 5 欧、一枚 1 欧、一枚 50 分和一枚 10 分。这就是教程 `change` 函数在换算成欧元之前的核心部分。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 15",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def greedy_breakdown(rest_cents):\n    # Write your code here\n    pass\n",
+    "solution": "EURO_DENOMINATIONS = [2000, 1000, 500, 200, 100, 50, 20, 10, 5]\n\n\ndef greedy_breakdown(rest_cents):\n    result = {}\n    rest = rest_cents\n    for denomination in EURO_DENOMINATIONS:\n        count = rest // denomination\n        if count > 0:\n            result[denomination] = count\n            rest -= count * denomination\n    return result\n",
+    "tests": "assert greedy_breakdown(3660) == {2000: 1, 1000: 1, 500: 1, 100: 1, 50: 1, 10: 1}\nassert greedy_breakdown(0) == {}\nassert greedy_breakdown(35) == {20: 1, 10: 1, 5: 1}\nassert greedy_breakdown(5) == {5: 1}\nassert greedy_breakdown(30) == {20: 1, 10: 1}\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the 36.60 change breakdown, the zero case, 35 cents using three denominations, the smallest coin and 30 cents using only two denominations.",
+      "zh": "覆盖 36.60 的找零拆分、0 的情况、35 分用三种面额、最小硬币 5 分，以及 30 分只用两种面额。"
+    }
+  },
+  {
+    "id": "T6-049",
+    "chapter": "tutorial6",
+    "topic": "change-greedy",
+    "topicLabel": {
+      "en": "Greedy change",
+      "zh": "找零贪心"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Compute cash change",
+      "zh": "计算找零"
+    },
+    "prompt": {
+      "en": "Implement `change(price, paid)`. Round `price` with the 5-cent cash rule, compute the difference in whole cents and return the greedy change as a dictionary that maps the euro value (for example `20.0`, `0.5` or `0.1`) to the number of pieces. Omit denominations with count 0 and return `{}` when the payment is exact. Raise `ValueError` when `paid` is smaller than the rounded price.",
+      "zh": "实现 `change(price, paid)`。先用 5 分现金取整规则对 `price` 取整，按整分计算差额，再用贪心返回找零字典：键是欧元面额（例如 `20.0`、`0.5`、`0.1`），值是对应枚数。数量为 0 的面额省略；正好付清时返回 `{}`。当 `paid` 小于取整后的价格时抛出 `ValueError`。"
+    },
+    "explanation": {
+      "en": "Everything is computed in integer cents, so the comparison and the greedy loop never suffer from float subtraction noise. The rounded price is compared with the paid amount before any change is computed; a payment of exactly the rounded price gives an empty dictionary rather than an error. Euro keys are created as `denomination / 100`, e.g. 10 / 100 = 0.1. This mirrors the tutorial example: 13.38 rounds to 13.40, change 36.60 breaks into 20 + 10 + 5 + 1 + 0.5 + 0.1.",
+      "zh": "所有计算都在整数“分”上进行，所以比较和贪心循环都不会受浮点减法的噪声影响。在计算找零之前先比较取整后的价格和实付金额；正好等于取整价格时返回空字典而不是报错。欧元键由 `denomination / 100` 得到，例如 10 / 100 = 0.1。这与教程示例一致：13.38 取整为 13.40，找零 36.60 拆成 20 + 10 + 5 + 1 + 0.5 + 0.1。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 16",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def change(price, paid):\n    # Write your code here\n    pass\n",
+    "solution": "EURO_DENOMINATIONS = [5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5]\n\n\ndef round_cash(amount):\n    cents = round(amount * 100)\n    return 5 * round(cents / 5) / 100\n\n\ndef change(price, paid):\n    price_cents = round(round_cash(price) * 100)\n    paid_cents = round(paid * 100)\n    if paid_cents < price_cents:\n        raise ValueError(\"The paid amount is too small.\")\n    rest = paid_cents - price_cents\n    result = {}\n    for denomination in EURO_DENOMINATIONS:\n        count = rest // denomination\n        if count > 0:\n            result[denomination / 100] = count\n            rest -= count * denomination\n    return result\n",
+    "tests": "assert change(13.38, 50) == {20.0: 1, 10.0: 1, 5.0: 1, 1.0: 1, 0.5: 1, 0.1: 1}\nassert change(7.21, 10) == {2.0: 1, 0.5: 1, 0.2: 1, 0.1: 1}\nassert change(20, 20) == {}\nassert change(13.38, 13.40) == {}\ntry:\n    change(13.38, 13.30)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"a payment below the rounded price must raise ValueError\")\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the tutorial example, the 7.21/10 case with a down-rounded price, two exact payments, the insufficient payment that must raise ValueError and the euro float keys.",
+      "zh": "覆盖教程示例、7.21 付 10（价格向下取整）的案例、两种正好付清、必须抛出 ValueError 的付款不足，以及欧元浮点键。"
+    }
+  },
+  {
+    "id": "T6-050",
+    "chapter": "tutorial6",
+    "topic": "change-greedy",
+    "topicLabel": {
+      "en": "Greedy change",
+      "zh": "找零贪心"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Greedy counts for any coins",
+      "zh": "任意面额的贪心计数"
+    },
+    "prompt": {
+      "en": "Implement `greedy_counts(amount_cents, denominations)`. `denominations` is given from largest to smallest. Return a list with the number of pieces of each denomination that the greedy algorithm uses, in the same order as the denominations. The function does not have to find the mathematically optimal change.",
+      "zh": "实现 `greedy_counts(amount_cents, denominations)`。`denominations` 已按从大到小给出。返回一个列表，按面额顺序给出贪心算法每个面额所用的枚数。该函数不要求找到数学上最优的找零方案。"
+    },
+    "explanation": {
+      "en": "The greedy loop takes as many pieces of the current denomination as fit, stores that count and continues with the remainder. The euro denominations make greedy optimal, but that is not true for every coin system: with denominations [4, 3, 1] and amount 6, greedy takes 4 + 1 + 1 (three pieces) while 3 + 3 needs only two. That is why the task asks for the greedy counts, not for an optimal solution. The zero case returns all zeros.",
+      "zh": "贪心循环对当前面额尽可能多取，记录数量后用余数继续。欧元面额让贪心恰好最优，但并非所有硬币体系都如此：面额 [4, 3, 1]、金额 6 时，贪心取 4 + 1 + 1（三枚），而 3 + 3 只要两枚。所以题目只要求贪心计数，而不是最优解。金额为 0 时返回全 0。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 15",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def greedy_counts(amount_cents, denominations):\n    # Write your code here\n    pass\n",
+    "solution": "def greedy_counts(amount_cents, denominations):\n    counts = []\n    rest = amount_cents\n    for denomination in denominations:\n        count = rest // denomination\n        counts.append(count)\n        rest -= count * denomination\n    return counts\n",
+    "tests": "assert greedy_counts(3660, [5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5]) == [0, 1, 1, 1, 0, 1, 1, 0, 1, 0]\nassert greedy_counts(6, [4, 3, 1]) == [1, 0, 2]\nassert greedy_counts(0, [4, 3, 1]) == [0, 0, 0]\nassert greedy_counts(11, [6, 5, 1]) == [1, 1, 0]\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the euro breakdown, a hand-made [4, 3, 1] system where greedy is not optimal, the zero amount and a [6, 5, 1] system.",
+      "zh": "覆盖欧元拆分、一个人为构造的 [4, 3, 1] 体系（贪心不是最优）、金额为 0，以及 [6, 5, 1] 体系。"
+    }
+  },
+  {
+    "id": "T6-051",
+    "chapter": "tutorial6",
+    "topic": "sieve",
+    "topicLabel": {
+      "en": "Sieve of Eratosthenes",
+      "zh": "埃氏筛"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Sieve of Eratosthenes",
+      "zh": "埃氏筛法"
+    },
+    "prompt": {
+      "en": "Implement `sieve(limit)` following the Tutorial 6 pseudo code. Return the list of all prime numbers up to and including `limit`, in ascending order, and `[]` when `limit < 2`. Start with `[True] * (limit + 1)`, set the entries for 0 and 1 to `False`, cross out multiples of each remaining prime starting at `i * i`, and stop when `i * i > limit`.",
+      "zh": "按 Tutorial 6 的伪代码实现 `sieve(limit)`。按升序返回所有不超过 `limit`（含 `limit`）的素数；`limit < 2` 时返回 `[]`。先用 `[True] * (limit + 1)` 建表，把 0 和 1 置为 `False`，对每个仍为素数的 `i` 从 `i * i` 开始划掉它的倍数，当 `i * i > limit` 时停止。"
+    },
+    "explanation": {
+      "en": "The list needs `limit + 1` entries so that index `limit` exists. Marking 0 and 1 as not prime is what keeps 1 out of the result. The outer loop only has to run while `i * i <= limit`, and the inner loop may start at `i * i` because smaller multiples were already crossed out by smaller primes. The final comprehension walks the whole list from 0 to `limit` and keeps the positions that are still `True`.",
+      "zh": "列表长度必须是 `limit + 1`，下标 `limit` 才能存在。把 0 和 1 标成非素数，结果里才不会有 1。外层循环只需在 `i * i <= limit` 时继续；内层循环从 `i * i` 开始，因为更小的倍数已被更小的素数划掉。最后的列表推导从 0 遍历到 `limit`，保留下仍为 `True` 的位置。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 20",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def sieve(limit):\n    # Write your code here\n    pass\n",
+    "solution": "def sieve(limit):\n    if limit < 2:\n        return []\n    is_prime = [True] * (limit + 1)\n    is_prime[0] = False\n    is_prime[1] = False\n    i = 2\n    while i * i <= limit:\n        if is_prime[i]:\n            for j in range(i * i, limit + 1, i):\n                is_prime[j] = False\n        i += 1\n    return [k for k in range(limit + 1) if is_prime[k]]\n",
+    "tests": "assert sieve(30) == [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]\nassert sieve(2) == [2]\nassert sieve(1) == []\nassert sieve(0) == []\nassert sieve(10) == [2, 3, 5, 7]\nassert len(sieve(-5)) == 0\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the tutorial limit 30, the smallest prime 2, limits 1 and 0 that must return an empty list, limit 10 and a negative limit.",
+      "zh": "覆盖教程中的上限 30、最小素数 2、必须返回空列表的上限 1 和 0、上限 10，以及负数上限。"
+    }
+  },
+  {
+    "id": "T6-052",
+    "chapter": "tutorial6",
+    "topic": "sieve",
+    "topicLabel": {
+      "en": "Sieve of Eratosthenes",
+      "zh": "埃氏筛"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Count primes up to a limit",
+      "zh": "统计素数个数"
+    },
+    "prompt": {
+      "en": "Implement `count_primes(limit)`: return how many prime numbers are less than or equal to `limit`, using the sieve from the tutorial (define the sieve inside your solution). `count_primes(1)` returns 0.",
+      "zh": "实现 `count_primes(limit)`：返回不超过 `limit`（含）的素数个数，使用教程中的埃氏筛（在你的解里定义筛法）。`count_primes(1)` 返回 0。"
+    },
+    "explanation": {
+      "en": "Build the prime list with the sieve and return its length; that is exactly what the tutorial computes for the limit 30 example. There are 25 primes up to 100 and only one prime up to 2, while limit 1 gives an empty list and therefore a count of 0. Calling `is_prime` in a loop for every number would give the same count but would not use the sieve idea from the tutorial.",
+      "zh": "用埃氏筛生成素数列表后返回长度，这正是教程对上限 30 的示例所做的事。100 以内有 25 个素数，不超过 2 只有 1 个素数；上限 1 时列表为空，所以个数是 0。对每个数循环调用 `is_prime` 得到的结果相同，但没有用到教程的筛法思想。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 20",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def count_primes(limit):\n    # Write your code here\n    pass\n",
+    "solution": "def sieve(limit):\n    if limit < 2:\n        return []\n    is_prime = [True] * (limit + 1)\n    is_prime[0] = False\n    is_prime[1] = False\n    i = 2\n    while i * i <= limit:\n        if is_prime[i]:\n            for j in range(i * i, limit + 1, i):\n                is_prime[j] = False\n        i += 1\n    return [k for k in range(limit + 1) if is_prime[k]]\n\n\ndef count_primes(limit):\n    return len(sieve(limit))\n",
+    "tests": "assert count_primes(30) == 10\nassert count_primes(100) == 25\nassert count_primes(1) == 0\nassert count_primes(2) == 1\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the tutorial limit 30 with 10 primes, the well-known count 25 for 100, the empty case 1 and the single prime 2.",
+      "zh": "覆盖教程上限 30 得到 10 个素数、著名的 100 以内 25 个、上限 1 为空的情况，以及只有素数 2 的情况。"
+    }
+  },
+  {
+    "id": "T6-053",
+    "chapter": "tutorial6",
+    "topic": "sieve",
+    "topicLabel": {
+      "en": "Sieve of Eratosthenes",
+      "zh": "埃氏筛"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Sum of primes",
+      "zh": "素数求和"
+    },
+    "prompt": {
+      "en": "Implement `sum_primes(limit)`: return the sum of all prime numbers less than or equal to `limit`, computed with the sieve from the tutorial. Return 0 when there are no primes.",
+      "zh": "实现 `sum_primes(limit)`：用教程中的埃氏筛计算所有不超过 `limit`（含）的素数之和。没有素数时返回 0。"
+    },
+    "explanation": {
+      "en": "The primes up to 10 are 2, 3, 5 and 7, which sum to 17; up to 30 the ten primes add up to 129 and up to 100 the sum is 1060. `sum` of an empty list is 0, so the no-prime case needs no extra branch. A wrong sieve that includes 1 would add 1 to every answer, which the limit 1 test would catch.",
+      "zh": "10 以内的素数是 2、3、5、7，和为 17；30 以内的十个素数和为 129；100 以内素数和为 1060。空列表的 `sum` 等于 0，所以没有素数的情况不需要额外分支。如果筛法错误地把 1 也算进去，每个答案都会多 1，上限 1 的测试就能发现这个问题。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 20",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def sum_primes(limit):\n    # Write your code here\n    pass\n",
+    "solution": "def sieve(limit):\n    if limit < 2:\n        return []\n    is_prime = [True] * (limit + 1)\n    is_prime[0] = False\n    is_prime[1] = False\n    i = 2\n    while i * i <= limit:\n        if is_prime[i]:\n            for j in range(i * i, limit + 1, i):\n                is_prime[j] = False\n        i += 1\n    return [k for k in range(limit + 1) if is_prime[k]]\n\n\ndef sum_primes(limit):\n    return sum(sieve(limit))\n",
+    "tests": "assert sum_primes(10) == 17\nassert sum_primes(30) == 129\nassert sum_primes(1) == 0\nassert sum_primes(100) == 1060\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the sum up to 10 (17), the tutorial limit 30 (129), the empty case 1 and the sum up to 100 (1060).",
+      "zh": "覆盖 10 以内之和（17）、教程上限 30（129）、上限 1 的空情况，以及 100 以内之和（1060）。"
+    }
+  },
+  {
+    "id": "T6-054",
+    "chapter": "tutorial6",
+    "topic": "sieve",
+    "topicLabel": {
+      "en": "Sieve of Eratosthenes",
+      "zh": "埃氏筛"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Twin prime pairs",
+      "zh": "孪生素数对"
+    },
+    "prompt": {
+      "en": "Implement `twin_primes(limit)`: return a list of tuples `(p, p + 2)` for every pair of primes that differ by 2 and whose larger member is at most `limit`. Return the pairs in increasing order of `p`, and `[]` when there are none. Use the sieve from the tutorial.",
+      "zh": "实现 `twin_primes(limit)`：返回所有相差 2、且较大的那个素数不超过 `limit` 的素数对 `(p, p + 2)` 组成的列表。按 `p` 递增排列；没有这样的素数对时返回 `[]`。使用教程中的埃氏筛。"
+    },
+    "explanation": {
+      "en": "Build the primes once with the sieve and put them in a set so the membership test for `p + 2` is fast. An explicit `p + 2 <= limit` check is needed because the sieve only guarantees primes up to `limit`; without it `twin_primes(5)` would try to include `(5, 7)`. The pairs are collected while iterating over the sorted prime list, so they come out in increasing order of `p`. Up to 30 the pairs are (3, 5), (5, 7), (11, 13) and (17, 19).",
+      "zh": "先用筛法生成一次素数，再放进集合，这样查询 `p + 2` 是否素性很快。必须显式检查 `p + 2 <= limit`，因为筛法只保证不超过 `limit` 的素性；少了这一步，`twin_primes(5)` 会错误地包含 `(5, 7)`。素数对是在有序素数列表上遍历收集的，所以按 `p` 递增输出。30 以内的素数对是 (3, 5)、(5, 7)、(11, 13) 和 (17, 19)。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 20",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def twin_primes(limit):\n    # Write your code here\n    pass\n",
+    "solution": "def sieve(limit):\n    if limit < 2:\n        return []\n    is_prime = [True] * (limit + 1)\n    is_prime[0] = False\n    is_prime[1] = False\n    i = 2\n    while i * i <= limit:\n        if is_prime[i]:\n            for j in range(i * i, limit + 1, i):\n                is_prime[j] = False\n        i += 1\n    return [k for k in range(limit + 1) if is_prime[k]]\n\n\ndef twin_primes(limit):\n    primes = sieve(limit)\n    prime_set = set(primes)\n    pairs = []\n    for prime in primes:\n        if prime + 2 <= limit and prime + 2 in prime_set:\n            pairs.append((prime, prime + 2))\n    return pairs\n",
+    "tests": "assert twin_primes(30) == [(3, 5), (5, 7), (11, 13), (17, 19)]\nassert twin_primes(10) == [(3, 5), (5, 7)]\nassert twin_primes(5) == [(3, 5)]\nassert twin_primes(4) == []\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the four twin pairs up to 30, the two pairs up to 10, the boundary case 5 where p+2 exceeds the limit and the empty case for limit 4.",
+      "zh": "覆盖 30 以内的四对孪生素数、10 以内的两对、p+2 超过上限的边界情况 5，以及上限 4 时为空的情况。"
+    }
+  },
+  {
+    "id": "T6-055",
+    "chapter": "tutorial6",
+    "topic": "unittest",
+    "topicLabel": {
+      "en": "Testing with unittest",
+      "zh": "unittest 单元测试"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Run a test class",
+      "zh": "运行测试类"
+    },
+    "prompt": {
+      "en": "Implement `run_tests(test_class)`. Use `unittest.TestLoader().loadTestsFromTestCase(test_class)` to build the suite and `unittest.TextTestRunner(verbosity=0).run(suite)` to run it, then return the `TestResult` object. Our tests call your function on both a passing and a failing test class.",
+      "zh": "实现 `run_tests(test_class)`。用 `unittest.TestLoader().loadTestsFromTestCase(test_class)` 生成测试套件，用 `unittest.TextTestRunner(verbosity=0).run(suite)` 运行，然后返回 `TestResult` 对象。我们的测试会分别用一个通过的测试类和一个失败的测试类调用你的函数。"
+    },
+    "explanation": {
+      "en": "`loadTestsFromTestCase` finds every method whose name starts with `test` and builds a suite; `run` executes the suite and returns a result object with `testsRun`, `failures`, `errors` and `wasSuccessful()`. The helper in the tutorial reuses exactly these two calls. Returning the result instead of only printing it lets tests inspect what happened, which is how the failing class above is detected.",
+      "zh": "`loadTestsFromTestCase` 找出所有以 `test` 开头的方法并组成测试套件；`run` 执行套件并返回带有 `testsRun`、`failures`、`errors` 和 `wasSuccessful()` 的结果对象。教程里的辅助函数正是复用这两个调用。把结果返回而不是只打印出来，测试才能检查运行情况，上面的失败测试类就是这样被检测到的。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 11",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "import unittest\n\n\ndef run_tests(test_class):\n    # Write your code here\n    pass\n",
+    "solution": "import unittest\n\n\ndef run_tests(test_class):\n    suite = unittest.TestLoader().loadTestsFromTestCase(test_class)\n    result = unittest.TextTestRunner(verbosity=0).run(suite)\n    return result\n",
+    "tests": "import unittest\n\n\nclass InnerPassing(unittest.TestCase):\n    def test_true(self):\n        self.assertTrue(True)\n\n    def test_equals(self):\n        self.assertEqual(2 + 2, 4)\n\n\nclass InnerFailing(unittest.TestCase):\n    def test_bad(self):\n        self.assertEqual(1, 2)\n\n\nresult = run_tests(InnerPassing)\nassert result.testsRun == 2\nassert result.wasSuccessful()\nassert result.failures == [] and result.errors == []\nfailing = run_tests(InnerFailing)\nassert failing.testsRun == 1\nassert not failing.wasSuccessful()\nassert len(failing.failures) == 1\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Runs a two-test passing class and checks testsRun and wasSuccessful, then a failing class and checks testsRun, wasSuccessful and the failures list.",
+      "zh": "先运行含两个测试且全部通过的类，检查 testsRun 与 wasSuccessful；再运行一个失败的类，检查 testsRun、wasSuccessful 和 failures 列表。"
+    }
+  },
+  {
+    "id": "T6-056",
+    "chapter": "tutorial6",
+    "topic": "unittest",
+    "topicLabel": {
+      "en": "Testing with unittest",
+      "zh": "unittest 单元测试"
+    },
+    "difficulty": 2,
+    "title": {
+      "en": "Write TestIban",
+      "zh": "编写 TestIban"
+    },
+    "prompt": {
+      "en": "The reference `is_valid_iban` from Tutorial 6 is provided in the setup. Write a `unittest.TestCase` subclass named `TestIban` with at least four test methods whose names start with `test_`. Cover valid IBANs (including one lower-case or space-separated variant) and invalid ones (wrong check digits, wrong length, unknown country and an invalid character). All your tests must pass when the suite runs.",
+      "zh": "setup 中提供了 Tutorial 6 的参考实现 `is_valid_iban`。编写名为 `TestIban` 的 `unittest.TestCase` 子类，至少包含四个以 `test_` 开头的测试方法。覆盖有效 IBAN（包括一个小写或带空格的变体）以及无效的情况（校验位错误、长度错误、未知国家、含非法字符）。运行套件时你的所有测试都必须通过。"
+    },
+    "explanation": {
+      "en": "Each test method states one expectation and the test class groups them, exactly like the tutorial `TestIban`. Valid IBANs use `assertTrue`, invalid ones use `assertFalse`, and the lower-case variant proves that step 1 normalises before checking. The suite is run with `TestLoader` and `TextTestRunner`; `wasSuccessful()` is only true when there are no failures and no errors. A typo in an expected value shows up immediately as a failure.",
+      "zh": "每个测试方法只表达一个预期，测试类把它们组织在一起，和教程的 `TestIban` 一样。有效 IBAN 用 `assertTrue`，无效的用 `assertFalse`；小写变体说明第 1 步会先规范化再检查。用 `TestLoader` 和 `TextTestRunner` 运行套件；只有既无失败也无错误时 `wasSuccessful()` 才为真。如果期望值写错，运行时会立刻显示为失败。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 11",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "import unittest\n\n\nclass TestIban(unittest.TestCase):\n    # Write at least four test methods whose names start with test_\n    pass\n",
+    "solution": "import unittest\n\n\nclass TestIban(unittest.TestCase):\n\n    def test_valid_dutch_iban(self):\n        self.assertTrue(is_valid_iban(\"NL91 ABNA 0417 1643 00\"))\n\n    def test_valid_german_iban(self):\n        self.assertTrue(is_valid_iban(\"DE89 3704 0044 0532 0130 00\"))\n\n    def test_lower_case_and_no_spaces(self):\n        self.assertTrue(is_valid_iban(\"nl91abna0417164300\"))\n\n    def test_wrong_check_digits(self):\n        self.assertFalse(is_valid_iban(\"NL92 ABNA 0417 1643 00\"))\n\n    def test_wrong_length(self):\n        self.assertFalse(is_valid_iban(\"NL91 ABNA 0417 1643\"))\n\n    def test_unknown_country(self):\n        self.assertFalse(is_valid_iban(\"XX91 ABNA 0417 1643 00\"))\n\n    def test_invalid_character(self):\n        self.assertFalse(is_valid_iban(\"NL91-ABNA-0417-1643-00\"))\n",
+    "tests": "import io\nimport unittest\n\n\nsuite = unittest.TestLoader().loadTestsFromTestCase(TestIban)\nresult = unittest.TextTestRunner(stream=io.StringIO()).run(suite)\nassert result.testsRun >= 4\nassert result.failures == []\nassert result.errors == []\nassert result.wasSuccessful()\n",
+    "setup": "IBAN_LENGTHS = {\"NL\": 18, \"DE\": 22, \"BE\": 16}\nLETTERS = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\nDIGITS = \"0123456789\"\n\n\ndef has_valid_format(iban):\n    for character in iban:\n        if character not in LETTERS and character not in DIGITS:\n            return False\n    country = iban[:2]\n    return country in IBAN_LENGTHS and len(iban) == IBAN_LENGTHS[country]\n\n\ndef normalize(iban):\n    return iban.replace(\" \", \"\").upper()\n\n\ndef rearrange(iban):\n    return iban[4:] + iban[:4]\n\n\ndef letters_to_digits(text):\n    result = \"\"\n    for character in text:\n        if character in LETTERS:\n            result += str(LETTERS.find(character) + 10)\n        else:\n            result += character\n    return result\n\n\ndef is_valid_iban(iban):\n    iban = iban.replace(\" \", \"\").upper()\n    if not has_valid_format(iban):\n        return False\n    return int(letters_to_digits(rearrange(iban))) % 97 == 1\n",
+    "packages": [],
+    "testHint": {
+      "en": "Loads the TestIban class, asserts at least four tests were discovered, and checks that the run has no failures, no errors and reports success.",
+      "zh": "加载 TestIban 类，断言至少发现四个测试，并检查运行结果没有失败、没有错误且整体成功。"
+    }
+  },
+  {
+    "id": "T6-057",
+    "chapter": "tutorial6",
+    "topic": "unittest",
+    "topicLabel": {
+      "en": "Testing with unittest",
+      "zh": "unittest 单元测试"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Fix the TestCash class",
+      "zh": "修好 TestCash"
+    },
+    "prompt": {
+      "en": "The class below should contain four working tests for the 5-cent rounding rule, but two problems stop it from running successfully: one test method is invisible to the unittest loader and one expected value is wrong. Fix the class so that all four tests are discovered **and** pass. `round_cash` is provided in the setup.",
+      "zh": "下面的类本应包含四个测试 5 分取整规则的用例，但两个问题让它无法成功运行：一个测试方法对 unittest 加载器不可见，另一个期望值写错了。修好这个类，使四个测试都能被发现**并且**通过。setup 中提供了 `round_cash`。"
+    },
+    "explanation": {
+      "en": "Two independent bugs have to be fixed. First, `check_rounding_down` is never discovered because its name does not start with `test`, so it must be renamed to `test_rounding_down`. Second, 13.32 euros rounds down to 13.30, not up to 13.35, because the 2-cent ending belongs to the round-down group. After both fixes the loader finds four tests and every assertion matches the tutorial rounding rule.",
+      "zh": "需要修两个独立的 bug。第一，`check_rounding_down` 的名字不以 `test` 开头，加载器永远不会发现它，应改名为 `test_rounding_down`。第二，13.32 欧应向下取整为 13.30 而不是 13.35，因为末位 2 分属于向下取整那一组。两处修复后加载器能找到四个测试，每个断言也都符合教程的取整规则。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 11",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "import unittest\n\n\nclass TestCash(unittest.TestCase):\n\n    def check_rounding_down(self):\n        self.assertEqual(round_cash(13.31), 13.30)\n\n    def test_rounding_up(self):\n        self.assertEqual(round_cash(13.38), 13.40)\n\n    def test_boundary_32_cents(self):\n        self.assertEqual(round_cash(13.32), 13.35)\n\n    def test_rounding_exact(self):\n        self.assertEqual(round_cash(13.35), 13.35)\n",
+    "solution": "import unittest\n\n\nclass TestCash(unittest.TestCase):\n\n    def test_rounding_down(self):\n        self.assertEqual(round_cash(13.31), 13.30)\n\n    def test_rounding_up(self):\n        self.assertEqual(round_cash(13.38), 13.40)\n\n    def test_boundary_32_cents(self):\n        self.assertEqual(round_cash(13.32), 13.30)\n\n    def test_rounding_exact(self):\n        self.assertEqual(round_cash(13.35), 13.35)\n",
+    "tests": "import io\nimport unittest\n\n\nsuite = unittest.TestLoader().loadTestsFromTestCase(TestCash)\nresult = unittest.TextTestRunner(stream=io.StringIO()).run(suite)\nassert result.testsRun == 4\nassert result.failures == []\nassert result.errors == []\nassert result.wasSuccessful()\n",
+    "setup": "def round_cash(amount):\n    cents = round(amount * 100)\n    return 5 * round(cents / 5) / 100\n",
+    "packages": [],
+    "testHint": {
+      "en": "Runs the fixed TestCash suite and requires exactly four discovered tests, no failures, no errors and a successful result.",
+      "zh": "运行修复后的 TestCash 套件，要求恰好发现四个测试、没有失败、没有错误且整体成功。"
+    }
+  },
+  {
+    "id": "T6-058",
+    "chapter": "tutorial6",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated practice",
+      "zh": "综合练习"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Scores for all reviews",
+      "zh": "所有评论的分数"
+    },
+    "prompt": {
+      "en": "Implement `review_scores(reviews, positive_words, negative_words)`: return the sentiment score of every review as a list, in the same order as the reviews. Each review is a dictionary with the keys `\"product\"` and `\"text\"`. Return `[]` for an empty list.",
+      "zh": "实现 `review_scores(reviews, positive_words, negative_words)`：按评论的原始顺序，把所有评论的情感分数组成列表返回。每条评论是含 `\"product\"` 和 `\"text\"` 键的字典。空列表返回 `[]`。"
+    },
+    "explanation": {
+      "en": "This is the tutorial analysis step by step: clean the words, compare each with the two sets and collect one integer per review. The list keeps the input order, which makes it easy to compare with the reviews; the empty input gives an empty list because the loop never runs. The expected scores for the eight reviews are 3, 0, -3, 2, 3, -2, -2 and 2.",
+      "zh": "这是教程分析流程的第一步：清洗单词、与两个集合比较、每条评论收集一个整数。列表保持输入顺序，方便与评论一一对应；输入为空时循环不执行，自然得到空列表。八条评论的期望分数依次是 3、0、-3、2、3、-2、-2、2。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def review_scores(reviews, positive_words, negative_words):\n    # Write your code here\n    pass\n",
+    "solution": "def clean_words(text):\n    text = text.lower()\n    for character in \".,!?;:\":\n        text = text.replace(character, \"\")\n    return text.split()\n\n\ndef sentiment_score(text, positive_words, negative_words):\n    score = 0\n    for word in clean_words(text):\n        if word in positive_words:\n            score += 1\n        elif word in negative_words:\n            score -= 1\n    return score\n\n\ndef review_scores(reviews, positive_words, negative_words):\n    scores = []\n    for review in reviews:\n        scores.append(sentiment_score(review[\"text\"], positive_words, negative_words))\n    return scores\n",
+    "tests": "positive = {\"great\", \"excellent\", \"good\", \"comfortable\", \"fast\", \"love\", \"perfect\", \"recommend\"}\nnegative = {\"bad\", \"broken\", \"slow\", \"poor\", \"disappointed\", \"noisy\", \"expensive\", \"never\"}\nreviews = [\n    {\"product\": \"Headphones\", \"text\": \"Great sound and very comfortable. Excellent value!\"},\n    {\"product\": \"Headphones\", \"text\": \"Good sound, but the cable was broken after a month.\"},\n    {\"product\": \"Headphones\", \"text\": \"Disappointed. Noisy and too expensive.\"},\n    {\"product\": \"Speaker\", \"text\": \"I love this speaker! Perfect for parties.\"},\n    {\"product\": \"Speaker\", \"text\": \"Good quality, fast delivery. I recommend it.\"},\n    {\"product\": \"Charger\", \"text\": \"Slow charging and poor quality.\"},\n    {\"product\": \"Charger\", \"text\": \"Never buy this. Broken after one week!\"},\n    {\"product\": \"Charger\", \"text\": \"Good price, fast charging.\"},\n]\nassert review_scores(reviews, positive, negative) == [3, 0, -3, 2, 3, -2, -2, 2]\nassert review_scores([], positive, negative) == []\nassert review_scores([{\"product\": \"Pen\", \"text\": \"Good bad\"}], positive, negative) == [0]\nassert review_scores([{\"product\": \"Mug\", \"text\": \"Perfect!\"}], positive, negative) == [1]\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers all eight tutorial reviews, the empty list and two single-review dictionaries (one neutral, one positive).",
+      "zh": "覆盖教程的全部八条评论、空列表，以及两个单条评论字典（一个中性、一个正面）。"
+    }
+  },
+  {
+    "id": "T6-059",
+    "chapter": "tutorial6",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated practice",
+      "zh": "综合练习"
+    },
+    "difficulty": 1,
+    "title": {
+      "en": "Count valid IBANs",
+      "zh": "统计有效 IBAN"
+    },
+    "prompt": {
+      "en": "The reference IBAN validator from Tutorial 6 is provided in the setup: `is_valid_iban`, `normalize`, `has_valid_format`, `letters_to_digits`, `rearrange` and `IBAN_LENGTHS`. Implement `count_valid_ibans(ibans)`: return how many of the entered strings are valid IBANs. `count_valid_ibans([])` returns 0.",
+      "zh": "setup 中提供了 Tutorial 6 的 IBAN 参考校验器：`is_valid_iban`、`normalize`、`has_valid_format`、`letters_to_digits`、`rearrange` 和 `IBAN_LENGTHS`。实现 `count_valid_ibans(ibans)`：返回传入字符串中有效 IBAN 的个数。`count_valid_ibans([])` 返回 0。"
+    },
+    "explanation": {
+      "en": "Reuse the provided validator instead of re-implementing the five steps: call `is_valid_iban` for every entered string and count the `True` results. The API already normalises lower case and spaces, so the third list contains two valid Dutch IBANs. An empty list returns 0 because the counter is never incremented, and strings that only look like IBANs fail the length or modulo 97 checks inside the helper.",
+      "zh": "直接复用提供的校验器，不要再手写那五个步骤：对每个输入字符串调用 `is_valid_iban`，统计 `True` 的个数。这个接口已经会规范化小写和空格，所以第三个列表里有两个有效的荷兰 IBAN。空列表时计数器从未增加，返回 0；只是“像” IBAN 的字符串会在辅助函数内部的长度或 mod 97 检查中失败。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 11",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def count_valid_ibans(ibans):\n    # Write your code here\n    pass\n",
+    "solution": "def count_valid_ibans(ibans):\n    count = 0\n    for iban in ibans:\n        if is_valid_iban(iban):\n            count += 1\n    return count\n",
+    "tests": "valid = [\"NL91 ABNA 0417 1643 00\", \"DE89 3704 0044 0532 0130 00\", \"BE68 5390 0754 7034\"]\nassert count_valid_ibans(valid) == 3\nassert count_valid_ibans([]) == 0\nassert count_valid_ibans([\"NL92 ABNA 0417 1643 00\", \"NL91 ABNA 0417 1643\", \"XX91 ABNA 0417 1643 00\"]) == 0\nassert count_valid_ibans([\"NL91 ABNA 0417 1643 00\", \"NL92 ABNA 0417 1643 00\", \"nl91abna0417164300\"]) == 2\n",
+    "setup": "IBAN_LENGTHS = {\"NL\": 18, \"DE\": 22, \"BE\": 16}\nLETTERS = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\nDIGITS = \"0123456789\"\n\n\ndef has_valid_format(iban):\n    for character in iban:\n        if character not in LETTERS and character not in DIGITS:\n            return False\n    country = iban[:2]\n    return country in IBAN_LENGTHS and len(iban) == IBAN_LENGTHS[country]\n\n\ndef normalize(iban):\n    return iban.replace(\" \", \"\").upper()\n\n\ndef rearrange(iban):\n    return iban[4:] + iban[:4]\n\n\ndef letters_to_digits(text):\n    result = \"\"\n    for character in text:\n        if character in LETTERS:\n            result += str(LETTERS.find(character) + 10)\n        else:\n            result += character\n    return result\n\n\ndef is_valid_iban(iban):\n    iban = iban.replace(\" \", \"\").upper()\n    if not has_valid_format(iban):\n        return False\n    return int(letters_to_digits(rearrange(iban))) % 97 == 1\n",
+    "packages": [],
+    "testHint": {
+      "en": "Covers three valid international IBANs, the empty list, a list of three invalid strings and a mixed list where a lower-case IBAN still counts as valid.",
+      "zh": "覆盖三个有效的国际 IBAN、空列表、三个无效字符串，以及一个小写 IBAN 仍算有效的混合列表。"
+    }
+  },
+  {
+    "id": "T6-060",
+    "chapter": "tutorial6",
+    "topic": "integration",
+    "topicLabel": {
+      "en": "Integrated practice",
+      "zh": "综合练习"
+    },
+    "difficulty": 3,
+    "title": {
+      "en": "Complete review report",
+      "zh": "完整评论报告"
+    },
+    "prompt": {
+      "en": "Implement `review_report(reviews, positive_words, negative_words)`. Return a dictionary with exactly three keys: `\"scores\"` is the list of sentiment scores in input order, `\"averages\"` maps every product to its average score rounded to two decimals, and `\"best\"` is the product with the highest average (the first one on ties, or `None` when there are no reviews). Use the tutorial cleaning rules.",
+      "zh": "实现 `review_report(reviews, positive_words, negative_words)`。返回恰好含三个键的字典：`\"scores\"` 是按输入顺序排列的情感分数列表；`\"averages\"` 把每个商品映射到保留两位小数的平均分；`\"best\"` 是平均分最高的商品（并列时取最先出现的；没有评论时为 `None`）。使用教程的清洗规则。"
+    },
+    "explanation": {
+      "en": "The report composes the three smaller tutorial problems: clean and score each review once, accumulate totals and counts per product for the averages, then pick the best product while allowing all averages to be negative. The three keys are filled in one dictionary at the end. For no reviews every part is naturally empty: an empty score list, empty averages and `None` as the best product, which is exactly what the tests expect.",
+      "zh": "这份报告把教程的三个小问题组合起来：先对每条评论清洗并打分，再按商品累计总分和条数算出平均分，最后在所有平均分可能为负的情况下选出最佳商品。三个键在最后一次性填入字典。没有评论时各部分自然为空：分数列表为空、平均分字典为空、最佳商品为 `None`，这正是测试期望的结果。"
+    },
+    "source": {
+      "kind": "adapted",
+      "label": "Tutorial 6 · Tutorial6_Solutions(1).ipynb · cell 6",
+      "url": "",
+      "note": {
+        "en": "New practice variant based on the cited tutorial concepts; not an official exam question.",
+        "zh": "依据所标教程知识点编写的练习变式，并非官方试题。"
+      }
+    },
+    "type": "code",
+    "starter": "def review_report(reviews, positive_words, negative_words):\n    # Write your code here\n    pass\n",
+    "solution": "def clean_words(text):\n    text = text.lower()\n    for character in \".,!?;:\":\n        text = text.replace(character, \"\")\n    return text.split()\n\n\ndef sentiment_score(text, positive_words, negative_words):\n    score = 0\n    for word in clean_words(text):\n        if word in positive_words:\n            score += 1\n        elif word in negative_words:\n            score -= 1\n    return score\n\n\ndef review_report(reviews, positive_words, negative_words):\n    scores = []\n    totals = {}\n    counts = {}\n    for review in reviews:\n        product = review[\"product\"]\n        score = sentiment_score(review[\"text\"], positive_words, negative_words)\n        scores.append(score)\n        totals[product] = totals.get(product, 0) + score\n        counts[product] = counts.get(product, 0) + 1\n    averages = {}\n    for product in totals:\n        averages[product] = round(totals[product] / counts[product], 2)\n    best = None\n    for product in averages:\n        if best is None or averages[product] > averages[best]:\n            best = product\n    return {\"scores\": scores, \"averages\": averages, \"best\": best}\n",
+    "tests": "positive = {\"great\", \"excellent\", \"good\", \"comfortable\", \"fast\", \"love\", \"perfect\", \"recommend\"}\nnegative = {\"bad\", \"broken\", \"slow\", \"poor\", \"disappointed\", \"noisy\", \"expensive\", \"never\"}\nreviews = [\n    {\"product\": \"Headphones\", \"text\": \"Great sound and very comfortable. Excellent value!\"},\n    {\"product\": \"Headphones\", \"text\": \"Good sound, but the cable was broken after a month.\"},\n    {\"product\": \"Headphones\", \"text\": \"Disappointed. Noisy and too expensive.\"},\n    {\"product\": \"Speaker\", \"text\": \"I love this speaker! Perfect for parties.\"},\n    {\"product\": \"Speaker\", \"text\": \"Good quality, fast delivery. I recommend it.\"},\n    {\"product\": \"Charger\", \"text\": \"Slow charging and poor quality.\"},\n    {\"product\": \"Charger\", \"text\": \"Never buy this. Broken after one week!\"},\n    {\"product\": \"Charger\", \"text\": \"Good price, fast charging.\"},\n]\nreport = review_report(reviews, positive, negative)\nassert report[\"scores\"] == [3, 0, -3, 2, 3, -2, -2, 2]\nassert report[\"averages\"] == {\"Headphones\": 0.0, \"Speaker\": 2.5, \"Charger\": -0.67}\nassert report[\"best\"] == \"Speaker\"\nassert set(report) == {\"scores\", \"averages\", \"best\"}\nassert review_report([], positive, negative) == {\"scores\": [], \"averages\": {}, \"best\": None}\nassert review_report([{\"product\": \"Pen\", \"text\": \"Good and fast.\"}], positive, negative) == {\"scores\": [2], \"averages\": {\"Pen\": 2.0}, \"best\": \"Pen\"}\n",
+    "setup": "",
+    "packages": [],
+    "testHint": {
+      "en": "Covers the full eight-review report (scores, averages and best product), the exact set of keys, the empty report and a single-review report.",
+      "zh": "覆盖完整的八条评论报告（分数、平均分、最佳商品）、键的集合、空报告，以及单条评论的报告。"
+    }
+  }
+]
