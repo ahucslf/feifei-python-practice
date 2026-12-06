@@ -13,6 +13,8 @@ let fsLastFocus = null;
 let fsLangOverride = null;
 let fsCurrentQuestion = 1;
 let fsScrollFrame = null;
+let fsDeckState = null;
+const FS_DECK_KEY = 'feifei-final-sim-deck-v2';
 
 const fs$ = (id) => document.getElementById(id);
 const fsCurrentLang = () => fsLangOverride || (typeof language !== 'undefined' ? language : 'en');
@@ -90,13 +92,62 @@ function fsPickMcqs(count) {
   return picked.slice(0, count);
 }
 
+function fsDeckSource(kind) {
+  return kind === 'judgment'
+    ? (Array.isArray(fsData?.judgments) ? fsData.judgments.map((g) => g.id) : [])
+    : (Array.isArray(fsData?.coding) ? fsData.coding.map((c) => c.id) : []);
+}
+
+function fsDeckStorageKey() {
+  return FS_DECK_KEY + '-' + fsDeckSource('judgment').length + '-' + fsDeckSource('coding').length;
+}
+
+function fsDeckInit() {
+  if (fsDeckState) return fsDeckState;
+  const allJ = fsDeckSource('judgment');
+  const allC = fsDeckSource('coding');
+  try {
+    const raw = JSON.parse(sessionStorage.getItem(fsDeckStorageKey()) || 'null');
+    if (raw && raw.version === 2 && Array.isArray(raw.j) && Array.isArray(raw.c)) {
+      const validJ = raw.j.filter((id) => allJ.includes(id));
+      const validC = raw.c.filter((id) => allC.includes(id));
+      if (new Set(validJ).size === validJ.length && new Set(validC).size === validC.length) {
+        fsDeckState = { version: 2, j: validJ, c: validC };
+      }
+    }
+  } catch {}
+  if (!fsDeckState) fsDeckState = { version: 2, j: fsShuffle(allJ), c: fsShuffle(allC) };
+  return fsDeckState;
+}
+
+function fsDeckSave() {
+  if (!fsDeckState) return;
+  try { sessionStorage.setItem(fsDeckStorageKey(), JSON.stringify(fsDeckState)); } catch {}
+}
+
+function fsDeckDraw(kind, count) {
+  const state = fsDeckInit();
+  const all = fsDeckSource(kind);
+  const byId = new Map((kind === 'judgment' ? fsData.judgments : fsData.coding).map((item) => [item.id, item]));
+  let unused = kind === 'judgment' ? state.j : state.c;
+  if (unused.length < count) {
+    // The deck has been fully used; start a fresh shuffled deck for this kind.
+    unused = fsShuffle(all);
+  }
+  const ids = unused.splice(0, count);
+  if (kind === 'judgment') state.j = unused;
+  else state.c = unused;
+  fsDeckSave();
+  return ids.map((id) => byId.get(id)).filter(Boolean);
+}
+
 function fsBuildPaper() {
   if (!fsData) throw new Error('最终模拟题库尚未载入。');
   if (typeof questions === 'undefined' || !Array.isArray(questions) || !questions.length) {
     throw new Error('练习题库尚未载入，请刷新页面后重试。');
   }
-  const judgments = fsShuffle(Array.isArray(fsData.judgments) ? fsData.judgments : []).slice(0, 15);
-  const coding = Array.isArray(fsData.coding) ? fsData.coding : [];
+  const judgments = fsDeckDraw('judgment', 15);
+  const coding = fsDeckDraw('coding', 2);
   const mcqs = [];
   if (judgments.length < 15) throw new Error('最终模拟判断题池不足，请重新载入页面。');
   if (coding.length < 2) throw new Error('最终模拟编程题数据不完整。');
@@ -173,8 +224,8 @@ function fsIntro() {
   return `<div class="fs-intro">
     <b>${fsT('最终模拟', 'Final simulation')}</b> ·
     ${fsT(
-      '15 组判断 + 2 道编程，共 17 题 / 100 分。判断题池覆盖 20 章，难度对齐 Exercise 11/12；每次打开、刷新或点「重新组卷」都会重新随机抽 15 组判断。判断题每组 4 分，编程题每题 20 分；编程题来自 Exercise 11 与 Exercise 12，提交后自动运行测试。',
-      '15 true/false groups + 2 coding questions · 17 questions / 100 pts. The pool covers 20 chapters and is aligned with the Exercise 11/12 difficulty; every open, refresh or Rebuild draws a fresh set of 15 groups. Each true/false group is 4 pts and each coding question is 20 pts. Coding questions come from Exercise 11 and Exercise 12 and are auto-checked on submit.'
+      '完全独立的 60 组判断 + 8 道编程新题，覆盖全部 20 章，难度对齐 Exercise 11/12。每套抽 15 组判断 + 2 道编程，共 17 题 / 100 分；连续组卷使用无重复发牌，4 套内不重题。判断题每组 4 分，编程题每题 20 分，提交后自动运行测试。',
+      'A completely new pool of 60 true/false groups + 8 coding questions covering all 20 chapters, aligned with the Exercise 11/12 difficulty. Each paper draws 15 groups + 2 coding questions (17 questions / 100 pts). A shuffled deck avoids repeats across four consecutive papers. Each true/false group is 4 pts and each coding question is 20 pts; coding tests run on submit.'
     )}
   </div>`;
 }
