@@ -112,11 +112,11 @@ function fsDeckInit() {
       const validJ = raw.j.filter((id) => allJ.includes(id));
       const validC = raw.c.filter((id) => allC.includes(id));
       if (new Set(validJ).size === validJ.length && new Set(validC).size === validC.length) {
-        fsDeckState = { version: 2, j: validJ, c: validC };
+        fsDeckState = { version: 2, j: validJ, c: validC, lastJ: Array.isArray(raw.lastJ) ? raw.lastJ : [], lastC: Array.isArray(raw.lastC) ? raw.lastC : [] };
       }
     }
   } catch {}
-  if (!fsDeckState) fsDeckState = { version: 2, j: fsShuffle(allJ), c: fsShuffle(allC) };
+  if (!fsDeckState) fsDeckState = { version: 2, j: fsShuffle(allJ), c: fsShuffle(allC), lastJ: [], lastC: [] };
   return fsDeckState;
 }
 
@@ -131,12 +131,15 @@ function fsDeckDraw(kind, count) {
   const byId = new Map((kind === 'judgment' ? fsData.judgments : fsData.coding).map((item) => [item.id, item]));
   let unused = kind === 'judgment' ? state.j : state.c;
   if (unused.length < count) {
-    // The deck has been fully used; start a fresh shuffled deck for this kind.
-    unused = fsShuffle(all);
+    // The deck has been fully used. Start a fresh deck but explicitly exclude the
+    // immediately previous paper so two consecutive rebuilds never share a question.
+    const previous = new Set((kind === 'judgment' ? state.lastJ : state.lastC) || []);
+    const candidates = all.filter((id) => !previous.has(id));
+    unused = fsShuffle(candidates.length >= count ? candidates : all);
   }
   const ids = unused.splice(0, count);
-  if (kind === 'judgment') state.j = unused;
-  else state.c = unused;
+  if (kind === 'judgment') { state.j = unused; state.lastJ = ids; }
+  else { state.c = unused; state.lastC = ids; }
   fsDeckSave();
   return ids.map((id) => byId.get(id)).filter(Boolean);
 }
@@ -224,7 +227,7 @@ function fsIntro() {
   return `<div class="fs-intro">
     <b>${fsT('最终模拟', 'Final simulation')}</b> ·
     ${fsT(
-      '完全独立的 60 组判断 + 8 道编程新题，覆盖全部 20 章，难度对齐 Exercise 11/12。每套抽 15 组判断 + 2 道编程，共 17 题 / 100 分；连续组卷使用无重复发牌，4 套内不重题。判断题每组 4 分，编程题每题 20 分，提交后自动运行测试。',
+      '完全独立的 60 组判断 + 8 道编程新题，覆盖全部 20 章，难度对齐 Exercise 11/12。每套抽 15 组判断 + 2 道编程，共 17 题 / 100 分；连续组卷使用无重复发牌：每次与上一套完全不重题，4 套内不重复。判断题每组 4 分，编程题每题 20 分，提交后自动运行测试。',
       'A completely new pool of 60 true/false groups + 8 coding questions covering all 20 chapters, aligned with the Exercise 11/12 difficulty. Each paper draws 15 groups + 2 coding questions (17 questions / 100 pts). A shuffled deck avoids repeats across four consecutive papers. Each true/false group is 4 pts and each coding question is 20 pts; coding tests run on submit.'
     )}
   </div>`;
