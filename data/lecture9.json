@@ -1881,8 +1881,8 @@
       "zh": "不添加成员的Boat"
     },
     "prompt": {
-      "en": "The setup code defines `Vehicle`. Write `class Boat(Vehicle)` that adds no new members, then complete `make_boat(license_number, color)` so it returns a `Boat` built with the inherited constructor. `Boat` must not define its own `__init__`.",
-      "zh": "setup中已定义`Vehicle`。编写不添加任何新成员的`class Boat(Vehicle)`，再补全`make_boat(license_number, color)`，用继承来的构造器返回一个`Boat`。`Boat`不要自己定义`__init__`。"
+      "en": "The given code at the top of the editor defines `Vehicle`. Write `class Boat(Vehicle)` that adds no new members, then complete `make_boat(license_number, color)` so it returns a `Boat` built with the inherited constructor. `Boat` must not define its own `__init__`. The given parent/helper code is at the top of the code editor; do not modify it.",
+      "zh": "编辑器顶部的给定代码中已定义`Vehicle`。编写不添加任何新成员的`class Boat(Vehicle)`，再补全`make_boat(license_number, color)`，用继承来的构造器返回一个`Boat`。`Boat`不要自己定义`__init__`。 给定父类/辅助代码已放在代码编辑器顶部，供你参考，请不要修改。"
     },
     "explanation": {
       "en": "Because Boat defines no __init__, it automatically uses the constructor of Vehicle. The factory function therefore passes the two Vehicle arguments straight through. The inherited get_color method and the protected license attribute both work without any extra code in Boat.",
@@ -1898,7 +1898,7 @@
       }
     },
     "type": "code",
-    "starter": "class Boat(Vehicle):\n    pass\n\n\ndef make_boat(license_number, color):\n    # Write your code here\n    pass\n",
+    "starter": "# ===== Given code (parent classes / helpers) — already loaded before your answer =====\n# 给定代码（父类/辅助函数）——作答前已加载，供你参考，请不要修改\n\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n# ===== Your answer starts here =====\n# 请从这里开始作答\nclass Boat(Vehicle):\n    pass\n\n\ndef make_boat(license_number, color):\n    # Write your code here\n    pass\n",
     "solution": "class Boat(Vehicle):\n    pass\n\n\ndef make_boat(license_number, color):\n    return Boat(license_number, color)\n",
     "tests": "boat = make_boat(\"B-101\", \"white\")\nassert isinstance(boat, Boat)\nassert isinstance(boat, Vehicle)\nassert boat.get_color() == \"white\"\nassert boat._license_number == \"B-101\"\nassert make_boat(\"B-102\", \"blue\").get_color() == \"blue\"\n",
     "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n",
@@ -1922,8 +1922,8 @@
       "zh": "只加一个新方法的Plane"
     },
     "prompt": {
-      "en": "The setup code defines `Vehicle`. Write `class Plane(Vehicle)` that adds a method `announce()` returning the string `\"flying\"`, and do not write an `__init__` for Plane; it should reuse the constructor of Vehicle. Then complete `make_plane(license_number, color)` returning a Plane.",
-      "zh": "setup中已定义`Vehicle`。编写`class Plane(Vehicle)`，新增方法`announce()`返回字符串`\"flying\"`，并且不要为`Plane`写`__init__`，它应沿用`Vehicle`的构造器。再补全`make_plane(license_number, color)`返回一个`Plane`。"
+      "en": "The given code at the top of the editor defines `Vehicle`. Write `class Plane(Vehicle)` that adds a method `announce()` returning the string `\"flying\"`, and do not write an `__init__` for Plane; it should reuse the constructor of Vehicle. Then complete `make_plane(license_number, color)` returning a Plane. The given parent/helper code is at the top of the code editor; do not modify it.",
+      "zh": "编辑器顶部的给定代码中已定义`Vehicle`。编写`class Plane(Vehicle)`，新增方法`announce()`返回字符串`\"flying\"`，并且不要为`Plane`写`__init__`，它应沿用`Vehicle`的构造器。再补全`make_plane(license_number, color)`返回一个`Plane`。 给定父类/辅助代码已放在代码编辑器顶部，供你参考，请不要修改。"
     },
     "explanation": {
       "en": "Plane inherits the Vehicle constructor, so no __init__ is needed to store the license number and colour. The new method belongs only to Plane, which is why a plain Vehicle does not have announce. This tests both directions: inherited names are available, added names are not.",
@@ -1939,7 +1939,7 @@
       }
     },
     "type": "code",
-    "starter": "class Plane(Vehicle):\n    def announce(self):\n        # Write your code here\n        pass\n\n\ndef make_plane(license_number, color):\n    # Write your code here\n    pass\n",
+    "starter": "# ===== Given code (parent classes / helpers) — already loaded before your answer =====\n# 给定代码（父类/辅助函数）——作答前已加载，供你参考，请不要修改\n\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n# ===== Your answer starts here =====\n# 请从这里开始作答\nclass Plane(Vehicle):\n    def announce(self):\n        # Write your code here\n        pass\n\n\ndef make_plane(license_number, color):\n    # Write your code here\n    pass\n",
     "solution": "class Plane(Vehicle):\n    def announce(self):\n        return \"flying\"\n\n\ndef make_plane(license_number, color):\n    return Plane(license_number, color)\n",
     "tests": "plane = make_plane(\"P-7\", \"white\")\nassert plane.announce() == \"flying\"\nassert plane.get_color() == \"white\"\nassert plane._license_number == \"P-7\"\nassert not hasattr(Vehicle(\"V-1\", \"green\"), \"announce\")\n",
     "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n",
@@ -1963,8 +1963,8 @@
       "zh": "两级构造器链"
     },
     "prompt": {
-      "en": "Using `Vehicle` from setup, define `class Car(Vehicle)` that stores a public `number_doors` and calls the base constructor, then define `class SportsCar(Car)` that stores a public `top_speed` and calls the Car constructor. Complete `make_sports_car(license_number, color, number_doors, top_speed)` returning a SportsCar.",
-      "zh": "使用setup中的`Vehicle`，定义`class Car(Vehicle)`保存公开属性`number_doors`并调用基类构造器，再定义`class SportsCar(Car)`保存公开属性`top_speed`并调用`Car`的构造器。补全`make_sports_car(license_number, color, number_doors, top_speed)`返回一个SportsCar。"
+      "en": "Using `Vehicle` from the given code, define `class Car(Vehicle)` that stores a public `number_doors` and calls the base constructor, then define `class SportsCar(Car)` that stores a public `top_speed` and calls the Car constructor. Complete `make_sports_car(license_number, color, number_doors, top_speed)` returning a SportsCar. The given parent/helper code is at the top of the code editor; do not modify it.",
+      "zh": "使用编辑器顶部的给定代码中的`Vehicle`，定义`class Car(Vehicle)`保存公开属性`number_doors`并调用基类构造器，再定义`class SportsCar(Car)`保存公开属性`top_speed`并调用`Car`的构造器。补全`make_sports_car(license_number, color, number_doors, top_speed)`返回一个SportsCar。 给定父类/辅助代码已放在代码编辑器顶部，供你参考，请不要修改。"
     },
     "explanation": {
       "en": "Each constructor must run the constructor one level up, because every level creates its own attributes. SportsCar calls Car, and Car calls Vehicle, so the finished object carries the license number, colour, doors and top speed. Skipping the Car call would leave number_doors missing even though Vehicle was initialised.",
@@ -1980,7 +1980,7 @@
       }
     },
     "type": "code",
-    "starter": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        # Write your code here\n        pass\n\n\nclass SportsCar(Car):\n    def __init__(self, license_number, color, number_doors, top_speed):\n        # Write your code here\n        pass\n\n\ndef make_sports_car(license_number, color, number_doors, top_speed):\n    # Write your code here\n    pass\n",
+    "starter": "# ===== Given code (parent classes / helpers) — already loaded before your answer =====\n# 给定代码（父类/辅助函数）——作答前已加载，供你参考，请不要修改\n\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n# ===== Your answer starts here =====\n# 请从这里开始作答\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        # Write your code here\n        pass\n\n\nclass SportsCar(Car):\n    def __init__(self, license_number, color, number_doors, top_speed):\n        # Write your code here\n        pass\n\n\ndef make_sports_car(license_number, color, number_doors, top_speed):\n    # Write your code here\n    pass\n",
     "solution": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        Vehicle.__init__(self, license_number, color)\n        self.number_doors = number_doors\n\n\nclass SportsCar(Car):\n    def __init__(self, license_number, color, number_doors, top_speed):\n        Car.__init__(self, license_number, color, number_doors)\n        self.top_speed = top_speed\n\n\ndef make_sports_car(license_number, color, number_doors, top_speed):\n    return SportsCar(license_number, color, number_doors, top_speed)\n",
     "tests": "sports = make_sports_car(\"S-9\", \"red\", 2, 320)\nassert isinstance(sports, SportsCar)\nassert isinstance(sports, Car)\nassert isinstance(sports, Vehicle)\nassert sports.get_color() == \"red\"\nassert sports._license_number == \"S-9\"\nassert sports.number_doors == 2\nassert sports.top_speed == 320\n",
     "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n",
@@ -2004,8 +2004,8 @@
       "zh": "显式基类调用与摘要"
     },
     "prompt": {
-      "en": "Complete `class Car(Vehicle)` so that its constructor takes `license_number`, `color` and `number_doors`, calls `Vehicle.__init__` explicitly with `self`, and stores Number of doors as a public `number_doors` attribute. Add `summary()` returning the tuple `(license_number, color, number_doors)` using the protected `_license_number` and the inherited `get_color()`.",
-      "zh": "补全`class Car(Vehicle)`：构造器接收`license_number`、`color`和`number_doors`，用`self`显式调用`Vehicle.__init__`，并把车门数保存为公开属性`number_doors`。新增`summary()`，用保护属性`_license_number`和继承来的`get_color()`返回元组`(license_number, color, number_doors)`。"
+      "en": "Complete `class Car(Vehicle)` so that its constructor takes `license_number`, `color` and `number_doors`, calls `Vehicle.__init__` explicitly with `self`, and stores Number of doors as a public `number_doors` attribute. Add `summary()` returning the tuple `(license_number, color, number_doors)` using the protected `_license_number` and the inherited `get_color()`. The given parent/helper code is at the top of the code editor; do not modify it.",
+      "zh": "补全`class Car(Vehicle)`：构造器接收`license_number`、`color`和`number_doors`，用`self`显式调用`Vehicle.__init__`，并把车门数保存为公开属性`number_doors`。新增`summary()`，用保护属性`_license_number`和继承来的`get_color()`返回元组`(license_number, color, number_doors)`。 给定父类/辅助代码已放在代码编辑器顶部，供你参考，请不要修改。"
     },
     "explanation": {
       "en": "The explicit call Vehicle.__init__(self, license_number, color) creates the inherited attributes on this object. The child then adds number_doors. summary combines the protected attribute, the inherited getter and the child attribute. Forgetting self in the base call would make the arguments bind incorrectly.",
@@ -2021,7 +2021,7 @@
       }
     },
     "type": "code",
-    "starter": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        # Write your code here\n        pass\n\n    def summary(self):\n        # Write your code here\n        pass\n",
+    "starter": "# ===== Given code (parent classes / helpers) — already loaded before your answer =====\n# 给定代码（父类/辅助函数）——作答前已加载，供你参考，请不要修改\n\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n# ===== Your answer starts here =====\n# 请从这里开始作答\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        # Write your code here\n        pass\n\n    def summary(self):\n        # Write your code here\n        pass\n",
     "solution": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        Vehicle.__init__(self, license_number, color)\n        self.number_doors = number_doors\n\n    def summary(self):\n        return (self._license_number, self.get_color(), self.number_doors)\n",
     "tests": "car = Car(\"01-GBB-1\", \"red\", 5)\nassert car.summary() == (\"01-GBB-1\", \"red\", 5)\nassert car.get_color() == \"red\"\nassert car._license_number == \"01-GBB-1\"\nassert Car(\"AB-2\", \"blue\", 3).summary() == (\"AB-2\", \"blue\", 3)\n",
     "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n",
@@ -2045,8 +2045,8 @@
       "zh": "Motorcycle私有类型"
     },
     "prompt": {
-      "en": "Complete `class Motorcycle(Vehicle)` with constructor `(license_number, color, motorcycle_type)` that calls the base constructor and stores the type in a private `__motorcycle_type` attribute. Add `type_summary()` returning the tuple `(color, type)` using the inherited `get_color()` and the private attribute. Then complete `make_motorcycle(...)` returning a Motorcycle.",
-      "zh": "补全`class Motorcycle(Vehicle)`：构造器接收`(license_number, color, motorcycle_type)`，调用基类构造器，并把类型保存到私有属性`__motorcycle_type`。新增`type_summary()`，用继承来的`get_color()`和私有属性返回元组`(color, type)`。再补全`make_motorcycle(...)`返回一个`Motorcycle`。"
+      "en": "Complete `class Motorcycle(Vehicle)` with constructor `(license_number, color, motorcycle_type)` that calls the base constructor and stores the type in a private `__motorcycle_type` attribute. Add `type_summary()` returning the tuple `(color, type)` using the inherited `get_color()` and the private attribute. Then complete `make_motorcycle(...)` returning a Motorcycle. The given parent/helper code is at the top of the code editor; do not modify it.",
+      "zh": "补全`class Motorcycle(Vehicle)`：构造器接收`(license_number, color, motorcycle_type)`，调用基类构造器，并把类型保存到私有属性`__motorcycle_type`。新增`type_summary()`，用继承来的`get_color()`和私有属性返回元组`(color, type)`。再补全`make_motorcycle(...)`返回一个`Motorcycle`。 给定父类/辅助代码已放在代码编辑器顶部，供你参考，请不要修改。"
     },
     "explanation": {
       "en": "The child constructor first runs the base constructor, which creates the license number and colour, and then stores its own private type. The inherited getter reads the base private colour, while type_summary also reads the child private attribute from inside Motorcycle. The base class never gains the child-only method.",
@@ -2062,7 +2062,7 @@
       }
     },
     "type": "code",
-    "starter": "class Motorcycle(Vehicle):\n    def __init__(self, license_number, color, motorcycle_type):\n        # Write your code here\n        pass\n\n    def type_summary(self):\n        # Write your code here\n        pass\n\n\ndef make_motorcycle(license_number, color, motorcycle_type):\n    # Write your code here\n    pass\n",
+    "starter": "# ===== Given code (parent classes / helpers) — already loaded before your answer =====\n# 给定代码（父类/辅助函数）——作答前已加载，供你参考，请不要修改\n\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n# ===== Your answer starts here =====\n# 请从这里开始作答\nclass Motorcycle(Vehicle):\n    def __init__(self, license_number, color, motorcycle_type):\n        # Write your code here\n        pass\n\n    def type_summary(self):\n        # Write your code here\n        pass\n\n\ndef make_motorcycle(license_number, color, motorcycle_type):\n    # Write your code here\n    pass\n",
     "solution": "class Motorcycle(Vehicle):\n    def __init__(self, license_number, color, motorcycle_type):\n        Vehicle.__init__(self, license_number, color)\n        self.__motorcycle_type = motorcycle_type\n\n    def type_summary(self):\n        return (self.get_color(), self.__motorcycle_type)\n\n\ndef make_motorcycle(license_number, color, motorcycle_type):\n    return Motorcycle(license_number, color, motorcycle_type)\n",
     "tests": "motorcycle = make_motorcycle(\"33-DRR-7\", \"blue\", \"Cruiser\")\nassert motorcycle.type_summary() == (\"blue\", \"Cruiser\")\nassert motorcycle._license_number == \"33-DRR-7\"\nassert isinstance(motorcycle, Motorcycle)\nassert isinstance(motorcycle, Vehicle)\nassert not hasattr(Vehicle(\"99-XYZ-9\", \"green\"), \"type_summary\")\n",
     "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n",
@@ -2086,8 +2086,8 @@
       "zh": "三层继承"
     },
     "prompt": {
-      "en": "Using `Vehicle` from setup, define `class Car(Vehicle)` storing a public `number_doors`, then `class SportsCar(Car)` storing a public `top_speed`; both constructors must call the constructor one level up. Complete `performance(sports_car)` returning `(number_doors, top_speed)` and `license_and_color(sports_car)` returning `(license_number, color)` from the state inherited from Vehicle.",
-      "zh": "使用setup中的`Vehicle`，定义保存公开属性`number_doors`的`class Car(Vehicle)`，再定义保存公开属性`top_speed`的`class SportsCar(Car)`；两个构造器都要调用上一层的构造器。补全`performance(sports_car)`返回`(number_doors, top_speed)`，以及`license_and_color(sports_car)`从继承自`Vehicle`的状态返回`(license_number, color)`。"
+      "en": "Using `Vehicle` from the given code, define `class Car(Vehicle)` storing a public `number_doors`, then `class SportsCar(Car)` storing a public `top_speed`; both constructors must call the constructor one level up. Complete `performance(sports_car)` returning `(number_doors, top_speed)` and `license_and_color(sports_car)` returning `(license_number, color)` from the state inherited from Vehicle. The given parent/helper code is at the top of the code editor; do not modify it.",
+      "zh": "使用编辑器顶部的给定代码中的`Vehicle`，定义保存公开属性`number_doors`的`class Car(Vehicle)`，再定义保存公开属性`top_speed`的`class SportsCar(Car)`；两个构造器都要调用上一层的构造器。补全`performance(sports_car)`返回`(number_doors, top_speed)`，以及`license_and_color(sports_car)`从继承自`Vehicle`的状态返回`(license_number, color)`。 给定父类/辅助代码已放在代码编辑器顶部，供你参考，请不要修改。"
     },
     "explanation": {
       "en": "The constructor chain establishes state at every level: Vehicle sets license and colour, Car adds doors and SportsCar adds speed. Because all those attributes live on the same object, the two helper functions can read both inherited and added state. A break in the chain would leave one level missing.",
@@ -2103,7 +2103,7 @@
       }
     },
     "type": "code",
-    "starter": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        # Write your code here\n        pass\n\n\nclass SportsCar(Car):\n    def __init__(self, license_number, color, number_doors, top_speed):\n        # Write your code here\n        pass\n\n\ndef performance(sports_car):\n    # Write your code here\n    pass\n\n\ndef license_and_color(sports_car):\n    # Write your code here\n    pass\n",
+    "starter": "# ===== Given code (parent classes / helpers) — already loaded before your answer =====\n# 给定代码（父类/辅助函数）——作答前已加载，供你参考，请不要修改\n\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def print_information(self):\n        print(\"License number:\", self._license_number)\n        print(\"Color:\", self.__color)\n\n# ===== Your answer starts here =====\n# 请从这里开始作答\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        # Write your code here\n        pass\n\n\nclass SportsCar(Car):\n    def __init__(self, license_number, color, number_doors, top_speed):\n        # Write your code here\n        pass\n\n\ndef performance(sports_car):\n    # Write your code here\n    pass\n\n\ndef license_and_color(sports_car):\n    # Write your code here\n    pass\n",
     "solution": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.number_doors = number_doors\n\n\nclass SportsCar(Car):\n    def __init__(self, license_number, color, number_doors, top_speed):\n        super().__init__(license_number, color, number_doors)\n        self.top_speed = top_speed\n\n\ndef performance(sports_car):\n    return (sports_car.number_doors, sports_car.top_speed)\n\n\ndef license_and_color(sports_car):\n    return (sports_car._license_number, sports_car.get_color())\n",
     "tests": "sports = SportsCar(\"S-9\", \"red\", 2, 320)\nassert license_and_color(sports) == (\"S-9\", \"red\")\nassert performance(sports) == (2, 320)\nassert isinstance(sports, Car) and isinstance(sports, Vehicle)\ncar = Car(\"C-3\", \"blue\", 4)\nassert car.number_doors == 4\nassert car.get_color() == \"blue\"\n",
     "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def print_information(self):\n        print(\"License number:\", self._license_number)\n        print(\"Color:\", self.__color)\n",
@@ -2127,8 +2127,8 @@
       "zh": "保护属性与继承访问"
     },
     "prompt": {
-      "en": "Complete `class Car(Vehicle)` with constructor `(license_number, color, number_doors)` calling the base constructor, and add `license_plate()` returning the protected `_license_number` and `colour()` returning the colour through the inherited public method. Do not read `__color` directly from Car.",
-      "zh": "补全`class Car(Vehicle)`：构造器接收`(license_number, color, number_doors)`并调用基类构造器；新增`license_plate()`返回保护属性`_license_number`，以及`colour()`通过继承来的公开方法返回颜色。不要在`Car`里直接读取`__color`。"
+      "en": "Complete `class Car(Vehicle)` with constructor `(license_number, color, number_doors)` calling the base constructor, and add `license_plate()` returning the protected `_license_number` and `colour()` returning the colour through the inherited public method. Do not read `__color` directly from Car. The given parent/helper code is at the top of the code editor; do not modify it.",
+      "zh": "补全`class Car(Vehicle)`：构造器接收`(license_number, color, number_doors)`并调用基类构造器；新增`license_plate()`返回保护属性`_license_number`，以及`colour()`通过继承来的公开方法返回颜色。不要在`Car`里直接读取`__color`。 给定父类/辅助代码已放在代码编辑器顶部，供你参考，请不要修改。"
     },
     "explanation": {
       "en": "The single underscore on _license_number marks it as protected by convention, so the child method may read it. The double-underscore colour can only be read through the inherited get_color, which was defined in Vehicle. Trying to use self.__color inside Car would look for _Car__color and fail.",
@@ -2144,7 +2144,7 @@
       }
     },
     "type": "code",
-    "starter": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        # Write your code here\n        pass\n\n    def license_plate(self):\n        # Write your code here\n        pass\n\n    def colour(self):\n        # Write your code here\n        pass\n",
+    "starter": "# ===== Given code (parent classes / helpers) — already loaded before your answer =====\n# 给定代码（父类/辅助函数）——作答前已加载，供你参考，请不要修改\n\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n# ===== Your answer starts here =====\n# 请从这里开始作答\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        # Write your code here\n        pass\n\n    def license_plate(self):\n        # Write your code here\n        pass\n\n    def colour(self):\n        # Write your code here\n        pass\n",
     "solution": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.number_doors = number_doors\n\n    def license_plate(self):\n        return self._license_number\n\n    def colour(self):\n        return self.get_color()\n",
     "tests": "car = Car(\"01-GBB-1\", \"red\", 5)\nassert car.license_plate() == \"01-GBB-1\"\nassert car.colour() == \"red\"\nassert car.get_color() == \"red\"\nassert Car(\"AB-2\", \"white\", 3).colour() == \"white\"\n",
     "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n",
@@ -2168,8 +2168,8 @@
       "zh": "继承来的修改方法"
     },
     "prompt": {
-      "en": "Complete `class Car(Vehicle)` with constructor `(license_number, color, number_doors)` storing a public `number_doors`. Add `relicense(new_number)` that calls the inherited `change_license_number` and returns the updated license number taken from the protected `_license_number`.",
-      "zh": "补全`class Car(Vehicle)`：构造器接收`(license_number, color, number_doors)`并保存公开属性`number_doors`。新增`relicense(new_number)`，调用继承来的`change_license_number`，并从保护属性`_license_number`返回更新后的车牌号。"
+      "en": "Complete `class Car(Vehicle)` with constructor `(license_number, color, number_doors)` storing a public `number_doors`. Add `relicense(new_number)` that calls the inherited `change_license_number` and returns the updated license number taken from the protected `_license_number`. The given parent/helper code is at the top of the code editor; do not modify it.",
+      "zh": "补全`class Car(Vehicle)`：构造器接收`(license_number, color, number_doors)`并保存公开属性`number_doors`。新增`relicense(new_number)`，调用继承来的`change_license_number`，并从保护属性`_license_number`返回更新后的车牌号。 给定父类/辅助代码已放在代码编辑器顶部，供你参考，请不要修改。"
     },
     "explanation": {
       "en": "change_license_number is inherited from Vehicle and updates the protected attribute on the same object. The child method simply calls it and reads the new value, so the inherited mutator works without being redefined. The colour comes from the base private attribute and stays unchanged.",
@@ -2185,7 +2185,7 @@
       }
     },
     "type": "code",
-    "starter": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        # Write your code here\n        pass\n\n    def relicense(self, new_number):\n        # Write your code here\n        pass\n",
+    "starter": "# ===== Given code (parent classes / helpers) — already loaded before your answer =====\n# 给定代码（父类/辅助函数）——作答前已加载，供你参考，请不要修改\n\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n# ===== Your answer starts here =====\n# 请从这里开始作答\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        # Write your code here\n        pass\n\n    def relicense(self, new_number):\n        # Write your code here\n        pass\n",
     "solution": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.number_doors = number_doors\n\n    def relicense(self, new_number):\n        self.change_license_number(new_number)\n        return self._license_number\n",
     "tests": "car = Car(\"01-GBB-1\", \"red\", 5)\nassert car.relicense(\"NEW-42\") == \"NEW-42\"\nassert car._license_number == \"NEW-42\"\nassert car.get_color() == \"red\"\nassert Car(\"A-1\", \"blue\", 2).relicense(\"B-9\") == \"B-9\"\n",
     "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n",
@@ -2209,8 +2209,8 @@
       "zh": "私有车门数"
     },
     "prompt": {
-      "en": "Complete `class Car(Vehicle)` whose constructor takes `(license_number, color, number_doors)`, calls the base constructor with `super()`, and stores the door count in a private attribute `__number_doors`. Add `doors()` returning that private value and `base_colour()` returning the colour through the inherited `get_color()`. The two private names must not clash.",
-      "zh": "补全`class Car(Vehicle)`：构造器接收`(license_number, color, number_doors)`，用`super()`调用基类构造器，并把车门数保存到私有属性`__number_doors`。新增`doors()`返回这个私有值，以及`base_colour()`通过继承来的`get_color()`返回颜色。两个私有名字不能冲突。"
+      "en": "Complete `class Car(Vehicle)` whose constructor takes `(license_number, color, number_doors)`, calls the base constructor with `super()`, and stores the door count in a private attribute `__number_doors`. Add `doors()` returning that private value and `base_colour()` returning the colour through the inherited `get_color()`. The two private names must not clash. The given parent/helper code is at the top of the code editor; do not modify it.",
+      "zh": "补全`class Car(Vehicle)`：构造器接收`(license_number, color, number_doors)`，用`super()`调用基类构造器，并把车门数保存到私有属性`__number_doors`。新增`doors()`返回这个私有值，以及`base_colour()`通过继承来的`get_color()`返回颜色。两个私有名字不能冲突。 给定父类/辅助代码已放在代码编辑器顶部，供你参考，请不要修改。"
     },
     "explanation": {
       "en": "Inside Car, self.__number_doors becomes _Car__number_doors, while the base private colour lives in _Vehicle__color. The mangling uses the class where the code is written, so the two private states never collide. The child reads its own attribute directly and the base colour through the inherited getter.",
@@ -2226,7 +2226,7 @@
       }
     },
     "type": "code",
-    "starter": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        # Write your code here\n        pass\n\n    def doors(self):\n        # Write your code here\n        pass\n\n    def base_colour(self):\n        # Write your code here\n        pass\n",
+    "starter": "# ===== Given code (parent classes / helpers) — already loaded before your answer =====\n# 给定代码（父类/辅助函数）——作答前已加载，供你参考，请不要修改\n\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n# ===== Your answer starts here =====\n# 请从这里开始作答\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        # Write your code here\n        pass\n\n    def doors(self):\n        # Write your code here\n        pass\n\n    def base_colour(self):\n        # Write your code here\n        pass\n",
     "solution": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.__number_doors = number_doors\n\n    def doors(self):\n        return self.__number_doors\n\n    def base_colour(self):\n        return self.get_color()\n",
     "tests": "car = Car(\"01-GBB-1\", \"red\", 5)\nassert car.doors() == 5\nassert car.base_colour() == \"red\"\nassert car._license_number == \"01-GBB-1\"\nassert Car(\"AB-2\", \"blue\", 3).doors() == 3\nassert Car(\"Z-9\", \"black\", 0).doors() == 0\nassert not hasattr(car, \"__number_doors\")\n",
     "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n",
@@ -2250,8 +2250,8 @@
       "zh": "子类构造器中的super()"
     },
     "prompt": {
-      "en": "Complete `class Car(Vehicle)` with constructor `(license_number, color, number_doors)` that calls the base constructor with `super()` and stores a public `number_doors`. Add `full_label()` returning a string like `\"AB-1 (red)\"`, using the protected license number and the inherited `get_color()`; do not repeat the base data as constructor parameters.",
-      "zh": "补全`class Car(Vehicle)`：构造器接收`(license_number, color, number_doors)`，用`super()`调用基类构造器，并保存公开属性`number_doors`。新增`full_label()`返回形如`\"AB-1 (red)\"`的字符串，使用保护车牌号和继承来的`get_color()`；不要在子类里重复保存基类数据。"
+      "en": "Complete `class Car(Vehicle)` with constructor `(license_number, color, number_doors)` that calls the base constructor with `super()` and stores a public `number_doors`. Add `full_label()` returning a string like `\"AB-1 (red)\"`, using the protected license number and the inherited `get_color()`; do not repeat the base data as constructor parameters. The given parent/helper code is at the top of the code editor; do not modify it.",
+      "zh": "补全`class Car(Vehicle)`：构造器接收`(license_number, color, number_doors)`，用`super()`调用基类构造器，并保存公开属性`number_doors`。新增`full_label()`返回形如`\"AB-1 (red)\"`的字符串，使用保护车牌号和继承来的`get_color()`；不要在子类里重复保存基类数据。 给定父类/辅助代码已放在代码编辑器顶部，供你参考，请不要修改。"
     },
     "explanation": {
       "en": "super().__init__ is bound to the current instance, so self is not passed and the two base values are forwarded directly. Only the new door count is stored by the child. full_label then combines inherited state with a child method, which keeps the base data in one place.",
@@ -2267,7 +2267,7 @@
       }
     },
     "type": "code",
-    "starter": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        # Write your code here\n        pass\n\n    def full_label(self):\n        # Write your code here\n        pass\n",
+    "starter": "# ===== Given code (parent classes / helpers) — already loaded before your answer =====\n# 给定代码（父类/辅助函数）——作答前已加载，供你参考，请不要修改\n\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n# ===== Your answer starts here =====\n# 请从这里开始作答\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        # Write your code here\n        pass\n\n    def full_label(self):\n        # Write your code here\n        pass\n",
     "solution": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.number_doors = number_doors\n\n    def full_label(self):\n        return self._license_number + \" (\" + self.get_color() + \")\"\n",
     "tests": "car = Car(\"AB-1\", \"red\", 5)\nassert car.full_label() == \"AB-1 (red)\"\nassert car.get_color() == \"red\"\nassert Car(\"C-2\", \"blue\", 2).full_label() == \"C-2 (blue)\"\nassert car.number_doors == 5\n",
     "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n",
@@ -2291,8 +2291,8 @@
       "zh": "只使用继承的构造器"
     },
     "prompt": {
-      "en": "The setup code defines `Vehicle`. Write `class Bicycle(Vehicle)` that defines no `__init__` at all, and complete `make_bicycle(license_number, color)` returning a Bicycle. The object must still receive both constructor arguments and work with the inherited methods.",
-      "zh": "setup中已定义`Vehicle`。编写完全不定义`__init__`的`class Bicycle(Vehicle)`，补全`make_bicycle(license_number, color)`返回一个`Bicycle`。对象仍要接收两个构造参数，并能使用继承来的方法。"
+      "en": "The given code at the top of the editor defines `Vehicle`. Write `class Bicycle(Vehicle)` that defines no `__init__` at all, and complete `make_bicycle(license_number, color)` returning a Bicycle. The object must still receive both constructor arguments and work with the inherited methods. The given parent/helper code is at the top of the code editor; do not modify it.",
+      "zh": "编辑器顶部的给定代码中已定义`Vehicle`。编写完全不定义`__init__`的`class Bicycle(Vehicle)`，补全`make_bicycle(license_number, color)`返回一个`Bicycle`。对象仍要接收两个构造参数，并能使用继承来的方法。 给定父类/辅助代码已放在代码编辑器顶部，供你参考，请不要修改。"
     },
     "explanation": {
       "en": "When the child defines no __init__, Python falls back to the constructor of the base class. Bicycle therefore accepts license_number and color exactly like Vehicle, and both objects carry independent state. Writing an empty __init__ would break this and lose the base attributes.",
@@ -2308,7 +2308,7 @@
       }
     },
     "type": "code",
-    "starter": "class Bicycle(Vehicle):\n    pass\n\n\ndef make_bicycle(license_number, color):\n    # Write your code here\n    pass\n",
+    "starter": "# ===== Given code (parent classes / helpers) — already loaded before your answer =====\n# 给定代码（父类/辅助函数）——作答前已加载，供你参考，请不要修改\n\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n# ===== Your answer starts here =====\n# 请从这里开始作答\nclass Bicycle(Vehicle):\n    pass\n\n\ndef make_bicycle(license_number, color):\n    # Write your code here\n    pass\n",
     "solution": "class Bicycle(Vehicle):\n    pass\n\n\ndef make_bicycle(license_number, color):\n    return Bicycle(license_number, color)\n",
     "tests": "bicycle = make_bicycle(\"F-12\", \"black\")\nassert isinstance(bicycle, Bicycle)\nassert isinstance(bicycle, Vehicle)\nassert bicycle.get_color() == \"black\"\nassert bicycle._license_number == \"F-12\"\nsecond = make_bicycle(\"F-13\", \"blue\")\nassert second.get_color() == \"blue\" and bicycle._license_number == \"F-12\"\n",
     "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n",
@@ -2332,8 +2332,8 @@
       "zh": "三层super调用链"
     },
     "prompt": {
-      "en": "Build a three-level chain from `Vehicle`: `class Car(Vehicle)` adds a public `number_doors`; `class ElectricCar(Car)` adds a public `battery_kwh`. Each subclass must call the constructor one level up with `super()` so that attributes from all levels exist. Complete `build_electric_car(license_number, color, number_doors, battery_kwh)` returning an ElectricCar.",
-      "zh": "从`Vehicle`出发构建三层继承链：`class Car(Vehicle)`新增公开属性`number_doors`；`class ElectricCar(Car)`新增公开属性`battery_kwh`。每个子类都要用`super()`调用上一层构造器，使所有层的属性都存在。补全`build_electric_car(license_number, color, number_doors, battery_kwh)`返回一个ElectricCar。"
+      "en": "Build a three-level chain from `Vehicle`: `class Car(Vehicle)` adds a public `number_doors`; `class ElectricCar(Car)` adds a public `battery_kwh`. Each subclass must call the constructor one level up with `super()` so that attributes from all levels exist. Complete `build_electric_car(license_number, color, number_doors, battery_kwh)` returning an ElectricCar. The given parent/helper code is at the top of the code editor; do not modify it.",
+      "zh": "从`Vehicle`出发构建三层继承链：`class Car(Vehicle)`新增公开属性`number_doors`；`class ElectricCar(Car)`新增公开属性`battery_kwh`。每个子类都要用`super()`调用上一层构造器，使所有层的属性都存在。补全`build_electric_car(license_number, color, number_doors, battery_kwh)`返回一个ElectricCar。 给定父类/辅助代码已放在代码编辑器顶部，供你参考，请不要修改。"
     },
     "explanation": {
       "en": "Each super() call moves exactly one level up, so ElectricCar initialises Car, which initialises Vehicle. Every level adds its own attribute, and the finished object holds all four values. The last check with two cars also shows that the state belongs to individual instances.",
@@ -2349,7 +2349,7 @@
       }
     },
     "type": "code",
-    "starter": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        # Write your code here\n        pass\n\n\nclass ElectricCar(Car):\n    def __init__(self, license_number, color, number_doors, battery_kwh):\n        # Write your code here\n        pass\n\n\ndef build_electric_car(license_number, color, number_doors, battery_kwh):\n    # Write your code here\n    pass\n",
+    "starter": "# ===== Given code (parent classes / helpers) — already loaded before your answer =====\n# 给定代码（父类/辅助函数）——作答前已加载，供你参考，请不要修改\n\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n# ===== Your answer starts here =====\n# 请从这里开始作答\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        # Write your code here\n        pass\n\n\nclass ElectricCar(Car):\n    def __init__(self, license_number, color, number_doors, battery_kwh):\n        # Write your code here\n        pass\n\n\ndef build_electric_car(license_number, color, number_doors, battery_kwh):\n    # Write your code here\n    pass\n",
     "solution": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.number_doors = number_doors\n\n\nclass ElectricCar(Car):\n    def __init__(self, license_number, color, number_doors, battery_kwh):\n        super().__init__(license_number, color, number_doors)\n        self.battery_kwh = battery_kwh\n\n\ndef build_electric_car(license_number, color, number_doors, battery_kwh):\n    return ElectricCar(license_number, color, number_doors, battery_kwh)\n",
     "tests": "electric = build_electric_car(\"99-XYZ-9\", \"green\", 4, 75)\nassert isinstance(electric, ElectricCar)\nassert isinstance(electric, Car) and isinstance(electric, Vehicle)\nassert electric._license_number == \"99-XYZ-9\"\nassert electric.get_color() == \"green\"\nassert electric.number_doors == 4\nassert electric.battery_kwh == 75\nsecond = build_electric_car(\"E-1\", \"white\", 2, 60)\nassert second.battery_kwh == 60 and electric.number_doors == 4\n",
     "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n",
@@ -2373,8 +2373,8 @@
       "zh": "重写基类的打印方法"
     },
     "prompt": {
-      "en": "Complete `class Car(Vehicle)` so that its constructor stores a public `number_doors`, and its `print_information` first runs the base version with `super().print_information()` and then prints `\"Number of doors:\"` followed by `number_doors`. Do not repeat the license and colour printing.",
-      "zh": "补全`class Car(Vehicle)`：构造器保存公开属性`number_doors`；`print_information`先用`super().print_information()`运行基类版本，再打印`\"Number of doors:\"`和`number_doors`。不要重复车牌号和颜色的打印。"
+      "en": "Complete `class Car(Vehicle)` so that its constructor stores a public `number_doors`, and its `print_information` first runs the base version with `super().print_information()` and then prints `\"Number of doors:\"` followed by `number_doors`. Do not repeat the license and colour printing. The given parent/helper code is at the top of the code editor; do not modify it.",
+      "zh": "补全`class Car(Vehicle)`：构造器保存公开属性`number_doors`；`print_information`先用`super().print_information()`运行基类版本，再打印`\"Number of doors:\"`和`number_doors`。不要重复车牌号和颜色的打印。 给定父类/辅助代码已放在代码编辑器顶部，供你参考，请不要修改。"
     },
     "explanation": {
       "en": "The overriding method runs super().print_information() first, which reuses the two base print statements for the same object, and only then adds the child line. This keeps the base output in one place. The captured output checks the exact order of the three lines.",
@@ -2390,7 +2390,7 @@
       }
     },
     "type": "code",
-    "starter": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        # Write your code here\n        pass\n\n    def print_information(self):\n        # Write your code here\n        pass\n",
+    "starter": "# ===== Given code (parent classes / helpers) — already loaded before your answer =====\n# 给定代码（父类/辅助函数）——作答前已加载，供你参考，请不要修改\n\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def print_information(self):\n        print(\"License number:\", self._license_number)\n        print(\"Color:\", self.__color)\n\n# ===== Your answer starts here =====\n# 请从这里开始作答\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        # Write your code here\n        pass\n\n    def print_information(self):\n        # Write your code here\n        pass\n",
     "solution": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.number_doors = number_doors\n\n    def print_information(self):\n        super().print_information()\n        print(\"Number of doors:\", self.number_doors)\n",
     "tests": "import io\nimport contextlib\n\ncar = Car(\"01-GBB-1\", \"red\", 5)\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    car.print_information()\nassert buffer.getvalue() == \"License number: 01-GBB-1\\nColor: red\\nNumber of doors: 5\\n\"\n\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    Car(\"AB-2\", \"blue\", 3).print_information()\nassert buffer.getvalue() == \"License number: AB-2\\nColor: blue\\nNumber of doors: 3\\n\"\n\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    Car(\"Z-0\", \"black\", 1).print_information()\nassert buffer.getvalue() == \"License number: Z-0\\nColor: black\\nNumber of doors: 1\\n\"\nassert car.get_color() == \"red\"\n",
     "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def print_information(self):\n        print(\"License number:\", self._license_number)\n        print(\"Color:\", self.__color)\n",
@@ -2414,8 +2414,8 @@
       "zh": "扩展返回的标签"
     },
     "prompt": {
-      "en": "The setup class `Vehicle` has `label()` returning `\"vehicle \"` plus the license number. Complete `class Car(Vehicle)` with constructor `(license_number, color, number_doors)` calling the base constructor, and override `label()` so it returns `super().label()` plus `\" (5 doors)\"` style text, for example `\"vehicle AB-1 (5 doors)\"`.",
-      "zh": "setup中的`Vehicle`有`label()`，返回`\"vehicle \"`加车牌号。补全`class Car(Vehicle)`：构造器接收`(license_number, color, number_doors)`并调用基类构造器；重写`label()`，返回`super().label()`加形如`\" (5 doors)\"`的文字，例如`\"vehicle AB-1 (5 doors)\"`。"
+      "en": "The given class at the top of the editor `Vehicle` has `label()` returning `\"vehicle \"` plus the license number. Complete `class Car(Vehicle)` with constructor `(license_number, color, number_doors)` calling the base constructor, and override `label()` so it returns `super().label()` plus `\" (5 doors)\"` style text, for example `\"vehicle AB-1 (5 doors)\"`. The given parent/helper code is at the top of the code editor; do not modify it.",
+      "zh": "编辑器顶部的给定代码中的`Vehicle`有`label()`，返回`\"vehicle \"`加车牌号。补全`class Car(Vehicle)`：构造器接收`(license_number, color, number_doors)`并调用基类构造器；重写`label()`，返回`super().label()`加形如`\" (5 doors)\"`的文字，例如`\"vehicle AB-1 (5 doors)\"`。 给定父类/辅助代码已放在代码编辑器顶部，供你参考，请不要修改。"
     },
     "explanation": {
       "en": "super().label() runs the base implementation for the same object, so the prefix is produced once and does not have to be copied. The child then appends its own door text and returns the combined string. The last check shows the base class is unaffected by the override.",
@@ -2431,7 +2431,7 @@
       }
     },
     "type": "code",
-    "starter": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        # Write your code here\n        pass\n\n    def label(self):\n        # Write your code here\n        pass\n",
+    "starter": "# ===== Given code (parent classes / helpers) — already loaded before your answer =====\n# 给定代码（父类/辅助函数）——作答前已加载，供你参考，请不要修改\n\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def label(self):\n        return \"vehicle \" + self._license_number\n\n# ===== Your answer starts here =====\n# 请从这里开始作答\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        # Write your code here\n        pass\n\n    def label(self):\n        # Write your code here\n        pass\n",
     "solution": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.number_doors = number_doors\n\n    def label(self):\n        return super().label() + \" (\" + str(self.number_doors) + \" doors)\"\n",
     "tests": "assert Car(\"AB-1\", \"red\", 5).label() == \"vehicle AB-1 (5 doors)\"\nassert Car(\"C-2\", \"blue\", 1).label() == \"vehicle C-2 (1 doors)\"\nassert Car(\"D-3\", \"white\", 2).get_color() == \"white\"\nassert Vehicle(\"V-1\", \"green\").label() == \"vehicle V-1\"\n",
     "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def label(self):\n        return \"vehicle \" + self._license_number\n",
@@ -2455,8 +2455,8 @@
       "zh": "链式重写打印"
     },
     "prompt": {
-      "en": "Starting from `Vehicle` (which prints the license number and colour), define `class Car(Vehicle)` whose `print_information` runs the base version and then prints `\"Number of doors:\"` and `number_doors`. Then define `class ElectricCar(Car)` whose `print_information` runs the Car version with `super()` and then prints `\"Battery:\"`, `battery_kwh` and `\"kWh\"`. Each constructor stores only its own attribute and calls the parent constructor.",
-      "zh": "从`Vehicle`出发（它打印车牌号和颜色），定义`class Car(Vehicle)`：`print_information`先运行基类版本，再打印`\"Number of doors:\"`和`number_doors`。再定义`class ElectricCar(Car)`：`print_information`用`super()`运行`Car`的版本，再打印`\"Battery:\"`、`battery_kwh`和`\"kWh\"`。每个构造器只保存自己的属性并调用父类构造器。"
+      "en": "Starting from `Vehicle` (which prints the license number and colour), define `class Car(Vehicle)` whose `print_information` runs the base version and then prints `\"Number of doors:\"` and `number_doors`. Then define `class ElectricCar(Car)` whose `print_information` runs the Car version with `super()` and then prints `\"Battery:\"`, `battery_kwh` and `\"kWh\"`. Each constructor stores only its own attribute and calls the parent constructor. The given parent/helper code is at the top of the code editor; do not modify it.",
+      "zh": "从`Vehicle`出发（它打印车牌号和颜色），定义`class Car(Vehicle)`：`print_information`先运行基类版本，再打印`\"Number of doors:\"`和`number_doors`。再定义`class ElectricCar(Car)`：`print_information`用`super()`运行`Car`的版本，再打印`\"Battery:\"`、`battery_kwh`和`\"kWh\"`。每个构造器只保存自己的属性并调用父类构造器。 给定父类/辅助代码已放在代码编辑器顶部，供你参考，请不要修改。"
     },
     "explanation": {
       "en": "Each overriding print_information calls super() before adding its own line, so the child output grows level by level: license, colour, doors, battery. If ElectricCar skipped its super call it would lose the whole Car section, and if Car skipped its call it would lose the Vehicle section. The tests check the exact four-line order.",
@@ -2472,7 +2472,7 @@
       }
     },
     "type": "code",
-    "starter": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        # Write your code here\n        pass\n\n    def print_information(self):\n        # Write your code here\n        pass\n\n\nclass ElectricCar(Car):\n    def __init__(self, license_number, color, number_doors, battery_kwh):\n        # Write your code here\n        pass\n\n    def print_information(self):\n        # Write your code here\n        pass\n",
+    "starter": "# ===== Given code (parent classes / helpers) — already loaded before your answer =====\n# 给定代码（父类/辅助函数）——作答前已加载，供你参考，请不要修改\n\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def print_information(self):\n        print(\"License number:\", self._license_number)\n        print(\"Color:\", self.__color)\n\n# ===== Your answer starts here =====\n# 请从这里开始作答\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        # Write your code here\n        pass\n\n    def print_information(self):\n        # Write your code here\n        pass\n\n\nclass ElectricCar(Car):\n    def __init__(self, license_number, color, number_doors, battery_kwh):\n        # Write your code here\n        pass\n\n    def print_information(self):\n        # Write your code here\n        pass\n",
     "solution": "class Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.number_doors = number_doors\n\n    def print_information(self):\n        super().print_information()\n        print(\"Number of doors:\", self.number_doors)\n\n\nclass ElectricCar(Car):\n    def __init__(self, license_number, color, number_doors, battery_kwh):\n        super().__init__(license_number, color, number_doors)\n        self.battery_kwh = battery_kwh\n\n    def print_information(self):\n        super().print_information()\n        print(\"Battery:\", self.battery_kwh, \"kWh\")\n",
     "tests": "import io\nimport contextlib\n\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    ElectricCar(\"E-1\", \"white\", 4, 75).print_information()\nassert buffer.getvalue() == \"License number: E-1\\nColor: white\\nNumber of doors: 4\\nBattery: 75 kWh\\n\"\n\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    ElectricCar(\"E-2\", \"black\", 2, 60).print_information()\nassert buffer.getvalue() == \"License number: E-2\\nColor: black\\nNumber of doors: 2\\nBattery: 60 kWh\\n\"\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    ElectricCar(\"E-0\", \"green\", 1, 0).print_information()\nassert buffer.getvalue() == \"License number: E-0\\nColor: green\\nNumber of doors: 1\\nBattery: 0 kWh\\n\"\n\nassert ElectricCar(\"E-3\", \"grey\", 4, 90).battery_kwh == 90\n",
     "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def print_information(self):\n        print(\"License number:\", self._license_number)\n        print(\"Color:\", self.__color)\n",
@@ -2496,8 +2496,8 @@
       "zh": "混合列表的标签"
     },
     "prompt": {
-      "en": "The setup class `Vehicle` has `label()` returning `\"vehicle\"`. Define `class Car(Vehicle)` whose `label()` returns `\"car\"` and `class Motorcycle(Vehicle)` whose `label()` returns `\"motorcycle\"`. Then complete `labels(vehicles)` returning a list with the result of `label()` for every vehicle, in the same order.",
-      "zh": "setup中的`Vehicle`有返回`\"vehicle\"`的`label()`。定义`label()`返回`\"car\"`的`class Car(Vehicle)`，以及`label()`返回`\"motorcycle\"`的`class Motorcycle(Vehicle)`。补全`labels(vehicles)`，按原顺序返回每个车辆`label()`结果的列表。"
+      "en": "The given class at the top of the editor `Vehicle` has `label()` returning `\"vehicle\"`. Define `class Car(Vehicle)` whose `label()` returns `\"car\"` and `class Motorcycle(Vehicle)` whose `label()` returns `\"motorcycle\"`. Then complete `labels(vehicles)` returning a list with the result of `label()` for every vehicle, in the same order. The given parent/helper code is at the top of the code editor; do not modify it.",
+      "zh": "编辑器顶部的给定代码中的`Vehicle`有返回`\"vehicle\"`的`label()`。定义`label()`返回`\"car\"`的`class Car(Vehicle)`，以及`label()`返回`\"motorcycle\"`的`class Motorcycle(Vehicle)`。补全`labels(vehicles)`，按原顺序返回每个车辆`label()`结果的列表。 给定父类/辅助代码已放在代码编辑器顶部，供你参考，请不要修改。"
     },
     "explanation": {
       "en": "The helper asks every object for label() without checking its exact class. Method lookup starts from each object own class, so the three versions are selected automatically and the result keeps the input order. The empty list is the boundary case: the comprehension simply produces an empty list.",
@@ -2513,7 +2513,7 @@
       }
     },
     "type": "code",
-    "starter": "class Car(Vehicle):\n    def label(self):\n        # Write your code here\n        pass\n\n\nclass Motorcycle(Vehicle):\n    def label(self):\n        # Write your code here\n        pass\n\n\ndef labels(vehicles):\n    # Write your code here\n    pass\n",
+    "starter": "# ===== Given code (parent classes / helpers) — already loaded before your answer =====\n# 给定代码（父类/辅助函数）——作答前已加载，供你参考，请不要修改\n\nclass Vehicle:\n    def label(self):\n        return \"vehicle\"\n\n# ===== Your answer starts here =====\n# 请从这里开始作答\nclass Car(Vehicle):\n    def label(self):\n        # Write your code here\n        pass\n\n\nclass Motorcycle(Vehicle):\n    def label(self):\n        # Write your code here\n        pass\n\n\ndef labels(vehicles):\n    # Write your code here\n    pass\n",
     "solution": "class Car(Vehicle):\n    def label(self):\n        return \"car\"\n\n\nclass Motorcycle(Vehicle):\n    def label(self):\n        return \"motorcycle\"\n\n\ndef labels(vehicles):\n    return [vehicle.label() for vehicle in vehicles]\n",
     "tests": "assert labels([Vehicle(), Car(), Motorcycle()]) == [\"vehicle\", \"car\", \"motorcycle\"]\nassert labels([]) == []\nassert labels([Car(), Car()]) == [\"car\", \"car\"]\nassert labels([Motorcycle()]) == [\"motorcycle\"]\n",
     "setup": "class Vehicle:\n    def label(self):\n        return \"vehicle\"\n",
@@ -2537,8 +2537,8 @@
       "zh": "循环打印车队"
     },
     "prompt": {
-      "en": "The setup code defines `Vehicle` and a `Car` that overrides `print_information` by calling `super()` and then printing the door count. Define `class Motorcycle(Vehicle)` with constructor `(license_number, color, motorcycle_type)` and an overriding `print_information` that calls `super()` and then prints `\"Type:\"` and the private type. Complete `print_fleet(vehicles)` so it calls `print_information()` for each vehicle in order.",
-      "zh": "setup中已定义`Vehicle`，以及重写了`print_information`的`Car`：先调用`super()`再打印车门数。定义`class Motorcycle(Vehicle)`，构造器接收`(license_number, color, motorcycle_type)`，并重写`print_information`：先调用`super()`再打印`\"Type:\"`和私有类型。补全`print_fleet(vehicles)`，按顺序对每个车辆调用`print_information()`。"
+      "en": "The given code at the top of the editor defines `Vehicle` and a `Car` that overrides `print_information` by calling `super()` and then printing the door count. Define `class Motorcycle(Vehicle)` with constructor `(license_number, color, motorcycle_type)` and an overriding `print_information` that calls `super()` and then prints `\"Type:\"` and the private type. Complete `print_fleet(vehicles)` so it calls `print_information()` for each vehicle in order. The given parent/helper code is at the top of the code editor; do not modify it.",
+      "zh": "编辑器顶部的给定代码中已定义`Vehicle`，以及重写了`print_information`的`Car`：先调用`super()`再打印车门数。定义`class Motorcycle(Vehicle)`，构造器接收`(license_number, color, motorcycle_type)`，并重写`print_information`：先调用`super()`再打印`\"Type:\"`和私有类型。补全`print_fleet(vehicles)`，按顺序对每个车辆调用`print_information()`。 给定父类/辅助代码已放在代码编辑器顶部，供你参考，请不要修改。"
     },
     "explanation": {
       "en": "print_fleet only contains one call, yet the mixed fleet produces three different blocks because each object dispatches print_information to its own class. Car and Motorcycle both start their override with super(), so the base two lines appear before their extra line. The loop order decides the block order, and an empty fleet prints nothing.",
@@ -2554,7 +2554,7 @@
       }
     },
     "type": "code",
-    "starter": "class Motorcycle(Vehicle):\n    def __init__(self, license_number, color, motorcycle_type):\n        # Write your code here\n        pass\n\n    def print_information(self):\n        # Write your code here\n        pass\n\n\ndef print_fleet(vehicles):\n    # Write your code here\n    pass\n",
+    "starter": "# ===== Given code (parent classes / helpers) — already loaded before your answer =====\n# 给定代码（父类/辅助函数）——作答前已加载，供你参考，请不要修改\n\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def print_information(self):\n        print(\"License number:\", self._license_number)\n        print(\"Color:\", self.__color)\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.number_doors = number_doors\n\n    def print_information(self):\n        super().print_information()\n        print(\"Number of doors:\", self.number_doors)\n\n# ===== Your answer starts here =====\n# 请从这里开始作答\nclass Motorcycle(Vehicle):\n    def __init__(self, license_number, color, motorcycle_type):\n        # Write your code here\n        pass\n\n    def print_information(self):\n        # Write your code here\n        pass\n\n\ndef print_fleet(vehicles):\n    # Write your code here\n    pass\n",
     "solution": "class Motorcycle(Vehicle):\n    def __init__(self, license_number, color, motorcycle_type):\n        super().__init__(license_number, color)\n        self.__motorcycle_type = motorcycle_type\n\n    def print_information(self):\n        super().print_information()\n        print(\"Type:\", self.__motorcycle_type)\n\n\ndef print_fleet(vehicles):\n    for vehicle in vehicles:\n        vehicle.print_information()\n",
     "tests": "import io\nimport contextlib\n\nfleet = [Car(\"C-1\", \"red\", 5), Motorcycle(\"M-2\", \"blue\", \"Cruiser\"), Vehicle(\"V-3\", \"green\")]\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    print_fleet(fleet)\nexpected = (\"License number: C-1\\nColor: red\\nNumber of doors: 5\\n\"\n            \"License number: M-2\\nColor: blue\\nType: Cruiser\\n\"\n            \"License number: V-3\\nColor: green\\n\")\nassert buffer.getvalue() == expected\nassert len(buffer.getvalue().splitlines()) == 8\n\nempty = io.StringIO()\nwith contextlib.redirect_stdout(empty):\n    print_fleet([])\nassert empty.getvalue() == \"\"\n",
     "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def print_information(self):\n        print(\"License number:\", self._license_number)\n        print(\"Color:\", self.__color)\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.number_doors = number_doors\n\n    def print_information(self):\n        super().print_information()\n        print(\"Number of doors:\", self.number_doors)\n",
@@ -2578,8 +2578,8 @@
       "zh": "不修改辅助函数直接扩展"
     },
     "prompt": {
-      "en": "The setup code defines `Vehicle`, `Car` and the function `describe_all(vehicles)`, which returns the `describe()` text of every vehicle. Define `class Truck(Vehicle)` with constructor `(license_number, color, max_load)` and an overriding `describe()` that returns `super().describe()` plus `\", truck with max load \"` and the load plus `\" t\"`. Then complete `add_truck_and_describe(vehicles, license_number, color, max_load)` so it appends a Truck and returns `describe_all(vehicles)` without changing that function.",
-      "zh": "setup中已定义`Vehicle`、`Car`以及返回每个车辆`describe()`文本的`describe_all(vehicles)`。定义`class Truck(Vehicle)`，构造器接收`(license_number, color, max_load)`，重写`describe()`返回`super().describe()`加`\", truck with max load \"`、载重和`\" t\"`。再补全`add_truck_and_describe(vehicles, license_number, color, max_load)`：追加一辆Truck并返回`describe_all(vehicles)`，不要修改该函数。"
+      "en": "The given code at the top of the editor defines `Vehicle`, `Car` and the function `describe_all(vehicles)`, which returns the `describe()` text of every vehicle. Define `class Truck(Vehicle)` with constructor `(license_number, color, max_load)` and an overriding `describe()` that returns `super().describe()` plus `\", truck with max load \"` and the load plus `\" t\"`. Then complete `add_truck_and_describe(vehicles, license_number, color, max_load)` so it appends a Truck and returns `describe_all(vehicles)` without changing that function. The given parent/helper code is at the top of the code editor; do not modify it.",
+      "zh": "编辑器顶部的给定代码中已定义`Vehicle`、`Car`以及返回每个车辆`describe()`文本的`describe_all(vehicles)`。定义`class Truck(Vehicle)`，构造器接收`(license_number, color, max_load)`，重写`describe()`返回`super().describe()`加`\", truck with max load \"`、载重和`\" t\"`。再补全`add_truck_and_describe(vehicles, license_number, color, max_load)`：追加一辆Truck并返回`describe_all(vehicles)`，不要修改该函数。 给定父类/辅助代码已放在代码编辑器顶部，供你参考，请不要修改。"
     },
     "explanation": {
       "en": "describe_all already calls describe() by name, so adding a new subclass is enough for its version to be used; the helper stays untouched. Truck.describe starts with super().describe() to reuse the base prefix and appends the truck details. The two fleets show the same helper handling different mixes of subclasses.",
@@ -2595,7 +2595,7 @@
       }
     },
     "type": "code",
-    "starter": "class Truck(Vehicle):\n    def __init__(self, license_number, color, max_load):\n        # Write your code here\n        pass\n\n    def describe(self):\n        # Write your code here\n        pass\n\n\ndef add_truck_and_describe(vehicles, license_number, color, max_load):\n    # Write your code here\n    pass\n",
+    "starter": "# ===== Given code (parent classes / helpers) — already loaded before your answer =====\n# 给定代码（父类/辅助函数）——作答前已加载，供你参考，请不要修改\n\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def describe(self):\n        return \"vehicle \" + self._license_number\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.number_doors = number_doors\n\n    def describe(self):\n        return super().describe() + \", car with \" + str(self.number_doors) + \" doors\"\n\n\ndef describe_all(vehicles):\n    return [vehicle.describe() for vehicle in vehicles]\n\n# ===== Your answer starts here =====\n# 请从这里开始作答\nclass Truck(Vehicle):\n    def __init__(self, license_number, color, max_load):\n        # Write your code here\n        pass\n\n    def describe(self):\n        # Write your code here\n        pass\n\n\ndef add_truck_and_describe(vehicles, license_number, color, max_load):\n    # Write your code here\n    pass\n",
     "solution": "class Truck(Vehicle):\n    def __init__(self, license_number, color, max_load):\n        super().__init__(license_number, color)\n        self.__max_load = max_load\n\n    def describe(self):\n        return super().describe() + \", truck with max load \" + str(self.__max_load) + \" t\"\n\n\ndef add_truck_and_describe(vehicles, license_number, color, max_load):\n    vehicles.append(Truck(license_number, color, max_load))\n    return describe_all(vehicles)\n",
     "tests": "fleet = [Vehicle(\"V-1\", \"green\")]\nresult = add_truck_and_describe(fleet, \"BX-123-Z\", \"white\", 18)\nassert result == [\"vehicle V-1\", \"vehicle BX-123-Z, truck with max load 18 t\"]\nassert len(fleet) == 2 and isinstance(fleet[-1], Truck)\n\nfleet2 = [Car(\"C-1\", \"red\", 4)]\nresult2 = add_truck_and_describe(fleet2, \"T-2\", \"blue\", 7)\nassert result2 == [\"vehicle C-1, car with 4 doors\", \"vehicle T-2, truck with max load 7 t\"]\n",
     "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def describe(self):\n        return \"vehicle \" + self._license_number\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.number_doors = number_doors\n\n    def describe(self):\n        return super().describe() + \", car with \" + str(self.number_doors) + \" doors\"\n\n\ndef describe_all(vehicles):\n    return [vehicle.describe() for vehicle in vehicles]\n",
@@ -2619,8 +2619,8 @@
       "zh": "判断是否为Vehicle"
     },
     "prompt": {
-      "en": "The setup code defines `Vehicle` and its subclass `Car`. Complete `is_vehicle(obj)` returning `True` when obj is a Vehicle instance, including instances of subclasses, and `False` for anything else.",
-      "zh": "setup中已定义`Vehicle`及其子类`Car`。补全`is_vehicle(obj)`：当obj是Vehicle实例（包括子类实例）时返回`True`，其他情况返回`False`。"
+      "en": "The given code at the top of the editor defines `Vehicle` and its subclass `Car`. Complete `is_vehicle(obj)` returning `True` when obj is a Vehicle instance, including instances of subclasses, and `False` for anything else. The given parent/helper code is at the top of the code editor; do not modify it.",
+      "zh": "编辑器顶部的给定代码中已定义`Vehicle`及其子类`Car`。补全`is_vehicle(obj)`：当obj是Vehicle实例（包括子类实例）时返回`True`，其他情况返回`False`。 给定父类/辅助代码已放在代码编辑器顶部，供你参考，请不要修改。"
     },
     "explanation": {
       "en": "isinstance(obj, Vehicle) returns True for a direct Vehicle instance and also for Car objects, because Car inherits from Vehicle. Values of unrelated types such as a string or None fail the check instead of raising an error. That is exactly the behaviour a polymorphic helper needs.",
@@ -2636,7 +2636,7 @@
       }
     },
     "type": "code",
-    "starter": "def is_vehicle(obj):\n    # Write your code here\n    pass\n",
+    "starter": "# ===== Given code (parent classes / helpers) — already loaded before your answer =====\n# 给定代码（父类/辅助函数）——作答前已加载，供你参考，请不要修改\n\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.number_doors = number_doors\n\n# ===== Your answer starts here =====\n# 请从这里开始作答\ndef is_vehicle(obj):\n    # Write your code here\n    pass\n",
     "solution": "def is_vehicle(obj):\n    return isinstance(obj, Vehicle)\n",
     "tests": "assert is_vehicle(Vehicle(\"V-1\", \"green\")) is True\nassert is_vehicle(Car(\"C-1\", \"red\", 5)) is True\nassert is_vehicle(\"vehicle\") is False\nassert is_vehicle(None) is False\n",
     "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def change_license_number(self, new_number):\n        self._license_number = new_number\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.number_doors = number_doors\n",
@@ -2660,8 +2660,8 @@
       "zh": "按最近的类型分类"
     },
     "prompt": {
-      "en": "The setup code defines `Vehicle`, `Car(Vehicle)` and `SportsCar(Car)`. Complete `classify(obj)` returning `\"sports car\"` for a SportsCar instance, `\"car\"` for a Car that is not a SportsCar, `\"vehicle\"` for a Vehicle that is neither, and `\"other\"` for anything else. Check the most specific class first.",
-      "zh": "setup中已定义`Vehicle`、`Car(Vehicle)`和`SportsCar(Car)`。补全`classify(obj)`：SportsCar实例返回`\"sports car\"`；不是SportsCar的Car返回`\"car\"`；两者都不是的Vehicle返回`\"vehicle\"`；其他返回`\"other\"`。先检查最具体的类。"
+      "en": "The given code at the top of the editor defines `Vehicle`, `Car(Vehicle)` and `SportsCar(Car)`. Complete `classify(obj)` returning `\"sports car\"` for a SportsCar instance, `\"car\"` for a Car that is not a SportsCar, `\"vehicle\"` for a Vehicle that is neither, and `\"other\"` for anything else. Check the most specific class first. The given parent/helper code is at the top of the code editor; do not modify it.",
+      "zh": "编辑器顶部的给定代码中已定义`Vehicle`、`Car(Vehicle)`和`SportsCar(Car)`。补全`classify(obj)`：SportsCar实例返回`\"sports car\"`；不是SportsCar的Car返回`\"car\"`；两者都不是的Vehicle返回`\"vehicle\"`；其他返回`\"other\"`。先检查最具体的类。 给定父类/辅助代码已放在代码编辑器顶部，供你参考，请不要修改。"
     },
     "explanation": {
       "en": "A SportsCar instance also passes isinstance(obj, Car), so the most specific test must come first; otherwise it would be reported as an ordinary car. After the Car branch, a plain Vehicle is recognised by the base check, and unrelated values fall through to other. The order of the checks is the core of this task.",
@@ -2677,7 +2677,7 @@
       }
     },
     "type": "code",
-    "starter": "def classify(obj):\n    # Write your code here\n    pass\n",
+    "starter": "# ===== Given code (parent classes / helpers) — already loaded before your answer =====\n# 给定代码（父类/辅助函数）——作答前已加载，供你参考，请不要修改\n\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.number_doors = number_doors\n\n\nclass SportsCar(Car):\n    def __init__(self, license_number, color, number_doors, top_speed):\n        super().__init__(license_number, color, number_doors)\n        self.top_speed = top_speed\n\n# ===== Your answer starts here =====\n# 请从这里开始作答\ndef classify(obj):\n    # Write your code here\n    pass\n",
     "solution": "def classify(obj):\n    if isinstance(obj, SportsCar):\n        return \"sports car\"\n    if isinstance(obj, Car):\n        return \"car\"\n    if isinstance(obj, Vehicle):\n        return \"vehicle\"\n    return \"other\"\n",
     "tests": "assert classify(SportsCar(\"S-1\", \"red\", 2, 320)) == \"sports car\"\nassert classify(Car(\"C-1\", \"red\", 5)) == \"car\"\nassert classify(Vehicle(\"V-1\", \"green\")) == \"vehicle\"\nassert classify(42) == \"other\"\n",
     "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.number_doors = number_doors\n\n\nclass SportsCar(Car):\n    def __init__(self, license_number, color, number_doors, top_speed):\n        super().__init__(license_number, color, number_doors)\n        self.top_speed = top_speed\n",
@@ -2701,8 +2701,8 @@
       "zh": "整条继承链的标志"
     },
     "prompt": {
-      "en": "The setup code defines `Vehicle`, `Car(Vehicle)` and `SportsCar(Car)`. Complete `family_flags(obj)` returning the tuple `(isinstance(obj, Vehicle), isinstance(obj, Car), isinstance(obj, SportsCar))`, and `class_relation(child, base)` returning the result of `issubclass(child, base)`. Use the built-in functions rather than comparing `type(obj)` with a class.",
-      "zh": "setup中已定义`Vehicle`、`Car(Vehicle)`和`SportsCar(Car)`。补全`family_flags(obj)`返回元组`(isinstance(obj, Vehicle), isinstance(obj, Car), isinstance(obj, SportsCar))`，以及`class_relation(child, base)`返回`issubclass(child, base)`的结果。使用内置函数，不要用`type(obj)`与类比较。"
+      "en": "The given code at the top of the editor defines `Vehicle`, `Car(Vehicle)` and `SportsCar(Car)`. Complete `family_flags(obj)` returning the tuple `(isinstance(obj, Vehicle), isinstance(obj, Car), isinstance(obj, SportsCar))`, and `class_relation(child, base)` returning the result of `issubclass(child, base)`. Use the built-in functions rather than comparing `type(obj)` with a class. The given parent/helper code is at the top of the code editor; do not modify it.",
+      "zh": "编辑器顶部的给定代码中已定义`Vehicle`、`Car(Vehicle)`和`SportsCar(Car)`。补全`family_flags(obj)`返回元组`(isinstance(obj, Vehicle), isinstance(obj, Car), isinstance(obj, SportsCar))`，以及`class_relation(child, base)`返回`issubclass(child, base)`的结果。使用内置函数，不要用`type(obj)`与类比较。 给定父类/辅助代码已放在代码编辑器顶部，供你参考，请不要修改。"
     },
     "explanation": {
       "en": "isinstance follows the whole inheritance chain, so a SportsCar object is a Vehicle, a Car and a SportsCar, while a plain Vehicle only matches the last two flags as False. issubclass makes the same comparison for classes: it is transitive downwards, so SportsCar counts as a Vehicle, but the reverse is False.",
@@ -2718,7 +2718,7 @@
       }
     },
     "type": "code",
-    "starter": "def family_flags(obj):\n    # Write your code here\n    pass\n\n\ndef class_relation(child, base):\n    # Write your code here\n    pass\n",
+    "starter": "# ===== Given code (parent classes / helpers) — already loaded before your answer =====\n# 给定代码（父类/辅助函数）——作答前已加载，供你参考，请不要修改\n\nclass Vehicle:\n    pass\n\n\nclass Car(Vehicle):\n    pass\n\n\nclass SportsCar(Car):\n    pass\n\n# ===== Your answer starts here =====\n# 请从这里开始作答\ndef family_flags(obj):\n    # Write your code here\n    pass\n\n\ndef class_relation(child, base):\n    # Write your code here\n    pass\n",
     "solution": "def family_flags(obj):\n    return (isinstance(obj, Vehicle), isinstance(obj, Car), isinstance(obj, SportsCar))\n\n\ndef class_relation(child, base):\n    return issubclass(child, base)\n",
     "tests": "sports = SportsCar()\nassert family_flags(sports) == (True, True, True)\nassert family_flags(Car()) == (True, True, False)\nassert family_flags(Vehicle()) == (True, False, False)\nassert class_relation(SportsCar, Vehicle) is True\nassert class_relation(Vehicle, SportsCar) is False\nassert class_relation(SportsCar, Car) is True\n",
     "setup": "class Vehicle:\n    pass\n\n\nclass Car(Vehicle):\n    pass\n\n\nclass SportsCar(Car):\n    pass\n",
@@ -2742,8 +2742,8 @@
       "zh": "Truck核心"
     },
     "prompt": {
-      "en": "Write the assignment class `Truck(Vehicle)` from the lecture: constructor `(license_number, color, max_load)` must call the base constructor with `super()` and store a private `__max_load`; method `can_carry(weight)` returns `True` when weight is at most the maximum load. Complete `make_truck(license_number, color, max_load)` returning a Truck.",
-      "zh": "编写讲义里的作业类`Truck(Vehicle)`：构造器接收`(license_number, color, max_load)`，用`super()`调用基类构造器，并保存私有属性`__max_load`；方法`can_carry(weight)`在载重不超过最大载重时返回`True`。补全`make_truck(license_number, color, max_load)`返回一个Truck。"
+      "en": "Write the assignment class `Truck(Vehicle)` from the lecture: constructor `(license_number, color, max_load)` must call the base constructor with `super()` and store a private `__max_load`; method `can_carry(weight)` returns `True` when weight is at most the maximum load. Complete `make_truck(license_number, color, max_load)` returning a Truck. The given parent/helper code is at the top of the code editor; do not modify it.",
+      "zh": "编写讲义里的作业类`Truck(Vehicle)`：构造器接收`(license_number, color, max_load)`，用`super()`调用基类构造器，并保存私有属性`__max_load`；方法`can_carry(weight)`在载重不超过最大载重时返回`True`。补全`make_truck(license_number, color, max_load)`返回一个Truck。 给定父类/辅助代码已放在代码编辑器顶部，供你参考，请不要修改。"
     },
     "explanation": {
       "en": "The super() call creates the inherited license number and colour, and the child stores the private load. can_carry compares weight with max_load using <=, so exactly the maximum load is allowed while one ton more is not. The zero test confirms that a weight of zero is always accepted.",
@@ -2759,7 +2759,7 @@
       }
     },
     "type": "code",
-    "starter": "class Truck(Vehicle):\n    def __init__(self, license_number, color, max_load):\n        # Write your code here\n        pass\n\n    def can_carry(self, weight):\n        # Write your code here\n        pass\n\n\ndef make_truck(license_number, color, max_load):\n    # Write your code here\n    pass\n",
+    "starter": "# ===== Given code (parent classes / helpers) — already loaded before your answer =====\n# 给定代码（父类/辅助函数）——作答前已加载，供你参考，请不要修改\n\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def print_information(self):\n        print(\"License number:\", self._license_number)\n        print(\"Color:\", self.__color)\n\n# ===== Your answer starts here =====\n# 请从这里开始作答\nclass Truck(Vehicle):\n    def __init__(self, license_number, color, max_load):\n        # Write your code here\n        pass\n\n    def can_carry(self, weight):\n        # Write your code here\n        pass\n\n\ndef make_truck(license_number, color, max_load):\n    # Write your code here\n    pass\n",
     "solution": "class Truck(Vehicle):\n    def __init__(self, license_number, color, max_load):\n        super().__init__(license_number, color)\n        self.__max_load = max_load\n\n    def can_carry(self, weight):\n        return weight <= self.__max_load\n\n\ndef make_truck(license_number, color, max_load):\n    return Truck(license_number, color, max_load)\n",
     "tests": "truck = make_truck(\"BX-123-Z\", \"white\", 18)\nassert truck.get_color() == \"white\"\nassert truck._license_number == \"BX-123-Z\"\nassert truck.can_carry(20) is False\nassert truck.can_carry(18) is True\nassert truck.can_carry(0) is True\n",
     "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def print_information(self):\n        print(\"License number:\", self._license_number)\n        print(\"Color:\", self.__color)\n",
@@ -2783,8 +2783,8 @@
       "zh": "Truck信息输出"
     },
     "prompt": {
-      "en": "Complete `class Truck(Vehicle)` from the assignment: constructor `(license_number, color, max_load)` uses `super()` and stores a private `__max_load`. Override `print_information` so it first runs the base version with `super().print_information()` and then prints the line `Maximum load: 18 t` (a space before the unit) using `print(\"Maximum load:\", self.__max_load, \"t\")`.",
-      "zh": "补全讲义作业中的`class Truck(Vehicle)`：构造器接收`(license_number, color, max_load)`，用`super()`并保存私有属性`__max_load`。重写`print_information`，先用`super().print_information()`运行基类版本，再打印形如`Maximum load: 18 t`的一行（单位前有空格），使用`print(\"Maximum load:\", self.__max_load, \"t\")`。"
+      "en": "Complete `class Truck(Vehicle)` from the assignment: constructor `(license_number, color, max_load)` uses `super()` and stores a private `__max_load`. Override `print_information` so it first runs the base version with `super().print_information()` and then prints the line `Maximum load: 18 t` (a space before the unit) using `print(\"Maximum load:\", self.__max_load, \"t\")`. The given parent/helper code is at the top of the code editor; do not modify it.",
+      "zh": "补全讲义作业中的`class Truck(Vehicle)`：构造器接收`(license_number, color, max_load)`，用`super()`并保存私有属性`__max_load`。重写`print_information`，先用`super().print_information()`运行基类版本，再打印形如`Maximum load: 18 t`的一行（单位前有空格），使用`print(\"Maximum load:\", self.__max_load, \"t\")`。 给定父类/辅助代码已放在代码编辑器顶部，供你参考，请不要修改。"
     },
     "explanation": {
       "en": "The override reuses the base printing through super() and then adds exactly one line for the load. print inserts a space between its arguments, so the label, the number and the unit appear as Maximum load: 18 t. The exact captured strings show that the base two lines come first and the truck line last.",
@@ -2800,7 +2800,7 @@
       }
     },
     "type": "code",
-    "starter": "class Truck(Vehicle):\n    def __init__(self, license_number, color, max_load):\n        # Write your code here\n        pass\n\n    def print_information(self):\n        # Write your code here\n        pass\n",
+    "starter": "# ===== Given code (parent classes / helpers) — already loaded before your answer =====\n# 给定代码（父类/辅助函数）——作答前已加载，供你参考，请不要修改\n\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def print_information(self):\n        print(\"License number:\", self._license_number)\n        print(\"Color:\", self.__color)\n\n# ===== Your answer starts here =====\n# 请从这里开始作答\nclass Truck(Vehicle):\n    def __init__(self, license_number, color, max_load):\n        # Write your code here\n        pass\n\n    def print_information(self):\n        # Write your code here\n        pass\n",
     "solution": "class Truck(Vehicle):\n    def __init__(self, license_number, color, max_load):\n        super().__init__(license_number, color)\n        self.__max_load = max_load\n\n    def print_information(self):\n        super().print_information()\n        print(\"Maximum load:\", self.__max_load, \"t\")\n",
     "tests": "import io\nimport contextlib\n\ntruck = Truck(\"BX-123-Z\", \"white\", 18)\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    truck.print_information()\nassert buffer.getvalue() == \"License number: BX-123-Z\\nColor: white\\nMaximum load: 18 t\\n\"\n\nsecond = io.StringIO()\nwith contextlib.redirect_stdout(second):\n    Truck(\"T-2\", \"blue\", 7).print_information()\nassert second.getvalue() == \"License number: T-2\\nColor: blue\\nMaximum load: 7 t\\n\"\n\nzero = io.StringIO()\nwith contextlib.redirect_stdout(zero):\n    Truck(\"T-0\", \"black\", 0).print_information()\nassert zero.getvalue() == \"License number: T-0\\nColor: black\\nMaximum load: 0 t\\n\"\nassert len(buffer.getvalue().splitlines()) == 3\n",
     "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def print_information(self):\n        print(\"License number:\", self._license_number)\n        print(\"Color:\", self.__color)\n",
@@ -2824,8 +2824,8 @@
       "zh": "完整车队报告"
     },
     "prompt": {
-      "en": "The setup code defines `Vehicle` and a `Car` that overrides `print_information` via `super()`. Define `class Truck(Vehicle)` with constructor `(license_number, color, max_load)`, a private `__max_load`, `can_carry(weight)` and an overriding `print_information` that uses `super()` and then prints `\"Maximum load:\"`, the load and `\"t\"`. Complete `print_fleet(vehicles)` so it prints every vehicle in list order.",
-      "zh": "setup中已定义`Vehicle`以及通过`super()`重写`print_information`的`Car`。定义`class Truck(Vehicle)`：构造器接收`(license_number, color, max_load)`，保存私有`__max_load`，提供`can_carry(weight)`，并重写`print_information`：先调用`super()`，再打印`\"Maximum load:\"`、载重和`\"t\"`。补全`print_fleet(vehicles)`，按列表顺序打印每个车辆。"
+      "en": "The given code at the top of the editor defines `Vehicle` and a `Car` that overrides `print_information` via `super()`. Define `class Truck(Vehicle)` with constructor `(license_number, color, max_load)`, a private `__max_load`, `can_carry(weight)` and an overriding `print_information` that uses `super()` and then prints `\"Maximum load:\"`, the load and `\"t\"`. Complete `print_fleet(vehicles)` so it prints every vehicle in list order. The given parent/helper code is at the top of the code editor; do not modify it.",
+      "zh": "编辑器顶部的给定代码中已定义`Vehicle`以及通过`super()`重写`print_information`的`Car`。定义`class Truck(Vehicle)`：构造器接收`(license_number, color, max_load)`，保存私有`__max_load`，提供`can_carry(weight)`，并重写`print_information`：先调用`super()`，再打印`\"Maximum load:\"`、载重和`\"t\"`。补全`print_fleet(vehicles)`，按列表顺序打印每个车辆。 给定父类/辅助代码已放在代码编辑器顶部，供你参考，请不要修改。"
     },
     "explanation": {
       "en": "print_fleet needs no type branches: each object dispatches print_information to its own class, and Car and Truck both extend the base output through super(). The report therefore contains two, three and three lines for the three vehicles. can_carry keeps the exact-load boundary inclusive, and an empty fleet prints nothing.",
@@ -2841,7 +2841,7 @@
       }
     },
     "type": "code",
-    "starter": "class Truck(Vehicle):\n    def __init__(self, license_number, color, max_load):\n        # Write your code here\n        pass\n\n    def can_carry(self, weight):\n        # Write your code here\n        pass\n\n    def print_information(self):\n        # Write your code here\n        pass\n\n\ndef print_fleet(vehicles):\n    # Write your code here\n    pass\n",
+    "starter": "# ===== Given code (parent classes / helpers) — already loaded before your answer =====\n# 给定代码（父类/辅助函数）——作答前已加载，供你参考，请不要修改\n\nclass Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def print_information(self):\n        print(\"License number:\", self._license_number)\n        print(\"Color:\", self.__color)\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.number_doors = number_doors\n\n    def print_information(self):\n        super().print_information()\n        print(\"Number of doors:\", self.number_doors)\n\n# ===== Your answer starts here =====\n# 请从这里开始作答\nclass Truck(Vehicle):\n    def __init__(self, license_number, color, max_load):\n        # Write your code here\n        pass\n\n    def can_carry(self, weight):\n        # Write your code here\n        pass\n\n    def print_information(self):\n        # Write your code here\n        pass\n\n\ndef print_fleet(vehicles):\n    # Write your code here\n    pass\n",
     "solution": "class Truck(Vehicle):\n    def __init__(self, license_number, color, max_load):\n        super().__init__(license_number, color)\n        self.__max_load = max_load\n\n    def can_carry(self, weight):\n        return weight <= self.__max_load\n\n    def print_information(self):\n        super().print_information()\n        print(\"Maximum load:\", self.__max_load, \"t\")\n\n\ndef print_fleet(vehicles):\n    for vehicle in vehicles:\n        vehicle.print_information()\n",
     "tests": "import io\nimport contextlib\n\ntruck = Truck(\"BX-123-Z\", \"white\", 18)\nfleet = [Vehicle(\"V-1\", \"green\"), Car(\"C-1\", \"red\", 5), truck]\nbuffer = io.StringIO()\nwith contextlib.redirect_stdout(buffer):\n    print_fleet(fleet)\nexpected = (\"License number: V-1\\nColor: green\\n\"\n            \"License number: C-1\\nColor: red\\nNumber of doors: 5\\n\"\n            \"License number: BX-123-Z\\nColor: white\\nMaximum load: 18 t\\n\")\nassert buffer.getvalue() == expected\nassert len(buffer.getvalue().splitlines()) == 8\nassert truck.can_carry(18) is True and truck.can_carry(19) is False\n\nempty = io.StringIO()\nwith contextlib.redirect_stdout(empty):\n    print_fleet([])\nassert empty.getvalue() == \"\"\n",
     "setup": "class Vehicle:\n    def __init__(self, license_number, color):\n        self._license_number = license_number\n        self.__color = color\n\n    def get_color(self):\n        return self.__color\n\n    def print_information(self):\n        print(\"License number:\", self._license_number)\n        print(\"Color:\", self.__color)\n\n\nclass Car(Vehicle):\n    def __init__(self, license_number, color, number_doors):\n        super().__init__(license_number, color)\n        self.number_doors = number_doors\n\n    def print_information(self):\n        super().print_information()\n        print(\"Number of doors:\", self.number_doors)\n",
