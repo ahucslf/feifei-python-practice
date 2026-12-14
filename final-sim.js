@@ -15,6 +15,12 @@ let fsCurrentQuestion = 1;
 let fsScrollFrame = null;
 let fsDeckState = null;
 const FS_DECK_KEY = 'feifei-final-sim-deck-v2';
+const FS_HISTORY_KEY = 'feifei-final-sim-history-v1';
+const FS_HISTORY_LIMIT = 30;
+let fsHistoryCache = null;
+let fsHistoryView = 'list';
+let fsHistorySelectedId = null;
+let fsHistoryAllOpen = false;
 
 const fs$ = (id) => document.getElementById(id);
 const fsCurrentLang = () => fsLangOverride || (typeof language !== 'undefined' ? language : 'en');
@@ -161,6 +167,7 @@ function fsBuildPaper() {
     coding,
     answers: { mcq: {}, jstmt: {}, code: {} },
     codeTouched: {},
+    answerTimes: {},
     codeResults: null,
     results: null,
     submitted: false,
@@ -214,6 +221,7 @@ function fsHeader() {
       <span class="fs-pill" id="fsTimer">${timer}</span>
       <span id="fsProgress">${fsT('已答', 'Answered')} 0 / ${fsQuestionCount()}</span>
       <button type="button" class="fs-rebuild" id="fsRebuild" title="${fsT('重新组卷 / Rebuild paper', 'Rebuild paper / 重新组卷')}">↻ ${fsT('重新组卷', 'Rebuild')}</button>
+      <button type="button" class="fs-rebuild fs-history-btn" id="fsHistoryBtn" title="${fsT('历史题目 / History', 'History / 历史题目')}">◷ ${fsT('历史题目', 'History')}</button>
       <span class="fs-language" role="group" aria-label="${fsT('题目语言', 'Question language')}">
         <button type="button" class="fs-lang-btn ${!fsZh() ? 'active' : ''}" data-fs-lang="en" aria-pressed="${!fsZh()}">EN</button>
         <button type="button" class="fs-lang-btn ${fsZh() ? 'active' : ''}" data-fs-lang="zh" aria-pressed="${fsZh()}">中文</button>
@@ -227,8 +235,8 @@ function fsIntro() {
   return `<div class="fs-intro">
     <b>${fsT('最终模拟', 'Final simulation')}</b> ·
     ${fsT(
-      '完全独立的 60 组判断 + 8 道编程新题，覆盖全部 20 章，难度对齐 Exercise 11/12。每套抽 15 组判断 + 2 道编程，共 17 题 / 100 分；连续组卷使用无重复发牌：每次与上一套完全不重题，4 套内不重复。判断题每组 4 分，编程题每题 20 分，提交后自动运行测试。',
-      'A completely new pool of 60 true/false groups + 8 coding questions covering all 20 chapters, aligned with the Exercise 11/12 difficulty. Each paper draws 15 groups + 2 coding questions (17 questions / 100 pts). A shuffled deck avoids repeats across four consecutive papers. Each true/false group is 4 pts and each coding question is 20 pts; coding tests run on submit.'
+      '完全独立的 60 组判断 + 8 道编程新题，覆盖全部 20 章，难度对齐 Exercise 11/12。每套抽 15 组判断 + 2 道编程，共 17 题 / 100 分；连续组卷使用无重复发牌：每次与上一套完全不重题，4 套内不重复。判断题每组 4 分，编程题每题 20 分，提交后自动运行测试，并自动保存到「历史题目」。',
+      'A completely new pool of 60 true/false groups + 8 coding questions covering all 20 chapters, aligned with the Exercise 11/12 difficulty. Each paper draws 15 groups + 2 coding questions (17 questions / 100 pts). A shuffled deck avoids repeats across four consecutive papers. Each true/false group is 4 pts and each coding question is 20 pts; coding tests run on submit, and every submitted paper is saved under History.'
     )}
   </div>`;
 }
@@ -608,6 +616,8 @@ async function fsOpen() {
 }
 
 function fsClose(force = false) {
+  const historyLayer = fs$('fsHistoryLayer');
+  if (historyLayer && !historyLayer.hidden) fsCloseHistory();
   if (!fsAttempt || fsAttempt.submitted || force) {
     fs$('finalSimOverlay').hidden = true;
     document.body.classList.remove('final-sim-open');
@@ -648,6 +658,390 @@ function fsRebuildPaper() {
 
 function fsRetake() {
   fsRebuildPaper();
+}
+
+/* ------------------------------------------------------------------ *
+ * Final simulation history (localStorage, per-paper / per-question)
+ * ------------------------------------------------------------------ */
+function fsPad2(n) { return String(n).padStart(2, '0'); }
+
+function fsFormatDateTime(ts) {
+  const d = new Date(Number(ts));
+  if (Number.isNaN(d.getTime())) return '—';
+  return `${d.getFullYear()}-${fsPad2(d.getMonth() + 1)}-${fsPad2(d.getDate())} ${fsPad2(d.getHours())}:${fsPad2(d.getMinutes())}:${fsPad2(d.getSeconds())}`;
+}
+
+function fsTimeOnly(ts) {
+  const d = new Date(Number(ts));
+  if (Number.isNaN(d.getTime())) return '—';
+  return `${fsPad2(d.getHours())}:${fsPad2(d.getMinutes())}:${fsPad2(d.getSeconds())}`;
+}
+
+function fsFormatDuration(ms) {
+  const sec = Math.max(0, Math.round((Number(ms) || 0) / 1000));
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = sec % 60;
+  return h > 0 ? `${h}:${fsPad2(m)}:${fsPad2(s)}` : `${fsPad2(m)}:${fsPad2(s)}`;
+}
+
+function fsReadHistory() {
+  if (Array.isArray(fsHistoryCache)) return fsHistoryCache;
+  try {
+    const raw = JSON.parse(localStorage.getItem(FS_HISTORY_KEY) || '[]');
+    fsHistoryCache = Array.isArray(raw) ? raw.filter((item) => item && typeof item === 'object' && item.id) : [];
+  } catch {
+    fsHistoryCache = [];
+  }
+  return fsHistoryCache;
+}
+
+function fsWriteHistory(records) {
+  const list = records.slice(0, FS_HISTORY_LIMIT);
+  for (let n = list.length; n >= 1; n--) {
+    try {
+      localStorage.setItem(FS_HISTORY_KEY, JSON.stringify(list.slice(0, n)));
+      fsHistoryCache = list.slice(0, n);
+      return true;
+    } catch {}
+  }
+  fsHistoryCache = [];
+  return false;
+}
+
+function fsBuildAttemptRecord(attempt) {
+  const submittedAt = attempt.submittedAt || Date.now();
+  const judgments = attempt.judgments.map((group, i) => ({
+    id: group.id,
+    chapter: group.chapter,
+    topicLabel: group.topicLabel,
+    prompt: group.prompt,
+    statements: group.statements.map((statement) => ({
+      id: statement.id,
+      text: statement.text,
+      correct: statement.correct,
+      explanation: statement.explanation,
+    })),
+    selected: group.statements.map((_, si) => attempt.answers.jstmt?.[i]?.[si] ?? ''),
+    result: attempt.results?.judgments?.[i]
+      ? {
+          kind: attempt.results.judgments[i].kind,
+          correct: attempt.results.judgments[i].correct,
+          total: attempt.results.judgments[i].total,
+          points: attempt.results.judgments[i].points,
+        }
+      : { kind: 'wrong', correct: 0, total: group.statements.length, points: 0 },
+    answerAt: attempt.answerTimes?.[i] ?? null,
+  }));
+  const coding = attempt.coding.map((question, i) => {
+    const result = attempt.results?.code?.[i] || {};
+    const parts = (result.parts || []).map((part) => ({
+      id: part.id,
+      label: part.label,
+      points: Number(part.points) || 0,
+      ok: !!part.ok,
+      error: String(part.error || '').slice(0, 2000),
+      stdout: String(part.stdout || '').slice(0, 1200),
+    }));
+    return {
+      id: question.id,
+      title: question.title,
+      chapter: question.chapter,
+      prompt: question.prompt,
+      solution: question.solution || '',
+      userCode: attempt.answers.code?.[i] ?? '',
+      parts,
+      result: {
+        kind: result.kind || 'wrong',
+        points: Number(result.points) || 0,
+        full: Number(result.full) || 20,
+      },
+      answerAt: attempt.answerTimes?.[attempt.judgments.length + i] ?? null,
+    };
+  });
+  return {
+    id: 'FS-' + submittedAt + '-' + Math.random().toString(36).slice(2, 8),
+    version: 1,
+    startedAt: attempt.startedAt,
+    submittedAt,
+    durationMs: Math.max(0, submittedAt - attempt.startedAt),
+    total: attempt.results?.total ?? 0,
+    judgmentPoints: attempt.results?.judgmentPoints ?? 0,
+    codePoints: attempt.results?.codePoints ?? 0,
+    judgments,
+    coding,
+  };
+}
+
+function fsSaveAttemptHistory(attempt) {
+  if (!attempt?.results) return null;
+  const record = fsBuildAttemptRecord(attempt);
+  const records = fsReadHistory().filter((item) => item.id !== record.id);
+  records.unshift(record);
+  const saved = fsWriteHistory(records);
+  if (!saved && typeof toast === 'function') {
+    toast(fsT('历史保存失败：浏览器存储空间不足，请清空历史后重试。', 'Could not save history: browser storage is full.'));
+  }
+  return record.id;
+}
+
+function fsHistoryStatusLabel(kind) {
+  if (kind === 'correct') return fsT('正确', 'Correct');
+  if (kind === 'partial') return fsT('部分正确', 'Partially correct');
+  return fsT('错误', 'Incorrect');
+}
+
+function fsHistoryStatusClass(kind) {
+  return kind === 'correct' ? 'fs-hist-state-ok' : kind === 'partial' ? 'fs-hist-state-partial' : 'fs-hist-state-bad';
+}
+
+function fsHistoryOpenMarkup() {
+  const records = fsReadHistory();
+  const buttons = records.length
+    ? `<button type="button" class="fs-hist-tool" data-fs-hist-clear>${fsT('清空历史', 'Clear history')}</button>`
+    : '';
+  const body = records.length
+    ? `<div class="fs-hist-list">${records.map((record, idx) => {
+        const total = Number(record.total) || 0;
+        const judgmentPoints = Number(record.judgmentPoints) || 0;
+        const codePoints = Number(record.codePoints) || 0;
+        const count = (record.judgments?.length || 0) + (record.coding?.length || 0);
+        return `<button type="button" class="fs-hist-item" data-fs-hist-open="${fsEsc(record.id)}">
+          <span class="fs-hist-index">${fsPad2(idx + 1)}</span>
+          <span class="fs-hist-item-main">
+            <strong class="fs-hist-date">${fsFormatDateTime(record.submittedAt)}</strong>
+            <span class="fs-hist-meta">${fsT('交卷时间', 'Submitted')} · ${fsT('用时', 'Duration')} ${fsFormatDuration(record.durationMs)} · ${count} ${fsT('题', 'questions')}</span>
+            <span class="fs-hist-meta">${fsT('判断题', 'True / false')} ${fsFmt(judgmentPoints)} / 60 · ${fsT('编程题', 'Coding')} ${fsFmt(codePoints)} / 40</span>
+          </span>
+          <span class="fs-hist-score"><b>${fsFmt(total)}</b><em>/100</em></span>
+          <span class="fs-hist-arrow" aria-hidden="true">→</span>
+        </button>`;
+      }).join('')}</div>`
+    : `<div class="fs-hist-empty">
+        <div class="fs-hist-empty-icon" aria-hidden="true">◷</div>
+        <h3>${fsT('还没有历史题目', 'No history yet')}</h3>
+        <p>${fsT('最终模拟交卷后，会在这里保存这一套的时间、得分和每道题的作答记录。', 'After you submit a final simulation, its time, score and every question record will appear here.')}</p>
+      </div>`;
+  return `<div class="fs-history-modal" role="dialog" aria-modal="true" aria-labelledby="fsHistTitle">
+    <header class="fs-hist-head">
+      <div>
+        <span class="fs-hist-kicker">FINAL SIMULATION HISTORY</span>
+        <h2 id="fsHistTitle">${fsT('历史题目', 'History')}</h2>
+        <p>${fsT('保存在当前浏览器；最多保留最近 30 套。', 'Saved in this browser; the latest 30 papers are kept.')}</p>
+      </div>
+      <div class="fs-hist-head-actions">
+        ${buttons}
+        <button type="button" class="fs-hist-close" data-fs-hist-close aria-label="${fsT('关闭历史题目', 'Close history')}">✕</button>
+      </div>
+    </header>
+    <div class="fs-hist-body">
+      ${body}
+      ${records.length ? `<p class="fs-hist-footnote">${fsT('点击任意一套，查看这套卷子的每道题作答记录。', 'Open any paper to view every question and your answer for that paper.')}</p>` : ''}
+    </div>
+  </div>`;
+}
+
+function fsHistoryStatementMarkup(statement, selected, si) {
+  const selectedValue = selected ?? '';
+  const correct = selectedValue === 'true' || selectedValue === 'false'
+    ? selectedValue === String(statement.correct)
+    : false;
+  const userText = selectedValue === 'true' ? fsT('正确', 'Correct')
+    : selectedValue === 'false' ? fsT('错误', 'Incorrect')
+    : fsT('未作答', 'Not answered');
+  const correctText = statement.correct ? fsT('正确', 'Correct') : fsT('错误', 'Incorrect');
+  return `<li class="fs-hist-stmt ${correct ? 'fs-hist-stmt-ok' : 'fs-hist-stmt-bad'}">
+    <div class="fs-hist-stmt-main">
+      <span class="fs-hist-stmt-num">${si + 1}.</span>
+      <div class="fs-hist-stmt-text markdown">${fsMd(fsBi(statement.text))}</div>
+    </div>
+    <div class="fs-hist-stmt-answer">
+      <span class="${correct ? 'fs-hist-chip-ok' : 'fs-hist-chip-bad'}">${fsT('你的答案', 'Your answer')}: ${fsEsc(userText)}</span>
+      <span>${fsT('正确答案', 'Correct')}: ${fsEsc(correctText)}</span>
+      <span class="fs-hist-mark ${correct ? 'fs-pass' : 'fs-fail'}">${correct ? '✓' : '✗'}</span>
+    </div>
+    <div class="fs-hist-explanation markdown">${fsMd(fsBi(statement.explanation))}</div>
+  </li>`;
+}
+
+function fsHistoryJudgmentMarkup(question, index, judgmentCount) {
+  const result = question.result || { kind: 'wrong', points: 0, correct: 0, total: question.statements?.length || 0 };
+  const kind = result.kind || 'wrong';
+  const answerAt = question.answerAt ? `${fsT('作答', 'Answered')} ${fsTimeOnly(question.answerAt)}` : fsT('未作答', 'Not answered');
+  return `<details class="fs-hist-q" ${fsHistoryAllOpen ? 'open' : ''}>
+    <summary class="fs-hist-q-summary">
+      <span class="fs-hist-q-number">Question ${index + 1}</span>
+      <span class="fs-hist-q-type">${fsT('判断题', 'True / false')}</span>
+      <span class="fs-hist-q-points">${fsFmt(result.points || 0)} / 4 pts</span>
+      <span class="fs-hist-q-state ${fsHistoryStatusClass(kind)}">${fsHistoryStatusLabel(kind)}${result.correct !== undefined ? ` · ${result.correct}/${result.total || 4}` : ''}</span>
+      <span class="fs-hist-q-time">${answerAt}</span>
+    </summary>
+    <div class="fs-hist-q-body">
+      <div class="fs-type">${fsT('判断题 · True / false', 'True / false')} · ${fsEsc(fsChapterLabelPair(question.chapter))} · ${fsEsc(question.id)}</div>
+      <div class="fs-prompt markdown">${fsMd(fsBi(question.prompt))}</div>
+      <ol class="fs-hist-stmts">${(question.statements || []).map((statement, si) => fsHistoryStatementMarkup(statement, question.selected?.[si], si)).join('')}</ol>
+    </div>
+  </details>`;
+}
+
+function fsHistoryCodingMarkup(question, index, judgmentCount) {
+  const result = question.result || { kind: 'wrong', points: 0, full: 20 };
+  const kind = result.kind || 'wrong';
+  const answerAt = question.answerAt ? `${fsT('作答', 'Answered')} ${fsTimeOnly(question.answerAt)}` : fsT('未作答', 'Not answered');
+  const parts = question.parts || [];
+  const partsMarkup = parts.length ? `<div class="fs-hist-parts">${parts.map((part) => `<div class="fs-hist-part">
+    <span class="fs-hist-part-label">${fsEsc(fsBi(part.label))}</span>
+    <span class="${part.ok ? 'fs-pass' : 'fs-fail'}">${part.ok ? '✓' : '✗'} ${fsFmt(part.points)} pts</span>
+    ${part.error ? `<pre class="fs-hist-part-error">${fsEsc(part.error)}</pre>` : ''}
+  </div>`).join('')}</div>` : '';
+  return `<details class="fs-hist-q" ${fsHistoryAllOpen ? 'open' : ''}>
+    <summary class="fs-hist-q-summary">
+      <span class="fs-hist-q-number">Question ${judgmentCount + index + 1}</span>
+      <span class="fs-hist-q-type">${fsT('编程题', 'Coding')}</span>
+      <span class="fs-hist-q-points">${fsFmt(result.points || 0)} / ${fsFmt(result.full || 20)} pts</span>
+      <span class="fs-hist-q-state ${fsHistoryStatusClass(kind)}">${fsHistoryStatusLabel(kind)}</span>
+      <span class="fs-hist-q-time">${answerAt}</span>
+    </summary>
+    <div class="fs-hist-q-body">
+      <div class="fs-type">${fsT('编程题 · Coding', 'Coding')} · ${fsEsc(fsBi(question.title))} · ${fsEsc(question.id)}</div>
+      <div class="fs-prompt markdown">${fsMd(fsBi(question.prompt))}</div>
+      <div class="fs-hist-code-label">${fsT('你的代码', 'Your code')}</div>
+      <pre class="fs-hist-user-code">${fsEsc(question.userCode || '')}</pre>
+      ${partsMarkup}
+      ${question.solution ? `<details class="fs-reference"><summary>${fsT('查看参考解', 'Show reference solution')}</summary><pre>${fsEsc(question.solution)}</pre></details>` : ''}
+    </div>
+  </details>`;
+}
+
+function fsHistoryDetailMarkup(record) {
+  const judgments = record.judgments || [];
+  const coding = record.coding || [];
+  const totalQuestions = judgments.length + coding.length;
+  const count = fsReadHistory().length;
+  return `<div class="fs-history-modal" role="dialog" aria-modal="true" aria-labelledby="fsHistDetailTitle">
+    <header class="fs-hist-head">
+      <div>
+        <span class="fs-hist-kicker">FINAL SIMULATION HISTORY</span>
+        <h2 id="fsHistDetailTitle">${fsT('本套做题记录', 'Paper record')}</h2>
+        <p>${fsT('每一道题的作答、得分与解析。', 'Answers, points and explanations for every question.')}</p>
+      </div>
+      <div class="fs-hist-head-actions">
+        <button type="button" class="fs-hist-clear" data-fs-hist-back>← ${fsT('返回历史列表', 'Back to history')}</button>
+        <button type="button" class="fs-hist-close" data-fs-hist-close aria-label="${fsT('关闭历史题目', 'Close history')}">✕</button>
+      </div>
+    </header>
+    <div class="fs-hist-body">
+      <section class="fs-hist-summary">
+        <div class="fs-hist-summary-top">
+          <div>
+            <span class="fs-hist-summary-label">${fsT('本套得分', 'Paper score')}</span>
+            <strong class="fs-hist-summary-score">${fsFmt(record.total)}<em>/100</em></strong>
+          </div>
+          <div class="fs-hist-summary-grid">
+            <div><span>${fsT('交卷时间', 'Submitted')}</span><strong>${fsFormatDateTime(record.submittedAt)}</strong></div>
+            <div><span>${fsT('用时', 'Duration')}</span><strong>${fsFormatDuration(record.durationMs)}</strong></div>
+            <div><span>${fsT('判断题', 'True / false')}</span><strong>${fsFmt(record.judgmentPoints)} / 60</strong></div>
+            <div><span>${fsT('编程题', 'Coding')}</span><strong>${fsFmt(record.codePoints)} / 40</strong></div>
+            <div><span>${fsT('题目数', 'Questions')}</span><strong>${totalQuestions}</strong></div>
+            <div><span>${fsT('历史记录', 'History')}</span><strong>${count} ${fsT('套', 'papers')}</strong></div>
+          </div>
+        </div>
+        <div class="fs-hist-summary-actions">
+          <button type="button" class="fs-hist-tool" data-fs-hist-back>← ${fsT('返回历史列表', 'Back to history')}</button>
+          <button type="button" class="fs-hist-tool" data-fs-hist-toggle-all>${fsHistoryAllOpen ? fsT('收起全部', 'Collapse all') : fsT('展开全部', 'Expand all')}</button>
+        </div>
+      </section>
+      <div class="fs-hist-q-list">
+        ${judgments.map((question, i) => fsHistoryJudgmentMarkup(question, i, judgments.length)).join('')}
+        ${coding.map((question, i) => fsHistoryCodingMarkup(question, i, judgments.length)).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function fsRenderHistory() {
+  const layer = fs$('fsHistoryLayer');
+  if (!layer) return;
+  fsHistoryCache = null;
+  const records = fsReadHistory();
+  if (fsHistoryView === 'detail') {
+    const record = records.find((item) => item.id === fsHistorySelectedId);
+    if (!record) {
+      fsHistoryView = 'list';
+      fsHistorySelectedId = null;
+      layer.innerHTML = fsHistoryOpenMarkup();
+    } else {
+      layer.innerHTML = fsHistoryDetailMarkup(record);
+    }
+  } else {
+    layer.innerHTML = fsHistoryOpenMarkup();
+  }
+}
+
+function fsOpenHistory() {
+  const layer = fs$('fsHistoryLayer');
+  if (!layer) return;
+  fsHistoryCache = null;
+  fsHistoryView = 'list';
+  fsHistorySelectedId = null;
+  fsHistoryAllOpen = false;
+  layer.hidden = false;
+  fsRenderHistory();
+  fs$('fsHistoryLayer')?.querySelector('[data-fs-hist-close]')?.focus?.();
+}
+
+function fsCloseHistory() {
+  const layer = fs$('fsHistoryLayer');
+  if (!layer) return;
+  layer.hidden = true;
+  const finalOverlay = fs$('finalSimOverlay');
+  if (finalOverlay && !finalOverlay.hidden) fs$('fsHistoryBtn')?.focus?.();
+}
+
+function fsHandleHistoryClick(event) {
+  const layer = fs$('fsHistoryLayer');
+  if (!layer) return;
+  if (event.target === layer) {
+    fsCloseHistory();
+    return;
+  }
+  const target = event.target.closest('button, [data-fs-hist-open]');
+  if (!target) return;
+  if (target.hasAttribute('data-fs-hist-close')) {
+    fsCloseHistory();
+    return;
+  }
+  if (target.hasAttribute('data-fs-hist-back')) {
+    fsHistoryView = 'list';
+    fsHistorySelectedId = null;
+    fsHistoryAllOpen = false;
+    layer.scrollTop = 0;
+    fsRenderHistory();
+    return;
+  }
+  if (target.hasAttribute('data-fs-hist-toggle-all')) {
+    fsHistoryAllOpen = !fsHistoryAllOpen;
+    const scroll = layer.querySelector('.fs-hist-body')?.scrollTop || 0;
+    fsRenderHistory();
+    const body = layer.querySelector('.fs-hist-body');
+    if (body) body.scrollTop = scroll;
+    return;
+  }
+  if (target.hasAttribute('data-fs-hist-clear')) {
+    if (!confirm(fsT('确定清空全部最终模拟历史吗？此操作无法撤销。', 'Clear all final simulation history? This cannot be undone.'))) return;
+    try { localStorage.removeItem(FS_HISTORY_KEY); } catch {}
+    fsHistoryCache = [];
+    fsRenderHistory();
+    return;
+  }
+  if (target.dataset.fsHistOpen) {
+    fsHistorySelectedId = target.dataset.fsHistOpen;
+    fsHistoryView = 'detail';
+    fsHistoryAllOpen = false;
+    fsRenderHistory();
+    const body = layer.querySelector('.fs-hist-body');
+    if (body) body.scrollTop = 0;
+  }
 }
 
 /* ------------------------------------------------------------------ *
@@ -838,6 +1232,7 @@ async function fsSubmit() {
     fsAttempt.codeResults = codeResults;
     fsAttempt.results = fsComputeResults(codeResults);
     fsAttempt.submitted = true;
+    fsAttempt.historyId = fsSaveAttemptHistory(fsAttempt);
     fsRenderAll();
     const score = fsAttempt.results;
     if (typeof toast === 'function') toast(fsT(`最终模拟得分：${fsFmt(score.total)} / 100`, `Final simulation: ${fsFmt(score.total)} / 100`));
@@ -877,6 +1272,7 @@ function fsHandleChange(event) {
     const statementIndex = Number(target.dataset.fsStmt);
     if (!fsAttempt.answers.jstmt[groupIndex]) fsAttempt.answers.jstmt[groupIndex] = {};
     fsAttempt.answers.jstmt[groupIndex][statementIndex] = target.value;
+    fsAttempt.answerTimes[groupIndex] = Date.now();
     fsUpdateProgress();
     fsRenderNav();
   }
@@ -892,6 +1288,7 @@ function fsHandleInput(event) {
     const index = Number(target.dataset.fsCode);
     fsAttempt.answers.code[index] = target.value;
     fsAttempt.codeTouched[index] = true;
+    fsAttempt.answerTimes[fsAttempt.judgments.length + index] = Date.now();
     fsUpdateProgress();
     fsRenderNav();
   }
@@ -925,6 +1322,14 @@ function fsHandleClick(event) {
     fsRebuildPaper();
     return;
   }
+  if (target.id === 'fsHistoryBtn') {
+    if (fsRunning || fsLoading) {
+      if (typeof toast === 'function') toast(fsT('正在批改，请稍候再查看历史。', 'Grading is running — please check history in a moment.'));
+      return;
+    }
+    fsOpenHistory();
+    return;
+  }
   if (target.id === 'fsSubmit') {
     fsSubmit();
     return;
@@ -956,8 +1361,17 @@ function fsInit() {
       if (card && card.id.startsWith('fs-q-')) fsSetCurrentQuestion(Number(card.id.replace('fs-q-', '')));
     });
   }
+  const historyLayer = fs$('fsHistoryLayer');
+  if (historyLayer) {
+    historyLayer.addEventListener('click', fsHandleHistoryClick);
+  }
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
+    const historyLayer2 = fs$('fsHistoryLayer');
+    if (historyLayer2 && !historyLayer2.hidden) {
+      fsCloseHistory();
+      return;
+    }
     const overlay2 = fs$('finalSimOverlay');
     if (overlay2 && !overlay2.hidden) fsClose();
   });
