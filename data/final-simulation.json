@@ -5,15 +5,15 @@
     "zh": "最终模拟"
   },
   "description": {
-    "en": "A completely new 60-group true/false pool plus 8 new coding questions covering all 20 chapters. The difficulty is aligned with Exercise 11/12. Each paper draws 15 judgment groups (4 points each) and 2 coding questions (20 points each); 17 questions, 100 points. Consecutive papers draw from a shuffled deck without repeating until the deck cycles.",
-    "zh": "完全独立的 60 组判断题 + 8 道全新编程题，覆盖全部 20 章，难度对齐 Exercise 11/12。每套抽 15 组判断（每组 4 分）+ 2 道编程（每题 20 分），共 17 题 / 100 分；连续组卷使用无重复发牌，不重复直到题池轮换。"
+    "en": "A completely new 60-group multiple-choice pool (each group has 4 true/false statements) plus 8 new coding questions covering all 20 chapters. The difficulty is aligned with Exercise 11/12. Each paper draws 10 multiple-choice groups (5 points each; 1.25 points per statement) and 2 coding questions (25 points each); 12 questions, 100 points. Consecutive papers draw from a shuffled deck without repeating until the deck cycles.",
+    "zh": "完全独立的 60 组选择题（每组 4 条判断陈述）+ 8 道全新编程题，覆盖全部 20 章，难度对齐 Exercise 11/12。每套抽 10 道选择题（每题 5 分，4 条陈述各 1.25 分）+ 2 道编程大题（每题 25 分），共 12 题 / 100 分；连续组卷使用无重复发牌，不重复直到题池轮换。"
   },
-  "shortPoints": 4,
-  "codingPoints": 20,
+  "shortPoints": 5,
+  "codingPoints": 25,
   "totalPoints": 100,
   "judgmentPool": 60,
   "codingPool": 8,
-  "judgmentCount": 15,
+  "judgmentCount": 10,
   "codingCount": 2,
   "judgments": [
     {
@@ -61,7 +61,7 @@
           "correct": true,
           "explanation": {
             "en": "`pi` is an attribute whose value is a float (about 3.14159), not a function, so adding parentheses tries to call a float. Python reports `TypeError: 'float' object is not callable`.",
-            "zh": "`pi` 是一个属性，值是浮点数（约 3.14159），不是函数；在它后面加括号等于尝试调用浮点数，Python 会报 `TypeError: 'float' object is not callable`。"
+            "zh": "`pi` 是一个属性，值是浮点数（约 3.14159），不是函数；在它后面加括号等于尝试调用浮点数，Python 会报 `TypeError: 'float' object is not callable`。这是一个运行时错误，说明属性并不是可调用的对象。"
           }
         },
         {
@@ -135,7 +135,7 @@
           "correct": false,
           "explanation": {
             "en": "The default value of `sep` is a single space, so `print(\"a\", \"b\")` outputs `a b`. A comma only appears when `sep=\",\"` is passed explicitly, as in `print(\"a\", \"b\", sep=\",\")`.",
-            "zh": "`sep` 的默认值是一个空格，所以 `print(\"a\", \"b\")` 输出 `a b`。只有显式传入 `sep=\",\"`（例如 `print(\"a\", \"b\", sep=\",\")`）时，输出里才会出现逗号。"
+            "zh": "`sep` 的默认值是一个空格，所以 `print(\"a\", \"b\")` 输出 `a b`。只有显式传入 `sep=\",\"`（例如 `print(\"a\", \"b\", sep=\",\")`）时，输出里才会出现逗号；默认分隔符和显式分隔符的差别是 print 输出格式最常见的易错点。"
           }
         }
       ]
@@ -359,7 +359,7 @@
           "correct": false,
           "explanation": {
             "en": "Strings are immutable, so item assignment raises `TypeError: 'str' object does not support item assignment`. To get \"Jython\" you must create a new string, for example `\"J\" + word[1:]`.",
-            "zh": "字符串是不可变类型，按下标赋值会抛出 `TypeError: 'str' object does not support item assignment`。要得到 \"Jython\" 必须创建新字符串，例如写成 `\"J\" + word[1:]`。"
+            "zh": "字符串是不可变类型，按下标赋值会抛出 `TypeError: 'str' object does not support item assignment`。要得到 \"Jython\" 必须创建新字符串，例如写成 `\"J\" + word[1:]`；字符串的所有修改操作都会返回新对象，不会原地改变原值。"
           }
         },
         {
@@ -471,7 +471,7 @@
           "correct": true,
           "explanation": {
             "en": "The first loop adds 2 + 4 + 6 + 8 + 10 = 30. The second loop runs for j = 0, 1, 2, 3, 4, so count becomes 5. The single print therefore shows 30 5.",
-            "zh": "第一个循环把 2 + 4 + 6 + 8 + 10 累加得到 30。第二个循环对 j = 0、1、2、3、4 各执行一次，count 变成 5。因此这一行打印 30 5。"
+            "zh": "第一个循环把 2 + 4 + 6 + 8 + 10 累加得到 30。第二个循环对 j = 0、1、2、3、4 各执行一次，count 变成 5。因此这一行打印 30 5；第一个循环负责求和，第二个循环只统计次数，两者互不影响。"
           }
         },
         {
@@ -495,7 +495,7 @@
           "correct": true,
           "explanation": {
             "en": "It yields 2, 4, 6, 8, 10. The stop value 11 is not included and is never produced, and counting the values gives 5, which matches len(range(2, 11, 2)).",
-            "zh": "它依次产生 2、4、6、8、10。上界 11 不被包含，也不会以别的形式产生，数一数正好是 5 个值，与 len(range(2, 11, 2)) 一致。"
+            "zh": "它依次产生 2、4、6、8、10。上界 11 不被包含，也不会以别的形式产生，数一数正好是 5 个值，与 len(range(2, 11, 2)) 一致；也就是说 range 的上界只起停止作用，不会出现在产生的序列中。"
           }
         },
         {
@@ -533,7 +533,7 @@
           "correct": true,
           "explanation": {
             "en": "Only the odd values 1, 3 and 5 reach the addition, so total is 1 + 3 + 5 = 9. n is incremented in every iteration until it becomes 6, when n < 6 is false, and the final print shows 6 9.",
-            "zh": "只有奇数 1、3、5 会执行加法，所以 total 等于 1 + 3 + 5 = 9。n 每轮都自增，直到变成 6 时 n < 6 为假，循环结束，最后打印 6 9。"
+            "zh": "只有奇数 1、3、5 会执行加法，所以 total 等于 1 + 3 + 5 = 9。n 每轮都自增，直到变成 6 时 n < 6 为假，循环结束，最后打印 6 9；循环条件在每轮开始时检查，因此 n 变成 6 后不会再进入循环体。"
           }
         },
         {
@@ -731,7 +731,7 @@
           "correct": false,
           "explanation": {
             "en": "The calls are count_down(3), count_down(2), count_down(1) and count_down(0): four calls in total. The final call that reaches the base case also counts as a call.",
-            "zh": "调用依次是 count_down(3)、count_down(2)、count_down(1) 和 count_down(0)，总共四次。最后命中基准情形的那次调用也算一次函数调用。"
+            "zh": "调用依次是 count_down(3)、count_down(2)、count_down(1) 和 count_down(0)，总共四次。最后命中基准情形的那次调用也算一次函数调用；数调用次数时很容易漏掉基准情形那一层。"
           }
         },
         {
@@ -755,7 +755,7 @@
           "correct": false,
           "explanation": {
             "en": "Without the base case, n keeps decreasing below zero and the function never stops: count_down(-1), count_down(-2), and so on. Python would raise RecursionError instead of returning [3, 2, 1, 0].",
-            "zh": "没有基准情形时，n 会一直减小到负数，函数永远不会停止：count_down(-1)、count_down(-2)……Python 最终会抛出 RecursionError，而不是返回 [3, 2, 1, 0]。"
+            "zh": "没有基准情形时，n 会一直减小到负数，函数永远不会停止：count_down(-1)、count_down(-2)……Python 最终会抛出 RecursionError，而不是返回 [3, 2, 1, 0]；没有基准情形的递归一定会无限进行下去，直到触发递归深度限制。"
           }
         }
       ]
@@ -781,7 +781,7 @@
           "correct": true,
           "explanation": {
             "en": "The file ends up with three lines (math, history, art), so len(lines) is 3. The last line is \"art\\n\", and strip() removes the newline, so the second print shows art.",
-            "zh": "文件最终有三行（math、history、art），所以 len(lines) 等于 3。最后一行是 \"art\\n\"，strip() 会去掉换行符，因此第二次打印显示 art。"
+            "zh": "文件最终有三行（math、history、art），所以 len(lines) 等于 3。最后一行是 \"art\\n\"，strip() 会去掉换行符，因此第二次打印显示 art；追加模式写入的内容排在前两行之后，所以最后一行是 art。"
           }
         },
         {
@@ -817,7 +817,7 @@
           "correct": false,
           "explanation": {
             "en": "lines[-1] is \"art\\n\"; strip() removes all leading and trailing whitespace, including the newline. Therefore print outputs just art without an extra blank line.",
-            "zh": "lines[-1] 是 \"art\\n\"；strip() 会删除首尾所有空白字符，包括换行符。因此 print 只输出 art，不会多出一个空行。"
+            "zh": "lines[-1] 是 \"art\\n\"；strip() 会删除首尾所有空白字符，包括换行符。因此 print 只输出 art，不会多出一个空行；strip 处理的是字符串首尾的空白字符，换行符也一并被去掉。"
           }
         }
       ]
@@ -843,7 +843,7 @@
           "correct": true,
           "explanation": {
             "en": "The DataFrame has 3 rows (one per city) and 2 columns (city and bikes). shape is always (rows, columns), so the printed tuple is (3, 2).",
-            "zh": "这个 DataFrame 有 3 行（每个城市一行）和 2 列（city 和 bikes）。shape 的顺序是（行数，列数），所以打印出的元组是 (3, 2)。"
+            "zh": "这个 DataFrame 有 3 行（每个城市一行）和 2 列（city 和 bikes）。shape 的顺序是（行数，列数），所以打印出的元组是 (3, 2)；shape 的第一个元素是行数、第二个元素是列数，不要把顺序记反。"
           }
         },
         {
@@ -2077,13 +2077,13 @@
         {
           "id": "FS-N34-S1",
           "text": {
-            "en": "The boundary values 99.99 (expected 2.50) and 100 (expected 0) are both needed: if the comparison were changed to `<= 100`, `shipping_costs(100)` would return 2.50 and that assertion would catch the mutant.",
-            "zh": "边界值 99.99（期望 2.50）和 100（期望 0）都必须有：如果把比较改成 `<= 100`，`shipping_costs(100)` 会返回 2.50，这条断言就能抓住这个变异。"
+            "en": "The boundary values 99.99 (expected 2.5) and 100 (expected 0) are both needed: if the comparison were changed to `<= 100`, `shipping_costs(100)` would return 2.5 and that assertion would catch the mutant.",
+            "zh": "边界值 99.99（期望 2.5）和 100（期望 0）都必须有：如果把比较改成 `<= 100`，`shipping_costs(100)` 会返回 2.5，这条断言就能抓住这个变异。"
           },
           "correct": true,
           "explanation": {
-            "en": "The two rules meet exactly at 100. With `<= 100` the function returns 2.50 for an order value of 100, so the assertion `shipping_costs(100) == 0` fails, while 25 and 99.99 still return 2.50 and pass. Without the exact boundary value 100 this mutated comparison would go unnoticed, which is why the lecture requires boundary tests around every comparison, not only typical values.",
-            "zh": "两条规则正好在 100 处分界。若写成 `<= 100`，函数在 100 时返回 2.50，于是 `shipping_costs(100) == 0` 这条断言失败，而 25 和 99.99 仍返回 2.50、照常通过。如果测试里没有 100 这个精确边界值，这个被改坏的条件就会被漏掉；因此讲义要求在每处比较的边界上设计用例，而不能只测典型值。"
+            "en": "The two rules meet exactly at 100. With `<= 100` the function returns 2.5 for an order value of 100, so the assertion `shipping_costs(100) == 0` fails, while 25 and 99.99 still return 2.5 and pass. Without the exact boundary value 100 this mutated comparison would go unnoticed, which is why the lecture requires boundary tests around every comparison, not only typical values.",
+            "zh": "两条规则正好在 100 处分界。若写成 `<= 100`，函数在 100 时返回 2.5，于是 `shipping_costs(100) == 0` 这条断言失败，而 25 和 99.99 仍返回 2.5、照常通过。如果测试里没有 100 这个精确边界值，这个被改坏的条件就会被漏掉；因此讲义要求在每处比较的边界上设计用例，而不能只测典型值。"
           }
         },
         {
@@ -2201,13 +2201,13 @@
         {
           "id": "FS-N36-S1",
           "text": {
-            "en": "`cagr(100, 144, 2)` returns `-28.0` instead of `20.0`, because `**` binds tighter than `/`, so the code computes `(1.44 ** 1) / 2 = 0.72`.",
-            "zh": "`cagr(100, 144, 2)` 返回 `-28.0` 而不是 `20.0`，因为 `**` 的优先级高于 `/`，代码实际计算的是 `(1.44 ** 1) / 2 = 0.72`。"
+            "en": "The program prints a value near `-28` (exactly `-28.000000000000004`) instead of the correct CAGR near 20, because `**` binds tighter than `/`, so the code computes `(1.44 ** 1) / 2 = 0.72`.",
+            "zh": "程序打印的是接近 `-28` 的值（精确值为 `-28.000000000000004`），而不是接近 20 的正确 CAGR，因为 `**` 的优先级高于 `/`，代码实际计算的是 `(1.44 ** 1) / 2 = 0.72`。"
           },
           "correct": true,
           "explanation": {
-            "en": "The intended exponent is 1/years = 0.5, but ** is evaluated before the division, so 1.44 ** 1 / 2 becomes 1.44 / 2 = 0.72. Then (0.72 - 1) * 100 = -28.0, while the correct CAGR is (1.44 ** 0.5 - 1) * 100 = 20.0. Brackets around 1/years fix it, and the bug is invisible for years = 1 because 1.44 ** 1 / 1 is still 1.44.",
-            "zh": "本意的指数是 1/years = 0.5，但 ** 先于除法计算，因此 1.44 ** 1 / 2 等于 1.44 / 2 = 0.72，再算 (0.72 - 1) * 100 = -28.0；正确的 CAGR 是 (1.44 ** 0.5 - 1) * 100 = 20.0。给 1/years 加上括号即可修正；这个 bug 在 years = 1 时看不出来，因为 1.44 ** 1 / 1 仍然是 1.44。"
+            "en": "The intended exponent is 1/years = 0.5, but ** is evaluated before the division, so 1.44 ** 1 / 2 becomes 1.44 / 2 = 0.72. Then (0.72 - 1) * 100 evaluates to -28.000000000000004, while the correct formula gives 19.999999999999996, which is the value 20 up to floating-point error. Brackets around 1/years fix it, and the bug is invisible for years = 1 because 1.44 ** 1 / 1 is still 1.44.",
+            "zh": "本意的指数是 1/years = 0.5，但 ** 先于除法计算，因此 1.44 ** 1 / 2 等于 1.44 / 2 = 0.72，再算 (0.72 - 1) * 100 得到 -28.000000000000004；正确公式给出 19.999999999999996，即浮点误差范围内的 20。给 1/years 加上括号即可修正；这个 bug 在 years = 1 时看不出来，因为 1.44 ** 1 / 1 仍然是 1.44。"
           }
         },
         {
@@ -2478,7 +2478,7 @@
           },
           "correct": true,
           "explanation": {
-            "en": "Wrong splits can leave one more guess than a perfect tree would need. For 16 candidates, the halving loop can take five guesses, as the chain 8, 12, 14, 15, 16 shows: 16 is not hit before the range shrinks to a single value. The lecture's '2^10 = 1024 > 1000 so ten guesses suffice' is a bound for 1000, not a rule that any n needs exactly ceil(log2 n) guesses.",
+            "en": "Wrong splits can leave one more guess than a perfect tree would need. For 16 candidates the halving loop can take five guesses: for the secret 16 the guesses are 8, 12, 14, 15 and only then 16, because the floor-middle splits the remaining range unevenly. The lecture's '2^10 = 1024 > 1000 so ten guesses suffice' is a bound for 1000, not a rule that any n needs exactly ceil(log2 n) guesses.",
             "zh": "不均衡的划分会让最坏情况比“完美二叉树”多一次。16 个候选数时折半循环可能用到 5 次，如 8、12、14、15、16 这条链所示：范围收缩到只剩一个值之前并没有直接命中 16。讲义中“2^10 = 1024 > 1000，所以 10 次够用”是对 1000 的界，并不意味着任意 n 都恰好需要 ceil(log2 n) 次。"
           }
         },
@@ -2535,12 +2535,12 @@
         {
           "id": "FS-N41-S3",
           "text": {
-            "en": "`is_prime_odd(119)` performs three remainder checks: `119 % 3` and `119 % 5` are nonzero, and `119 % 7` is zero, so it returns `False`.",
-            "zh": "`is_prime_odd(119)` 做三次取余检查：`119 % 3` 和 `119 % 5` 都不为零，而 `119 % 7` 为零，因此返回 `False`。"
+            "en": "Inside its divisor loop, `is_prime_odd(119)` performs three remainder checks: `119 % 3` and `119 % 5` are nonzero, and `119 % 7` is zero, so it returns `False`.",
+            "zh": "在除数循环里，`is_prime_odd(119)` 做三次取余检查：`119 % 3` 和 `119 % 5` 都不为零，而 `119 % 7` 为零，因此返回 `False`。"
           },
           "correct": true,
           "explanation": {
-            "en": "The odd-only version checks 2 separately (119 is odd, so it continues), then tests d = 3, 5, 7 with step 2. The first two remainders are 2 and 4, and at d = 7 the remainder is 0 because 119 = 7 * 17, so the function returns False after exactly three remainder checks. The loop stops at the first factor instead of running up to the square root, which is the whole point of the optimization.",
+            "en": "The odd-only version first checks parity (119 is odd, so it continues), then tests d = 3, 5, 7 inside the loop with step 2. The first two loop remainders are 2 and 4, and at d = 7 the remainder is 0 because 119 = 7 * 17, so the function returns False after exactly three loop remainder checks. The loop stops at the first factor instead of running up to the square root, which is the whole point of the optimization.",
             "zh": "奇数版先单独处理 2（119 是奇数，继续往下），然后以步长 2 依次测试 d = 3、5、7。前两次余数为 2 和 4，到 d = 7 时余数为 0，因为 119 = 7 × 17，所以函数恰好做三次取余检查就返回 False。循环在找到第一个因数时立即停止，而不是一直跑到平方根，这正是优化的关键。"
           }
         },
@@ -2851,7 +2851,7 @@
           "correct": false,
           "explanation": {
             "en": "`range(n + 1)` runs from 0 up to n inclusive, so it produces n + 1 values; for n = 3 it is `range(4)` = 0, 1, 2, 3, i.e. four terms. The exercise asks for the first n + 1 terms, which is exactly why the code writes `n + 1`.",
-            "zh": "`range(n + 1)` 从 0 一直取到包含 n，因此产生 n + 1 个值；n = 3 时 `range(4)` = 0, 1, 2, 3，共四项。题目要求的正是前 n + 1 项，代码才写成 `n + 1`。"
+            "zh": "`range(n + 1)` 从 0 一直取到包含 n，因此产生 n + 1 个值；n = 3 时 `range(4)` = 0, 1, 2, 3，共四项。题目要求的正是前 n + 1 项，代码才写成 `n + 1`；少写 1 就会漏掉最后一项。"
           }
         },
         {
@@ -3049,7 +3049,7 @@
           "correct": false,
           "explanation": {
             "en": "The tutorial implementation of `pay` only performs `self.amount -= paid_amount`; it has no return statement, so it returns None. `print(inv.pay(2000))` therefore prints `None`; read the new value with `inv.due()` or `inv.amount`.",
-            "zh": "教程里 `pay` 的实现只执行 `self.amount -= paid_amount`，没有 return 语句，因此返回 None。`print(inv.pay(2000))` 打印的是 `None`；要读取新欠款应使用 `inv.due()` 或 `inv.amount`。"
+            "zh": "教程里 `pay` 的实现只执行 `self.amount -= paid_amount`，没有 return 语句，因此返回 None。`print(inv.pay(2000))` 打印的是 `None`；没有 return 的方法默认返回 None，要读取新欠款应使用 `inv.due()` 或 `inv.amount`。"
           }
         }
       ]
@@ -3409,7 +3409,7 @@
           "correct": true,
           "explanation": {
             "en": "An income of 40,001 € pays 20% on the 30,000 € between 10,000 and 40,000, which is 6,000, plus 40% on the single euro above 40,000, which is 0.40. The total is 6,000.40, while exactly 40,000 gives 6,000.0 because the top bracket is not reached yet.",
-            "zh": "40,001 € 先对 10,000 到 40,000 之间的 30,000 € 按 20% 交 6,000，再对超过 40,000 的那 1 € 按 40% 交 0.40，合计 6,000.40；正好 40,000 € 时还没进入最高档，税额是 6,000.0。"
+            "zh": "40,001 € 先对 10,000 到 40,000 之间的 30,000 € 按 20% 交 6,000，再对超过 40,000 的那 1 € 按 40% 交 0.40，合计 6,000.40；正好 40,000 € 时还没进入最高档，税额是 6,000.0。边界前后只差 1 欧，税额相差 0.40。"
           }
         },
         {
@@ -3447,7 +3447,7 @@
           "correct": true,
           "explanation": {
             "en": "The total multiplies every price by its quantity: 4.99 * 3 = 14.97 and 1.29 * 2 = 2.58. Adding them gives 17.55, and rounding to two decimals leaves 17.55 unchanged.",
-            "zh": "总额要把每个单价乘以对应数量：4.99 * 3 = 14.97，1.29 * 2 = 2.58。两项相加得 17.55，四舍五入到两位小数仍是 17.55。"
+            "zh": "总额要把每个单价乘以对应数量：4.99 * 3 = 14.97，1.29 * 2 = 2.58。两项相加得 17.55，四舍五入到两位小数仍是 17.55；这里数量已经乘进金额，不能只把字典里的 price 相加。"
           }
         },
         {
@@ -3719,7 +3719,7 @@
           "correct": true,
           "explanation": {
             "en": "The price 7.24 rounds to 7.25 in cash, so the change is 10.00 - 7.25 = 2.75 euros. Greedy takes one 2-euro coin, one 50-cent coin, one 20-cent coin and one 5-cent coin: 2 + 0.5 + 0.2 + 0.05 = 2.75.",
-            "zh": "价格 7.24 按现金规则取整为 7.25，所以找零是 10.00 - 7.25 = 2.75 欧。贪心依次取 1 枚 2 欧、1 枚 50 分、1 枚 20 分和 1 枚 5 分：2 + 0.5 + 0.2 + 0.05 = 2.75。"
+            "zh": "价格 7.24 按现金规则取整为 7.25，所以找零是 10.00 - 7.25 = 2.75 欧。贪心依次取 1 枚 2 欧、1 枚 50 分、1 枚 20 分和 1 枚 5 分：2 + 0.5 + 0.2 + 0.05 = 2.75；这些面额相加正好是 2.75 欧，且每项数量都是正数。"
           }
         },
         {
@@ -3745,7 +3745,7 @@
         "zh": "展开紧凑数字区间"
       },
       "chapter": "lecture2",
-      "points": 20,
+      "points": 25,
       "prompt": {
         "en": "A data-cleaning job stores page numbers as a compact string, for example `\"1-3, 5, 8-9\"`.\n\nImplement `expand_range(spec)` that returns the list of integers described by `spec`.\n\nRules:\n- `spec` is a string of comma-separated parts. Each part is either a single positive integer (for example `\"7\"`) or a range `a-b` with `1 <= a <= b` (for example `\"8-9\"`).\n- Strip each part; spaces around the comma and around the dash inside a range are ignored, so `\"1 - 3, 5\"` is valid.\n- Return the numbers in the order they appear, expanding every range in increasing order. Do not sort the result and do not remove duplicates.\n- Raise `ValueError` when `spec` is empty, when a part is empty or malformed (`\"a\"`, `\"1-2-3\"`, `\"4-2\"`), or when a number is smaller than 1.\n\nExamples:\n- `expand_range(\"3\")` returns `[3]`\n- `expand_range(\"1-4\")` returns `[1, 2, 3, 4]`\n- `expand_range(\"1-3, 5, 8-9\")` returns `[1, 2, 3, 5, 8, 9]`",
         "zh": "数据清洗任务会把页码压缩成字符串，例如 `\"1-3, 5, 8-9\"`。\n\n实现 `expand_range(spec)`，返回 `spec` 所描述的所有整数组成的列表。\n\n规则：\n- `spec` 是由逗号分隔的若干部分组成的字符串；每部分要么是单个正整数（如 `\"7\"`），要么是满足 `1 <= a <= b` 的区间 `a-b`（如 `\"8-9\"`）。\n- 每个部分先去掉首尾空格；逗号两侧以及区间中横线两侧的空格都忽略，因此 `\"1 - 3, 5\"` 合法。\n- 按出现顺序返回数字：每个区间按从小到大展开；不要排序，也不要去重。\n- 当 `spec` 为空、某部分为空或格式错误（如 `\"a\"`、`\"1-2-3\"`、`\"4-2\"`）、或数字小于 1 时，抛出 `ValueError`。\n\n示例：\n- `expand_range(\"3\")` 返回 `[3]`\n- `expand_range(\"1-4\")` 返回 `[1, 2, 3, 4]`\n- `expand_range(\"1-3, 5, 8-9\")` 返回 `[1, 2, 3, 5, 8, 9]`"
@@ -3758,10 +3758,10 @@
         {
           "id": "main",
           "label": {
-            "en": "main — 20 pts",
-            "zh": "主函数 — 20 分"
+            "en": "main — 25 pts",
+            "zh": "主函数 — 25 分"
           },
-          "points": 20,
+          "points": 25,
           "setup": "",
           "tests": "assert expand_range(\"3\") == [3]\nassert expand_range(\"1-1\") == [1]\nassert expand_range(\"1-4\") == [1, 2, 3, 4]\nassert expand_range(\"1-3, 5, 8-9\") == [1, 2, 3, 5, 8, 9]\nassert expand_range(\"2 - 4\") == [2, 3, 4]\nassert expand_range(\"1-2,1-2\") == [1, 2, 1, 2]\nwide = expand_range(\"1-100\")\nassert len(wide) == 100 and wide[0] == 1 and wide[-1] == 100\nfor bad in [\"\", \"0\", \"a\", \"4-2\", \"1-2-3\", \"1,\", \",2\"]:\n    failed = False\n    try:\n        expand_range(bad)\n    except ValueError:\n        failed = True\n    assert failed, bad\nprint(\"FS-NC01 tests passed\")\n"
         }
@@ -3778,7 +3778,7 @@
         "zh": "三次倒数级数求和"
       },
       "chapter": "lecture3",
-      "points": 20,
+      "points": 25,
       "prompt": {
         "en": "A sequence is defined for every integer `k >= 1` by\n\n`a_k = 1 / (k * (k + 1) * (k + 2))`\n\nWrite `cubic_series(n)` that returns the partial sum `a_1 + a_2 + ... + a_n` as a float.\n\nRules:\n- `cubic_series(0)` returns the float `0.0` (not the integer `0`).\n- `n` must be an integer greater than or equal to 0; raise `ValueError` for a negative `n`.\n- The infinite sum of the series is `0.25`, so a large `n` gives a value close to `0.25`.\n\nExamples:\n- `cubic_series(1)` returns `1/6` (about `0.1667`)\n- `cubic_series(2)` returns `1/6 + 1/24` (about `0.2083`)\n- `cubic_series(0)` returns `0.0`",
         "zh": "对每个整数 `k >= 1`，定义数列\n\n`a_k = 1 / (k * (k + 1) * (k + 2))`\n\n编写 `cubic_series(n)`，返回部分和 `a_1 + a_2 + ... + a_n`，结果为浮点数。\n\n规则：\n- `cubic_series(0)` 返回浮点数 `0.0`（不是整数 `0`）。\n- `n` 必须是不小于 0 的整数；`n` 为负数时抛出 `ValueError`。\n- 该级数的无穷和为 `0.25`，因此 `n` 很大时结果接近 `0.25`。\n\n示例：\n- `cubic_series(1)` 返回 `1/6`（约 `0.1667`）\n- `cubic_series(2)` 返回 `1/6 + 1/24`（约 `0.2083`）\n- `cubic_series(0)` 返回 `0.0`"
@@ -3791,10 +3791,10 @@
         {
           "id": "main",
           "label": {
-            "en": "main — 20 pts",
-            "zh": "主函数 — 20 分"
+            "en": "main — 25 pts",
+            "zh": "主函数 — 25 分"
           },
-          "points": 20,
+          "points": 25,
           "setup": "",
           "tests": "import math\n\nassert cubic_series(0) == 0.0\nassert isinstance(cubic_series(0), float)\nassert isinstance(cubic_series(4), float)\nassert math.isclose(cubic_series(1), 1 / 6)\nassert math.isclose(cubic_series(2), 1 / 6 + 1 / 24)\nassert math.isclose(cubic_series(3), 1 / 6 + 1 / 24 + 1 / 60)\nassert math.isclose(cubic_series(10), 0.25 - 1 / (2 * 11 * 12))\nassert math.isclose(cubic_series(2000), 0.25, abs_tol=1e-6)\nnegative_ok = False\ntry:\n    cubic_series(-1)\nexcept ValueError:\n    negative_ok = True\nassert negative_ok\nprint(\"FS-NC02 tests passed\")\n"
         }
@@ -3811,7 +3811,7 @@
         "zh": "每月天数（含闰年）"
       },
       "chapter": "lecture4",
-      "points": 20,
+      "points": 25,
       "prompt": {
         "en": "The starter already defines the module-level list `DAYS_IN_MONTH` with the usual number of days for each month (January first, February 28).\n\nWrite `days_in_month(year, month)` that returns the number of days of the given month.\n\nRules:\n- `year` and `month` are integers. Raise `ValueError` when `year < 1` or when `month` is outside `1..12`.\n- February has 29 days in a leap year. A year is a leap year when it is divisible by 4, except that years divisible by 100 are not leap years unless they are also divisible by 400.\n- Do not change `DAYS_IN_MONTH`: the tests call your function several times in a row, so a wrong February value must not leak into another call.\n\nExamples:\n- `days_in_month(2024, 2)` returns `29`\n- `days_in_month(1900, 2)` returns `28`\n- `days_in_month(2000, 2)` returns `29`\n- `days_in_month(2025, 4)` returns `30`",
         "zh": "starter 已在模块级定义列表 `DAYS_IN_MONTH`，按 1 月到 12 月给出通常天数（2 月为 28）。\n\n编写 `days_in_month(year, month)`，返回给定月份的天数。\n\n规则：\n- `year` 与 `month` 都是整数。当 `year < 1` 或 `month` 不在 `1..12` 范围内时抛出 `ValueError`。\n- 闰年 2 月有 29 天。闰年的判断：能被 4 整除，但能被 100 整除的年份不是闰年，除非它还能被 400 整除。\n- 不要修改 `DAYS_IN_MONTH`：测试会连续多次调用你的函数，错误的 2 月天数不能影响下一次调用。\n\n示例：\n- `days_in_month(2024, 2)` 返回 `29`\n- `days_in_month(1900, 2)` 返回 `28`\n- `days_in_month(2000, 2)` 返回 `29`\n- `days_in_month(2025, 4)` 返回 `30`"
@@ -3824,10 +3824,10 @@
         {
           "id": "main",
           "label": {
-            "en": "main — 20 pts",
-            "zh": "主函数 — 20 分"
+            "en": "main — 25 pts",
+            "zh": "主函数 — 25 分"
           },
-          "points": 20,
+          "points": 25,
           "setup": "",
           "tests": "assert days_in_month(2025, 1) == 31\nassert days_in_month(2025, 4) == 30\nassert days_in_month(2025, 12) == 31\nassert days_in_month(2024, 2) == 29\nassert days_in_month(2023, 2) == 28\nassert days_in_month(1900, 2) == 28\nassert days_in_month(2000, 2) == 29\nassert days_in_month(2100, 2) == 28\nassert days_in_month(2400, 2) == 29\nfor bad_args in [(2025, 0), (2025, 13), (0, 2), (-4, 2)]:\n    failed = False\n    try:\n        days_in_month(*bad_args)\n    except ValueError:\n        failed = True\n    assert failed, bad_args\nprint(\"FS-NC03 tests passed\")\n"
         }
@@ -3844,7 +3844,7 @@
         "zh": "可续水的水杯"
       },
       "chapter": "lecture6",
-      "points": 20,
+      "points": 25,
       "prompt": {
         "en": "Implement the class `WaterBottle` that tracks how much water is inside a bottle.\n\nConstructor `WaterBottle(capacity)`:\n- `capacity` is the maximum volume in millilitres. It must be a positive integer; raise `ValueError` otherwise.\n- Store it in the public attribute `capacity`. The bottle starts empty.\n\nMethods:\n- `fill(ml)`: pour `ml` millilitres into the bottle. `ml` must be a positive integer; raise `ValueError` otherwise. Fill only up to the capacity and return how many millilitres were actually added.\n- `drink(ml)`: remove `ml` millilitres. `ml` must be a positive integer; raise `ValueError` otherwise. You cannot drink more than the bottle contains; return how many millilitres were actually drunk.\n- `__len__(self)`: return the current volume in millilitres, so `len(bottle)` works.\n\nExample:\n`b = WaterBottle(750)` → `len(b)` is `0`\n`b.fill(1000)` returns `750`, then `len(b)` is `750`\n`b.drink(300)` returns `300`, then `len(b)` is `450`",
         "zh": "实现类 `WaterBottle`，用来记录水杯里的水量。\n\n构造函数 `WaterBottle(capacity)`：\n- `capacity` 是最大容量（毫升），必须是正整数；否则抛出 `ValueError`。\n- 把它存进公有属性 `capacity`。水杯一开始是空的。\n\n方法：\n- `fill(ml)`：往杯子里倒入 `ml` 毫升。`ml` 必须是正整数；否则抛出 `ValueError`。最多只能倒到容量上限，返回实际倒入的毫升数。\n- `drink(ml)`：喝掉 `ml` 毫升。`ml` 必须是正整数；否则抛出 `ValueError`。杯里的水不够时不能多喝，返回实际喝掉的毫升数。\n- `__len__(self)`：返回当前水量（毫升），使 `len(bottle)` 可用。\n\n示例：\n`b = WaterBottle(750)` → `len(b)` 为 `0`\n`b.fill(1000)` 返回 `750`，之后 `len(b)` 为 `750`\n`b.drink(300)` 返回 `300`，之后 `len(b)` 为 `450`"
@@ -3857,10 +3857,10 @@
         {
           "id": "main",
           "label": {
-            "en": "main — 20 pts",
-            "zh": "主函数 — 20 分"
+            "en": "main — 25 pts",
+            "zh": "主函数 — 25 分"
           },
-          "points": 20,
+          "points": 25,
           "setup": "",
           "tests": "def raises_value_error(call):\n    try:\n        call()\n    except ValueError:\n        return True\n    return False\n\n\nbottle = WaterBottle(750)\nassert bottle.capacity == 750\nassert len(bottle) == 0\nassert bottle.fill(1000) == 750\nassert len(bottle) == 750\nassert bottle.fill(50) == 0\nassert bottle.drink(300) == 300\nassert len(bottle) == 450\nassert bottle.drink(1000) == 450\nassert len(bottle) == 0\nassert bottle.drink(10) == 0\nassert bottle.fill(120) == 120\nassert len(bottle) == 120\nassert raises_value_error(lambda: WaterBottle(0))\nassert raises_value_error(lambda: WaterBottle(-5))\nassert raises_value_error(lambda: WaterBottle(750.0))\nassert raises_value_error(lambda: bottle.fill(0))\nassert raises_value_error(lambda: bottle.fill(-20))\nassert raises_value_error(lambda: bottle.fill(2.5))\nassert raises_value_error(lambda: bottle.drink(0))\nassert raises_value_error(lambda: bottle.drink(-5))\nassert len(bottle) == 120\nprint(\"FS-NC04 tests passed\")\n"
         }
@@ -3877,7 +3877,7 @@
         "zh": "惰性去重生成器"
       },
       "chapter": "lecture8",
-      "points": 20,
+      "points": 25,
       "prompt": {
         "en": "**Generator practice — lazy duplicate filter.**\n\nWrite a generator function `distinct_values(values)` that yields every value of the iterable `values` exactly once: the first time it appears. Later duplicates are skipped and the order of first appearances is kept.\n\nRequirements:\n\n- Use `yield`; values must be produced one at a time, on demand.\n- `values` can be any iterable (a list, a string, a range, another generator, or even an infinite iterator). Never turn it into a list first.\n- An empty iterable produces no values at all.\n- A correct generator keeps working when the caller only asks for a few values with `next()`; it must not pull more input than needed.\n\nExample: `list(distinct_values([3, 1, 3, 2, 1]))` returns `[3, 1, 2]`.",
         "zh": "**生成器练习 —— 惰性去重。**\n\n编写生成器函数 `distinct_values(values)`：按 `values` 中元素第一次出现的顺序，逐个产生每个不重复的值；之后出现的重复值被跳过。\n\n要求：\n\n- 使用 `yield`，每次按需产生一个值。\n- `values` 可以是任何可迭代对象（列表、字符串、range、另一个生成器，甚至是无限迭代器）；不要先把它转换成列表。\n- 空的可迭代对象不产生任何值。\n- 正确的生成器只在调用方用 `next()` 取值时才推进，不能一次多取输入。\n\n示例：`list(distinct_values([3, 1, 3, 2, 1]))` 返回 `[3, 1, 2]`。"
@@ -3890,10 +3890,10 @@
         {
           "id": "main",
           "label": {
-            "en": "main — 20 pts",
-            "zh": "主函数 — 20 分"
+            "en": "main — 25 pts",
+            "zh": "主函数 — 25 分"
           },
-          "points": 20,
+          "points": 25,
           "setup": "",
           "tests": "generator = distinct_values([3, 1, 3, 2, 1])\nassert next(generator) == 3\nassert next(generator) == 1\nassert next(generator) == 2\ntry:\n    next(generator)\nexcept StopIteration:\n    pass\nelse:\n    raise AssertionError(\"the generator should stop after the last distinct value\")\n\nassert list(distinct_values([])) == []\nassert list(distinct_values([7, 7, 7])) == [7]\nassert list(distinct_values(\"banana\")) == [\"b\", \"a\", \"n\"]\n\npulled = []\n\ndef source():\n    for value in [1, 1, 2, 2, 3]:\n        pulled.append(value)\n        yield value\n\nlazy = distinct_values(source())\nassert next(lazy) == 1\nassert next(lazy) == 2\nassert pulled == [1, 1, 2]\n\ntry:\n    list(distinct_values(None))\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"a non-iterable input should raise TypeError\")\n"
         }
@@ -3910,7 +3910,7 @@
         "zh": "订阅套餐 — 继承与特殊方法"
       },
       "chapter": "lecture9",
-      "points": 20,
+      "points": 25,
       "prompt": {
         "en": "**Inheritance and dunder methods.**\n\nWrite a small subscription system with a base class `Plan` and a subclass `StudentPlan`.\n\n`class Plan`:\n\n- `__init__(self, name, monthly_price)` stores the public attributes `name` and `monthly_price`.\n- `yearly_cost()` returns the price for one year: `monthly_price * 12`, rounded to 2 decimals.\n- `__str__` returns `\"<name> (EUR <price>/month)\"` where `<price>` is `monthly_price` with exactly two decimals, e.g. `\"Basic (EUR 20.00/month)\"`.\n- `__eq__` returns `True` for two `Plan` objects with the same `name` and the same `monthly_price`. Comparing a `Plan` with an object that is not a `Plan` returns `False`; it must not raise.\n\n`class StudentPlan(Plan)`:\n\n- `__init__(self, name, monthly_price, discount)` calls the constructor of `Plan`, then stores the public attribute `discount`. A `discount` outside the closed interval `[0, 1]` raises `ValueError`.\n- `yearly_cost()` returns the base yearly cost reduced by `discount`, rounded to 2 decimals: with a monthly price of 20 and a discount of 0.25 the result is `180.0`.\n- `__str__` returns the base string followed by `\" [discount <percent>]\"`, where `<percent>` is the discount as a whole-number percentage, e.g. `\"Campus (EUR 20.00/month) [discount 25%]\"`.\n\nKeep the names and signatures shown above.",
         "zh": "**继承与特殊方法。**\n\n编写一个小型订阅套餐系统，包含基类 `Plan` 和子类 `StudentPlan`。\n\n`class Plan`：\n\n- `__init__(self, name, monthly_price)` 保存公开属性 `name` 和 `monthly_price`。\n- `yearly_cost()` 返回一年的费用：`monthly_price * 12`，四舍五入到 2 位小数。\n- `__str__` 返回 `\"<name> (EUR <price>/month)\"`，其中 `<price>` 是保留恰好两位小数的 `monthly_price`，例如 `\"Basic (EUR 20.00/month)\"`。\n- `__eq__`：两个 `name` 和 `monthly_price` 都相同的 `Plan` 对象相等，返回 `True`。把 `Plan` 与非 `Plan` 对象比较时返回 `False`，不能报错。\n\n`class StudentPlan(Plan)`：\n\n- `__init__(self, name, monthly_price, discount)` 调用 `Plan` 的构造器，然后保存公开属性 `discount`；`discount` 超出闭区间 `[0, 1]` 时抛出 `ValueError`。\n- `yearly_cost()` 返回基类年费按 `discount` 打折后的结果，四舍五入到 2 位小数：月费 20、折扣 0.25 时结果为 `180.0`。\n- `__str__` 返回基类字符串后面接 `\" [discount <percent>]\"`，其中 `<percent>` 是折扣的整数百分比，例如 `\"Campus (EUR 20.00/month) [discount 25%]\"`。\n\n保留上面给出的类名、方法名与参数。"
@@ -3923,10 +3923,10 @@
         {
           "id": "main",
           "label": {
-            "en": "main — 20 pts",
-            "zh": "主函数 — 20 分"
+            "en": "main — 25 pts",
+            "zh": "主函数 — 25 分"
           },
-          "points": 20,
+          "points": 25,
           "setup": "",
           "tests": "plan = Plan(\"Basic\", 20)\nassert plan.yearly_cost() == 240\nassert str(plan) == \"Basic (EUR 20.00/month)\"\nassert Plan(\"Basic\", 20) == Plan(\"Basic\", 20)\nassert Plan(\"Basic\", 20) != Plan(\"Basic\", 25)\nassert (Plan(\"Basic\", 20) == \"Basic\") is False\n\nstudent = StudentPlan(\"Campus\", 20, 0.25)\nassert isinstance(student, Plan)\nassert student.name == \"Campus\"\nassert student.monthly_price == 20\nassert student.discount == 0.25\nassert student.yearly_cost() == 180.0\nassert str(student) == \"Campus (EUR 20.00/month) [discount 25%]\"\n\nfree = StudentPlan(\"Sponsored\", 20, 1)\nassert free.yearly_cost() == 0\nassert str(free) == \"Sponsored (EUR 20.00/month) [discount 100%]\"\n\nno_discount = StudentPlan(\"Standard\", 20, 0)\nassert no_discount.yearly_cost() == 240\nassert str(no_discount) == \"Standard (EUR 20.00/month) [discount 0%]\"\n\ntry:\n    StudentPlan(\"Bad\", 20, 1.5)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"a discount above 1 should raise ValueError\")\ntry:\n    StudentPlan(\"Bad\", 20, -0.1)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"a negative discount should raise ValueError\")\n"
         }
@@ -3943,7 +3943,7 @@
         "zh": "修好 ScoreBoard 类"
       },
       "chapter": "lecture12",
-      "points": 20,
+      "points": 25,
       "prompt": {
         "en": "**Debugging with a failing unit test.**\n\nA small score board is supposed to pass the unit test below, but the starter code has several bugs:\n\n```python\nimport unittest\n\nclass TestScoreBoard(unittest.TestCase):\n    def test_accumulates(self):\n        board = ScoreBoard()\n        board.add_score(\"Ann\", 10)\n        board.add_score(\"Ann\", 5)\n        self.assertEqual(board.score(\"Ann\"), 15)\n\n    def test_empty(self):\n        self.assertIsNone(ScoreBoard().best_player())\n        self.assertEqual(ScoreBoard().total(), 0)\n\n    def test_tie_is_alphabetical(self):\n        board = ScoreBoard()\n        board.add_score(\"Ben\", 10)\n        board.add_score(\"Ann\", 10)\n        self.assertEqual(board.best_player(), \"Ann\")\n```\n\nFix `ScoreBoard` so that it meets the full contract:\n\n- `add_score(player, points)` adds `points` to the running total of `player` (a new player starts from 0). `points` must be an `int`; raise `TypeError` for anything else. Negative points are allowed.\n- `score(player)` returns the total of `player`, and `0` for a player that is not on the board.\n- `total()` returns the sum of all totals (`0` for an empty board).\n- `best_player()` returns the name of the player with the highest total. Return `None` when the board is empty; if several players tie for the highest total, return the alphabetically first name.\n\nKeep the class name, the constructor and the method names. You may rewrite the method bodies.",
         "zh": "**借助失败的单元测试来调试。**\n\n下面的单元测试本应通过，但 starter 代码中有几处 bug：\n\n```python\nimport unittest\n\nclass TestScoreBoard(unittest.TestCase):\n    def test_accumulates(self):\n        board = ScoreBoard()\n        board.add_score(\"Ann\", 10)\n        board.add_score(\"Ann\", 5)\n        self.assertEqual(board.score(\"Ann\"), 15)\n\n    def test_empty(self):\n        self.assertIsNone(ScoreBoard().best_player())\n        self.assertEqual(ScoreBoard().total(), 0)\n\n    def test_tie_is_alphabetical(self):\n        board = ScoreBoard()\n        board.add_score(\"Ben\", 10)\n        board.add_score(\"Ann\", 10)\n        self.assertEqual(board.best_player(), \"Ann\")\n```\n\n修好 `ScoreBoard`，让它满足完整约定：\n\n- `add_score(player, points)` 把 `points` 累加到 `player` 的当前总分上（新玩家从 0 开始）。`points` 必须是 `int`，其他类型抛出 `TypeError`。允许负分。\n- `score(player)` 返回 `player` 的总分；不在榜上的玩家返回 `0`。\n- `total()` 返回所有玩家总分之和（空榜单返回 `0`）。\n- `best_player()` 返回总分最高的玩家名字。空榜单返回 `None`；如果多人并列最高分，返回字母顺序最靠前的名字。\n\n保留类名、构造器和各个方法名，可以重写方法体。"
@@ -3956,10 +3956,10 @@
         {
           "id": "main",
           "label": {
-            "en": "main — 20 pts",
-            "zh": "主函数 — 20 分"
+            "en": "main — 25 pts",
+            "zh": "主函数 — 25 分"
           },
-          "points": 20,
+          "points": 25,
           "setup": "",
           "tests": "board = ScoreBoard()\nassert board.score(\"Ann\") == 0\nassert board.total() == 0\nassert board.best_player() is None\n\nboard.add_score(\"Ann\", 10)\nboard.add_score(\"Ann\", 5)\nboard.add_score(\"Ben\", 7)\nboard.add_score(\"Cy\", 0)\nassert board.score(\"Ann\") == 15\nassert board.score(\"Ben\") == 7\nassert board.score(\"Cy\") == 0\nassert board.score(\"Dee\") == 0\nassert board.total() == 22\nassert board.best_player() == \"Ann\"\n\ntie = ScoreBoard()\ntie.add_score(\"Ben\", 10)\ntie.add_score(\"Ann\", 10)\nassert tie.best_player() == \"Ann\"\n\npenalties = ScoreBoard()\npenalties.add_score(\"Zoe\", 4)\npenalties.add_score(\"Zoe\", -9)\nassert penalties.score(\"Zoe\") == -5\nassert penalties.total() == -5\nassert penalties.best_player() == \"Zoe\"\n\ntry:\n    board.add_score(\"Dee\", \"5\")\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"non-integer points should raise TypeError\")\nassert board.total() == 22\n"
         }
@@ -3976,7 +3976,7 @@
         "zh": "ISBN-10 校验码验证"
       },
       "chapter": "tutorial6",
-      "points": 20,
+      "points": 25,
       "prompt": {
         "en": "**Checksum validation (Tutorial 6 style).**\n\nAn ISBN-10 is a 10-character code: nine digits followed by one check character, which is either a digit or the letter `X` (standing for 10). Write a function `is_valid_isbn10(code)` that returns `True` for a valid ISBN-10 and `False` otherwise.\n\nRules:\n\n1. `code` must be a string. If it is not a string, raise `TypeError`.\n2. Remove every space and every hyphen `-`, then convert all letters to upper case. For example `\"0-306-40615-2\"` becomes `\"0306406152\"`.\n3. After normalisation the length must be exactly 10. The first nine characters must be digits, and the last character must be a digit or `X`.\n4. Let the ten values be `d1, d2, ..., d10`, where `X` counts as 10. The code is valid exactly when `1*d1 + 2*d2 + ... + 10*d10` is divisible by 11.\n\nExamples: `is_valid_isbn10(\"0-306-40615-2\")` is `True`; `is_valid_isbn10(\"0-306-40615-3\")` is `False`.",
         "zh": "**校验码验证（Tutorial 6 风格）。**\n\nISBN-10 是 10 个字符的编码：9 位数字后跟 1 位校验字符，校验字符可以是数字或字母 `X`（代表 10）。编写函数 `is_valid_isbn10(code)`：有效返回 `True`，否则返回 `False`。\n\n规则：\n\n1. `code` 必须是字符串；不是字符串时抛出 `TypeError`。\n2. 删除所有空格和连字符 `-`，再把字母转换为大写。例如 `\"0-306-40615-2\"` 变为 `\"0306406152\"`。\n3. 规范化后长度必须恰好为 10。前 9 个字符必须是数字，最后一个字符必须是数字或 `X`。\n4. 设这 10 个值为 `d1, d2, ..., d10`，其中 `X` 记为 10。当且仅当 `1*d1 + 2*d2 + ... + 10*d10` 能被 11 整除时，编码有效。\n\n示例：`is_valid_isbn10(\"0-306-40615-2\")` 为 `True`；`is_valid_isbn10(\"0-306-40615-3\")` 为 `False`。"
@@ -3989,10 +3989,10 @@
         {
           "id": "main",
           "label": {
-            "en": "main — 20 pts",
-            "zh": "主函数 — 20 分"
+            "en": "main — 25 pts",
+            "zh": "主函数 — 25 分"
           },
-          "points": 20,
+          "points": 25,
           "setup": "",
           "tests": "assert is_valid_isbn10(\"0-306-40615-2\") is True\nassert is_valid_isbn10(\"0306406152\") is True\nassert is_valid_isbn10(\"0 306 40615 2\") is True\nassert is_valid_isbn10(\"080442957X\") is True\nassert is_valid_isbn10(\"080442957x\") is True\n\nassert is_valid_isbn10(\"0-306-40615-3\") is False\nassert is_valid_isbn10(\"030640615\") is False\nassert is_valid_isbn10(\"03064061522\") is False\nassert is_valid_isbn10(\"X306406152\") is False\nassert is_valid_isbn10(\"030640615Y\") is False\nassert is_valid_isbn10(\"\") is False\n\ntry:\n    is_valid_isbn10(306406152)\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"a non-string input should raise TypeError\")\n"
         }

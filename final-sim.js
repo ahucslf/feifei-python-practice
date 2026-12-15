@@ -21,6 +21,14 @@ let fsHistoryCache = null;
 let fsHistoryView = 'list';
 let fsHistorySelectedId = null;
 let fsHistoryAllOpen = false;
+const FS_PAPER_DEFAULTS = { judgmentCount: 10, codingCount: 2, judgmentPoints: 5, codingPoints: 25, totalPoints: 100 };
+const fsJudgmentCount = () => Number(fsData?.judgmentCount) || FS_PAPER_DEFAULTS.judgmentCount;
+const fsCodingCount = () => Number(fsData?.codingCount) || FS_PAPER_DEFAULTS.codingCount;
+const fsJudgmentPoints = () => Number(fsData?.shortPoints) || FS_PAPER_DEFAULTS.judgmentPoints;
+const fsCodingPoints = () => Number(fsData?.codingPoints) || FS_PAPER_DEFAULTS.codingPoints;
+const fsTotalPoints = () => Number(fsData?.totalPoints) || FS_PAPER_DEFAULTS.totalPoints;
+const fsJudgmentMax = () => fsRound(fsJudgmentCount() * fsJudgmentPoints());
+const fsCodeMax = () => fsRound(fsCodingCount() * fsCodingPoints());
 
 const fs$ = (id) => document.getElementById(id);
 const fsCurrentLang = () => fsLangOverride || (typeof language !== 'undefined' ? language : 'en');
@@ -155,11 +163,11 @@ function fsBuildPaper() {
   if (typeof questions === 'undefined' || !Array.isArray(questions) || !questions.length) {
     throw new Error('练习题库尚未载入，请刷新页面后重试。');
   }
-  const judgments = fsDeckDraw('judgment', 15);
-  const coding = fsDeckDraw('coding', 2);
+  const judgments = fsDeckDraw('judgment', fsJudgmentCount());
+  const coding = fsDeckDraw('coding', fsCodingCount());
   const mcqs = [];
-  if (judgments.length < 15) throw new Error('最终模拟判断题池不足，请重新载入页面。');
-  if (coding.length < 2) throw new Error('最终模拟编程题数据不完整。');
+  if (judgments.length < fsJudgmentCount()) throw new Error('最终模拟选择题池不足，请重新载入页面。');
+  if (coding.length < fsCodingCount()) throw new Error('最终模拟编程题数据不完整。');
   fsCurrentQuestion = 1;
   fsAttempt = {
     mcqs,
@@ -214,7 +222,7 @@ function fsHeader() {
   return `<header class="fs-topbar">
     <div class="fs-brand">
       <span class="fs-mark" aria-hidden="true">▣</span>
-      <div><strong>${fsT('最终模拟', 'Final Simulation')}</strong><small>Canvas style · ${fsQuestionCount()} questions · 100 pts</small></div>
+      <div><strong>${fsT('最终模拟', 'Final Simulation')}</strong><small>Canvas style · ${fsQuestionCount()} questions · ${fsTotalPoints()} pts</small></div>
     </div>
     <div class="fs-top-meta">
       <span class="fs-pill">${fsT('全部章节', 'All chapters')}</span>
@@ -232,11 +240,19 @@ function fsHeader() {
 }
 
 function fsIntro() {
+  const judgmentCount = fsJudgmentCount();
+  const codingCount = fsCodingCount();
+  const judgmentPoints = fsJudgmentPoints();
+  const codingPoints = fsCodingPoints();
+  const totalPoints = fsTotalPoints();
+  const perStatement = fsRound(judgmentPoints / 4);
+  const judgmentPool = Number(fsData?.judgmentPool) || 60;
+  const codingPool = Number(fsData?.codingPool) || 8;
   return `<div class="fs-intro">
     <b>${fsT('最终模拟', 'Final simulation')}</b> ·
     ${fsT(
-      '完全独立的 60 组判断 + 8 道编程新题，覆盖全部 20 章，难度对齐 Exercise 11/12。每套抽 15 组判断 + 2 道编程，共 17 题 / 100 分；连续组卷使用无重复发牌：每次与上一套完全不重题，4 套内不重复。判断题每组 4 分，编程题每题 20 分，提交后自动运行测试，并自动保存到「历史题目」。',
-      'A completely new pool of 60 true/false groups + 8 coding questions covering all 20 chapters, aligned with the Exercise 11/12 difficulty. Each paper draws 15 groups + 2 coding questions (17 questions / 100 pts). A shuffled deck avoids repeats across four consecutive papers. Each true/false group is 4 pts and each coding question is 20 pts; coding tests run on submit, and every submitted paper is saved under History.'
+      `完全独立的 ${judgmentPool} 组选择题（每组 4 条陈述，逐条选择正确/错误）+ ${codingPool} 道编程大题，覆盖全部 20 章，难度对齐 Exercise 11/12。每套抽 ${judgmentCount} 道选择题 + ${codingCount} 道编程大题，共 ${judgmentCount + codingCount} 题 / ${totalPoints} 分；连续组卷使用无重复发牌：每次与上一套完全不重题，4 套内不重复。选择题每题 ${judgmentPoints} 分（4 条陈述各 ${perStatement} 分），编程大题每题 ${codingPoints} 分，提交后自动运行测试，并自动保存到「历史题目」。`,
+      `A completely new pool of ${judgmentPool} multiple-choice groups (each with 4 true/false statements) + ${codingPool} coding questions covering all 20 chapters, aligned with the Exercise 11/12 difficulty. Each paper draws ${judgmentCount} multiple-choice groups + ${codingCount} coding questions (${judgmentCount + codingCount} questions / ${totalPoints} pts). A shuffled deck avoids repeats across four consecutive papers. Each multiple-choice group is ${judgmentPoints} pts (${perStatement} pts per statement) and each coding question is ${codingPoints} pts; coding tests run on submit, and every submitted paper is saved under History.`
     )}
   </div>`;
 }
@@ -249,8 +265,8 @@ function fsSummary() {
     <h2>${fsT('本次最终模拟得分', 'Final simulation score')}</h2>
     <div class="fs-score-big"><b>${fsFmt(percent)}</b><span>/ 100</span><em>${fsFmt(r.percent)}%</em></div>
     <div class="fs-score-breakdown">
-      <span>${fsT('判断题', 'True / false')} <b>${fsFmt(r.judgmentPoints)} / 60</b></span>
-      <span>${fsT('编程题', 'Coding')} <b>${fsFmt(r.codePoints)} / 40</b></span>
+      <span>${fsT('选择题', 'Multiple choice')} <b>${fsFmt(r.judgmentPoints)} / ${fsFmt(fsJudgmentMax())}</b></span>
+      <span>${fsT('编程大题', 'Coding')} <b>${fsFmt(r.codePoints)} / ${fsFmt(fsCodeMax())}</b></span>
     </div>
     <div class="fs-result-actions">
       <button type="button" class="fs-primary" id="fsRetake">${fsT('再抽一套', 'New attempt')}</button>
@@ -279,7 +295,7 @@ function fsSubmitArea() {
     </div>`;
   }
   return `<div class="fs-submit-area">
-    <span class="fs-submit-note" id="fsSubmitNote">${fsT('判断题每组 4 分（每条陈述 1 分），编程题每题 20 分。交卷后会运行编程测试并自动评分。', '4 pts per true/false group (1 pt per statement), 20 pts per coding question. Coding tests run automatically when you submit.')}</span>
+    <span class="fs-submit-note" id="fsSubmitNote">${fsT(`选择题每题 ${fsJudgmentPoints()} 分（4 条陈述各 ${fsRound(fsJudgmentPoints() / 4)} 分），编程大题每题 ${fsCodingPoints()} 分。交卷后会运行编程测试并自动评分。`, `Each multiple-choice group is ${fsJudgmentPoints()} pts (${fsRound(fsJudgmentPoints() / 4)} pts per statement); each coding question is ${fsCodingPoints()} pts. Coding tests run automatically when you submit.`)}</span>
     <button type="button" class="fs-primary" id="fsSubmit">${fsT('交卷并评分', 'Submit and grade')}</button>
   </div>`;
 }
@@ -303,8 +319,8 @@ function fsShell() {
 
 function fsTypeLabel(kind) {
   if (kind === 'mcq') return fsT('选择题 · Multiple choice', 'Multiple choice');
-  if (kind === 'judgment') return fsT('判断题 · True / false', 'True / false');
-  return fsT('编程题 · Coding', 'Coding');
+  if (kind === 'judgment') return fsT('选择题 · Multiple choice', 'Multiple choice');
+  return fsT('编程大题 · Coding', 'Coding');
 }
 
 function fsQuestionHeader(number, points) {
@@ -359,6 +375,8 @@ function fsStatementAnswer(groupIndex, statementIndex) {
 
 function fsJudgmentCard(group, index) {
   const number = 1 + index;
+  const maxPoints = fsJudgmentPoints();
+  const perStatement = fsRound(maxPoints / (group.statements.length || 4));
   const answers = fsAttempt.answers.jstmt[index] || {};
   const result = fsAttempt.results?.judgments?.[index];
   const statements = group.statements.map((statement, si) => {
@@ -386,11 +404,11 @@ function fsJudgmentCard(group, index) {
     </li>`;
   }).join('');
   const feedback = fsAttempt.submitted
-    ? `<div class="fs-points-line"><span>${fsT('本组得分', 'Points for this group')}</span><strong>${fsFmt(result?.points || 0)} / 4 pts</strong></div>
-       <div class="fs-question-feedback"><div class="markdown">${fsT('每答对一条陈述得 1 分。', 'Each correct statement is worth 1 pt.')}</div></div>`
+    ? `<div class="fs-points-line"><span>${fsT('本题得分', 'Points for this question')}</span><strong>${fsFmt(result?.points || 0)} / ${fsFmt(maxPoints)} pts</strong></div>
+       <div class="fs-question-feedback"><div class="markdown">${fsT(`每条陈述 ${fsFmt(perStatement)} 分，4 条全部答对得 ${fsFmt(maxPoints)} 分。`, `Each statement is worth ${fsFmt(perStatement)} pts; all 4 correct give ${fsFmt(maxPoints)} pts.`)}</div></div>`
     : '';
   return `<section class="fs-card${fsResultClass(result)}" id="fs-q-${number}" data-fs-card="judgment-${index}">
-    ${fsQuestionHeader(number, 4)}
+    ${fsQuestionHeader(number, maxPoints)}
     <div class="fs-card-body">
       <div class="fs-type">${fsTypeLabel('judgment')} · ${fsEsc(fsChapterLabelPair(group.chapter))}</div>
       <div class="fs-prompt markdown">${fsMd(fsBi(group.prompt))}</div>
@@ -408,12 +426,12 @@ function fsCodeResultMarkup(codeIndex) {
 }
 
 function fsCodeCard(question, index) {
-  const number = 16 + index;
+  const number = fsJudgmentCount() + index + 1;
   const result = fsAttempt.results?.code?.[index];
   const value = fsAttempt.answers.code[index] ?? question.starter ?? '';
   const parts = (question.parts || []).map((p) => fsEsc(fsBi(p.label))).join(' · ');
   return `<section class="fs-card${fsResultClass(result)}" id="fs-q-${number}" data-fs-card="code-${index}">
-    ${fsQuestionHeader(number, 20)}
+    ${fsQuestionHeader(number, fsCodingPoints())}
     <div class="fs-card-body">
       <div class="fs-type">${fsTypeLabel('code')} · ${fsEsc(fsBi(question.title))}</div>
       <div class="fs-prompt markdown">${fsMd(fsBi(question.prompt))}</div>
@@ -471,11 +489,12 @@ function fsNavClass(number, cardKind, index) {
 
 function fsIsQuestionAnswered(flatIndex) {
   if (!fsAttempt) return false;
-  if (flatIndex < 15) {
+  const jCount = fsJudgmentCount();
+  if (flatIndex < jCount) {
     const a = fsAttempt.answers.jstmt[flatIndex] || {};
     return fsAttempt.judgments[flatIndex].statements.every((_, si) => a[si] === 'true' || a[si] === 'false');
   }
-  return fsAttempt.codeTouched?.[flatIndex - 15] === true;
+  return fsAttempt.codeTouched?.[flatIndex - jCount] === true;
 }
 
 function fsSetCurrentQuestion(number, options = {}) {
@@ -519,11 +538,12 @@ function fsRenderNav() {
   const nav = fs$('fsNav');
   if (!nav || !fsAttempt) return;
   const total = fsQuestionCount();
+  const jCount = fsJudgmentCount();
   const entries = [];
   for (let n = 1; n <= total; n++) {
     const flat = n - 1;
-    const kind = flat < 15 ? 'judgment' : 'code';
-    const idx = flat < 15 ? flat : flat - 15;
+    const kind = flat < jCount ? 'judgment' : 'code';
+    const idx = flat < jCount ? flat : flat - jCount;
     entries.push(`<button type="button" class="${fsNavClass(n, kind, idx)}" data-fs-jump="${n}" aria-label="Question ${n}">${n}</button>`);
   }
   nav.innerHTML = entries.join('');
@@ -723,6 +743,7 @@ function fsBuildAttemptRecord(attempt) {
       explanation: statement.explanation,
     })),
     selected: group.statements.map((_, si) => attempt.answers.jstmt?.[i]?.[si] ?? ''),
+    maxPoints: fsJudgmentPoints(),
     result: attempt.results?.judgments?.[i]
       ? {
           kind: attempt.results.judgments[i].kind,
@@ -754,20 +775,22 @@ function fsBuildAttemptRecord(attempt) {
       result: {
         kind: result.kind || 'wrong',
         points: Number(result.points) || 0,
-        full: Number(result.full) || 20,
+        full: Number(result.full) || fsCodingPoints(),
       },
       answerAt: attempt.answerTimes?.[attempt.judgments.length + i] ?? null,
     };
   });
   return {
     id: 'FS-' + submittedAt + '-' + Math.random().toString(36).slice(2, 8),
-    version: 1,
+    version: 2,
     startedAt: attempt.startedAt,
     submittedAt,
     durationMs: Math.max(0, submittedAt - attempt.startedAt),
     total: attempt.results?.total ?? 0,
     judgmentPoints: attempt.results?.judgmentPoints ?? 0,
     codePoints: attempt.results?.codePoints ?? 0,
+    judgmentMax: attempt.results?.judgmentMax ?? fsJudgmentMax(),
+    codeMax: attempt.results?.codeMax ?? fsCodeMax(),
     judgments,
     coding,
   };
@@ -795,6 +818,13 @@ function fsHistoryStatusClass(kind) {
   return kind === 'correct' ? 'fs-hist-state-ok' : kind === 'partial' ? 'fs-hist-state-partial' : 'fs-hist-state-bad';
 }
 
+function fsHistoryMaxPoints(record) {
+  const judgmentMax = Number(record.judgmentMax) || ((record.judgments?.length || 0) * 4);
+  const codeMaxFromCoding = (record.coding || []).reduce((sum, question) => sum + (Number(question.result?.full) || 20), 0);
+  const codeMax = Number(record.codeMax) || codeMaxFromCoding || ((record.coding?.length || 0) * 20);
+  return { judgmentMax, codeMax };
+}
+
 function fsHistoryOpenMarkup() {
   const records = fsReadHistory();
   const buttons = records.length
@@ -806,12 +836,13 @@ function fsHistoryOpenMarkup() {
         const judgmentPoints = Number(record.judgmentPoints) || 0;
         const codePoints = Number(record.codePoints) || 0;
         const count = (record.judgments?.length || 0) + (record.coding?.length || 0);
+        const { judgmentMax, codeMax } = fsHistoryMaxPoints(record);
         return `<button type="button" class="fs-hist-item" data-fs-hist-open="${fsEsc(record.id)}">
           <span class="fs-hist-index">${fsPad2(idx + 1)}</span>
           <span class="fs-hist-item-main">
             <strong class="fs-hist-date">${fsFormatDateTime(record.submittedAt)}</strong>
             <span class="fs-hist-meta">${fsT('交卷时间', 'Submitted')} · ${fsT('用时', 'Duration')} ${fsFormatDuration(record.durationMs)} · ${count} ${fsT('题', 'questions')}</span>
-            <span class="fs-hist-meta">${fsT('判断题', 'True / false')} ${fsFmt(judgmentPoints)} / 60 · ${fsT('编程题', 'Coding')} ${fsFmt(codePoints)} / 40</span>
+            <span class="fs-hist-meta">${fsT('选择题', 'Multiple choice')} ${fsFmt(judgmentPoints)} / ${fsFmt(judgmentMax)} · ${fsT('编程大题', 'Coding')} ${fsFmt(codePoints)} / ${fsFmt(codeMax)}</span>
           </span>
           <span class="fs-hist-score"><b>${fsFmt(total)}</b><em>/100</em></span>
           <span class="fs-hist-arrow" aria-hidden="true">→</span>
@@ -867,17 +898,18 @@ function fsHistoryStatementMarkup(statement, selected, si) {
 function fsHistoryJudgmentMarkup(question, index, judgmentCount) {
   const result = question.result || { kind: 'wrong', points: 0, correct: 0, total: question.statements?.length || 0 };
   const kind = result.kind || 'wrong';
+  const maxPoints = Number(question.maxPoints) || 4;
   const answerAt = question.answerAt ? `${fsT('作答', 'Answered')} ${fsTimeOnly(question.answerAt)}` : fsT('未作答', 'Not answered');
   return `<details class="fs-hist-q" ${fsHistoryAllOpen ? 'open' : ''}>
     <summary class="fs-hist-q-summary">
       <span class="fs-hist-q-number">Question ${index + 1}</span>
-      <span class="fs-hist-q-type">${fsT('判断题', 'True / false')}</span>
-      <span class="fs-hist-q-points">${fsFmt(result.points || 0)} / 4 pts</span>
+      <span class="fs-hist-q-type">${fsT('选择题', 'Multiple choice')}</span>
+      <span class="fs-hist-q-points">${fsFmt(result.points || 0)} / ${fsFmt(maxPoints)} pts</span>
       <span class="fs-hist-q-state ${fsHistoryStatusClass(kind)}">${fsHistoryStatusLabel(kind)}${result.correct !== undefined ? ` · ${result.correct}/${result.total || 4}` : ''}</span>
       <span class="fs-hist-q-time">${answerAt}</span>
     </summary>
     <div class="fs-hist-q-body">
-      <div class="fs-type">${fsT('判断题 · True / false', 'True / false')} · ${fsEsc(fsChapterLabelPair(question.chapter))} · ${fsEsc(question.id)}</div>
+      <div class="fs-type">${fsT('选择题 · Multiple choice', 'Multiple choice')} · ${fsEsc(fsChapterLabelPair(question.chapter))} · ${fsEsc(question.id)}</div>
       <div class="fs-prompt markdown">${fsMd(fsBi(question.prompt))}</div>
       <ol class="fs-hist-stmts">${(question.statements || []).map((statement, si) => fsHistoryStatementMarkup(statement, question.selected?.[si], si)).join('')}</ol>
     </div>
@@ -885,7 +917,7 @@ function fsHistoryJudgmentMarkup(question, index, judgmentCount) {
 }
 
 function fsHistoryCodingMarkup(question, index, judgmentCount) {
-  const result = question.result || { kind: 'wrong', points: 0, full: 20 };
+  const result = question.result || { kind: 'wrong', points: 0, full: fsCodingPoints() };
   const kind = result.kind || 'wrong';
   const answerAt = question.answerAt ? `${fsT('作答', 'Answered')} ${fsTimeOnly(question.answerAt)}` : fsT('未作答', 'Not answered');
   const parts = question.parts || [];
@@ -897,13 +929,13 @@ function fsHistoryCodingMarkup(question, index, judgmentCount) {
   return `<details class="fs-hist-q" ${fsHistoryAllOpen ? 'open' : ''}>
     <summary class="fs-hist-q-summary">
       <span class="fs-hist-q-number">Question ${judgmentCount + index + 1}</span>
-      <span class="fs-hist-q-type">${fsT('编程题', 'Coding')}</span>
-      <span class="fs-hist-q-points">${fsFmt(result.points || 0)} / ${fsFmt(result.full || 20)} pts</span>
+      <span class="fs-hist-q-type">${fsT('编程大题', 'Coding')}</span>
+      <span class="fs-hist-q-points">${fsFmt(result.points || 0)} / ${fsFmt(result.full || fsCodingPoints())} pts</span>
       <span class="fs-hist-q-state ${fsHistoryStatusClass(kind)}">${fsHistoryStatusLabel(kind)}</span>
       <span class="fs-hist-q-time">${answerAt}</span>
     </summary>
     <div class="fs-hist-q-body">
-      <div class="fs-type">${fsT('编程题 · Coding', 'Coding')} · ${fsEsc(fsBi(question.title))} · ${fsEsc(question.id)}</div>
+      <div class="fs-type">${fsT('编程大题 · Coding', 'Coding')} · ${fsEsc(fsBi(question.title))} · ${fsEsc(question.id)}</div>
       <div class="fs-prompt markdown">${fsMd(fsBi(question.prompt))}</div>
       <div class="fs-hist-code-label">${fsT('你的代码', 'Your code')}</div>
       <pre class="fs-hist-user-code">${fsEsc(question.userCode || '')}</pre>
@@ -918,6 +950,7 @@ function fsHistoryDetailMarkup(record) {
   const coding = record.coding || [];
   const totalQuestions = judgments.length + coding.length;
   const count = fsReadHistory().length;
+  const { judgmentMax, codeMax } = fsHistoryMaxPoints(record);
   return `<div class="fs-history-modal" role="dialog" aria-modal="true" aria-labelledby="fsHistDetailTitle">
     <header class="fs-hist-head">
       <div>
@@ -940,8 +973,8 @@ function fsHistoryDetailMarkup(record) {
           <div class="fs-hist-summary-grid">
             <div><span>${fsT('交卷时间', 'Submitted')}</span><strong>${fsFormatDateTime(record.submittedAt)}</strong></div>
             <div><span>${fsT('用时', 'Duration')}</span><strong>${fsFormatDuration(record.durationMs)}</strong></div>
-            <div><span>${fsT('判断题', 'True / false')}</span><strong>${fsFmt(record.judgmentPoints)} / 60</strong></div>
-            <div><span>${fsT('编程题', 'Coding')}</span><strong>${fsFmt(record.codePoints)} / 40</strong></div>
+            <div><span>${fsT('选择题', 'Multiple choice')}</span><strong>${fsFmt(record.judgmentPoints)} / ${fsFmt(judgmentMax)}</strong></div>
+            <div><span>${fsT('编程大题', 'Coding')}</span><strong>${fsFmt(record.codePoints)} / ${fsFmt(codeMax)}</strong></div>
             <div><span>${fsT('题目数', 'Questions')}</span><strong>${totalQuestions}</strong></div>
             <div><span>${fsT('历史记录', 'History')}</span><strong>${count} ${fsT('套', 'papers')}</strong></div>
           </div>
@@ -1192,7 +1225,8 @@ function fsComputeResults(codeResults) {
       kind: correct === group.statements.length ? 'correct' : correct === 0 ? 'wrong' : 'partial',
       correct,
       total: group.statements.length,
-      points: correct,
+      maxPoints: fsJudgmentPoints(),
+      points: fsRound((correct / (group.statements.length || 1)) * fsJudgmentPoints()),
     };
   });
   const code = fsAttempt.coding.map((question, i) => {
@@ -1210,6 +1244,8 @@ function fsComputeResults(codeResults) {
     code,
     judgmentPoints,
     codePoints,
+    judgmentMax: fsJudgmentMax(),
+    codeMax: fsCodeMax(),
     total,
     percent: fsRound(total),
   };
