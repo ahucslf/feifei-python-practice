@@ -18,6 +18,9 @@ let abcScrollFrame = null;
 
 const abc$ = (id) => document.getElementById(id);
 const abcLayer = () => abc$('abcExamLayer');
+function abcPaperHeading(letter = abcPaperId) {
+  return fsZh() ? `考前三卷 · ${letter} 卷` : `Pre-exam Paper ${letter}`;
+}
 const ABC_CARD_COUNT = 13;
 const ABC_NAV_LABELS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11a', '11b', '12'];
 
@@ -185,6 +188,7 @@ function abcBuildRecord(attempt) {
   const letter = paper.id;
   const submittedAt = attempt.submittedAt || Date.now();
   const paperLabel = `考前三卷 · ${letter} 卷`;
+  const context = { en: `Pre-exam Paper ${letter}`, zh: paperLabel };
   const judgments = paper.choices.map((question, i) => {
     const answers = attempt.answers.choice[i] || {};
     const result = attempt.results?.choices?.[i] || { kind: 'wrong', correct: 0, total: question.statements.length, points: 0 };
@@ -192,6 +196,7 @@ function abcBuildRecord(attempt) {
       id: question.id,
       label: question.label,
       chapter: paperLabel,
+      context,
       prompt: question.prompt,
       statements: question.statements.map((statement) => ({
         id: statement.id,
@@ -273,7 +278,7 @@ function abcChooserHeaderMarkup() {
   return `<header class="fs-topbar abc-topbar">
     <div class="fs-brand">
       <span class="fs-mark abc-mark" aria-hidden="true">◈</span>
-      <div><strong>考前三卷</strong><small>PRE-EXAM PAPERS A / B / C · 3 × 100 PTS</small></div>
+      <div><strong>${fsT('考前三卷', 'Pre-exam Papers')}</strong><small>PRE-EXAM PAPERS A / B / C · 3 × 100 PTS</small></div>
     </div>
     <div class="fs-top-meta">
       <span class="fs-pill">${fsT('12 题 · 100 分 / 卷', '12 questions · 100 pts each')}</span>
@@ -296,9 +301,9 @@ function abcRenderChooser() {
       <div class="abc-paper-top">
         <span class="abc-paper-letter" aria-hidden="true">${letter}</span>
         <div>
-          <span class="abc-paper-kicker">PRACTICE PAPER ${letter}</span>
-          <h2>Practice Paper ${letter}</h2>
-          <span class="abc-paper-cn">考前三卷 · ${letter} 卷</span>
+          <span class="abc-paper-kicker">${fsT('练习卷', 'PRACTICE PAPER')} ${letter}</span>
+          <h2>${fsEsc(fsBi(paper.title))}</h2>
+          <span class="abc-paper-cn">${fsEsc(abcPaperHeading(letter))}</span>
         </div>
       </div>
       <p class="abc-paper-focus">${fsEsc(fsBi(paper.focus))}</p>
@@ -315,8 +320,8 @@ function abcRenderChooser() {
     <main class="abc-chooser">
       <div class="abc-chooser-head">
         <span class="abc-kicker">PRE-EXAM PAPERS · 考前三卷</span>
-        <h1>考前三卷</h1>
-        <p>${fsT('三套独立练习卷，题目来自《Python_期末模拟ABC_制卷母稿》。保持 Canvas 风格：白色卡片、下拉选择与代码编辑器，交卷后自动评分并保存到历史题目。', 'Three independent practice papers built from the A/B/C master manuscript. The Canvas style continues: white cards, dropdown choices and code editors; submissions are graded and saved to History.')}</p>
+        <h1>${fsT('考前三卷', 'Pre-exam Papers A/B/C')}</h1>
+        <p>${fsT('三套独立练习卷，题目来自《Python_期末模拟ABC_制卷母稿》。保持 Canvas 风格：白色卡片、下拉选择与代码编辑器；默认英文，可用 EN / 中文切换题面、选项和解析，交卷后自动评分并保存到历史题目。', 'Three independent practice papers built from the A/B/C master manuscript. The Canvas style continues: white cards, dropdown choices and code editors. English is the default; EN / 中文 switches questions, statements and explanations. Submissions are graded and saved to History.')}</p>
       </div>
       <div class="abc-chooser-facts">
         <span><b>12</b> ${fsT('题 / 卷', 'questions / paper')}</span>
@@ -325,7 +330,7 @@ function abcRenderChooser() {
         <span><b>48</b> ${fsT('条判断陈述 / 卷', 'true/false statements / paper')}</span>
       </div>
       <div class="abc-paper-grid">${cards}</div>
-      <p class="abc-chooser-note">${fsT('题面按母稿保留英文；解析采用教师答案区中文说明。所有题目均为新编练习，不是官方真题。', 'Question text is kept in English as in the master manuscript; explanations come from the teacher key. All questions are new practice, not official exam papers.')}</p>
+      <p class="abc-chooser-note">${fsT('默认英文；右上角 EN / 中文可即时切换题面、选项与解析（中文由制卷老师翻译，解析来自教师答案区）。所有题目均为新编练习，不是官方真题。', 'English is the default; the EN / 中文 switch changes questions, statements and explanations instantly (Chinese translated for this site; explanations come from the teacher key). All questions are new practice, not official exam papers.')}</p>
     </main>
   </div>`;
 }
@@ -341,7 +346,7 @@ function abcHeaderMarkup() {
   return `<header class="fs-topbar abc-topbar">
     <div class="fs-brand">
       <span class="fs-mark abc-mark" aria-hidden="true">${paper.id}</span>
-      <div><strong>考前三卷 · ${paper.id} 卷</strong><small>Practice Paper ${paper.id} · ${paper.questionCount} questions · ${paper.cardCount} cards · 100 pts</small></div>
+      <div><strong>${abcPaperHeading()}</strong><small>${fsEsc(fsBi(paper.title))} · ${paper.questionCount} ${fsT('题', 'questions')} · ${paper.cardCount} ${fsT('张作答卡', 'cards')} · 100 ${fsT('分', 'pts')}</small></div>
     </div>
     <div class="fs-top-meta">
       <span class="fs-pill">${fsT('考前三卷', 'Pre-exam')} · ${paper.id}</span>
@@ -361,10 +366,10 @@ function abcHeaderMarkup() {
 function abcIntroMarkup() {
   const paper = abcPaper;
   return `<div class="fs-intro abc-intro">
-    <b>考前三卷 · ${paper.id} 卷</b> · Practice Paper ${paper.id} · ${paper.questionCount} ${fsT('题', 'questions')} / ${paper.cardCount} ${fsT('张作答卡', 'cards')} / 100 ${fsT('分', 'pts')}
+    <b>${abcPaperHeading()}</b> · ${fsEsc(fsBi(paper.title))} · ${paper.questionCount} ${fsT('题', 'questions')} / ${paper.cardCount} ${fsT('张作答卡', 'cards')} / 100 ${fsT('分', 'pts')}
     <div class="abc-intro-focus">${fsEsc(fsBi(paper.focus))}</div>
-    <div class="abc-intro-note">${fsT('Q01–Q10 每题 5 分（按答对陈述比例计分）；Q11a 10 分、Q11b 15 分、Q12 25 分。题面按母稿保留英文，解析采用教师答案区说明；提交时运行公开测试 + 教师补测。', 'Q01–Q10 are 5 pts each (proportional to correct statements); Q11a 10 pts, Q11b 15 pts, Q12 25 pts. Question text stays in English as in the manuscript; explanations come from the teacher key. Submit runs public + teacher tests.')}</div>
-    <details class="abc-paper-instructions"><summary>${fsT('母稿说明（英文）', 'Paper instructions (English)')}</summary><div class="markdown">${fsMd(abcPaper.instructions || '')}</div></details>
+    <div class="abc-intro-note">${fsT('Q01–Q10 每题 5 分（按答对陈述比例计分）；Q11a 10 分、Q11b 15 分、Q12 25 分。默认英文，可用 EN / 中文即时切换题面、选项与解析；提交时运行公开测试 + 教师补测。', 'Q01–Q10 are 5 pts each (proportional to correct statements); Q11a 10 pts, Q11b 15 pts, Q12 25 pts. English is the default; EN / 中文 switches questions, statements and explanations instantly. Submit runs public + teacher tests.')}</div>
+    <details class="abc-paper-instructions"><summary>${fsT('母稿说明', 'Paper instructions')}</summary><div class="markdown">${fsMd(fsBi(abcPaper.instructions || ''))}</div></details>
   </div>`;
 }
 
@@ -377,7 +382,7 @@ function abcScorePanelMarkup() {
   if (!abcAttempt?.submitted || !abcAttempt.results) return '';
   const r = abcAttempt.results;
   return `<section class="fs-score-panel abc-score-panel" aria-live="polite">
-    <h2>${fsT('考前三卷', 'Pre-exam')} · ${abcPaper.id} ${fsT('卷得分', 'paper score')}</h2>
+    <h2>${abcPaperHeading()} · ${fsT('成绩', 'score')}</h2>
     <div class="fs-score-big"><b>${fsFmt(r.total)}</b><span>/ 100</span><em>${fsFmt(r.percent)}%</em></div>
     <div class="fs-score-breakdown">
       <span>${fsT('选择题', 'Multiple choice')} <b>${fsFmt(r.judgmentPoints)} / ${fsFmt(r.judgmentMax)}</b></span>
@@ -451,8 +456,8 @@ function abcChoiceCardMarkup(question, index) {
   return `<section class="fs-card${fsResultClass(result)}" id="abc-q-${number}" data-abc-card-number="${number}">
     <header class="fs-card-head"><strong>${fsEsc(question.label)}</strong><span class="fs-pts">${fsFmt(question.points)} pts</span></header>
     <div class="fs-card-body">
-      <div class="fs-type">${fsT('选择题 · Multiple choice', 'Multiple choice')} · 考前三卷 · ${abcPaper.id} 卷 · ${fsEsc(question.id)}</div>
-      ${question.prompt ? `<div class="fs-prompt markdown">${fsMd(question.prompt)}</div>` : ''}
+      <div class="fs-type">${fsT('选择题 · Multiple choice', 'Multiple choice')} · ${fsEsc(abcPaperHeading())}${fsBi(question.title) ? ` · ${fsEsc(fsBi(question.title))}` : ''} · ${fsEsc(question.id)}</div>
+      ${fsBi(question.prompt) ? `<div class="fs-prompt markdown">${fsMd(fsBi(question.prompt))}</div>` : ''}
       <ol class="fs-stmt-list">${statements}</ol>
       ${feedback}
     </div>
@@ -463,7 +468,7 @@ function abcCodeResultMarkup(codeIndex) {
   const result = abcAttempt.codeResults?.[codeIndex];
   if (!result) return '';
   const rows = (result.parts || []).map((part) => `<div class="fs-part-result">
-    <span class="fs-part-label">${fsEsc(part.label)}</span>
+    <span class="fs-part-label">${fsEsc(fsBi(part.label))}</span>
     <span class="${part.ok ? 'fs-pass' : 'fs-fail'}">${part.ok ? '✓' : '✗'} ${part.ok ? `${part.points} pts` : `0 / ${part.points} pts`}</span>
     <div>${part.error ? fsEsc(String(part.error).split('\n').filter(Boolean).slice(-3).join(' ')).slice(0, 500) : ''}</div>
   </div>`).join('');
@@ -477,8 +482,8 @@ function abcCodingCardMarkup(question, index) {
   return `<section class="fs-card${fsResultClass(result)}" id="abc-q-${number}" data-abc-card-number="${number}">
     <header class="fs-card-head"><strong>${fsEsc(question.label)}</strong><span class="fs-pts">${fsFmt(question.points)} pts</span></header>
     <div class="fs-card-body">
-      <div class="fs-type">${fsT('编程大题 · Coding', 'Coding')} · 考前三卷 · ${abcPaper.id} 卷 · ${fsEsc(question.title)}</div>
-      <div class="fs-prompt markdown">${fsMd(question.prompt)}</div>
+      <div class="fs-type">${fsT('编程大题 · Coding', 'Coding')} · ${fsEsc(abcPaperHeading())} · ${fsEsc(fsBi(question.title))}</div>
+      <div class="fs-prompt markdown">${fsMd(fsBi(question.prompt))}</div>
       <div class="fs-code-shell">
         <div class="fs-code-toolbar"><b>${fsT('代码作答', 'Code answer')}</b><span>main — ${fsFmt(question.points)} pts · Python</span></div>
         <textarea class="fs-code-input abc-code-input" data-abc-code="${index}" spellcheck="false" aria-label="${fsEsc(question.label)} Python code" ${abcAttempt.submitted ? 'disabled' : ''}>${fsEsc(value)}</textarea>
@@ -631,7 +636,7 @@ function abcCodeStatus(index, text, error = false) {
 
 function abcPartResultMarkup(parts) {
   return parts.map((part) => `<div class="fs-part-result">
-    <span class="fs-part-label">${fsEsc(part.label)}</span>
+    <span class="fs-part-label">${fsEsc(fsBi(part.label))}</span>
     <span class="${part.ok ? 'fs-pass' : 'fs-fail'}">${part.ok ? '✓' : '✗'} ${part.ok ? `${part.points} pts` : `0 / ${part.points} pts`}</span>
     ${part.error ? `<span>${fsEsc(part.error.split('\n').filter(Boolean).slice(-3).join(' ')).slice(0, 600)}</span>` : ''}
   </div>`).join('');

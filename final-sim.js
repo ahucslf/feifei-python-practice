@@ -822,6 +822,10 @@ function fsHistoryStatusClass(kind) {
   return kind === 'correct' ? 'fs-hist-state-ok' : kind === 'partial' ? 'fs-hist-state-partial' : 'fs-hist-state-bad';
 }
 
+function fsAbcPaperName(letter) {
+  return fsZh() ? `考前三卷 · ${letter} 卷` : `Pre-exam Paper ${letter}`;
+}
+
 function fsHistoryMaxPoints(record) {
   const judgmentMax = Number(record.judgmentMax) || ((record.judgments?.length || 0) * 4);
   const codeMaxFromCoding = (record.coding || []).reduce((sum, question) => sum + (Number(question.result?.full) || 20), 0);
@@ -847,7 +851,7 @@ function fsHistoryOpenMarkup() {
         return `<button type="button" class="fs-hist-item${isAbc ? ' fs-hist-item-abc' : ''}" data-fs-hist-open="${fsEsc(record.id)}"${isAbc ? ` data-fs-hist-abc="1"` : ''}>
           <span class="fs-hist-index${isAbc ? ' fs-hist-index-abc' : ''}">${isAbc ? fsEsc(record.paperId || 'A') : fsPad2(idx + 1)}</span>
           <span class="fs-hist-item-main">
-            ${isAbc ? `<span class="fs-hist-abc-tags"><span class="fs-hist-abc-badge">考前三卷 · ${fsEsc(record.paperId || '')} 卷</span><span class="fs-hist-abc-en">PRE-EXAM PAPER ${fsEsc(record.paperId || '')}</span></span>` : ''}
+            ${isAbc ? `<span class="fs-hist-abc-tags"><span class="fs-hist-abc-badge">${fsEsc(fsAbcPaperName(record.paperId || ''))}</span><span class="fs-hist-abc-en">PRE-EXAM PAPER ${fsEsc(record.paperId || '')}</span></span>` : ''}
             <strong class="fs-hist-date">${fsFormatDateTime(record.submittedAt)}</strong>
             <span class="fs-hist-meta">${fsT('交卷时间', 'Submitted')} · ${fsT('用时', 'Duration')} ${fsFormatDuration(record.durationMs)} · ${questionCount} ${fsT('题', 'questions')}${isAbc && cardCount !== questionCount ? ` · ${cardCount} ${fsT('张作答卡', 'cards')}` : ''}</span>
             <span class="fs-hist-meta">${fsT('选择题', 'Multiple choice')} ${fsFmt(judgmentPoints)} / ${fsFmt(judgmentMax)} · ${fsT('编程大题', 'Coding')} ${fsFmt(codePoints)} / ${fsFmt(codeMax)}</span>
@@ -917,7 +921,7 @@ function fsHistoryJudgmentMarkup(question, index, judgmentCount) {
       <span class="fs-hist-q-time">${answerAt}</span>
     </summary>
     <div class="fs-hist-q-body">
-      <div class="fs-type">${fsT('选择题 · Multiple choice', 'Multiple choice')}${question.chapter ? ` · ${fsEsc(fsChapterLabelPair(question.chapter))}` : ''} · ${fsEsc(question.id)}</div>
+      <div class="fs-type">${fsT('选择题 · Multiple choice', 'Multiple choice')}${question.context ? ` · ${fsEsc(fsBi(question.context))}` : question.chapter ? ` · ${fsEsc(fsChapterLabelPair(question.chapter))}` : ''} · ${fsEsc(question.id)}</div>
       <div class="fs-prompt markdown">${fsMd(fsBi(question.prompt))}</div>
       <ol class="fs-hist-stmts">${(question.statements || []).map((statement, si) => fsHistoryStatementMarkup(statement, question.selected?.[si], si)).join('')}</ol>
     </div>
@@ -977,7 +981,7 @@ function fsHistoryDetailMarkup(record) {
     </header>
     <div class="fs-hist-body">
       ${isAbc ? `<div class="fs-hist-abc-banner">
-        <span class="fs-hist-abc-badge">考前三卷 · ${fsEsc(paperId)} 卷</span>
+        <span class="fs-hist-abc-badge">${fsEsc(fsAbcPaperName(paperId))}</span>
         <span class="fs-hist-abc-en">PRE-EXAM PAPER ${fsEsc(paperId)}</span>
         <span class="fs-hist-abc-banner-text">Practice Paper ${fsEsc(paperId)} · ${fsT('考前三卷专属记录', 'Pre-exam paper record')}</span>
       </div>` : ''}
