@@ -1026,3 +1026,100 @@ body.final-sim-open{overflow:hidden}
   .fs-close{width:29px;height:29px}
   .fs-lang-btn{height:29px;padding:0 8px}
 }
+
+/* ================================================================== *
+ * 考前三卷 (A/B/C pre-exam papers) + highlighted history
+ * ================================================================== */
+.abc-exam-overlay{z-index:250;background:#fff}
+.abc-exam-overlay[hidden]{display:none}
+.abc-shell .fs-topbar{border-bottom:2px solid #D99A1A}
+.abc-topbar .fs-mark.abc-mark{background:#B45309}
+.abc-topbar .fs-abc-btn,.abc-exam-overlay .fs-abc-btn{white-space:nowrap}
+.abc-loading{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#5B6770}
+.abc-loading b{font-size:20px;color:#2D3B45}
+
+/* Chooser */
+.abc-chooser{width:min(1120px,100%);margin:0 auto;padding:38px 30px 56px}
+.abc-chooser-head{max-width:760px;margin-bottom:22px}
+.abc-kicker{display:block;font-size:10px;font-weight:700;letter-spacing:.14em;color:#B45309;margin-bottom:5px}
+.abc-chooser h1{margin:0 0 8px;font-size:34px;line-height:1.15;font-weight:700;color:#2D3B45}
+.abc-chooser-head p{margin:0;font-size:14px;line-height:1.7;color:#5B6770}
+.abc-chooser-facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.abc-chooser-facts span{display:inline-flex;align-items:baseline;gap:5px;border:1px solid #E3C994;background:#FFFAF0;color:#6B4B1F;padding:7px 11px;font-size:12px;border-radius:2px}
+.abc-chooser-facts b{font-size:18px;color:#B45309}
+.abc-paper-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.abc-paper-card{display:flex;flex-direction:column;border:1px solid #CFCFCF;border-top:4px solid #D99A1A;background:#fff;padding:20px 20px 18px;box-shadow:0 5px 18px rgba(180,83,9,.06)}
+.abc-paper-card:hover, .abc-paper-card:focus-within{border-color:#D99A1A;box-shadow:0 8px 26px rgba(180,83,9,.13)}
+.abc-paper-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.abc-paper-letter{flex:none;width:64px;height:64px;display:grid;place-items:center;border:2px solid #D99A1A;background:#FFF7E3;color:#B45309;font:800 32px/1 "Lato","Helvetica Neue",Arial,sans-serif;border-radius:3px}
+.abc-paper-kicker{display:block;font-size:10px;letter-spacing:.12em;color:#8A6A3F;font-weight:700}
+.abc-paper-card h2{margin:2px 0 2px;font-size:21px;line-height:1.2;color:#2D3B45}
+.abc-paper-cn{font-size:12px;color:#8A6A3F;font-weight:700}
+.abc-paper-focus{flex:1 1 auto;margin:0 0 14px;font-size:13.5px;line-height:1.65;color:#40515C;min-height:68px}
+.abc-paper-points{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:#6B7780;border-top:1px dotted #E3C994;padding-top:10px;margin-bottom:14px}
+.abc-start-btn{width:100%;justify-content:center}
+.abc-chooser-note{margin:22px 0 0;font-size:11.5px;color:#8A969E;line-height:1.65}
+
+/* Paper */
+.abc-intro{border-left-color:#B45309;border-color:#EAD3A4;background:#FFFCF5}
+.abc-intro-focus{margin-top:5px;color:#6B4B1F}
+.abc-intro-note{margin-top:6px;font-size:12px;color:#7B6A52;line-height:1.55}
+.abc-score-panel{border-top-color:#B45309;background:#FFFCF7}
+.abc-score-panel .fs-score-big b{color:#B45309}
+.abc-submit-area{border-top-color:#E3C994}
+.abc-side{border-color:#E3C994;background:#FFFCF5}
+.abc-side-note{margin:12px 0 0;font-size:11px;line-height:1.55;color:#8A6A3F}
+.abc-select{min-width:132px}
+.abc-explanation{display:inline-block;margin-top:2px;color:#5B6770;line-height:1.55}
+.abc-nav-grid .fs-nav-btn{font-size:11.5px}
+.abc-exam-overlay .fs-card-head{background:#F7F3EA}
+.abc-exam-overlay .fs-card.fs-current{border-color:#B45309;box-shadow:0 0 0 1px #B45309}
+.abc-exam-overlay .fs-nav-btn.fs-current{border-color:#B45309;box-shadow:0 0 0 1px #B45309;color:#8A4A08}
+.abc-exam-overlay .fs-nav-btn:hover{border-color:#B45309;color:#8A4A08}
+.abc-exam-overlay .fs-stmt-list{counter-reset:fs-stmt}
+.abc-exam-overlay .fs-stmt-num::before{content:counter(fs-stmt) "."}
+
+/* Highlighted pre-exam rows in history */
+.fs-hist-abc-legend{color:#B45309;font-weight:700;white-space:nowrap}
+.fs-hist-list .fs-hist-item-abc{
+  position:relative;background:linear-gradient(100deg,#FFF4DA 0%,#FFF9EC 58%,#fffdf7 100%);
+  border:2px solid #D99A1A;border-left:6px solid #B45309;
+  box-shadow:0 4px 16px rgba(180,83,9,.16);padding-top:13px;padding-bottom:13px;
+}
+.fs-hist-list .fs-hist-item-abc:hover{background:#FFF2CF;border-color:#C8860F;box-shadow:0 7px 22px rgba(180,83,9,.22)}
+.fs-hist-index-abc{background:#B45309!important;border-color:#B45309!important;color:#fff!important;font-size:17px!important;font-weight:800!important;width:36px!important;height:36px!important;box-shadow:0 2px 7px rgba(180,83,9,.28)}
+.fs-hist-abc-tags{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px}
+.fs-hist-abc-badge{display:inline-block;background:#B45309;color:#fff;font:800 11.5px/1.2 "Lato","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.03em;padding:4px 9px;border-radius:2px;box-shadow:0 2px 5px rgba(180,83,9,.2)}
+.fs-hist-abc-en{font-size:9.5px;font-weight:800;letter-spacing:.1em;color:#A35D0C}
+.fs-hist-item-abc .fs-hist-date{font-size:16px;font-weight:800;color:#6E3E0B}
+.fs-hist-item-abc .fs-hist-meta{color:#7C5A2A;font-weight:600}
+.fs-hist-item-abc .fs-hist-score b{color:#B45309;font-size:28px}
+.fs-hist-item-abc .fs-hist-score em{color:#7C5A2A;font-weight:700}
+.fs-hist-item-abc .fs-hist-arrow{color:#B45309;font-size:22px}
+.fs-history-modal-abc{border-top:3px solid #D99A1A}
+.fs-hist-abc-banner{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 14px;padding:10px 12px;background:linear-gradient(90deg,#FFF4DA,#FFFCF7);border:1px solid #E3C994;border-left:5px solid #B45309;color:#6E3E0B}
+.fs-hist-abc-banner-text{font-size:12px;font-weight:700;color:#8A5E25}
+.fs-hist-summary-abc{border-top-color:#B45309;background:#FFFCF5;border-color:#E3C994}
+.fs-hist-summary-abc .fs-hist-summary-score{color:#B45309}
+.fs-hist-card-count{font-size:11px;font-weight:600;color:#8A6A3F}
+.fs-hist-abc-banner + .fs-hist-summary{margin-top:0}
+
+@media (max-width:900px){
+  .abc-paper-grid{grid-template-columns:1fr;gap:12px}
+  .abc-chooser{padding:22px 14px 38px}
+  .abc-chooser h1{font-size:28px}
+  .abc-paper-focus{min-height:0}
+  .abc-paper-letter{width:52px;height:52px;font-size:26px}
+  .abc-intro-note{font-size:11px}
+  .fs-hist-item-abc{gap:8px;padding:10px 8px}
+  .fs-hist-index-abc{width:30px!important;height:30px!important;font-size:15px!important}
+  .fs-hist-abc-badge{font-size:10.5px;padding:3px 7px}
+  .fs-hist-abc-en{font-size:8.5px}
+  .abc-exam-overlay .fs-code-input{min-height:240px}
+}
+
+.abc-paper-instructions{margin-top:10px;border-top:1px dotted #E3C994;padding-top:8px;font-size:12px;color:#5B6770}
+.abc-paper-instructions summary{cursor:pointer;font-weight:700;color:#8A5E25}
+.abc-paper-instructions .markdown{margin-top:8px;padding:10px 12px;background:#fff;border:1px solid #EAD3A4;font-size:12.5px;line-height:1.65;color:#40515C}
+.abc-paper-instructions .markdown p{margin:0 0 7px}
+.abc-paper-instructions .markdown p:last-child{margin-bottom:0}

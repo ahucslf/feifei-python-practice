@@ -1,0 +1,1334 @@
+{
+  "version": 1,
+  "source": "Python_期末模拟ABC_制卷母稿.md",
+  "title": {
+    "zh": "考前三卷",
+    "en": "Pre-exam Papers A/B/C"
+  },
+  "note": {
+    "zh": "考前三卷题面按制卷母稿保留英文；解析采用教师答案区中文说明。选择题按答对陈述比例计分。",
+    "en": "The A/B/C question text is kept in English as in the master manuscript; explanations come from the teacher key. Multiple-choice points are proportional to correct statements."
+  },
+  "papers": {
+    "A": {
+      "id": "A",
+      "title": "Practice Paper A",
+      "labelZh": "A 卷",
+      "focus": {
+        "en": "Closest to the sample paper: input, operators, sequences, functions, pandas, classes, generators, testing and computational thinking.",
+        "zh": "最贴近样卷：输入、运算符、序列、函数、pandas、类、生成器、测试与计算思维。"
+      },
+      "instructions": "**Instructions** · 100 points\n\nFor Questions 1–10, mark **each** statement Correct or Incorrect independently. Evaluate each statement against the original code, without applying changes suggested by other statements. Use standard Python 3.10+ with assertions enabled. Assume the required packages are installed.\n\nFor Questions 11 and 12, write Python code between the solution markers. Return the requested values. Do not read input or print results unless requested. Run each public test after your solution.",
+      "totalPoints": 100,
+      "choicePoints": 5,
+      "codingPoints": 50,
+      "questionCount": 12,
+      "cardCount": 13,
+      "statementCount": 48,
+      "choices": [
+        {
+          "id": "A-Q01",
+          "label": "Q01",
+          "title": "Input and operators",
+          "points": 5,
+          "prompt": "The user types 4 and presses Enter.\n\n```python\nn = input(\"How many? \")\nprint(n * \"go\")\n```",
+          "statements": [
+            {
+              "id": "A-Q01-S1",
+              "text": "The value of `n` is the string `\"4\"`.",
+              "correct": true,
+              "explanation": "键入数字也只得到字符串。"
+            },
+            {
+              "id": "A-Q01-S2",
+              "text": "The last line prints `gogogogo`.",
+              "correct": false,
+              "explanation": "两个字符串相乘会抛出 TypeError。"
+            },
+            {
+              "id": "A-Q01-S3",
+              "text": "Replacing `n` in the last line by `int(n)` prints `gogogogo`.",
+              "correct": true,
+              "explanation": "整数乘字符串表示重复。"
+            },
+            {
+              "id": "A-Q01-S4",
+              "text": "`float(n) * \"go\"` would produce the same repetition.",
+              "correct": false,
+              "explanation": "4.0 仍是浮点数，不能作重复次数。"
+            },
+            {
+              "id": "A-Q01-S5",
+              "text": "`n * 2` evaluates to `\"44\"`.",
+              "correct": true,
+              "explanation": "重复的是字符 4，没有做数值加法。"
+            }
+          ]
+        },
+        {
+          "id": "A-Q02",
+          "label": "Q02",
+          "title": "Sequences and dictionaries",
+          "points": 5,
+          "prompt": "```python\nv = [3, 1, 4]\nd = {\"b\": 1, \"a\": 2}\n```",
+          "statements": [
+            {
+              "id": "A-Q02-S1",
+              "text": "`v[1:9]` raises an `IndexError`.",
+              "correct": false,
+              "explanation": "切片会截到末尾，得到 [1, 4]。"
+            },
+            {
+              "id": "A-Q02-S2",
+              "text": "`\"a\\tb  c\\n\".split()` gives `[\"a\", \"b\", \"c\"]`.",
+              "correct": true,
+              "explanation": "默认按连续空白切分。"
+            },
+            {
+              "id": "A-Q02-S3",
+              "text": "`list(d)` is `[\"b\", \"a\"]`.",
+              "correct": true,
+              "explanation": "按键的插入顺序遍历。"
+            },
+            {
+              "id": "A-Q02-S4",
+              "text": "The tuple `(3, [1])` can be a dictionary key.",
+              "correct": false,
+              "explanation": "内部列表不可哈希，整个元组也不可哈希。"
+            }
+          ]
+        },
+        {
+          "id": "A-Q03",
+          "label": "Q03",
+          "title": "Tracing a loop",
+          "points": 5,
+          "prompt": "```python\ns = 0\nfor i in range(1, 6):\n    if i == 2:\n        continue\n    if i == 5:\n        break\n    s += i\n```",
+          "statements": [
+            {
+              "id": "A-Q03-S1",
+              "text": "The final value of `s` is `8`.",
+              "correct": true,
+              "explanation": "只有 1、3、4 被加上。"
+            },
+            {
+              "id": "A-Q03-S2",
+              "text": "`continue` stops this loop completely.",
+              "correct": false,
+              "explanation": "仅跳过当前轮剩余语句。"
+            },
+            {
+              "id": "A-Q03-S3",
+              "text": "Replacing `break` by `pass` leaves `s` unchanged.",
+              "correct": false,
+              "explanation": "pass 会继续加 5，变成 13。"
+            },
+            {
+              "id": "A-Q03-S4",
+              "text": "The expression `False and (1 / 0 > 0)` evaluates to `False` without an exception.",
+              "correct": true,
+              "explanation": "左边已决定结果，右边不求值。"
+            }
+          ]
+        },
+        {
+          "id": "A-Q04",
+          "label": "Q04",
+          "title": "Functions and arguments",
+          "points": 5,
+          "prompt": "```python\ndef adjust(x, data, step=2):\n    x += step\n    data.append(x)\n    data = []\n\na, b = 3, [1]\nr = adjust(a, b)\n```",
+          "statements": [
+            {
+              "id": "A-Q04-S1",
+              "text": "`a` is now `5`.",
+              "correct": false,
+              "explanation": "局部 x 改绑到 5，外部 a 仍为 3。"
+            },
+            {
+              "id": "A-Q04-S2",
+              "text": "`b` is now `[1, 5]`.",
+              "correct": true,
+              "explanation": "append 操作了原列表。"
+            },
+            {
+              "id": "A-Q04-S3",
+              "text": "`data = []` clears the original list.",
+              "correct": false,
+              "explanation": "只改变局部名字指向。"
+            },
+            {
+              "id": "A-Q04-S4",
+              "text": "`r is None` is true.",
+              "correct": true,
+              "explanation": "函数走到末尾没有显式返回。"
+            },
+            {
+              "id": "A-Q04-S5",
+              "text": "`adjust(3, [], step=1)` is a valid call.",
+              "correct": true,
+              "explanation": "默认参数可以由关键字覆盖。"
+            },
+            {
+              "id": "A-Q04-S6",
+              "text": "The local name `step` is created in the global namespace by this call.",
+              "correct": false,
+              "explanation": "形参属于本次函数调用。"
+            },
+            {
+              "id": "A-Q04-S7",
+              "text": "Adding `return x, data` at the end of the function body would return a tuple.",
+              "correct": true,
+              "explanation": "逗号将两个值打包。"
+            }
+          ]
+        },
+        {
+          "id": "A-Q05",
+          "label": "Q05",
+          "title": "Reading a pandas method",
+          "points": 5,
+          "prompt": "For a DataFrame with unique columns, `df.pop(label)` removes the column and returns it as a Series. A missing label raises `KeyError`. `Series.mean()` returns the arithmetic mean here.\n\n```python\nimport pandas as pd\ndf = pd.DataFrame({\"stop\": [\"A\", \"B\", \"A\"], \"rides\": [4, 2, 9]})\nr = df.pop(\"rides\")\nprint(r.mean())\n```",
+          "statements": [
+            {
+              "id": "A-Q05-S1",
+              "text": "The printed value is `5.0`.",
+              "correct": true,
+              "explanation": "三行合计 15，除以 3。"
+            },
+            {
+              "id": "A-Q05-S2",
+              "text": "`r` is a one-column DataFrame.",
+              "correct": false,
+              "explanation": "pop 返回 Series。"
+            },
+            {
+              "id": "A-Q05-S3",
+              "text": "The strings in `stop` cause `mean()` to fail.",
+              "correct": false,
+              "explanation": "均值只作用在 rides 上。"
+            },
+            {
+              "id": "A-Q05-S4",
+              "text": "After the code, `df` has three rows and one column.",
+              "correct": true,
+              "explanation": "只删除了列。"
+            },
+            {
+              "id": "A-Q05-S5",
+              "text": "A second `df.pop(\"rides\")` now raises `KeyError`.",
+              "correct": true,
+              "explanation": "列已移走。"
+            },
+            {
+              "id": "A-Q05-S6",
+              "text": "The two entries for stop A are combined before computing the mean.",
+              "correct": false,
+              "explanation": "没有调用 groupby。"
+            }
+          ]
+        },
+        {
+          "id": "A-Q06",
+          "label": "Q06",
+          "title": "Classes and instances",
+          "points": 5,
+          "prompt": "```python\nclass Ticket:\n    def __init__(self, price, count):\n        self.price = price\n        self.__count = count\n    def total(self):\n        return self.price * self.__count\n\nt = Ticket(4, 3)\n```",
+          "statements": [
+            {
+              "id": "A-Q06-S1",
+              "text": "`t` is a subclass of `Ticket`.",
+              "correct": false,
+              "explanation": "t 是实例。"
+            },
+            {
+              "id": "A-Q06-S2",
+              "text": "The call passes two explicit arguments to the constructor.",
+              "correct": true,
+              "explanation": "self 由 Python 绑定。"
+            },
+            {
+              "id": "A-Q06-S3",
+              "text": "Both instance attributes are public under the course convention.",
+              "correct": false,
+              "explanation": "__count 采用双下划线。"
+            },
+            {
+              "id": "A-Q06-S4",
+              "text": "`t.total()` returns `12`.",
+              "correct": true,
+              "explanation": "对象内部可用 self.__count。"
+            },
+            {
+              "id": "A-Q06-S5",
+              "text": "`t.__count` is the normal public way to read the count from outside the class.",
+              "correct": false,
+              "explanation": "类体内双下划线名被改写，外部直接访问会失败。"
+            },
+            {
+              "id": "A-Q06-S6",
+              "text": "`Ticket.total(t)` returns the same value as `t.total()`.",
+              "correct": true,
+              "explanation": "显式把对象作为第一个参数传入。"
+            }
+          ]
+        },
+        {
+          "id": "A-Q07",
+          "label": "Q07",
+          "title": "Special methods",
+          "points": 5,
+          "prompt": "Assume a class implements the methods mentioned below with valid return types.",
+          "statements": [
+            {
+              "id": "A-Q07-S1",
+              "text": "`len(x)` uses `__len__`.",
+              "correct": true,
+              "explanation": "长度协议要求非负整数。"
+            },
+            {
+              "id": "A-Q07-S2",
+              "text": "`__str__` should only print the text and return `None`.",
+              "correct": false,
+              "explanation": "必须返回字符串。"
+            },
+            {
+              "id": "A-Q07-S3",
+              "text": "`__init__` must return the new instance.",
+              "correct": false,
+              "explanation": "初始化方法应返回 None，通常省略 return。"
+            },
+            {
+              "id": "A-Q07-S4",
+              "text": "For two instances of this class, `x + y` can be implemented with `__add__`.",
+              "correct": true,
+              "explanation": "可自定义相加含义。"
+            }
+          ]
+        },
+        {
+          "id": "A-Q08",
+          "label": "Q08",
+          "title": "Generators",
+          "points": 5,
+          "prompt": "```python\ndef seq():\n    yield 2\n    yield 5\n    return\n\ng = seq()\na = next(g)\nb = list(g)\n```",
+          "statements": [
+            {
+              "id": "A-Q08-S1",
+              "text": "`a` equals `2`.",
+              "correct": true,
+              "explanation": "首次 next 停在第一个 yield。"
+            },
+            {
+              "id": "A-Q08-S2",
+              "text": "`b` equals `[2, 5]`.",
+              "correct": false,
+              "explanation": "2 已被取走，只剩 [5]。"
+            },
+            {
+              "id": "A-Q08-S3",
+              "text": "Calling `next(g)` now raises `StopIteration`.",
+              "correct": true,
+              "explanation": "list 已经耗尽它。"
+            },
+            {
+              "id": "A-Q08-S4",
+              "text": "`len(g)` now returns `0`.",
+              "correct": false,
+              "explanation": "生成器没有长度协议，抛 TypeError。"
+            }
+          ]
+        },
+        {
+          "id": "A-Q09",
+          "label": "Q09",
+          "title": "Errors and tests",
+          "points": 5,
+          "prompt": "",
+          "statements": [
+            {
+              "id": "A-Q09-S1",
+              "text": "`assert 2 > 3, \"too small\"` raises `ValueError`.",
+              "correct": false,
+              "explanation": "断言失败抛 AssertionError。"
+            },
+            {
+              "id": "A-Q09-S2",
+              "text": "In an ordinary `try/except/finally`, `finally` also runs when an exception is caught.",
+              "correct": true,
+              "explanation": "处理完异常仍执行清理。"
+            },
+            {
+              "id": "A-Q09-S3",
+              "text": "In `unittest`, `self.assertEqual(0.1 + 0.2, 0.3)` passes.",
+              "correct": false,
+              "explanation": "二进制浮点有微小误差，应作近似比较。"
+            },
+            {
+              "id": "A-Q09-S4",
+              "text": "`setUp` in a `unittest.TestCase` runs before each test method that is executed.",
+              "correct": true,
+              "explanation": "每个测试都可重新创建对象。"
+            }
+          ]
+        },
+        {
+          "id": "A-Q10",
+          "label": "Q10",
+          "title": "Computational thinking",
+          "points": 5,
+          "prompt": "",
+          "statements": [
+            {
+              "id": "A-Q10-S1",
+              "text": "Splitting a review analysis into cleaning, counting and finding a maximum is decomposition.",
+              "correct": true,
+              "explanation": "拆成输入输出明确的小任务。"
+            },
+            {
+              "id": "A-Q10-S2",
+              "text": "Top-down development starts by completing the smallest helper functions and then combining them.",
+              "correct": false,
+              "explanation": "这是自底向上。"
+            },
+            {
+              "id": "A-Q10-S3",
+              "text": "Sequence, selection and iteration suffice to express structured algorithms.",
+              "correct": true,
+              "explanation": "顺序、选择、迭代是三类基础结构。"
+            },
+            {
+              "id": "A-Q10-S4",
+              "text": "Choosing the nearest unvisited stop at each step guarantees the shortest complete route.",
+              "correct": false,
+              "explanation": "局部最近不能保证全程最短。"
+            }
+          ]
+        }
+      ],
+      "coding": [
+        {
+          "id": "A-Q11a",
+          "label": "Q11a",
+          "group": "Q11",
+          "title": "Alternating fractions",
+          "points": 10,
+          "prompt": "Write `altSum(n)` for an integer `n >= 0`. Return the sum of the first `n` terms, starting at `k = 1`.\n\n`S_n = 1 - 1/3 + 1/5 - ...`, where the k-th term is `(-1)^(k+1) / (2k - 1)` for `k = 1 .. n`.\n\nThe empty sum is zero. Do not round.\n\n**Public tests**\n\n```python\nimport math\nassert math.isclose(altSum(1), 1.0)\nassert math.isclose(altSum(2), 2/3)\nassert math.isclose(altSum(4), 76/105)\n```",
+          "starter": "def altSum(n):\n    # Write your code here\n    pass\n",
+          "solution": "def altSum(n):\n    total = 0.0\n    for k in range(1, n + 1):\n        total += (-1)**(k + 1) / (2*k - 1)\n    return total\n",
+          "publicTests": "import math\nassert math.isclose(altSum(1), 1.0)\nassert math.isclose(altSum(2), 2/3)\nassert math.isclose(altSum(4), 76/105)\n",
+          "tests": "import math\nassert math.isclose(altSum(1), 1.0)\nassert math.isclose(altSum(2), 2/3)\nassert math.isclose(altSum(4), 76/105)\n\nassert altSum(0) == 0\nassert math.isclose(altSum(5), 263/315)\nassert math.isclose(altSum(100), 0.7828982258896384)\n",
+          "explanation": "先列 1、−1/3、1/5。偶数项是负的，末项分母是 2n−1。把负号放在幂外会导致每项都为负。",
+          "partLabel": "main — 10 pts"
+        },
+        {
+          "id": "A-Q11b",
+          "label": "Q11b",
+          "group": "Q11",
+          "title": "A course announcement",
+          "points": 15,
+          "prompt": "Write `validNotice(text, terms)`. Return a Boolean. All three rules must hold.\n\n- The text has at most 60 words. Use `text.split()` to count them.\n- Neither `#` nor `%` may occur anywhere.\n- Every entry of `terms` appears as a case-insensitive **substring** of the text. An empty list satisfies this rule. Thus `\"art\"` matches `\"Start!\"`.\n\nInputs are a string and a list of nonempty strings. There is no minimum word count.\n\n**Public tests**\n\n```python\nassert validNotice(\"Start Python!\", [\"art\", \"PYTHON\"]) is True\nassert validNotice(\"Python\", [\"python\", \"lab\"]) is False\nassert validNotice(\"room #4\", []) is False\nassert validNotice(\"go \" * 60, []) is True\n```",
+          "starter": "def validNotice(text, terms):\n    # Write your code here\n    pass\n",
+          "solution": "def validNotice(text, terms):\n    if len(text.split()) > 60:\n        return False\n    if \"#\" in text or \"%\" in text:\n        return False\n    lower = text.lower()\n    for term in terms:\n        if term.lower() not in lower:\n            return False\n    return True\n",
+          "publicTests": "assert validNotice(\"Start Python!\", [\"art\", \"PYTHON\"]) is True\nassert validNotice(\"Python\", [\"python\", \"lab\"]) is False\nassert validNotice(\"room #4\", []) is False\nassert validNotice(\"go \" * 60, []) is True\n",
+          "tests": "assert validNotice(\"Start Python!\", [\"art\", \"PYTHON\"]) is True\nassert validNotice(\"Python\", [\"python\", \"lab\"]) is False\nassert validNotice(\"room #4\", []) is False\nassert validNotice(\"go \" * 60, []) is True\n\nassert validNotice(\"go \" * 61, [\"go\"]) is False\nassert validNotice(\"\", []) is True\nassert validNotice(\"A\\tB\\nC\", [\"a\", \"C\"]) is True\nassert validNotice(\"50% off\", []) is False\nassert validNotice(\"Lab\", [\"LAB\", \"lab\"]) is True\n",
+          "explanation": "先判断长度和禁符，再逐项找反例。首个词出现不能提前返回 True。空列表只免除关键词检查。",
+          "partLabel": "main — 15 pts"
+        },
+        {
+          "id": "A-Q12",
+          "label": "Q12",
+          "group": "Q12",
+          "title": "Podcast episodes",
+          "points": 25,
+          "prompt": "Implement `Episode(title, minutes, guests, scores)`.\n\n- Store `title` (string), `minutes` (non-negative number converted with `int`) and `guests` (list of names) as public attributes with these names.\n- Store a **copy** of the initial score list in a private attribute `__scores`. Each score is an integer from 1 to 5.\n- `addScore(score)` appends one valid score. `averageScore()` returns the arithmetic mean, or `0.0` if empty.\n- `len(episode)` returns the stored number of minutes. All inputs are valid. Do not round the mean.\n\n**Public tests**\n\n```python\nimport math\ne = Episode(\"Waves\", 24.9, [\"Sam\"], [3])\nassert e.title == \"Waves\" and e.guests == [\"Sam\"]\nassert e.minutes == 24 and len(e) == 24\ne.addScore(4)\nassert math.isclose(e.averageScore(), 3.5)\n```",
+          "starter": "class Episode:\n    def __init__(self, title, minutes, guests, scores):\n        # Write your code here\n        pass\n\n    def addScore(self, score):\n        # Write your code here\n        pass\n\n    def averageScore(self):\n        # Write your code here\n        pass\n\n    def __len__(self):\n        # Write your code here\n        pass\n",
+          "solution": "class Episode:\n    def __init__(self, title, minutes, guests, scores):\n        self.title = title\n        self.minutes = int(minutes)\n        self.guests = guests\n        self.__scores = scores.copy()\n\n    def addScore(self, score):\n        self.__scores.append(score)\n\n    def averageScore(self):\n        if not self.__scores:\n            return 0.0\n        return sum(self.__scores) / len(self.__scores)\n\n    def __len__(self):\n        return self.minutes\n",
+          "publicTests": "import math\ne = Episode(\"Waves\", 24.9, [\"Sam\"], [3])\nassert e.title == \"Waves\" and e.guests == [\"Sam\"]\nassert e.minutes == 24 and len(e) == 24\ne.addScore(4)\nassert math.isclose(e.averageScore(), 3.5)\n",
+          "tests": "import math\ne = Episode(\"Waves\", 24.9, [\"Sam\"], [3])\nassert e.title == \"Waves\" and e.guests == [\"Sam\"]\nassert e.minutes == 24 and len(e) == 24\ne.addScore(4)\nassert math.isclose(e.averageScore(), 3.5)\n\nseed = []\na = Episode(\"A\", 0.9, [], seed)\nb = Episode(\"B\", 11, [], seed)\nseed.append(2)\nassert a.averageScore() == 0.0 and len(a) == 0\na.addScore(1)\na.addScore(5)\nassert math.isclose(a.averageScore(), 3.0)\nassert b.averageScore() == 0.0 and seed == [2]\nassert type(a.minutes) is int\n",
+          "explanation": "平均分的分母是评分数，len(e) 却是时长。用同一空列表创建两集，再修改原列表和其中一集，可以识别错误共享。",
+          "partLabel": "main — 25 pts"
+        }
+      ]
+    },
+    "B": {
+      "id": "B",
+      "title": "Practice Paper B",
+      "labelZh": "B 卷",
+      "focus": {
+        "en": "Emphasises data handling, inheritance and object state: NumPy, default arguments, pandas, inheritance and a delivery van.",
+        "zh": "侧重数据处理、继承与对象状态：NumPy、默认参数、pandas、继承和配送货车。"
+      },
+      "instructions": "**Instructions** · 100 points\n\nFor Questions 1–10, mark **each** statement Correct or Incorrect independently. Evaluate each statement against the original code, without applying changes suggested by other statements. Use standard Python 3.10+ with assertions enabled. Assume the required packages are installed.\n\nFor Questions 11 and 12, write Python code between the solution markers. Return the requested values. Do not read input or print results unless requested. Run each public test after your solution.",
+      "totalPoints": 100,
+      "choicePoints": 5,
+      "codingPoints": 50,
+      "questionCount": 12,
+      "cardCount": 13,
+      "statementCount": 48,
+      "choices": [
+        {
+          "id": "B-Q01",
+          "label": "Q01",
+          "title": "Numbers and conversion",
+          "points": 5,
+          "prompt": "```python\nprice = \"7.50\"\nqty = 2\namount = price * qty\n```",
+          "statements": [
+            {
+              "id": "B-Q01-S1",
+              "text": "`amount` equals `15.0`.",
+              "correct": false,
+              "explanation": "字符串重复，得到 \"7.507.50\"。"
+            },
+            {
+              "id": "B-Q01-S2",
+              "text": "`float(price) * qty` gives `15.0`.",
+              "correct": true,
+              "explanation": "先转成数值再相乘。"
+            },
+            {
+              "id": "B-Q01-S3",
+              "text": "`int(price)` returns `7`.",
+              "correct": false,
+              "explanation": "含小数点的字符串不能直接转 int。"
+            },
+            {
+              "id": "B-Q01-S4",
+              "text": "`int(float(price))` yields `7`.",
+              "correct": true,
+              "explanation": "对浮点数向零截断。"
+            },
+            {
+              "id": "B-Q01-S5",
+              "text": "`7 // 2` and `7 % 2` give `3` and `1`, respectively.",
+              "correct": true,
+              "explanation": "整除取商，取模取余。"
+            }
+          ]
+        },
+        {
+          "id": "B-Q02",
+          "label": "Q02",
+          "title": "Lists and arrays",
+          "points": 5,
+          "prompt": "```python\nimport numpy as np\na = [1, 2]\nb = a\nc = a[:]\nb[0] = 5\nv = np.array(a)\n```",
+          "statements": [
+            {
+              "id": "B-Q02-S1",
+              "text": "`c` is `[1, 2]`.",
+              "correct": true,
+              "explanation": "切片创建了新的外层列表。"
+            },
+            {
+              "id": "B-Q02-S2",
+              "text": "`a * 2` gives `[10, 4]`.",
+              "correct": false,
+              "explanation": "列表得到 [5, 2, 5, 2]。"
+            },
+            {
+              "id": "B-Q02-S3",
+              "text": "`list(v * 2)` equals `[10, 4]`.",
+              "correct": true,
+              "explanation": "数组做逐元素乘法。"
+            },
+            {
+              "id": "B-Q02-S4",
+              "text": "`np.dot(v, v)` gives `29`.",
+              "correct": true,
+              "explanation": "5² + 2² = 29。"
+            }
+          ]
+        },
+        {
+          "id": "B-Q03",
+          "label": "Q03",
+          "title": "Dictionaries and loops",
+          "points": 5,
+          "prompt": "```python\nd = {\"tea\": 3, \"milk\": 1, \"rice\": 2}\nout = []\nfor k, v in d.items():\n    if v < 2:\n        continue\n    out.append(k)\n```",
+          "statements": [
+            {
+              "id": "B-Q03-S1",
+              "text": "The loop visits only two key-value pairs.",
+              "correct": false,
+              "explanation": "三对都访问，跳过的是一次追加。"
+            },
+            {
+              "id": "B-Q03-S2",
+              "text": "`out` equals `[\"tea\", \"rice\"]`.",
+              "correct": true,
+              "explanation": "保留值至少为 2 的键。"
+            },
+            {
+              "id": "B-Q03-S3",
+              "text": "`3 in d` is true.",
+              "correct": false,
+              "explanation": "字典的 in 默认查键。"
+            },
+            {
+              "id": "B-Q03-S4",
+              "text": "Each item produced by `d.items()` is a tuple.",
+              "correct": true,
+              "explanation": "每次给出一对键和值。"
+            }
+          ]
+        },
+        {
+          "id": "B-Q04",
+          "label": "Q04",
+          "title": "Default values",
+          "points": 5,
+          "prompt": "```python\ndef record(x, log=[]):\n    log.append(x)\n    return log\n\np = record(\"A\")\nq = record(\"B\")\nr = record(\"C\", [])\n```",
+          "statements": [
+            {
+              "id": "B-Q04-S1",
+              "text": "`p is q` is true.",
+              "correct": true,
+              "explanation": "两次都使用同一默认对象。"
+            },
+            {
+              "id": "B-Q04-S2",
+              "text": "`p` still contains only `\"A\"`.",
+              "correct": false,
+              "explanation": "第二次追加会经同一引用可见。"
+            },
+            {
+              "id": "B-Q04-S3",
+              "text": "`r` equals `[\"C\"]`.",
+              "correct": true,
+              "explanation": "第三次显式提供新列表。"
+            },
+            {
+              "id": "B-Q04-S4",
+              "text": "The default list is created afresh on each call.",
+              "correct": false,
+              "explanation": "默认表达式在执行 def 时求值。"
+            },
+            {
+              "id": "B-Q04-S5",
+              "text": "`record()` is valid because `log` has a default.",
+              "correct": false,
+              "explanation": "x 仍为必填。"
+            },
+            {
+              "id": "B-Q04-S6",
+              "text": "Using `log=None` and creating a list inside the function when `log is None` avoids sharing the default list.",
+              "correct": true,
+              "explanation": "空缺时在调用内新建。"
+            },
+            {
+              "id": "B-Q04-S7",
+              "text": "A type hint `x: int` by itself would reject `\"A\"` at runtime.",
+              "correct": false,
+              "explanation": "类型标注本身不强制检查。"
+            }
+          ]
+        },
+        {
+          "id": "B-Q05",
+          "label": "Q05",
+          "title": "Rows and groups",
+          "points": 5,
+          "prompt": "`.loc` uses labels, `.iloc` uses positions. `groupby(\"s\")[\"n\"].sum()` sums the selected values for each distinct station.\n\n```python\nimport pandas as pd\ndf = pd.DataFrame({\"s\": [\"B\", \"A\", \"B\", \"A\"],\n                   \"n\": [2, 5, 7, 3]}, index=[10, 20, 30, 40])\npart = df[df[\"n\"] >= 3]\ntotals = part.groupby(\"s\")[\"n\"].sum()\n```",
+          "statements": [
+            {
+              "id": "B-Q05-S1",
+              "text": "`df.iloc[1, 1]` gives `2`.",
+              "correct": false,
+              "explanation": "位置 1 是第二行，结果 5。"
+            },
+            {
+              "id": "B-Q05-S2",
+              "text": "`df.loc[30, \"n\"]` gives `7`.",
+              "correct": true,
+              "explanation": "标签 30 对应第三行。"
+            },
+            {
+              "id": "B-Q05-S3",
+              "text": "`part` contains three rows.",
+              "correct": true,
+              "explanation": "5、7、3 均入选。"
+            },
+            {
+              "id": "B-Q05-S4",
+              "text": "`totals[\"B\"]` equals `9`.",
+              "correct": false,
+              "explanation": "2 在分组前已被过滤，只剩 7。"
+            },
+            {
+              "id": "B-Q05-S5",
+              "text": "`totals[\"A\"]` equals `8`.",
+              "correct": true,
+              "explanation": "5 加 3。"
+            },
+            {
+              "id": "B-Q05-S6",
+              "text": "After this code, `df` has only three rows.",
+              "correct": false,
+              "explanation": "筛选结果另存到 part，df 仍有四行。"
+            }
+          ]
+        },
+        {
+          "id": "B-Q06",
+          "label": "Q06",
+          "title": "Inheritance",
+          "points": 5,
+          "prompt": "```python\nclass Pass:\n    def __init__(self, fee):\n        self.fee = fee\n    def cost(self):\n        return self.fee\n\nclass Youth(Pass):\n    def __init__(self, fee):\n        super().__init__(fee)\n    def cost(self):\n        return super().cost() / 2\n\ny = Youth(18)\n```",
+          "statements": [
+            {
+              "id": "B-Q06-S1",
+              "text": "`Youth` inherits from `Pass`.",
+              "correct": true,
+              "explanation": "括号内写父类。"
+            },
+            {
+              "id": "B-Q06-S2",
+              "text": "The constructor must be called as `Youth(y, 18)`.",
+              "correct": false,
+              "explanation": "实例自动绑定。"
+            },
+            {
+              "id": "B-Q06-S3",
+              "text": "`y.fee` equals `18`.",
+              "correct": true,
+              "explanation": "父类初始化在同一对象上设置属性。"
+            },
+            {
+              "id": "B-Q06-S4",
+              "text": "`super().cost()` calls `Youth.cost` again in this example.",
+              "correct": false,
+              "explanation": "沿继承顺序找到 Pass.cost。"
+            },
+            {
+              "id": "B-Q06-S5",
+              "text": "`y.cost()` returns `9.0`.",
+              "correct": true,
+              "explanation": "先取原价再除以 2。"
+            },
+            {
+              "id": "B-Q06-S6",
+              "text": "`Youth` overrides `cost`.",
+              "correct": true,
+              "explanation": "子类定义了同名方法。"
+            }
+          ]
+        },
+        {
+          "id": "B-Q07",
+          "label": "Q07",
+          "title": "Special methods",
+          "points": 5,
+          "prompt": "```python\nclass Box:\n    def __init__(self, n):\n        self.n = n\n    def __len__(self):\n        return self.n\n    def __add__(self, other):\n        return Box(self.n + other.n)\n\na, b = Box(2), Box(3)\nc = a + b\n```",
+          "statements": [
+            {
+              "id": "B-Q07-S1",
+              "text": "`c` is the integer `5`.",
+              "correct": false,
+              "explanation": "返回新 Box。"
+            },
+            {
+              "id": "B-Q07-S2",
+              "text": "`len(c)` equals `5`.",
+              "correct": true,
+              "explanation": "新实例 n 为 5。"
+            },
+            {
+              "id": "B-Q07-S3",
+              "text": "`len(a)` is still `2`.",
+              "correct": true,
+              "explanation": "加法没有改动原对象。"
+            },
+            {
+              "id": "B-Q07-S4",
+              "text": "Replacing `return self.n` by `return float(self.n)` would let `len(a)` return `2.0`.",
+              "correct": false,
+              "explanation": "浮点数不满足长度协议。"
+            }
+          ]
+        },
+        {
+          "id": "B-Q08",
+          "label": "Q08",
+          "title": "Iterators",
+          "points": 5,
+          "prompt": "```python\nr = range(2, 8, 2)\nit = iter(r)\nx = next(it)\ny = list(it)\n```",
+          "statements": [
+            {
+              "id": "B-Q08-S1",
+              "text": "`x` is `0`.",
+              "correct": false,
+              "explanation": "从 2 开始。"
+            },
+            {
+              "id": "B-Q08-S2",
+              "text": "`y` equals `[4, 6]`.",
+              "correct": true,
+              "explanation": "已经取走 2，终点 8 不含。"
+            },
+            {
+              "id": "B-Q08-S3",
+              "text": "`list(r)` is now empty.",
+              "correct": false,
+              "explanation": "range 可重新遍历。"
+            },
+            {
+              "id": "B-Q08-S4",
+              "text": "`list(it)` is now empty.",
+              "correct": true,
+              "explanation": "同一迭代器已经耗尽。"
+            }
+          ]
+        },
+        {
+          "id": "B-Q09",
+          "label": "Q09",
+          "title": "Exceptions and tests",
+          "points": 5,
+          "prompt": "```python\ndef parse(s):\n    try:\n        return int(s)\n    except ValueError:\n        return -1\n    finally:\n        print(\"end\")\n```",
+          "statements": [
+            {
+              "id": "B-Q09-S1",
+              "text": "`parse(\"x\")` returns `-1`.",
+              "correct": true,
+              "explanation": "int 转换失败被捕获。"
+            },
+            {
+              "id": "B-Q09-S2",
+              "text": "`parse(\"3\")` returns the string `\"3\"`.",
+              "correct": false,
+              "explanation": "返回整数 3。"
+            },
+            {
+              "id": "B-Q09-S3",
+              "text": "Each of those calls prints `end` once.",
+              "correct": true,
+              "explanation": "带 return 仍会执行 finally。"
+            },
+            {
+              "id": "B-Q09-S4",
+              "text": "A test expecting `parse(\"x\")` to raise `ValueError` would pass.",
+              "correct": false,
+              "explanation": "异常已在函数内部处理。"
+            }
+          ]
+        },
+        {
+          "id": "B-Q10",
+          "label": "Q10",
+          "title": "Algorithms and abstraction",
+          "points": 5,
+          "prompt": "",
+          "statements": [
+            {
+              "id": "B-Q10-S1",
+              "text": "Binary search works correctly on any unsorted list without preprocessing.",
+              "correct": false,
+              "explanation": "必须有可据以排除一半的顺序条件。"
+            },
+            {
+              "id": "B-Q10-S2",
+              "text": "A recursive factorial for non-negative integers needs a stopping case.",
+              "correct": true,
+              "explanation": "递归要能停，并向终点靠近。"
+            },
+            {
+              "id": "B-Q10-S3",
+              "text": "Replacing two city-specific revenue functions by one with a city parameter is generalization.",
+              "correct": true,
+              "explanation": "提取变化的条件。"
+            },
+            {
+              "id": "B-Q10-S4",
+              "text": "Solving small components first and combining them is bottom-up development.",
+              "correct": true,
+              "explanation": "从小模块逐步组装。"
+            }
+          ]
+        }
+      ],
+      "coding": [
+        {
+          "id": "B-Q11a",
+          "label": "Q11a",
+          "group": "Q11",
+          "title": "Discounted payments",
+          "points": 10,
+          "prompt": "Write `presentValue(n, r)` for an integer `n >= 0` and a decimal rate `r >= 0`. A payment of `k` euros arrives at the end of year `k`. Return the sum below without rounding. For zero years return zero.\n\n`V = 1/(1+r) + 2/(1+r)^2 + ...`, where the k-th term is `k / (1+r)^k` for `k = 1 .. n`.\n\nFor 5 percent, `r` is `0.05`.\n\n**Public tests**\n\n```python\nimport math\nassert math.isclose(presentValue(1, 0.25), 0.8)\nassert math.isclose(presentValue(2, 0.5), 14/9)\nassert math.isclose(presentValue(3, 0), 6)\n```",
+          "starter": "def presentValue(n, r):\n    # Write your code here\n    pass\n",
+          "solution": "def presentValue(n, r):\n    total = 0.0\n    for k in range(1, n + 1):\n        total += k / (1 + r)**k\n    return total\n",
+          "publicTests": "import math\nassert math.isclose(presentValue(1, 0.25), 0.8)\nassert math.isclose(presentValue(2, 0.5), 14/9)\nassert math.isclose(presentValue(3, 0), 6)\n",
+          "tests": "import math\nassert math.isclose(presentValue(1, 0.25), 0.8)\nassert math.isclose(presentValue(2, 0.5), 14/9)\nassert math.isclose(presentValue(3, 0), 6)\n\nassert presentValue(0, 0.2) == 0\nassert math.isclose(presentValue(3, 1), 1.375)\nassert math.isclose(presentValue(4, 0.05), 1682020/194481)\n",
+          "explanation": "第二年付款是 2，分母也是二次幂。用 r=0 退化成 1 到 n 的和，再测非零利率，能发现漏括号和指数写死。",
+          "partLabel": "main — 10 pts"
+        },
+        {
+          "id": "B-Q11b",
+          "label": "Q11b",
+          "group": "Q11",
+          "title": "Checking a review",
+          "points": 15,
+          "prompt": "Write `validReview(text, blocked)`. Return `True` exactly when all conditions hold.\n\n- The review has 3 to 40 words inclusive, counted by `split()` without arguments.\n- It contains neither `!` nor `?`.\n- No entry in `blocked` matches a **whole whitespace-separated word**, ignoring case. Keep punctuation attached. Thus `\"ad\"` matches `\"AD\"`, but neither `\"ready\"` nor `\"ad,\"`.\n\n`text` is a string. `blocked` is a list of single words, possibly empty.\n\n**Public tests**\n\n```python\nassert validReview(\"Ready to go\", [\"ad\"]) is True\nassert validReview(\"Buy this AD\", [\"ad\"]) is False\nassert validReview(\"Nice and calm!\", []) is False\nassert validReview(\"too short\", []) is False\n```",
+          "starter": "def validReview(text, blocked):\n    # Write your code here\n    pass\n",
+          "solution": "def validReview(text, blocked):\n    words = text.lower().split()\n    if not 3 <= len(words) <= 40:\n        return False\n    if \"!\" in text or \"?\" in text:\n        return False\n    for word in blocked:\n        if word.lower() in words:\n            return False\n    return True\n",
+          "publicTests": "assert validReview(\"Ready to go\", [\"ad\"]) is True\nassert validReview(\"Buy this AD\", [\"ad\"]) is False\nassert validReview(\"Nice and calm!\", []) is False\nassert validReview(\"too short\", []) is False\n",
+          "tests": "assert validReview(\"Ready to go\", [\"ad\"]) is True\nassert validReview(\"Buy this AD\", [\"ad\"]) is False\nassert validReview(\"Nice and calm!\", []) is False\nassert validReview(\"too short\", []) is False\n\nassert validReview(\"go \" * 40, []) is True\nassert validReview(\"go \" * 41, []) is False\nassert validReview(\"one\\ttwo\\nthree\", [\"four\", \"TWO\"]) is False\nassert validReview(\"a new ad,\", [\"AD\"]) is True\nassert validReview(\"a new ad?\", []) is False\nassert validReview(\"a new ad\", []) is True\n",
+          "explanation": "关键词的容器决定匹配规则。这里查分词后的列表。先用 ready 反驳子串写法，再用 ad, 检查是否擅自去掉标点。",
+          "partLabel": "main — 15 pts"
+        },
+        {
+          "id": "B-Q12",
+          "label": "Q12",
+          "group": "Q12",
+          "title": "A delivery van",
+          "points": 25,
+          "prompt": "Implement `Van(code, capacity, drivers, loads)`.\n\n- Public attributes are `code` (string), `capacity` (non-negative number converted with `int`) and `drivers` (list of names).\n- Keep a copy of `loads`, a list of non-negative parcel weights, as the private attribute `__loads`. Initially their sum does not exceed the stored capacity.\n- `freeSpace()` returns the stored capacity minus the total weight on board.\n- `addLoad(weight)` adds a non-negative weight and returns `True` if it fits, including an exact fit. Otherwise return `False` and change nothing.\n- `len(van)` returns the number of parcels, including those initially on board. Use non-negative multiples of 0.5 kg for all parcel weights.\n\n**Public tests**\n\n```python\nv = Van(\"V1\", 10.8, [\"Jo\"], [3])\nassert v.code == \"V1\" and v.capacity == 10 and v.drivers == [\"Jo\"]\nassert v.freeSpace() == 7\nassert v.addLoad(7) is True\nassert v.addLoad(1) is False\nassert len(v) == 2 and v.freeSpace() == 0\n```",
+          "starter": "class Van:\n    def __init__(self, code, capacity, drivers, loads):\n        # Write your code here\n        pass\n\n    def freeSpace(self):\n        # Write your code here\n        pass\n\n    def addLoad(self, weight):\n        # Write your code here\n        pass\n\n    def __len__(self):\n        # Write your code here\n        pass\n",
+          "solution": "class Van:\n    def __init__(self, code, capacity, drivers, loads):\n        self.code = code\n        self.capacity = int(capacity)\n        self.drivers = drivers\n        self.__loads = loads.copy()\n\n    def freeSpace(self):\n        return self.capacity - sum(self.__loads)\n\n    def addLoad(self, weight):\n        if weight > self.freeSpace():\n            return False\n        self.__loads.append(weight)\n        return True\n\n    def __len__(self):\n        return len(self.__loads)\n",
+          "publicTests": "v = Van(\"V1\", 10.8, [\"Jo\"], [3])\nassert v.code == \"V1\" and v.capacity == 10 and v.drivers == [\"Jo\"]\nassert v.freeSpace() == 7\nassert v.addLoad(7) is True\nassert v.addLoad(1) is False\nassert len(v) == 2 and v.freeSpace() == 0\n",
+          "tests": "v = Van(\"V1\", 10.8, [\"Jo\"], [3])\nassert v.code == \"V1\" and v.capacity == 10 and v.drivers == [\"Jo\"]\nassert v.freeSpace() == 7\nassert v.addLoad(7) is True\nassert v.addLoad(1) is False\nassert len(v) == 2 and v.freeSpace() == 0\n\nimport math\nseed = []\na, b = Van(\"A\", 4, [], seed), Van(\"B\", 4, [], seed)\nseed.append(1)\nassert len(a) == len(b) == 0\nassert a.addLoad(4.5) is False and len(a) == 0\nassert a.addLoad(1.5) is True and math.isclose(a.freeSpace(), 2.5)\nassert b.freeSpace() == 4 and len(b) == 0\nassert a.addLoad(0) is True and len(a) == 2\n",
+          "explanation": "先检查再修改。装载失败后再查长度和剩余量，才能确认没有偷偷修改。重量为 0 的包裹也计件。",
+          "partLabel": "main — 25 pts"
+        }
+      ]
+    },
+    "C": {
+      "id": "C",
+      "title": "Practice Paper C",
+      "labelZh": "C 卷",
+      "focus": {
+        "en": "Emphasises files, testing and abstraction: reading files, nested values, plots, class/instance variables and practice sessions.",
+        "zh": "侧重文件、测试与抽象：读取文件、嵌套值、图表、类/实例变量和练习记录。"
+      },
+      "instructions": "**Instructions** · 100 points\n\nFor Questions 1–10, mark **each** statement Correct or Incorrect independently. Evaluate each statement against the original code, without applying changes suggested by other statements. Use standard Python 3.10+ with assertions enabled. Assume the required packages are installed.\n\nFor Questions 11 and 12, write Python code between the solution markers. Return the requested values. Do not read input or print results unless requested. Run each public test after your solution.",
+      "totalPoints": 100,
+      "choicePoints": 5,
+      "codingPoints": 50,
+      "questionCount": 12,
+      "cardCount": 13,
+      "statementCount": 48,
+      "choices": [
+        {
+          "id": "C-Q01",
+          "label": "Q01",
+          "title": "Reading a file",
+          "points": 5,
+          "prompt": "Assume `sales.txt` exists and contains exactly `\"12\\n3\\n\"`. The file is read successfully.\n\n```python\nwith open(\"sales.txt\", \"r\") as f:\n    rows = f.readlines()\nresult = rows[0].strip() + rows[1].strip()\n```",
+          "statements": [
+            {
+              "id": "C-Q01-S1",
+              "text": "`rows` contains two strings.",
+              "correct": true,
+              "explanation": "readlines 返回两行文本。"
+            },
+            {
+              "id": "C-Q01-S2",
+              "text": "`result` is the integer `15`.",
+              "correct": false,
+              "explanation": "strip 不做数值转换，拼接得到 \"123\"。"
+            },
+            {
+              "id": "C-Q01-S3",
+              "text": "Leaving the `with` block deletes `rows`.",
+              "correct": false,
+              "explanation": "关闭文件，不销毁读出的列表。"
+            },
+            {
+              "id": "C-Q01-S4",
+              "text": "`f.closed` is true after leaving the block.",
+              "correct": true,
+              "explanation": "上下文管理器会关闭文件。"
+            },
+            {
+              "id": "C-Q01-S5",
+              "text": "`sum(int(x) for x in rows)` returns `15`.",
+              "correct": true,
+              "explanation": "int 接受首尾空白。"
+            }
+          ]
+        },
+        {
+          "id": "C-Q02",
+          "label": "Q02",
+          "title": "Nested values",
+          "points": 5,
+          "prompt": "```python\na = [[1], [2]]\nb = a[:]\nb[0].append(3)\nb[1] = [9]\n```",
+          "statements": [
+            {
+              "id": "C-Q02-S1",
+              "text": "`a[0]` now equals `[1, 3]`.",
+              "correct": true,
+              "explanation": "浅拷贝仍共享第一行。"
+            },
+            {
+              "id": "C-Q02-S2",
+              "text": "`a[1]` is now `[9]`.",
+              "correct": false,
+              "explanation": "替换的是 b 的第二个槽位。"
+            },
+            {
+              "id": "C-Q02-S3",
+              "text": "`b[-1]` equals `[9]`.",
+              "correct": true,
+              "explanation": "负一是末项。"
+            },
+            {
+              "id": "C-Q02-S4",
+              "text": "The tuple `(1, 2)` cannot be a dictionary key because it contains two elements.",
+              "correct": false,
+              "explanation": "两个整数均可哈希，元组可作键。"
+            }
+          ]
+        },
+        {
+          "id": "C-Q03",
+          "label": "Q03",
+          "title": "Loop conditions",
+          "points": 5,
+          "prompt": "```python\ni, total = 0, 0\nwhile i < 5:\n    i += 1\n    if i % 2 == 0:\n        continue\n    total += i\n```",
+          "statements": [
+            {
+              "id": "C-Q03-S1",
+              "text": "The loop body runs four times.",
+              "correct": false,
+              "explanation": "i 从 0 增至 5，执行五轮。"
+            },
+            {
+              "id": "C-Q03-S2",
+              "text": "The final value of `total` is `9`.",
+              "correct": true,
+              "explanation": "累加 1、3、5。"
+            },
+            {
+              "id": "C-Q03-S3",
+              "text": "Moving `i += 1` to the very bottom of the loop would cause an infinite loop.",
+              "correct": true,
+              "explanation": "0 是偶数，continue 将不断跳过更新。"
+            },
+            {
+              "id": "C-Q03-S4",
+              "text": "`True or (1 / 0)` raises `ZeroDivisionError`.",
+              "correct": false,
+              "explanation": "左边为真，右侧不算。"
+            }
+          ]
+        },
+        {
+          "id": "C-Q04",
+          "label": "Q04",
+          "title": "Functions as arguments",
+          "points": 5,
+          "prompt": "```python\ndef positive(x):\n    return x > 0\n\ndef count_if(values, test):\n    count = 0\n    for v in values:\n        if test(v):\n            count += 1\n    return count\n\nnums = [-2, 0, 3, 4]\nanswer = count_if(nums, positive)\n```",
+          "statements": [
+            {
+              "id": "C-Q04-S1",
+              "text": "`answer` is `3`.",
+              "correct": false,
+              "explanation": "0 不满足严格大于，共 2 个。"
+            },
+            {
+              "id": "C-Q04-S2",
+              "text": "`positive` is passed as a function object.",
+              "correct": true,
+              "explanation": "传入函数本身。"
+            },
+            {
+              "id": "C-Q04-S3",
+              "text": "`count_if(nums, positive())` produces the same result.",
+              "correct": false,
+              "explanation": "positive() 缺少 x。"
+            },
+            {
+              "id": "C-Q04-S4",
+              "text": "`nums` is unchanged.",
+              "correct": true,
+              "explanation": "只读元素，没有修改。"
+            },
+            {
+              "id": "C-Q04-S5",
+              "text": "`count_if([], positive)` returns `0`.",
+              "correct": true,
+              "explanation": "循环不执行，仍返回初值。"
+            },
+            {
+              "id": "C-Q04-S6",
+              "text": "Moving `return count` inside the loop immediately after the `if` block preserves the result for `nums`.",
+              "correct": false,
+              "explanation": "首轮遇到 -2 就返回 0。"
+            },
+            {
+              "id": "C-Q04-S7",
+              "text": "A predicate returning `x % 2 == 0` would count three elements in `nums`.",
+              "correct": true,
+              "explanation": "-2、0、4 都是偶数。"
+            }
+          ]
+        },
+        {
+          "id": "C-Q05",
+          "label": "Q05",
+          "title": "Missing data and plots",
+          "points": 5,
+          "prompt": "Here `Series.mean()` ignores missing values. `fillna(v)` returns a Series with missing entries replaced by `v`. `plt.hist(x, bins=2)` divides the range of the data into two equal-width bins and counts observations.\n\n```python\nimport pandas as pd\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({\"score\": [2.0, None, 6.0, 4.0]})\ns = df[\"score\"]\nclean = s.fillna(s.mean())\nplt.hist(clean, bins=2)\n```",
+          "statements": [
+            {
+              "id": "C-Q05-S1",
+              "text": "`s.mean()` equals `4.0`.",
+              "correct": true,
+              "explanation": "有效值之和 12，除以 3。"
+            },
+            {
+              "id": "C-Q05-S2",
+              "text": "The missing entry in `clean` becomes `0`.",
+              "correct": false,
+              "explanation": "填入的是均值 4。"
+            },
+            {
+              "id": "C-Q05-S3",
+              "text": "`df[\"score\"].isna().sum()` now gives `0`.",
+              "correct": false,
+              "explanation": "未写回，原列仍有一个缺失。"
+            },
+            {
+              "id": "C-Q05-S4",
+              "text": "The two histogram counts add up to four.",
+              "correct": true,
+              "explanation": "填补后四个值都被统计。"
+            },
+            {
+              "id": "C-Q05-S5",
+              "text": "`bins=2` selects only the first two observations.",
+              "correct": false,
+              "explanation": "参数指定分箱数。"
+            },
+            {
+              "id": "C-Q05-S6",
+              "text": "A bar chart can be used to compare one total per named station.",
+              "correct": true,
+              "explanation": "分类汇总用条形图。"
+            }
+          ]
+        },
+        {
+          "id": "C-Q06",
+          "label": "Q06",
+          "title": "Class and instance variables",
+          "points": 5,
+          "prompt": "```python\nclass Order:\n    created = 0\n    def __init__(self, name):\n        self.name = name\n        self.items = []\n        Order.created += 1\n    def add(self, item):\n        self.items.append(item)\n    @staticmethod\n    def number():\n        return Order.created\n\na = Order(\"Amy\")\nb = Order(\"Bo\")\na.add(\"pen\")\n```",
+          "statements": [
+            {
+              "id": "C-Q06-S1",
+              "text": "`Order.number()` returns `2`.",
+              "correct": true,
+              "explanation": "两次初始化各加一。"
+            },
+            {
+              "id": "C-Q06-S2",
+              "text": "`created` is a class variable.",
+              "correct": true,
+              "explanation": "定义在类体中。"
+            },
+            {
+              "id": "C-Q06-S3",
+              "text": "`b.items` equals `[\"pen\"]`.",
+              "correct": false,
+              "explanation": "每次初始化都创建新列表。"
+            },
+            {
+              "id": "C-Q06-S4",
+              "text": "Calling `a.add(\"book\")` would require an explicit `self` argument as well.",
+              "correct": false,
+              "explanation": "绑定方法自动接收实例。"
+            },
+            {
+              "id": "C-Q06-S5",
+              "text": "The static method `number` can be called without creating another order.",
+              "correct": true,
+              "explanation": "可直接通过类调用。"
+            },
+            {
+              "id": "C-Q06-S6",
+              "text": "`a.name = \"Jo\"` also changes `b.name`.",
+              "correct": false,
+              "explanation": "实例属性各自独立。"
+            }
+          ]
+        },
+        {
+          "id": "C-Q07",
+          "label": "Q07",
+          "title": "Comparisons and representation",
+          "points": 5,
+          "prompt": "```python\nclass Product:\n    def __init__(self, code):\n        self.code = code\n    def __eq__(self, other):\n        return self.code == other.code\n    def __str__(self):\n        return \"Item \" + self.code\n\np, q = Product(\"X\"), Product(\"X\")\n```",
+          "statements": [
+            {
+              "id": "C-Q07-S1",
+              "text": "`p == q` is true.",
+              "correct": true,
+              "explanation": "按 code 比较。"
+            },
+            {
+              "id": "C-Q07-S2",
+              "text": "`p is q` is true.",
+              "correct": false,
+              "explanation": "两次构造产生不同对象。"
+            },
+            {
+              "id": "C-Q07-S3",
+              "text": "`print(p)` displays `Item X`.",
+              "correct": true,
+              "explanation": "使用 __str__ 返回值。"
+            },
+            {
+              "id": "C-Q07-S4",
+              "text": "Defining `__eq__` also defines a working less-than comparison for these products.",
+              "correct": false,
+              "explanation": "小于要有相应的排序比较实现。"
+            }
+          ]
+        },
+        {
+          "id": "C-Q08",
+          "label": "Q08",
+          "title": "A generator and its state",
+          "points": 5,
+          "prompt": "```python\ndef squares(n):\n    for i in range(n):\n        if i == 3:\n            return\n        yield i * i\n\ng = squares(6)\nfirst = next(g)\nrest = list(g)\n```",
+          "statements": [
+            {
+              "id": "C-Q08-S1",
+              "text": "`first` equals `1`.",
+              "correct": false,
+              "explanation": "range 从 0 起。"
+            },
+            {
+              "id": "C-Q08-S2",
+              "text": "`rest` is `[1, 4]`.",
+              "correct": true,
+              "explanation": "到 3 时先 return。"
+            },
+            {
+              "id": "C-Q08-S3",
+              "text": "`return` is a syntax error here.",
+              "correct": false,
+              "explanation": "可结束普通生成器。"
+            },
+            {
+              "id": "C-Q08-S4",
+              "text": "A fresh `list(squares(6))` equals `[0, 1, 4]`.",
+              "correct": true,
+              "explanation": "重新调用得到新生成器。"
+            }
+          ]
+        },
+        {
+          "id": "C-Q09",
+          "label": "Q09",
+          "title": "Debugging and boundary tests",
+          "points": 5,
+          "prompt": "The specification says shipping is free for orders of at least 50. Negative values must raise `ValueError`.\n\n```python\ndef fee(x):\n    if x < 0:\n        raise ValueError(\"negative\")\n    if x > 50:\n        return 0\n    return 4\n```",
+          "statements": [
+            {
+              "id": "C-Q09-S1",
+              "text": "`fee(50)` reveals a logic error.",
+              "correct": true,
+              "explanation": "实际为 4，规格要求 0。"
+            },
+            {
+              "id": "C-Q09-S2",
+              "text": "Tests at 49 and 51 alone detect the incorrect comparison operator.",
+              "correct": false,
+              "explanation": "两者在 > 和 >= 下结果都相同。"
+            },
+            {
+              "id": "C-Q09-S3",
+              "text": "In a test method, `self.assertRaises(ValueError, fee, -1)` checks the required exception.",
+              "correct": true,
+              "explanation": "传函数本身及参数。"
+            },
+            {
+              "id": "C-Q09-S4",
+              "text": "Replacing `x > 50` by `x >= 50` makes `fee(0)` free.",
+              "correct": false,
+              "explanation": "0 仍小于 50。"
+            }
+          ]
+        },
+        {
+          "id": "C-Q10",
+          "label": "Q10",
+          "title": "Problem-solving strategies",
+          "points": 5,
+          "prompt": "",
+          "statements": [
+            {
+              "id": "C-Q10-S1",
+              "text": "Counting the most frequent product and the most frequent word can use the same counting pattern.",
+              "correct": true,
+              "explanation": "先按键计数，再找最大。"
+            },
+            {
+              "id": "C-Q10-S2",
+              "text": "Trying every possible route and choosing the shortest is brute force.",
+              "correct": true,
+              "explanation": "穷举候选再比较。"
+            },
+            {
+              "id": "C-Q10-S3",
+              "text": "Two consecutive full scans of a list, doing constant work per element, require quadratic time.",
+              "correct": false,
+              "explanation": "两遍相加是 2n，仍为线性。"
+            },
+            {
+              "id": "C-Q10-S4",
+              "text": "Abstraction requires storing every real-world detail of a delivery address in a route model.",
+              "correct": false,
+              "explanation": "只保留会影响任务的信息。"
+            }
+          ]
+        }
+      ],
+      "coding": [
+        {
+          "id": "C-Q11a",
+          "label": "Q11a",
+          "group": "Q11",
+          "title": "Alternating weighted terms",
+          "points": 10,
+          "prompt": "Write `weightedSum(n)` for an integer `n >= 0`. Return the sum below without rounding. There are exactly `n` terms. An empty sum is zero.\n\n`W_n = 1 - 2/2 + 3/4 - 4/8 + ...`, where the k-th term is `(-1)^k * (k + 1) / 2^k` for `k = 0 .. n - 1`.\n\n**Public tests**\n\n```python\nimport math\nassert math.isclose(weightedSum(1), 1)\nassert math.isclose(weightedSum(2), 0, abs_tol=1e-12)\nassert math.isclose(weightedSum(3), 0.75)\n```",
+          "starter": "def weightedSum(n):\n    # Write your code here\n    pass\n",
+          "solution": "def weightedSum(n):\n    total = 0.0\n    for k in range(n):\n        total += (-1)**k * (k + 1) / 2**k\n    return total\n",
+          "publicTests": "import math\nassert math.isclose(weightedSum(1), 1)\nassert math.isclose(weightedSum(2), 0, abs_tol=1e-12)\nassert math.isclose(weightedSum(3), 0.75)\n",
+          "tests": "import math\nassert math.isclose(weightedSum(1), 1)\nassert math.isclose(weightedSum(2), 0, abs_tol=1e-12)\nassert math.isclose(weightedSum(3), 0.75)\n\nassert weightedSum(0) == 0\nassert math.isclose(weightedSum(4), 0.25)\nassert math.isclose(weightedSum(5), 0.5625)\nassert math.isclose(weightedSum(8), 0.421875)\n",
+          "explanation": "第一项编号为 0，因此 range(n) 正好。先写 k=0、1、2 的分子与分母。结果接近零时用绝对容差。",
+          "partLabel": "main — 10 pts"
+        },
+        {
+          "id": "C-Q11b",
+          "label": "Q11b",
+          "group": "Q11",
+          "title": "A help-desk message",
+          "points": 15,
+          "prompt": "Write `acceptMessage(text, tags)`. Return a Boolean. All rules must hold.\n\n- `text` contains between 1 and 80 words inclusive, counted with `split()`.\n- The characters `@` and `#` are forbidden anywhere.\n- If `tags` is nonempty, **at least one** tag must occur as a case-insensitive substring of `text`. If `tags` is empty, ignore this rule only.\n\nThe inputs are a string and a list of nonempty strings.\n\n**Public tests**\n\n```python\nassert acceptMessage(\"Restart now\", [\"disk\", \"START\"]) is True\nassert acceptMessage(\"No signal\", [\"disk\"]) is False\nassert acceptMessage(\"Call @desk\", []) is False\nassert acceptMessage(\"Please help\", []) is True\n```",
+          "starter": "def acceptMessage(text, tags):\n    # Write your code here\n    pass\n",
+          "solution": "def acceptMessage(text, tags):\n    if not 1 <= len(text.split()) <= 80:\n        return False\n    if \"@\" in text or \"#\" in text:\n        return False\n    if not tags:\n        return True\n    for tag in tags:\n        if tag.lower() in text.lower():\n            return True\n    return False\n",
+          "publicTests": "assert acceptMessage(\"Restart now\", [\"disk\", \"START\"]) is True\nassert acceptMessage(\"No signal\", [\"disk\"]) is False\nassert acceptMessage(\"Call @desk\", []) is False\nassert acceptMessage(\"Please help\", []) is True\n",
+          "tests": "assert acceptMessage(\"Restart now\", [\"disk\", \"START\"]) is True\nassert acceptMessage(\"No signal\", [\"disk\"]) is False\nassert acceptMessage(\"Call @desk\", []) is False\nassert acceptMessage(\"Please help\", []) is True\n\nassert acceptMessage(\"  \\t\", []) is False\nassert acceptMessage(\"go \" * 80, [\"GO\"]) is True\nassert acceptMessage(\"go \" * 81, []) is False\nassert acceptMessage(\"go#now\", [\"go\"]) is False\nassert acceptMessage(\"go\", [\"go\", \"stop\"]) is True\n",
+          "explanation": "找到一个即可成功。首个不匹配不能提前失败。空标签放行之前仍要先查字数与禁符。",
+          "partLabel": "main — 15 pts"
+        },
+        {
+          "id": "C-Q12",
+          "label": "Q12",
+          "group": "Q12",
+          "title": "Practice sessions",
+          "points": 25,
+          "prompt": "Implement `Practice(topic, target, coaches, attempts)`.\n\n- Public attributes are `topic` (string), `target` (a number between 0 and 100 converted with `int`) and `coaches` (list of names).\n- Store a copy of the initial list of integer scores as a private attribute `__attempts`. All scores are between 0 and 100 inclusive.\n- `addAttempt(score)` appends a score. `successRate()` returns the fraction of scores **at least** the stored target, as a number from 0 to 1. Return `0.0` for no attempts.\n- `len(session)` returns the number of attempts. All inputs are valid. Do not round the fraction.\n\n**Public tests**\n\n```python\nimport math\ns = Practice(\"Loops\", 60.9, [\"Li\"], [59, 60])\nassert s.topic == \"Loops\" and s.coaches == [\"Li\"] and s.target == 60\nassert len(s) == 2 and math.isclose(s.successRate(), 0.5)\ns.addAttempt(90)\nassert math.isclose(s.successRate(), 2/3)\n```",
+          "starter": "class Practice:\n    def __init__(self, topic, target, coaches, attempts):\n        # Write your code here\n        pass\n\n    def addAttempt(self, score):\n        # Write your code here\n        pass\n\n    def successRate(self):\n        # Write your code here\n        pass\n\n    def __len__(self):\n        # Write your code here\n        pass\n",
+          "solution": "class Practice:\n    def __init__(self, topic, target, coaches, attempts):\n        self.topic = topic\n        self.target = int(target)\n        self.coaches = coaches\n        self.__attempts = attempts.copy()\n\n    def addAttempt(self, score):\n        self.__attempts.append(score)\n\n    def successRate(self):\n        if not self.__attempts:\n            return 0.0\n        passed = 0\n        for score in self.__attempts:\n            if score >= self.target:\n                passed += 1\n        return passed / len(self.__attempts)\n\n    def __len__(self):\n        return len(self.__attempts)\n",
+          "publicTests": "import math\ns = Practice(\"Loops\", 60.9, [\"Li\"], [59, 60])\nassert s.topic == \"Loops\" and s.coaches == [\"Li\"] and s.target == 60\nassert len(s) == 2 and math.isclose(s.successRate(), 0.5)\ns.addAttempt(90)\nassert math.isclose(s.successRate(), 2/3)\n",
+          "tests": "import math\ns = Practice(\"Loops\", 60.9, [\"Li\"], [59, 60])\nassert s.topic == \"Loops\" and s.coaches == [\"Li\"] and s.target == 60\nassert len(s) == 2 and math.isclose(s.successRate(), 0.5)\ns.addAttempt(90)\nassert math.isclose(s.successRate(), 2/3)\n\nseed = []\na, b = Practice(\"A\", 100, [], seed), Practice(\"B\", 0, [], seed)\nseed.append(90)\nassert a.successRate() == 0.0 and len(b) == 0\na.addAttempt(99)\nassert a.successRate() == 0.0 and len(a) == 1\nb.addAttempt(0)\nassert b.successRate() == 1.0 and len(a) == len(b) == 1\n",
+          "explanation": "达标率是达标次数除以总次数。正好等于门槛应计入，空记录先返回。不要乘 100 或计算平均分。",
+          "partLabel": "main — 25 pts"
+        }
+      ]
+    }
+  }
+}

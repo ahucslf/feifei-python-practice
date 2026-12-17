@@ -230,6 +230,7 @@ function fsHeader() {
       <span id="fsProgress">${fsT('已答', 'Answered')} 0 / ${fsQuestionCount()}</span>
       <button type="button" class="fs-rebuild" id="fsRebuild" title="${fsT('重新组卷 / Rebuild paper', 'Rebuild paper / 重新组卷')}">↻ ${fsT('重新组卷', 'Rebuild')}</button>
       <button type="button" class="fs-rebuild fs-history-btn" id="fsHistoryBtn" title="${fsT('历史题目 / History', 'History / 历史题目')}">◷ ${fsT('历史题目', 'History')}</button>
+      <button type="button" class="fs-rebuild fs-abc-btn" id="fsAbcBtn" title="${fsT('考前三卷 A/B/C · 100 分 / Pre-exam papers A/B/C', 'Pre-exam papers A/B/C · 100 pts / 考前三卷')}">◈ 考前三卷</button>
       <span class="fs-language" role="group" aria-label="${fsT('题目语言', 'Question language')}">
         <button type="button" class="fs-lang-btn ${!fsZh() ? 'active' : ''}" data-fs-lang="en" aria-pressed="${!fsZh()}">EN</button>
         <button type="button" class="fs-lang-btn ${fsZh() ? 'active' : ''}" data-fs-lang="zh" aria-pressed="${fsZh()}">中文</button>
@@ -639,6 +640,8 @@ async function fsOpen() {
 function fsClose(force = false) {
   const historyLayer = fs$('fsHistoryLayer');
   if (historyLayer && !historyLayer.hidden) fsCloseHistory();
+  const abcLayer = fs$('abcExamLayer');
+  if (abcLayer && !abcLayer.hidden && typeof abcClose === 'function') abcClose(true);
   if (!fsAttempt || fsAttempt.submitted || force) {
     fs$('finalSimOverlay').hidden = true;
     document.body.classList.remove('final-sim-open');
@@ -838,11 +841,15 @@ function fsHistoryOpenMarkup() {
         const codePoints = Number(record.codePoints) || 0;
         const count = (record.judgments?.length || 0) + (record.coding?.length || 0);
         const { judgmentMax, codeMax } = fsHistoryMaxPoints(record);
-        return `<button type="button" class="fs-hist-item" data-fs-hist-open="${fsEsc(record.id)}">
-          <span class="fs-hist-index">${fsPad2(idx + 1)}</span>
+        const isAbc = record.kind === 'abc';
+        const questionCount = Number(record.questionCount) || count;
+        const cardCount = Number(record.cardCount) || count;
+        return `<button type="button" class="fs-hist-item${isAbc ? ' fs-hist-item-abc' : ''}" data-fs-hist-open="${fsEsc(record.id)}"${isAbc ? ` data-fs-hist-abc="1"` : ''}>
+          <span class="fs-hist-index${isAbc ? ' fs-hist-index-abc' : ''}">${isAbc ? fsEsc(record.paperId || 'A') : fsPad2(idx + 1)}</span>
           <span class="fs-hist-item-main">
+            ${isAbc ? `<span class="fs-hist-abc-tags"><span class="fs-hist-abc-badge">考前三卷 · ${fsEsc(record.paperId || '')} 卷</span><span class="fs-hist-abc-en">PRE-EXAM PAPER ${fsEsc(record.paperId || '')}</span></span>` : ''}
             <strong class="fs-hist-date">${fsFormatDateTime(record.submittedAt)}</strong>
-            <span class="fs-hist-meta">${fsT('交卷时间', 'Submitted')} · ${fsT('用时', 'Duration')} ${fsFormatDuration(record.durationMs)} · ${count} ${fsT('题', 'questions')}</span>
+            <span class="fs-hist-meta">${fsT('交卷时间', 'Submitted')} · ${fsT('用时', 'Duration')} ${fsFormatDuration(record.durationMs)} · ${questionCount} ${fsT('题', 'questions')}${isAbc && cardCount !== questionCount ? ` · ${cardCount} ${fsT('张作答卡', 'cards')}` : ''}</span>
             <span class="fs-hist-meta">${fsT('选择题', 'Multiple choice')} ${fsFmt(judgmentPoints)} / ${fsFmt(judgmentMax)} · ${fsT('编程大题', 'Coding')} ${fsFmt(codePoints)} / ${fsFmt(codeMax)}</span>
           </span>
           <span class="fs-hist-score"><b>${fsFmt(total)}</b><em>/100</em></span>
@@ -852,14 +859,14 @@ function fsHistoryOpenMarkup() {
     : `<div class="fs-hist-empty">
         <div class="fs-hist-empty-icon" aria-hidden="true">◷</div>
         <h3>${fsT('还没有历史题目', 'No history yet')}</h3>
-        <p>${fsT('最终模拟交卷后，会在这里保存这一套的时间、得分和每道题的作答记录。', 'After you submit a final simulation, its time, score and every question record will appear here.')}</p>
+        <p>${fsT('最终模拟或考前三卷交卷后，会在这里保存这一套的时间、得分和每道题的作答记录。', 'After you submit a final simulation or a pre-exam paper, its time, score and every question record will appear here.')}</p>
       </div>`;
   return `<div class="fs-history-modal" role="dialog" aria-modal="true" aria-labelledby="fsHistTitle">
     <header class="fs-hist-head">
       <div>
         <span class="fs-hist-kicker">FINAL SIMULATION HISTORY</span>
         <h2 id="fsHistTitle">${fsT('历史题目', 'History')}</h2>
-        <p>${fsT('保存在当前浏览器；最多保留最近 30 套。', 'Saved in this browser; the latest 30 papers are kept.')}</p>
+        <p>${fsT('保存在当前浏览器；最多保留最近 30 套。', 'Saved in this browser; the latest 30 papers are kept.')}${records.some((record) => record.kind === 'abc') ? ` <span class="fs-hist-abc-legend">● ${fsT('金色高亮为考前三卷', 'Gold highlight = pre-exam papers')}</span>` : ''}</p>
       </div>
       <div class="fs-hist-head-actions">
         ${buttons}
@@ -903,14 +910,14 @@ function fsHistoryJudgmentMarkup(question, index, judgmentCount) {
   const answerAt = question.answerAt ? `${fsT('作答', 'Answered')} ${fsTimeOnly(question.answerAt)}` : fsT('未作答', 'Not answered');
   return `<details class="fs-hist-q" ${fsHistoryAllOpen ? 'open' : ''}>
     <summary class="fs-hist-q-summary">
-      <span class="fs-hist-q-number">Question ${index + 1}</span>
+      <span class="fs-hist-q-number">${fsEsc(question.label || ('Question ' + (index + 1)))}</span>
       <span class="fs-hist-q-type">${fsT('选择题', 'Multiple choice')}</span>
       <span class="fs-hist-q-points">${fsFmt(result.points || 0)} / ${fsFmt(maxPoints)} pts</span>
       <span class="fs-hist-q-state ${fsHistoryStatusClass(kind)}">${fsHistoryStatusLabel(kind)}${result.correct !== undefined ? ` · ${result.correct}/${result.total || 4}` : ''}</span>
       <span class="fs-hist-q-time">${answerAt}</span>
     </summary>
     <div class="fs-hist-q-body">
-      <div class="fs-type">${fsT('选择题 · Multiple choice', 'Multiple choice')} · ${fsEsc(fsChapterLabelPair(question.chapter))} · ${fsEsc(question.id)}</div>
+      <div class="fs-type">${fsT('选择题 · Multiple choice', 'Multiple choice')}${question.chapter ? ` · ${fsEsc(fsChapterLabelPair(question.chapter))}` : ''} · ${fsEsc(question.id)}</div>
       <div class="fs-prompt markdown">${fsMd(fsBi(question.prompt))}</div>
       <ol class="fs-hist-stmts">${(question.statements || []).map((statement, si) => fsHistoryStatementMarkup(statement, question.selected?.[si], si)).join('')}</ol>
     </div>
@@ -929,7 +936,7 @@ function fsHistoryCodingMarkup(question, index, judgmentCount) {
   </div>`).join('')}</div>` : '';
   return `<details class="fs-hist-q" ${fsHistoryAllOpen ? 'open' : ''}>
     <summary class="fs-hist-q-summary">
-      <span class="fs-hist-q-number">Question ${judgmentCount + index + 1}</span>
+      <span class="fs-hist-q-number">${fsEsc(question.label || ('Question ' + (judgmentCount + index + 1)))}</span>
       <span class="fs-hist-q-type">${fsT('编程大题', 'Coding')}</span>
       <span class="fs-hist-q-points">${fsFmt(result.points || 0)} / ${fsFmt(result.full || fsCodingPoints())} pts</span>
       <span class="fs-hist-q-state ${fsHistoryStatusClass(kind)}">${fsHistoryStatusLabel(kind)}</span>
@@ -952,7 +959,11 @@ function fsHistoryDetailMarkup(record) {
   const totalQuestions = judgments.length + coding.length;
   const count = fsReadHistory().length;
   const { judgmentMax, codeMax } = fsHistoryMaxPoints(record);
-  return `<div class="fs-history-modal" role="dialog" aria-modal="true" aria-labelledby="fsHistDetailTitle">
+  const isAbc = record.kind === 'abc';
+  const paperId = record.paperId || '';
+  const questionCount = Number(record.questionCount) || totalQuestions;
+  const cardCount = Number(record.cardCount) || totalQuestions;
+  return `<div class="fs-history-modal${isAbc ? ' fs-history-modal-abc' : ''}" role="dialog" aria-modal="true" aria-labelledby="fsHistDetailTitle">
     <header class="fs-hist-head">
       <div>
         <span class="fs-hist-kicker">FINAL SIMULATION HISTORY</span>
@@ -965,7 +976,12 @@ function fsHistoryDetailMarkup(record) {
       </div>
     </header>
     <div class="fs-hist-body">
-      <section class="fs-hist-summary">
+      ${isAbc ? `<div class="fs-hist-abc-banner">
+        <span class="fs-hist-abc-badge">考前三卷 · ${fsEsc(paperId)} 卷</span>
+        <span class="fs-hist-abc-en">PRE-EXAM PAPER ${fsEsc(paperId)}</span>
+        <span class="fs-hist-abc-banner-text">Practice Paper ${fsEsc(paperId)} · ${fsT('考前三卷专属记录', 'Pre-exam paper record')}</span>
+      </div>` : ''}
+      <section class="fs-hist-summary${isAbc ? ' fs-hist-summary-abc' : ''}">
         <div class="fs-hist-summary-top">
           <div>
             <span class="fs-hist-summary-label">${fsT('本套得分', 'Paper score')}</span>
@@ -976,7 +992,7 @@ function fsHistoryDetailMarkup(record) {
             <div><span>${fsT('用时', 'Duration')}</span><strong>${fsFormatDuration(record.durationMs)}</strong></div>
             <div><span>${fsT('选择题', 'Multiple choice')}</span><strong>${fsFmt(record.judgmentPoints)} / ${fsFmt(judgmentMax)}</strong></div>
             <div><span>${fsT('编程大题', 'Coding')}</span><strong>${fsFmt(record.codePoints)} / ${fsFmt(codeMax)}</strong></div>
-            <div><span>${fsT('题目数', 'Questions')}</span><strong>${totalQuestions}</strong></div>
+            <div><span>${fsT('题目数', 'Questions')}</span><strong>${questionCount}${isAbc && cardCount !== questionCount ? ` <small class="fs-hist-card-count">(${cardCount} ${fsT('作答卡', 'cards')})</small>` : ''}</strong></div>
             <div><span>${fsT('历史记录', 'History')}</span><strong>${count} ${fsT('套', 'papers')}</strong></div>
           </div>
         </div>
@@ -1028,6 +1044,11 @@ function fsCloseHistory() {
   const layer = fs$('fsHistoryLayer');
   if (!layer) return;
   layer.hidden = true;
+  const abcLayer = fs$('abcExamLayer');
+  if (abcLayer && !abcLayer.hidden) {
+    fs$('abcHistoryBtn')?.focus?.();
+    return;
+  }
   const finalOverlay = fs$('finalSimOverlay');
   if (finalOverlay && !finalOverlay.hidden) fs$('fsHistoryBtn')?.focus?.();
 }
@@ -1367,6 +1388,14 @@ function fsHandleClick(event) {
     fsOpenHistory();
     return;
   }
+  if (target.id === 'fsAbcBtn') {
+    if (fsRunning || fsLoading) {
+      if (typeof toast === 'function') toast(fsT('正在批改，请稍候再打开考前三卷。', 'Grading is running — please open the pre-exam papers in a moment.'));
+      return;
+    }
+    if (typeof abcOpen === 'function') abcOpen();
+    return;
+  }
   if (target.id === 'fsSubmit') {
     fsSubmit();
     return;
@@ -1407,6 +1436,11 @@ function fsInit() {
     const historyLayer2 = fs$('fsHistoryLayer');
     if (historyLayer2 && !historyLayer2.hidden) {
       fsCloseHistory();
+      return;
+    }
+    const abcLayer2 = fs$('abcExamLayer');
+    if (abcLayer2 && !abcLayer2.hidden) {
+      if (typeof abcClose === 'function') abcClose();
       return;
     }
     const overlay2 = fs$('finalSimOverlay');
