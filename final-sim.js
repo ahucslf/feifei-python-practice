@@ -246,13 +246,14 @@ function fsIntro() {
   const codingPoints = fsCodingPoints();
   const totalPoints = fsTotalPoints();
   const perStatement = fsRound(judgmentPoints / 4);
-  const judgmentPool = Number(fsData?.judgmentPool) || 60;
-  const codingPool = Number(fsData?.codingPool) || 8;
+  const judgmentPool = Number(fsData?.judgmentPool) || 63;
+  const codingPool = Number(fsData?.codingPool) || 9;
+  const chapterCount = (typeof meta !== 'undefined' && meta?.chapters?.length) || 21;
   return `<div class="fs-intro">
     <b>${fsT('最终模拟', 'Final simulation')}</b> ·
     ${fsT(
-      `完全独立的 ${judgmentPool} 组选择题（每组 4 条陈述，逐条选择正确/错误）+ ${codingPool} 道编程大题，覆盖全部 20 章，难度对齐 Exercise 11/12。每套抽 ${judgmentCount} 道选择题 + ${codingCount} 道编程大题，共 ${judgmentCount + codingCount} 题 / ${totalPoints} 分；连续组卷使用无重复发牌：每次与上一套完全不重题，4 套内不重复。选择题每题 ${judgmentPoints} 分（4 条陈述各 ${perStatement} 分），编程大题每题 ${codingPoints} 分，提交后自动运行测试，并自动保存到「历史题目」。`,
-      `A completely new pool of ${judgmentPool} multiple-choice groups (each with 4 true/false statements) + ${codingPool} coding questions covering all 20 chapters, aligned with the Exercise 11/12 difficulty. Each paper draws ${judgmentCount} multiple-choice groups + ${codingCount} coding questions (${judgmentCount + codingCount} questions / ${totalPoints} pts). A shuffled deck avoids repeats across four consecutive papers. Each multiple-choice group is ${judgmentPoints} pts (${perStatement} pts per statement) and each coding question is ${codingPoints} pts; coding tests run on submit, and every submitted paper is saved under History.`
+      `完全独立的 ${judgmentPool} 组选择题（每组 4 条陈述，逐条选择正确/错误）+ ${codingPool} 道编程大题，覆盖全部 ${chapterCount} 章，难度对齐 Exercise 11/12。每套抽 ${judgmentCount} 道选择题 + ${codingCount} 道编程大题，共 ${judgmentCount + codingCount} 题 / ${totalPoints} 分；连续组卷使用无重复发牌：每次与上一套完全不重题，4 套内不重复。选择题每题 ${judgmentPoints} 分（4 条陈述各 ${perStatement} 分），编程大题每题 ${codingPoints} 分，提交后自动运行测试，并自动保存到「历史题目」。`,
+      `A completely new pool of ${judgmentPool} multiple-choice groups (each with 4 true/false statements) + ${codingPool} coding questions covering all ${chapterCount} chapters, aligned with the Exercise 11/12 difficulty. Each paper draws ${judgmentCount} multiple-choice groups + ${codingCount} coding questions (${judgmentCount + codingCount} questions / ${totalPoints} pts). A shuffled deck avoids repeats across four consecutive papers. Each multiple-choice group is ${judgmentPoints} pts (${perStatement} pts per statement) and each coding question is ${codingPoints} pts; coding tests run on submit, and every submitted paper is saved under History.`
     )}
   </div>`;
 }

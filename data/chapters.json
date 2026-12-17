@@ -198,6 +198,20 @@
       }
     },
     {
+      "id": "lecture15",
+      "code": "15",
+      "name": {
+        "en": "Abstraction",
+        "zh": "抽象"
+      },
+      "file": "15_Abstraction_filled.ipynb",
+      "icon": "book",
+      "description": {
+        "en": "Use abstraction, generalization, interfaces and the delivery-route case to manage complexity.",
+        "zh": "用抽象、泛化、接口与配送路线案例驾驭复杂性。"
+      }
+    },
+    {
       "id": "tutorial1",
       "code": "T1",
       "name": {

@@ -5,14 +5,14 @@
     "zh": "最终模拟"
   },
   "description": {
-    "en": "A completely new 60-group multiple-choice pool (each group has 4 true/false statements) plus 8 new coding questions covering all 20 chapters. The difficulty is aligned with Exercise 11/12. Each paper draws 10 multiple-choice groups (5 points each; 1.25 points per statement) and 2 coding questions (25 points each); 12 questions, 100 points. Consecutive papers draw from a shuffled deck without repeating until the deck cycles.",
-    "zh": "完全独立的 60 组选择题（每组 4 条判断陈述）+ 8 道全新编程题，覆盖全部 20 章，难度对齐 Exercise 11/12。每套抽 10 道选择题（每题 5 分，4 条陈述各 1.25 分）+ 2 道编程大题（每题 25 分），共 12 题 / 100 分；连续组卷使用无重复发牌，不重复直到题池轮换。"
+    "en": "A completely new 63-group multiple-choice pool (each group has 4 true/false statements) plus 9 new coding questions covering all 21 chapters. The difficulty is aligned with Exercise 11/12. Each paper draws 10 multiple-choice groups (5 points each; 1.25 points per statement) and 2 coding questions (25 points each); 12 questions, 100 points. Consecutive papers draw from a shuffled deck without repeating until the deck cycles.",
+    "zh": "完全独立的 63 组选择题（每组 4 条判断陈述）+ 9 道全新编程题，覆盖全部 21 章，难度对齐 Exercise 11/12。每套抽 10 道选择题（每题 5 分，4 条陈述各 1.25 分）+ 2 道编程大题（每题 25 分），共 12 题 / 100 分；连续组卷使用无重复发牌，不重复直到题池轮换。"
   },
   "shortPoints": 5,
   "codingPoints": 25,
   "totalPoints": 100,
-  "judgmentPool": 60,
-  "codingPool": 8,
+  "judgmentPool": 63,
+  "codingPool": 9,
   "judgmentCount": 10,
   "codingCount": 2,
   "judgments": [
@@ -3735,6 +3735,192 @@
           }
         }
       ]
+    },
+    {
+      "id": "FS-N61",
+      "chapter": "lecture15",
+      "topicLabel": {
+        "en": "Median contract and implementation independence",
+        "zh": "中位数契约与实现独立性"
+      },
+      "prompt": {
+        "en": "Lecture 15 defines a median as a contract and gives two implementations:\n\n```python\ndef median(values):\n    ordered = sorted(values)\n    n = len(ordered)\n    middle = n // 2\n    if n % 2 == 1:\n        return ordered[middle]\n    return (ordered[middle - 1] + ordered[middle]) / 2\n```\n\nA second implementation simply calls `statistics.median(values)`. Callers use `median(values)` through its contract.\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
+        "zh": "讲义第15章把中位数定义为一个契约，并给出两种实现：\n\n```python\ndef median(values):\n    ordered = sorted(values)\n    n = len(ordered)\n    middle = n // 2\n    if n % 2 == 1:\n        return ordered[middle]\n    return (ordered[middle - 1] + ordered[middle]) / 2\n```\n\n另一种实现直接调用 `statistics.median(values)`。调用者通过契约使用 `median(values)`。\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
+      },
+      "statements": [
+        {
+          "id": "FS-N61-S1",
+          "correct": true,
+          "text": {
+            "en": "`median([300, 120, 450, 80])` returns `210` with either implementation, and a caller that relies only on the contract does not need to know which implementation is used.",
+            "zh": "两种实现计算 `median([300, 120, 450, 80])` 都返回 `210`；只依赖契约的调用者不需要知道内部使用了哪种实现。"
+          },
+          "explanation": {
+            "en": "Sorting the list gives [80, 120, 300, 450]; the average of the two middle values is (120 + 300) / 2 = 210. Both implementations satisfy the same contract, so the caller can use the result without depending on the internal method.",
+            "zh": "排序后列表为 [80, 120, 300, 450]，两个中间值的平均数是 (120 + 300) / 2 = 210。两种实现满足同一个契约，因此调用者无需依赖内部方法就能使用结果。"
+          }
+        },
+        {
+          "id": "FS-N61-S2",
+          "correct": false,
+          "text": {
+            "en": "Because the second implementation uses `statistics.median`, the first implementation must return a different answer for every even-length list.",
+            "zh": "因为第二种实现使用了 `statistics.median`，所以第一种实现在每一个偶数长度列表上都必须返回不同的答案。"
+          },
+          "explanation": {
+            "en": "Both implementations return the average of the two middle values for an even-length list. They are different implementations of the same contract, so agreeing on valid inputs is exactly what is expected; using a different internal function does not force a different observable result.",
+            "zh": "对于偶数长度的列表，两种实现都返回两个中间值的平均数。它们是同一契约的不同实现，因此在合法输入上结果一致正是预期行为；内部调用不同的函数并不意味着可观察结果必须不同。"
+          }
+        },
+        {
+          "id": "FS-N61-S3",
+          "correct": true,
+          "text": {
+            "en": "If both implementations return the same result for all valid inputs and keep the same signature, existing tests written against the contract should still pass after one replaces the other.",
+            "zh": "如果两种实现对所有合法输入都返回相同结果且函数签名不变，那么把一种实现换成另一种后，按契约编写的现有测试仍应通过。"
+          },
+          "explanation": {
+            "en": "Tests for a function should check the observable contract, such as the return value for odd and even non-empty lists and the signature. Hidden implementation details are not part of that contract; replacing the body with another correct implementation should therefore leave contract tests green.",
+            "zh": "函数的测试应检查可观察的契约，例如非空列表在奇数、偶数长度下的返回值以及签名。隐藏的实现细节不属于契约；因此把函数体换成另一个正确实现后，契约测试应当仍然通过。"
+          }
+        },
+        {
+          "id": "FS-N61-S4",
+          "correct": false,
+          "text": {
+            "en": "The contract requires `median([])` to return `0`; therefore an empty list is a valid input to the function.",
+            "zh": "契约要求 `median([])` 返回 `0`，因此空列表是该函数的合法输入。"
+          },
+          "explanation": {
+            "en": "The contract is defined only for a non-empty list. An empty list has no middle element and `0` is not a promised median; callers must supply at least one number. This is a boundary of the contract, not a defined return value.",
+            "zh": "该契约只对非空列表定义。空列表没有中间元素，`0` 也不是被承诺的中位数；调用者必须至少提供一个数字。这是契约的边界，而不是一个已定义的返回值。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "FS-N62",
+      "chapter": "lecture15",
+      "topicLabel": {
+        "en": "Functions as parameters and generalization",
+        "zh": "函数作为参数与泛化"
+      },
+      "prompt": {
+        "en": "Lecture 15 generalizes repeated loops by passing conditions and key functions as parameters:\n\n```python\ndef revenue_if(sales, condition):\n    total = 0\n    for sale in sales:\n        if condition(sale):\n            total += sale[\"amount\"]\n    return total\n\ndef count_if(items, predicate):\n    count = 0\n    for item in items:\n        if predicate(item):\n            count += 1\n    return count\n\ndef is_large(sale):\n    return sale[\"amount\"] > 1000\n```\n\nBoth `revenue_if(sales, is_large)` and `revenue_if(sales, lambda s: s[\"amount\"] > 1000)` are valid calls.\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
+        "zh": "讲义第15章通过把条件和 key 函数作为参数，泛化重复循环：\n\n```python\ndef revenue_if(sales, condition):\n    total = 0\n    for sale in sales:\n        if condition(sale):\n            total += sale[\"amount\"]\n    return total\n\ndef count_if(items, predicate):\n    count = 0\n    for item in items:\n        if predicate(item):\n            count += 1\n    return count\n\ndef is_large(sale):\n    return sale[\"amount\"] > 1000\n```\n\n`revenue_if(sales, is_large)` 和 `revenue_if(sales, lambda s: s[\"amount\"] > 1000)` 都是合法调用。\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
+      },
+      "statements": [
+        {
+          "id": "FS-N62-S1",
+          "correct": true,
+          "text": {
+            "en": "`revenue_if(sales, is_large)` passes the function object; `condition(sale)` then calls it for each sale.",
+            "zh": "`revenue_if(sales, is_large)` 传递的是函数对象；随后 `condition(sale)` 会对每条销售记录调用它。"
+          },
+          "explanation": {
+            "en": "A function name without parentheses evaluates to a function object, which can be passed as an argument. Inside `revenue_if`, the code calls `condition(sale)` on each sale, so the filter decision is made by the supplied function.",
+            "zh": "不加括号的函数名会得到函数对象，可以作为参数传递。在 `revenue_if` 内部，代码对每条销售记录调用 `condition(sale)`，因此筛选决策由传入的函数完成。"
+          }
+        },
+        {
+          "id": "FS-N62-S2",
+          "correct": false,
+          "text": {
+            "en": "`revenue_if(sales, is_large())` is the required form, because every function passed as an argument must be called with parentheses.",
+            "zh": "`revenue_if(sales, is_large())` 才是必需的形式，因为作为参数传入的每个函数都必须带括号调用。"
+          },
+          "explanation": {
+            "en": "`is_large()` calls the function immediately with no argument, which raises `TypeError` because `is_large` expects a sale, and it would pass the result rather than the function. To pass the condition itself, omit the parentheses: `revenue_if(sales, is_large)`.",
+            "zh": "`is_large()` 会立即无参调用该函数，但 `is_large` 需要一个 sale，因此会引发 `TypeError`；而且传过去的是调用结果而不是函数。要传递条件本身，应省略括号：`revenue_if(sales, is_large)`。"
+          }
+        },
+        {
+          "id": "FS-N62-S3",
+          "correct": true,
+          "text": {
+            "en": "`count_if([1, 2, 3, 4], lambda x: x % 2 == 0)` returns `2`; the lambda is a predicate applied to each element.",
+            "zh": "`count_if([1, 2, 3, 4], lambda x: x % 2 == 0)` 返回 `2`；lambda 是作用于每个元素的判断函数。"
+          },
+          "explanation": {
+            "en": "The lambda returns `True` for even numbers, so it is truthy for 2 and 4 and falsy for 1 and 3. `count_if` calls the predicate once per element and returns the number of truthy results, which is 2.",
+            "zh": "lambda 对偶数返回 `True`，因此对 2 和 4 为真，对 1 和 3 为假。`count_if` 对每个元素调用一次判断函数，并返回真值结果的个数，即 2。"
+          }
+        },
+        {
+          "id": "FS-N62-S4",
+          "correct": false,
+          "text": {
+            "en": "In `sorted(sales, key=get_amount)`, `get_amount` receives the whole `sales` list once and must return a sorted list.",
+            "zh": "在 `sorted(sales, key=get_amount)` 中，`get_amount` 会一次性收到整个 `sales` 列表，并且必须返回一个排好序的列表。"
+          },
+          "explanation": {
+            "en": "A `key` function is called once for each element being sorted: `get_amount(sale)` receives one sale and returns the value used for comparison. `sorted` itself builds the sorted list; the key function only extracts the comparison key, such as `sale[\"amount\"]`.",
+            "zh": "`key` 函数会对每个待排序元素调用一次：`get_amount(sale)` 收到一条销售记录，并返回用于比较的值。排序后的列表由 `sorted` 自己构造；key 函数只负责提取比较键，例如 `sale[\"amount\"]`。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "FS-N63",
+      "chapter": "lecture15",
+      "topicLabel": {
+        "en": "Delivery-route abstraction and heuristics",
+        "zh": "配送路线抽象与启发式"
+      },
+      "prompt": {
+        "en": "Lecture 15 models delivery locations as `(x, y)` coordinates and computes a closed route length:\n\n```python\nimport math\nlocations = {\"Depot\": (0, 0), \"A\": (3, 4), \"B\": (3, 0)}\n\ndef route_length(route, locations):\n    stops = [\"Depot\"] + list(route) + [\"Depot\"]\n    total = 0\n    for i in range(len(stops) - 1):\n        a = locations[stops[i]]\n        b = locations[stops[i + 1]]\n        total += math.hypot(a[0] - b[0], a[1] - b[1])\n    return total\n```\n\nBrute force checks every permutation of the non-depot stops; nearest neighbour repeatedly chooses the closest unvisited stop. For 20 stops, brute force would consider `20!` orders.\n\nDecide which statements are correct. Select for each statement whether it is correct or incorrect.",
+        "zh": "讲义第15章把配送地点建模为 `(x, y)` 坐标，并计算闭合路线长度：\n\n```python\nimport math\nlocations = {\"Depot\": (0, 0), \"A\": (3, 4), \"B\": (3, 0)}\n\ndef route_length(route, locations):\n    stops = [\"Depot\"] + list(route) + [\"Depot\"]\n    total = 0\n    for i in range(len(stops) - 1):\n        a = locations[stops[i]]\n        b = locations[stops[i + 1]]\n        total += math.hypot(a[0] - b[0], a[1] - b[1])\n    return total\n```\n\n暴力法检查非仓库站点的每一种排列；最近邻法反复选择最近的未访问站点。对于 20 个站点，暴力法要考虑 `20!` 种顺序。\n\n判断下列说法是否正确，并为每条陈述选择“正确”或“错误”。"
+      },
+      "statements": [
+        {
+          "id": "FS-N63-S1",
+          "correct": true,
+          "text": {
+            "en": "`route_length([\"A\", \"B\"], locations)` returns `12`, because Depot→A is 5, A→B is 4 and B→Depot is 3.",
+            "zh": "`route_length([\"A\", \"B\"], locations)` 返回 `12`，因为 Depot→A 是 5，A→B 是 4，B→Depot 是 3。"
+          },
+          "explanation": {
+            "en": "The closed order is Depot → A → B → Depot. The straight-line distances are 5 (the 3-4-5 triangle), 4 and 3, so the sum is 12. The function also adds the depot at both ends, which is what makes the route closed.",
+            "zh": "闭合顺序是 Depot → A → B → Depot。直线距离分别为 5（3-4-5 三角形）、4 和 3，总和为 12。函数在首尾都加上仓库，因此路线是闭合的。"
+          }
+        },
+        {
+          "id": "FS-N63-S2",
+          "correct": true,
+          "text": {
+            "en": "Using a `set` to store the visited stops would lose the visit order, which matters for describing a route.",
+            "zh": "如果用 `set` 保存已访问的站点，就会丢失访问顺序，而访问顺序对描述路线很重要。"
+          },
+          "explanation": {
+            "en": "A list is ordered and keeps the sequence in which stops are visited, which is exactly what a route is. A set is useful for unique membership but is unordered; from a set of visited stops you cannot recover the driving order.",
+            "zh": "列表有序，能保留站点被访问的先后顺序，这正是路线所需要的。集合适合唯一性和成员判断，但它是无序的；仅凭访问站点的集合无法恢复行驶顺序。"
+          }
+        },
+        {
+          "id": "FS-N63-S3",
+          "correct": false,
+          "text": {
+            "en": "With 20 supermarkets, testing all `20!` orders is fast enough, so brute force is always the practical choice.",
+            "zh": "对于 20 家超市，测试全部 `20!` 种顺序已经足够快，因此暴力法总是实用的选择。"
+          },
+          "explanation": {
+            "en": "20! is about 2.43 × 10^18 orders, which is far too many to check one by one. Brute force only works for small instances; for 20 stops a practical system needs a heuristic or another efficient approach.",
+            "zh": "20! 约为 2.43 × 10^18 种顺序，逐项检查远远不可行。暴力法只适合小规模实例；对于 20 个站点，实际系统需要启发式或其他高效方法。"
+          }
+        },
+        {
+          "id": "FS-N63-S4",
+          "correct": false,
+          "text": {
+            "en": "The nearest-neighbour heuristic always returns a route at least as short as the optimal route.",
+            "zh": "最近邻启发式总是返回一条长度不长于最优路线的路线。"
+          },
+          "explanation": {
+            "en": "Nearest neighbour is greedy: it picks the closest unvisited stop now and never revises that choice. It runs quickly but has no optimality guarantee, so its route can be longer than the optimal route found by checking all orders; heuristics trade optimality for speed.",
+            "zh": "最近邻法是贪心的：它只选当前最近的未访问站点，之后不会回头修改。它运行很快，但不保证最优，因此路线可能比检查全部顺序找到的最优路线更长；启发式用部分最优性换取速度。"
+          }
+        }
+      ]
     }
   ],
   "coding": [
@@ -4000,6 +4186,39 @@
       "testHint": {
         "en": "Tests cover valid codes with hyphens/spaces, the X check character (upper and lower case), a wrong check digit, wrong lengths, a forbidden X position, an invalid character, the empty string and a non-string TypeError.",
         "zh": "测试覆盖带连字符/空格的有效编码、X 校验字符（大小写）、错误校验位、错误长度、不允许的 X 位置、非法字符、空字符串，以及非字符串的 TypeError。"
+      }
+    },
+    {
+      "id": "FS-NC09",
+      "title": {
+        "en": "Category totals with a classifier",
+        "zh": "按分类函数汇总金额"
+      },
+      "chapter": "lecture15",
+      "points": 25,
+      "prompt": {
+        "en": "**Summary by a caller-supplied classifier (Lecture 15 style).**\n\nLecture 15 shows how passing a function as a parameter can generalize a loop. Write `categorize_totals(transactions, categorize)` that summarizes transactions by a category produced by the caller:\n\n- `transactions` is a list of dictionaries; each transaction has an `\"amount\"` number and may have other fields.\n- `categorize` is a function that receives one transaction and returns a hashable category label (for example, a string).\n- Return a new dictionary mapping each category to `{\"count\": number_of_transactions, \"total\": sum_of_amounts}`. Round each `\"total\"` to 2 decimal places.\n- Call `categorize` exactly once per transaction.\n- Do not modify `transactions`. An empty list returns `{}`.\n\nFor example, with `transactions = [{\"city\": \"Amsterdam\", \"amount\": 1200}, {\"city\": \"Rotterdam\", \"amount\": 800}, {\"city\": \"Amsterdam\", \"amount\": 450}]`, `categorize_totals(transactions, lambda t: t[\"city\"])` returns `{\"Amsterdam\": {\"count\": 2, \"total\": 1650}, \"Rotterdam\": {\"count\": 1, \"total\": 800}}`.",
+        "zh": "**按调用者提供的分类函数汇总（Lecture 15 风格）。**\n\n讲义第15章展示了把函数作为参数如何让循环更通用。编写 `categorize_totals(transactions, categorize)`，按调用者给出的分类汇总交易：\n\n- `transactions` 是字典列表；每条交易包含数值字段 `\"amount\"`，还可能包含其他字段。\n- `categorize` 是接收一条交易并返回可哈希类别标签（例如字符串）的函数。\n- 返回一个新字典，把每个类别映射到 `{\"count\": 交易条数, \"total\": 金额总和}`；每个 `\"total\"` 四舍五入到 2 位小数。\n- 每条交易恰好调用一次 `categorize`。\n- 不要修改 `transactions`。空列表返回 `{}`。\n\n例如 `transactions = [{\"city\": \"Amsterdam\", \"amount\": 1200}, {\"city\": \"Rotterdam\", \"amount\": 800}, {\"city\": \"Amsterdam\", \"amount\": 450}]`，则 `categorize_totals(transactions, lambda t: t[\"city\"])` 返回 `{\"Amsterdam\": {\"count\": 2, \"total\": 1650}, \"Rotterdam\": {\"count\": 1, \"total\": 800}}`。"
+      },
+      "starter": "def categorize_totals(transactions, categorize):\n    \"\"\"Summarize counts and amounts by categorize(transaction).\"\"\"\n    # Write your code here\n    pass\n",
+      "solution": "def categorize_totals(transactions, categorize):\n    \"\"\"Summarize counts and amounts by categorize(transaction).\"\"\"\n    totals = {}\n    for transaction in transactions:\n        category = categorize(transaction)\n        entry = totals.setdefault(category, {\"count\": 0, \"total\": 0})\n        entry[\"count\"] += 1\n        entry[\"total\"] += transaction[\"amount\"]\n    for entry in totals.values():\n        entry[\"total\"] = round(entry[\"total\"], 2)\n    return totals\n",
+      "setup": "",
+      "packages": [],
+      "parts": [
+        {
+          "id": "main",
+          "label": {
+            "en": "main — 25 pts",
+            "zh": "主函数 — 25 分"
+          },
+          "points": 25,
+          "setup": "",
+          "tests": "transactions = [\n    {\"city\": \"Amsterdam\", \"amount\": 1200},\n    {\"city\": \"Rotterdam\", \"amount\": 800},\n    {\"city\": \"Amsterdam\", \"amount\": 1100},\n    {\"city\": \"Amsterdam\", \"amount\": 450},\n    {\"city\": \"Utrecht\", \"amount\": 750},\n]\nassert categorize_totals(transactions, lambda t: t[\"city\"]) == {\n    \"Amsterdam\": {\"count\": 3, \"total\": 2750},\n    \"Rotterdam\": {\"count\": 1, \"total\": 800},\n    \"Utrecht\": {\"count\": 1, \"total\": 750},\n}\nassert categorize_totals(transactions, lambda t: \"large\" if t[\"amount\"] > 1000 else \"small\") == {\n    \"large\": {\"count\": 2, \"total\": 2300},\n    \"small\": {\"count\": 3, \"total\": 2000},\n}\ncalls = []\ndef classify(t):\n    calls.append(t[\"amount\"])\n    return t[\"city\"]\ncategorize_totals(transactions, classify)\nassert calls == [1200, 800, 1100, 450, 750]\nassert categorize_totals([{\"amount\": 0.1}, {\"amount\": 0.2}], lambda t: \"x\") == {\"x\": {\"count\": 2, \"total\": 0.3}}\nassert categorize_totals([], lambda t: \"x\") == {}\nassert len(transactions) == 5\n"
+        }
+      ],
+      "testHint": {
+        "en": "Checks several categories, a threshold classifier, exactly one classify call per transaction, rounding, an empty list and input preservation.",
+        "zh": "检查多个类别、阈值分类、每条交易只调用一次分类函数、四舍五入、空列表以及输入保持不变。"
       }
     }
   ]
